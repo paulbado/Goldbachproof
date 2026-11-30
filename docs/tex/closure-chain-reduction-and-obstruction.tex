@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Williamson closure chain for Goldbach: formal reduction, unconditional estimates and the exact obstruction},pdfauthor={Idriss Olivier Bado}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lean}[1]{\texttt{#1}}
+\DeclareMathOperator{\lcm}{lcm}
+
+\title{The Williamson closure chain for Goldbach:\\ formal reduction, unconditional estimates\\ and the exact obstruction}
+\author{Idriss Olivier Bado}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The binary Goldbach problem can be reformulated through \emph{bad families}: an even $N$ and a prime rank $P$ such that
+every complement $N-\ell$, with $\ell$ a prime in $[3,P]$, is composite with all its prime factors below $P$. The closure
+chain of the author's manuscript \emph{A Closure Chain Toward Williamson's Conjecture} splits the absence of first-failure
+bad families into two walls according to the number of \emph{deficient} rows. We report what is now established about
+this chain. First, a complete formal reduction in Lean~4 with Mathlib: Goldbach for every even $N\ge4$ follows from two
+explicit propositions $\mathrm{WallI}(74)$ and $\mathrm{WallII}(74)$, the ranks $5\le P<74$ being discharged by
+kernel-checked certificates whose completeness is proved. Second, a series of exact arithmetic constraints on deficient
+rows, all formally verified. Third, unconditional analytic estimates for the incidence sums
+$\sum_q\log q\cdot\#\{\ell\le P:\ q\mid N-\ell\}$, including a twisted reciprocal-phase estimate over primes, the
+vanishing of the contribution of the top range of moduli, and a bounded sieve constant for moduli above $P^{K-1}$ obtained
+by divisor switching. Fourth, two conditional exclusions of the band $P^{5/3}\le N\le P^{2-\eps}$: under the
+Elliott--Halberstam conjecture at an explicit level below $1$, and under a level of distribution for smooth numbers in
+short intervals. We isolate the single estimate that would close this band and explain why the available methods stop
+short of it. Neither wall is proved, and the paper does not claim a proof of the Goldbach conjecture.
+\end{abstract}
+
+\section{Introduction}
+
+For an even integer $N$ and a prime $P<N$, consider the \emph{rows} $N-\ell$ indexed by the primes $\ell$ with
+$3\le\ell\le P$. If one row is prime, $N$ is a sum of two odd primes. Williamson's approach asks for more: that some row
+has a prime factor at least $P$. A pair $(P,N)$ for which this fails, so that every row is composite with all prime factors
+below $P$, is a \emph{bad family}. Taking $P$ to be the largest prime below $N$, a bad family is exactly a counterexample to
+Goldbach at $N$, and a counterexample at the smallest possible rank is a \emph{first failure}.
+
+The manuscript \cite{BadoCC} develops a closure chain for first failures. A row is \emph{private} when some prime power
+divides it and no other row, and \emph{deficient} otherwise. Counting private certificates shows that every bad family
+has at least one deficient row, and the chain separates the case of a single deficient row (Wall~I) from the case of
+several (Wall~II). Both walls are stated for all prime ranks above a threshold, together with the arithmetic conditions
+inherited from the first failure at the preceding prime.
+
+This paper records, with proofs, what can at present be established about the chain, and where it stops. The
+formal part is complete and machine-checked: Section~\ref{sec:formal} reduces Goldbach to the two walls at the threshold
+$74$, with no further hypothesis. Sections~\ref{sec:rows} to~\ref{sec:conditional} concern Wall~II. The arithmetic of
+deficient rows yields exact divisibility relations (Section~\ref{sec:rows}), but these exclude only exponentially large
+heights. In the polynomial range $P^{5/3}\le N\le P^{2-\eps}$ the question becomes analytic. Section~\ref{sec:analytic}
+proves several unconditional estimates for the relevant incidence sums. Section~\ref{sec:conditional} shows that the band
+would be excluded either by the Elliott--Halberstam conjecture at a level slightly below $1$, or by a level of
+distribution $\lambda>2\rho(K)$ for smooth numbers in the short interval $[N-P,N]$. Section~\ref{sec:obstruction}
+describes the remaining obstruction precisely.
+
+The Lean development and all scripts mentioned below are in the public repository
+\url{https://github.com/paulbado/Goldbachproof}. Every formal statement quoted here compiles with the standard axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only, without \lean{sorry} and without native code
+evaluation.
+
+\section{Bad families and the two walls}\label{sec:defs}
+
+Throughout, $\ell$, $p$, $q$, $r$ denote primes when used as indices or factors, $I=I(P)=\{\ell\ \text{prime}:3\le\ell\le P\}$,
+$L=\log P$ and $K=\log N/\log P$.
+
+\begin{definition}
+Let $P$ be a prime and $N>P$ even. The pair $(P,N)$ is a \emph{bad family} if for every $\ell\in I$ the integer $N-\ell$
+is not prime and all its prime factors are $<P$. A row $i\in I$ is \emph{private} if there are a prime $r$ and $a\ge1$
+with $r^a\mid N-i$ and $r^a\nmid N-j$ for every $j\in I\setminus\{i\}$; otherwise it is \emph{deficient}.
+\end{definition}
+
+If $p$ denotes the largest prime below $P$, the conditions inherited from a first failure are
+$\mathrm{PRC}(p,P,N)$: $N\ge3p+3$ and $N\equiv j\pmod p$ for some prime $3\le j\le p$. With these, the two walls at a threshold
+$P_0$ read as follows.
+
+\begin{definition}
+$\mathrm{WallI}(P_0)$ asserts that for every prime $P\ge\max(P_0,5)$, every $p$ and every $N$ with $\mathrm{PRC}(p,P,N)$,
+a bad family $(P,N)$ has at least two deficient rows. $\mathrm{WallII}(P_0)$ asserts that under the same conditions a bad
+family has at most one deficient row.
+\end{definition}
+
+Together, the two walls say that no first-failure bad family exists above $P_0$. Their Lean versions are
+\lean{WallIAt} and \lean{WallIIAt} in \lean{Goldbach/WilliamsonMurII.lean}.
+
+We write $B_1(P)$ for the \emph{deficit budget}
+\[
+B_1(P)=\prod_{r<P}r^{e_r},\qquad e_r=\#\{a\ge1:\ 2r^a\le P-3\},
+\]
+which is the case $k=1$ of the budget $B_k(P)$ of \cite{BadoCC} (Lean: \lean{deficitBudget}).
+
+\section{The formal reduction}\label{sec:formal}
+
+\begin{theorem}\label{thm:reduction}
+If $\mathrm{WallI}(74)$ and $\mathrm{WallII}(74)$ hold, then every even integer $N\ge4$ is a sum of two primes.
+\end{theorem}
+
+The Lean statement is \lean{goldbach\_of\_walls\_74}, combined with \lean{goldbach\_usual\_of\_goldbachAt} for the cases
+$N=4,6$. The proof has three ingredients. The bridge (\lean{badFamily\_iff\_not\_goldbach}) identifies, at the largest
+prime $P$ below $N$, bad families with failures of Goldbach in odd primes. A minimal counterexample produces a first
+failure at a rank $R\ge5$ and, with the preceding prime $p$, the conditions $\mathrm{PRC}(p,R,M)$. Finally the ranks below
+$74$ are excluded by the following two results.
+
+\begin{theorem}\label{thm:height}
+Every bad family of prime rank $P\ge3$ has a deficient row $\ell$ with $N-\ell\mid B_1(P)$. In particular
+$N\le P+B_1(P)$.
+\end{theorem}
+
+\begin{proof}
+By the private-owner count of \cite{BadoCC}, formalized as \lean{one\_add\_absent\_le\_deficient}, the number of
+deficient rows is at least one plus the number of absent primes, hence positive. For a deficient row every prime power
+dividing $N-\ell$ also divides some other row, hence divides an even difference $|\ell-j|\le P-3$. Its odd part therefore
+divides $B_1(P)$, and $N-\ell$ is odd. This is \lean{deficit\_product\_dvd\_budget} applied to a singleton, and the
+height bound follows from $N-P\le N-\ell$. (Lean: \lean{exists\_deficient\_dvd\_budget},
+\lean{badFamily\_height\_le\_budget}.)
+\end{proof}
+
+\begin{theorem}\label{thm:smallranks}
+For every prime $5\le P<74$, every $p$ and every $N$ satisfying $\mathrm{PRC}(p,P,N)$, the pair $(P,N)$ is not a bad family.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:height}, a bad family yields a deficient row $\ell\in I$ and an odd divisor $d$ of $B_1(P)$ with
+$N=\ell+d$. The Lean function \lean{candidates} enumerates all such $N$ that also satisfy $\mathrm{PRC}$. The
+completeness of this enumeration is proved, not assumed: \lean{mem\_divsF} shows that every divisor of a factored
+integer is listed, and \lean{mem\_idxList} together with \lean{primeB\_iff} identifies the index set. For each of the
+$59\,773$ candidates a witness $(i,r)$ is supplied, with $r\ge P$ prime and $r\mid N-i$, and the kernel checks every
+witness by \lean{decide}. The statement is \lean{small\_ranks\_clear}; the certificate file is generated by
+\lean{scripts/gen\_small\_rank\_certificates.py}.
+\end{proof}
+
+The same height bound weakens the small-rank hypothesis needed in general: only configurations satisfying $\mathrm{PRC}$ and
+$N\le P+B_1(P)$ have to be excluded (\lean{goldbach\_of\_walls\_prev}). Since $\log B_1(P)\sim P/2$, a certified enumeration
+cannot reach the thresholds at which the analytic arguments of \cite{BadoCC} apply.
+
+On the side of Wall~I, the condition that there is a single deficient row forces every prime of $[3,P)$ to divide some row
+(\lean{wallI\_absent\_empty}). Consequently $\mathrm{WallI}(P_0)$ follows from the statement that every first-failure bad
+family of rank $P\ge P_0$ misses some prime of $[3,P)$ (\lean{wallIAt\_of\_absent}). The manuscript proves such an absence only
+for $P$ beyond an effective but uncomputed threshold, so $\mathrm{WallI}(74)$ remains open. We do not pursue Wall~I further
+here.
+
+\section{Arithmetic of deficient rows}\label{sec:rows}
+
+Write $\operatorname{odd}(n)$ for the odd part of $n$. The uniform bound $\gcd(N-i,N-j)\le(P-3)/2$ for two rows can be
+replaced by an exact divisibility.
+
+\begin{theorem}\label{thm:pairs}
+Let $(P,N)$ be a bad family and $D$ a set of deficient rows. Then
+\[
+\prod_{i\in D}(N-i)\ \Bigm|\ B_1(P)\prod_{\substack{a,b\in D\\ b<a}}\gcd\bigl(B_1(P),\operatorname{odd}(a-b)\bigr).
+\]
+In particular $(N-i)(N-j)\mid B_1(P)\gcd(B_1(P),\operatorname{odd}|i-j|)$ for two deficient rows, and
+$(N-P)^{|D|}\le B_1(P)\bigl((P-3)/2\bigr)^{|D|(|D|-1)/2}$.
+\end{theorem}
+
+\begin{proof}
+For any finite family of nonzero integers, the product divides the least common multiple times the product of the
+pairwise greatest common divisors over ordered pairs; this follows by induction from
+$\gcd(x,\lcm(y_1,\dots,y_k))\mid\prod\gcd(x,y_i)$. Each deficient complement divides $B_1(P)$ by
+Theorem~\ref{thm:height}, so their least common multiple does. The greatest common divisor of two complements is odd and
+divides their difference $|i-j|$, hence divides $\gcd(B_1(P),\operatorname{odd}|i-j|)$. (Lean:
+\lean{deficient\_prod\_dvd\_exact}, \lean{deficient\_pair\_prod\_dvd}, \lean{deficit\_pairwise\_height\_bound'}.)
+\end{proof}
+
+For two deficient rows this gives $(N-P)^2\le B_1(P)(P-3)/2$, whereas the manuscript's two-line budget gives
+$(N-P)^2\le B_1(P)^2$. The improvement concerns heights of size $e^{P/4}$ and has no effect in the polynomial range. Two
+further exact facts complete the picture.
+
+\begin{proposition}\label{prop:certificates}
+Let $(P,N)$ be a bad family. If a prime $q\in I$ divides $N$, then $q$ is a private certificate of the row $q$, so this
+row is not deficient and $q$ is not absent. Under $\mathrm{PRC}(p,P,N)$ the preceding prime $p$ divides some row and is a
+private certificate of it.
+\end{proposition}
+
+\begin{proof}
+If $q\mid N$ and $q\mid N-j$, then $q\mid j$, so $j=q$. For the second statement, $\mathrm{PRC}$ gives $p\mid N-j$ for a
+prime $j\le p$, and a prime $r$ with $2r>P-3$ divides at most one row, because two rows divisible by $r$ would differ by an
+even multiple of $r$ of absolute value at most $P-3$. Bertrand's postulate gives $2p>P-3$. (Lean:
+\lean{private\_of\_dvd\_N}, \lean{previous\_prime\_private\_of\_prc}, \lean{not\_absent\_of\_dvd\_N}.)
+\end{proof}
+
+These constraints are genuine but local. The script \lean{scripts/wall\_ii\_low\_height\_pairs.py} counts, for
+$P\in\{101,199,499\}$, the even $N\in[P^{5/3},P^2]$ with $\mathrm{PRC}$ that have at least two rows satisfying every
+condition that deficiency imposes on the row itself. For $P=499$ this holds for $18\,207$ of the $20\,576$ admissible
+heights. None of these heights is a bad family, because some other row has a prime factor at least $P$. Any
+contradiction in the polynomial range must therefore involve the rows that are not deficient, and this leads to the
+analytic problem of the next section.
+
+The non-deficient rows are controlled by an exact dual description. For $2P\le N$,
+\[
+(P,N)\ \text{is not a bad family}\iff N=\ell+mr\ \text{for some}\ \ell\in I,\ r\ge P\ \text{prime},\ m\ge0
+\]
+(\lean{not\_badFamily\_iff\_rep}). Below $P^2$ a row has at most one prime factor $\ge P$, so the number of rows with such a
+factor equals $\sum_{P\le r\le N}\#\{\ell\in I:r\mid N-\ell\}$ (\lean{card\_good\_rows\_eq\_sum}).
+
+\section{Unconditional estimates for the incidence sums}\label{sec:analytic}
+
+For a modulus $d$ put $n_N(d)=\#\{\ell\in I:\ d\mid N-\ell\}$, and let
+\[
+\M(N)=\sum_{d\le P}\Lambda(d)\,n_N(d)=\sum_{\ell\in I}\log\gcd\bigl(N-\ell,\lcm(1,\dots,P)\bigr).
+\]
+
+\subsection{The anomaly of bad families}
+
+\begin{lemma}\label{lem:L1}
+For a bad family with $N-P>P^{3/2}$, all but at most $(2L+1)P^{K-1}+\sqrt{2P}$ rows divide $\lcm(1,\dots,P)$.
+\end{lemma}
+
+\begin{proof}
+If a row does not divide $\lcm(1,\dots,P)$, some prime power $q^a\parallel N-\ell$ has $q^a>P$ with $q<P$, so $a\ge2$. A prime
+power $t>P-3$ divides at most one row (Lean: \lean{high\_power\_unique\_row}), so such rows inject into pairs $(q,a)$ with
+$q^a\le Pq$. For $a=2$, write $N-\ell=kq^2$ with $k<N/P$; for fixed $k$ the prime $q$ lies in an interval of length at most
+$P/(2\sqrt{k(N-P)})$, and summing over $k$ gives at most $P^{K-1}+\sqrt{2P}$. For $a\ge3$ the corresponding interval has
+length less than $1$ because $N-P>P^{3/2}$, and $a\le2L$, which gives at most $2LP^{K-1}$.
+\end{proof}
+
+\begin{theorem}\label{thm:anomaly}
+For every bad family with $5/3\le K\le2-\eps$ and $P\ge P_0(\eps)$ one has $\M(N)\ge(K-o(1))P$. For every $X\ge P^{5/3}$
+the average of $\M(N)$ over even $N\in(X,2X]$ equals $P(1+O(1/L))$.
+\end{theorem}
+
+\begin{proof}
+One has $\sum_\ell\log(N-\ell)=\M(N)+H$, where $H$ is the contribution of prime powers above $P$. By Lemma~\ref{lem:L1},
+$H\le((2L+1)P^{K-1}+\sqrt{2P})KL=o(P)$, while $\sum_\ell\log(N-\ell)\ge|I|\log(N-P)=(K+o(1))P$ by the prime number theorem
+with the bounds of Rosser and Schoenfeld \cite{RS62}. For the average, $N\equiv\ell\pmod d$ holds for a proportion
+$1/d+O(1/X)$ of even $N$ when $d$ is odd, and never when $d$ is even; Mertens' theorem then gives the stated value.
+\end{proof}
+
+A bad family thus forces $\M(N)$ to be about $K$ times its average. Excluding a band of heights amounts to proving
+$\M(N)\le(K-\eta)P$ pointwise for every even $N$ in the band. The moduli below $\sqrt P$ are controlled by the theorem of
+Bombieri and Vinogradov \cite[Ch.~28]{Davenport}, which is pointwise in $N$ because it bounds the maximum over residue
+classes. This yields the following lemma.
+
+\begin{lemma}\label{lem:T}
+For $P\ge P_0$ (ineffective) and every even $N$ with $P^{5/3}\le N\le P^2$,
+\[
+\Sigma_{\rm large}(N):=\sum_{\sqrt P<q\le P}\log q\cdot n_N(q)\le\Bigl(K-\frac12+O\Bigl(\frac{\log L}L\Bigr)\Bigr)P.
+\]
+\end{lemma}
+
+\begin{proof}
+The trivial bound $\M(N)\le|I|\log N$ is combined with the lower bound $\sum_{d\le\sqrt P/L^B}\Lambda(d)n_N(d)\ge
+(\frac12-O(\log L/L))P$, which follows from Bombieri--Vinogradov. The moduli sharing a prime factor with $N$ cost
+$O(\log\log N)\cdot P/L$.
+\end{proof}
+
+Lemma~\ref{lem:T} is exactly the threshold: excluding the band is equivalent to beating it by $\eta P$. In particular the
+Brun--Titchmarsh inequality, which gives $\M(N)\le2P\log L+O(P)$, carries no information here.
+
+\subsection{Reciprocal-phase sums over primes}
+
+The remainders of the dual sieve problem for the moduli $q$ near $P$ reduce, after Vaaler's approximation
+\cite{Vaaler} and an expansion in Dirichlet characters, to sums $\sum\Lambda(n)\chi(n)e(Y/n)$. The following estimate is
+uniform in the character and the interval.
+
+\begin{proposition}\label{prop:recip}
+There are absolute effective constants $X_0$ and $C$ such that, for $X\ge X_0$, every integer $1\le d\le X^{1/10}$, every
+Dirichlet character $\chi$ modulo $d$, every interval $J\subseteq(3X/4,X)$ and every real $Y$ with $0<|Y|\le X^2$, writing
+$\rho=|Y|/X$ and $\mathcal L=\log X$,
+\[
+\Bigl|\sum_{n\in J}\Lambda(n)\chi(n)\,e(Y/n)\Bigr|\le C\,X\bigl(\mathcal L^4\rho^{-1/2}+d^{1/62}\mathcal L^4X^{-1/248}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The basic input is a bound for $\sum_{k\in J'}e(A/(k+s))$ with $J'\subseteq[Z,2Z]$, $0\le s<1$ and $F=|A|/Z\le Z^4$, namely
+$4Z/F+O(Z^{61/62})$. If $F\le Z/2$ the derivative of the phase lies in $[F/(5Z),F/Z]\subseteq(0,1/2]$ and is monotone, and
+the Kusmin--Landau inequality \cite[Th.~2.1]{GK} gives at most $10Z/(\pi F)$. Otherwise the $k$-th derivative test of van der
+Corput \cite[Th.~5.9, 5.13]{Titchmarsh}, with $k=\lfloor\log F/\log Z\rfloor+2\le6$, gives the exponent
+$1-1/62$ or better in every case.
+
+Vaughan's identity \cite[Ch.~24]{Davenport} with $U=V=X^{1/5}$ splits the sum into Type~I and Type~II sums. In the Type~I
+sums, splitting the long variable into residue classes modulo $d$ makes $\chi$ constant and turns the phase into
+$A/(k+a/d)$ with normalized frequency $2\rho$, independent of the class. In the Type~II sums, the Cauchy--Schwarz
+inequality is applied over the longer variable. The character then appears only in coefficients of modulus at most $1$,
+and the remaining correlation sums carry no character and have phases $Y(m'-m)/(mm'k)$ of the same reciprocal shape.
+Summing these bounds over dyadic blocks gives the result. A separate audit found no gap; the full computation is in
+\lean{docs/prop-16-2-chi-top-range.md} of the repository.
+\end{proof}
+
+\subsection{The top range of moduli}
+
+\begin{theorem}\label{thm:top}
+For every fixed $\mathcal T>1$ and $\eps\in(0,1/3)$,
+\[
+\lim_{P\to\infty}\ \sup_{\substack{N\ \text{even}\\ P^{5/3}\le N\le P^{2-\eps}}}\ \frac1P\sum_{P/\mathcal T<q\le P}\log q\cdot n_N(q)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $\mathcal T$, a sifting limit $D$ and a truncation $H$. For $q>P/\mathcal T$, a row divisible by $q$ is $N-bq$ with $b$
+odd in an interval of length $(P-3)/q$. We sift the multiset $\{N-bq\}$, weighted by $\log q$, by the odd primes below $D$
+using Selberg's upper bound sieve \cite[Th.~3.2]{HR}. Since $q>D^2$, every sieve modulus $e$ is coprime to $q$. The condition
+$e\mid N-bq$ is then one class of $b$ modulo $e$, and together with the parity of $b$ one class modulo $2e$. The remainders
+are sawtooth sums. Vaaler's inequality reduces them to the sums of Proposition~\ref{prop:recip}, with $|Y|\le HN/2e<X^2$
+because $N\le P^{2-\eps}$, and with $\rho\gg P^{2/3}$. Each of the finitely many terms is therefore $o(P)$, uniformly in $N$.
+The main term is $(P/2)\log\mathcal T$ divided by $G(D)\ge\frac12\log D$, and the primes below $D$ add $O(DL)$. Letting
+$P\to\infty$ first, then taking $H=D^3$ and letting $D\to\infty$, gives the limit $0$.
+\end{proof}
+
+\subsection{Divisor switching}
+
+For $q>P^{K-1}$ the cofactor $b=(N-\ell)/q$ runs over an interval of length $P/b$ that is a positive power of $P$. Switching
+the roles of $b$ and $q$ then gives a bounded sieve constant where Brun--Titchmarsh diverges.
+
+\begin{theorem}\label{thm:switch}
+Fix $\delta>0$. Let $N$ be even with $1+\delta\le K\le2-\delta$, and let $\theta_0\le1$ satisfy $1+\theta_0-K\ge\delta$. Then,
+uniformly in $N$,
+\[
+\sum_{P^{\theta_0}<q\le P}\log q\cdot n_N(q)\le8P\Bigl[\frac1{1+\theta_0-K}-\frac1{2-K}\Bigr]\Bigl(1+O_\delta\Bigl(\frac{\log L}L\Bigr)\Bigr)+O_\delta\bigl(P^{1-\delta/3}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $N-\ell=bq$ with $b$ odd in $[(N-P)/P,\,N/P^{\theta_0})$. The pairs with $\gcd(b,N)>1$ number $O(L)$. For fixed $b$
+coprime to $2N$, the theorem of Halberstam and Richert on linear forms \cite[Th.~5.7]{HR} applies to the forms $n$ and
+$N-bn$ on the interval of length $(P-3)/b$. That theorem imposes no sign condition on the coefficients. It bounds the
+number of admissible $q$ by $8\,\mathfrak S(b)\,w(b)(1+O(\log L/L))$, with $w(x)=(P/x)/\log^2(P/x)$ and
+$\mathfrak S(b)=2C_2\prod_{2<p\mid bN}\frac{p-1}{p-2}$. The mean value of $\mathfrak S(b)$ over $b\le x$ coprime to $2N$ equals
+$1$, since $(1-\frac1{(p-1)^2})(1+\frac1{p(p-2)})=1$ and the factors at primes dividing $N$ cancel exactly; the error is
+$O(x^{1/2}\log L+P^{o(1)})$. Partial summation and the substitution $v=\log(P/x)$ give the main term, and the weight
+$\log q\le L$ completes the bound.
+\end{proof}
+
+The theorem gives the true order $O(P/L)$ for the range $(P/\mathcal T,P]$, a quantitative form of Theorem~\ref{thm:top}.
+Combined with Brun--Titchmarsh below $P^{\theta_0}$, however, it only yields $\M(N)\le C(K)P$ with $C(5/3)\approx8.4$, which
+is worse than the trivial bound $KP$.
+
+\subsection{An exceptional-set bound}
+
+By the arithmetic large sieve \cite{MV73}, a bad family forbids, for each prime $p\in(P,2P]$, the $|I|$ distinct classes
+$\ell\bmod p$. Hence at most $(7.22+o(1))PL^2$ integers $N\le P^2$ carry a bad family. This is a statement about the size of
+an exceptional set: since every admissible sieve range exceeds $P$, the bound never falls below $1$, and it excludes no
+individual $N$.
+
+\section{Conditional exclusions of the band $P^{5/3}\le N\le P^{2-\eps}$}\label{sec:conditional}
+
+\subsection{Under the Elliott--Halberstam conjecture}
+
+\begin{hypothesis}\label{hyp:EH}
+($\mathrm{EH}(\theta)$, Elliott--Halberstam \cite{EH70} at level $\theta$.) For every $A>0$,
+$\sum_{d\le x^\theta}\max_{(a,d)=1}|\pi(x;d,a)-\pi(x)/\varphi(d)|\ll_{A,\theta}x/\log^Ax$.
+\end{hypothesis}
+
+\begin{corollary}\label{cor:EH}
+Let $J\subset[5/3,2-\eps]$, $\theta<1$ and $\eta>0$ satisfy
+$\theta+8\bigl[\frac1{1+\theta-K}-\frac1{2-K}\bigr]\le K-3\eta$ for all $K\in J$. If $\mathrm{EH}(\theta)$ holds, then for $P$
+large no bad family has $\log N/\log P\in J$. In particular $\mathrm{EH}(1-\eps^2/13)$ excludes the whole band
+$5/3\le K\le2-\eps$, and at $K=5/3$ the level $\theta>0.99087$ suffices.
+\end{corollary}
+
+\begin{proof}
+$\mathrm{EH}(\theta)$, used one-sidedly for the single class $N\bmod d$, gives
+$\sum_{d\le P^\theta}\Lambda(d)n_N(d)\le(\theta+\eta)P$. Theorem~\ref{thm:switch} with $\theta_0=\theta$ bounds the moduli above
+$P^\theta$, and prime powers contribute $o(P)$. Hence $\M(N)\le(K-2\eta+o(1))P$ for every even $N$ in the band, which
+contradicts Theorem~\ref{thm:anomaly}.
+\end{proof}
+
+The Riemann hypothesis for Dirichlet $L$-functions gives only level $1/2$, which Bombieri--Vinogradov already provides.
+
+\subsection{Under a level of distribution for smooth numbers}
+
+Let $S=\{n\in[N-P,N]:\ P^+(n)<P\}$ and $T(P,N)=\#\{\ell\in I:\ N-\ell\in S\}$. A bad family is the case $T(P,N)=|I|$. Younis
+\cite{Younis} proved that for $17/30<\theta\le1$ the density of $y$-smooth integers in $[x,x+x^\theta]$ is asymptotic to
+their density in $[1,x]$, for $y\ge\exp((\log x)^{2/3+\eps})$. Covering $[N-P,N]$ by intervals of length $N^{\theta_0}$ with
+$17/30<\theta_0<1/K$, one obtains
+\[
+|S|=(\rho(K)+o(1))P\qquad\text{for every fixed }K\in(1,30/17),
+\]
+where $\rho$ is Dickman's function. The same argument at height $N/d$ shows that the multiples of a divisor $d=P^\beta$ of
+$N$ have density $\rho(K-\beta)/(d\rho(K))$ in $S$ when $\beta<(30-17K)/13$, so the local densities differ from $1/d$. This
+motivates the model densities $g_N(d)=\frac{c(\beta_{d_1})}{d_1}\prod_{p\mid d_2}\frac{1-c(\beta_p)/p}{p-1}$, where
+$d=d_1d_2$ with $d_1\mid N$ and $(d_2,N)=1$, $\beta_m=\log m/\log P$ and $c(\beta)=\rho(K-\beta)/\rho(K)$.
+
+\begin{hypothesis}\label{hyp:Sm}
+($\mathrm{Sm}'_\lambda$) Uniformly in even $N$ with $\log N/\log P\to K$,
+$\sum_{d<P^\lambda}\mu^2(d)\tau_3(d)\,\bigl|\#\{n\in S:n\equiv N\ (d)\}-|S|g_N(d)\bigr|=o(|S|/\log P)$.
+\end{hypothesis}
+
+\begin{proposition}\label{prop:Sm}
+Let $K\in[5/3,30/17)$ and $0<\lambda\le1$ be fixed. Under $\mathrm{Sm}'_\lambda$,
+$T(P,N)\le\bigl(2\rho(K)/\lambda+o(1)\bigr)|I|$. Consequently $\mathrm{Sm}'_\lambda$ with $\lambda>2\rho(K)$ excludes bad families
+with $\log N/\log P\to K$ for $P$ large.
+\end{proposition}
+
+\begin{proof}
+Put $z=L/(\log L)^6$ and $W=\prod_{p\mid N,\,p\le z}p$, so that $W=P^{o(1)}$, and $D=(P^\lambda/2W)^{1/2}$. Let $\xi_d$ be optimal
+Selberg weights for the multiplicative density $g$ on squarefree $d\le D$ coprime to $N$. A prime row $\ell>\max(D,z)$
+satisfies $\sum_{d\mid\ell}\xi_d=1$ and is coprime to $W$. Writing $\mathbf 1_{(N-n,W)=1}=\sum_{a\mid(W,N-n)}\mu(a)$, we get
+$T\le\sum_{a\mid W}\mu(a)\sum_{d,e}\xi_d\xi_eA_{a[d,e]}+O(D)$, where $A_m$ counts $n\in S$ with $n\equiv N\pmod m$.
+
+Since $a\mid N$ and $([d,e],N)=1$, the model density factors exactly as $g_N(a[d,e])=c(\beta_a)a^{-1}g([d,e])$. All moduli
+are squarefree and below $P^\lambda$, and the decomposition $a=(m,N)$ is unique, so the remainder is $o(|S|/\log P)$ by
+$\mathrm{Sm}'_\lambda$. The main term is $|S|H_W/G_N(D)$ with $H_W=\sum_{a\mid W}\mu(a)c(\beta_a)/a$.
+
+Since $\beta_a\ll(\log L)^{-6}$ for $a\mid W$, one gets $H_W=\prod_{p\mid W}(1-\frac1p)(1+O((\log L)^{-4}))$. Writing the
+density of the Selberg denominator as a Dirichlet convolution with $1/n$ gives $G_N(D)=(1+o(1))V_N\log D$, where
+$V_N=\prod_{p\mid N}(1-\frac1p)$. The primes of $N$ above $z$ have $\sum1/p=o(1)$, so $H_W=(1+o(1))V_N$. Hence
+$T\le(1+o(1))|S|/\log D=(2\rho(K)/\lambda+o(1))P/L$.
+\end{proof}
+
+The separation of the small primes dividing $N$ in this proof replaces an earlier, incorrect argument by a maximum over
+divisors of $N$. The required level $2\rho(K)$ lies in $(0.864,0.978]$ on $[5/3,30/17)$. Proposition~\ref{prop:Sm} establishes
+an implication; it does not establish $\mathrm{Sm}'_\lambda$ for any $\lambda>0$.
+
+\section{The obstruction}\label{sec:obstruction}
+
+In the band $P^{5/3}\le N\le P^{2-\eps}$, every route above leads to the same missing statement: an upper bound, uniform in
+$N$, for the number of primes $\ell\le P$ such that $N-\ell$ has all its prime factors below $P$. The bound must beat the
+trivial count $|I|$ by a fixed proportion. Equivalently, by Theorem~\ref{thm:anomaly} and Lemma~\ref{lem:T}, one needs
+$\Sigma_{\rm large}(N)\le(K-\frac12-\eta)P$; by Theorem~\ref{thm:switch} it suffices to obtain this saving on the moduli
+$q\in(\sqrt P,P^\theta]$ for some $\theta<1$.
+
+The difficulty is not one of parity: the required bounds are upper bounds within a factor between $2.19$ and $2.35$ of
+their expected size. It is a question of distribution beyond the square-root barrier, in a setting where the residue $N$
+exceeds the modulus and the relevant products lie in the short interval $[N-P,N]$ of length $N^{1/K}$. Several
+reformulations were examined and lead back to the same estimate. Splitting $n_N(q)$ by Chebotarev's theorem in
+cyclotomic fields reproduces primes in progressions. Bounds of Deligne type for the individual exponential sums would not
+suffice either: even square-root cancellation in every individual sum gives an integrated sieve constant
+$4\log\frac32\approx1.62$, larger than $K-\frac12$ throughout the band. Cancellation over the moduli is necessary on this
+route. Finally, a localized version of the full Buchstab correction of \cite{BadoFB} fails because the extracted-prime
+estimates require dyadic product ranges. These are observations about the methods examined, not proofs that no
+method can succeed.
+
+The numerical behaviour is far from the threshold. For $P=3001$ and random even $N$ near $P^{5/3}$, the proportion
+$T(P,N)/|I|$ is about $0.39$, against the value $1$ that a bad family would require
+(\lean{scripts/smooth\_rows\_numerics.py}). No bad family exists at any rank $5\le P\le271$ by direct computation.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Status\\
+\midrule
+Theorem~\ref{thm:reduction} (Goldbach $\Leftarrow$ both walls at $74$) & proved in Lean\\
+Theorems~\ref{thm:height}, \ref{thm:smallranks}, \ref{thm:pairs}, Proposition~\ref{prop:certificates} & proved in Lean\\
+Lemma~\ref{lem:L1}, Theorem~\ref{thm:anomaly}, Lemma~\ref{lem:T} & written proofs\\
+Proposition~\ref{prop:recip}, Theorems~\ref{thm:top} and~\ref{thm:switch} & written proofs, audited\\
+Corollary~\ref{cor:EH}, Proposition~\ref{prop:Sm} & conditional\\
+$\mathrm{WallI}(74)$, $\mathrm{WallII}(74)$ & open\\
+\bottomrule
+\end{tabular}
+\caption{Status of the results.}
+\end{table}
+
+\section*{Acknowledgements}
+Parts of the formal development and of the analysis were carried out with the assistance of an AI system (Claude,
+Anthropic). All formal statements were checked by the Lean kernel; the written proofs were audited but have not been
+independently refereed.
+
+\begin{thebibliography}{99}
+
+\bibitem{BadoCC}
+I.~O.~Bado, \emph{A Closure Chain Toward Williamson's Conjecture}, preprint, 2026,
+\url{https://doi.org/10.13140/RG.2.2.34840.97281}.
+
+\bibitem{BadoFB}
+I.~O.~Bado, \emph{A Full Buchstab Correction for Restricted Goldbach Representations}, preprint, September 2026.
+
+\bibitem{Davenport}
+H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Mathematics~74, Springer, New York, 2000.
+
+\bibitem{EH70}
+P.~D.~T.~A.~Elliott and H.~Halberstam, A conjecture in prime number theory, \emph{Symposia Mathematica}~4 (1970), 59--72.
+
+\bibitem{GK}
+S.~W.~Graham and G.~Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, London Mathematical Society Lecture
+Note Series~126, Cambridge University Press, 1991.
+
+\bibitem{HR}
+H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Society Monographs~4, Academic Press, London,
+1974.
+
+\bibitem{MV73}
+H.~L.~Montgomery and R.~C.~Vaughan, The large sieve, \emph{Mathematika}~20 (1973), 119--134.
+
+\bibitem{RS62}
+J.~B.~Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.}~6
+(1962), 64--94.
+
+\bibitem{Titchmarsh}
+E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D.~R.~Heath-Brown, Oxford University
+Press, 1986.
+
+\bibitem{Vaaler}
+J.~D.~Vaaler, Some extremal functions in Fourier analysis, \emph{Bull. Amer. Math. Soc.}~12 (1985), 183--216.
+
+\bibitem{Younis}
+K.~Younis, Asymptotics for smooth numbers in short intervals, preprint, 2024, \url{https://arxiv.org/abs/2409.05761}.
+
+\end{thebibliography}
+
+\end{document}
