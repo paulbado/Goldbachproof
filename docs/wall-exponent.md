@@ -87,3 +87,24 @@ residue `N` fixed, with `∫_{1/2}^{1−κ} C(t) dt < K − ½ − 0.02` (Theore
 below about 2.3 on the whole range**, whereas the conjectural truth is `C ≡ 1`. Current methods control `C` well only up to `t ≈ 0.68`;
 beyond it nothing better than `2/(1 − t)` is known for a fixed residue. Wall II therefore sits on the same scale as the
 shifted-prime problem, in its range of large moduli.
+
+## Closing programme by this route, and how hard it is
+
+The route requires an average Brun–Titchmarsh bound `C(t)` over prime moduli `q ~ P^t` with the residue `N` fixed, such that
+`½ + ∫_{1/2}^{1−κ} C(t) dt < K − 0.02` (Theorem S takes care of `t > 1 − κ`). At `K = 5/3`, a constant `C ≤ 2.3` on the whole range
+suffices.
+
+1. **Weil-type input (uniform in `N`).** In the Hooley–Iwaniec method, `N` enters only through `N mod q`, inside incomplete
+   Kloosterman sums `S(hN, ·; q)`, and Weil's bound is uniform in the first argument. If Hooley's 1972 constant `6/(2 − t)` (for
+   `x^{1/2} < q < x^{4/5}`, fixed residue) transfers with this uniformity, then `θ*(5/3) ≥ 2 − 1.5·e^{−(K−½)/6} ≈ 0.765`.
+   *To verify against Hooley's paper.*
+2. **Spectral input.** Deshouillers–Iwaniec bounds for sums of Kloosterman sums lose powers of `|m|`, here `m ~ hN`, with
+   `N = P^K` and `K > 1`. Making them uniform for `|a| ≤ x^2` is the real research step. Li-type constants would then give
+   `θ*(5/3) ≈ 0.770`.
+3. **Closing.** This needs `C(t) ≤ 2.3` on average up to `t = 1 − κ`, i.e. a level of distribution `x^{λ(t)}` with `2/λ ≤ 2.3` for
+   moduli `q` up to almost `x`, on average over `q`.
+
+**Calibration.** Any method that gives step 3 *uniformly in `a`* also applies to `a = 1`, `K = 1`. There it yields
+`½ + ∫_{1/2}^{θ} C < 1` with `C ≤ 7/3`, i.e. `P⁺(p − 1) > p^{0.714}` infinitely often. That beats the current record of 0.679
+(R. Li 2025, after Baker–Harman 1998). So, by this route, closing Wall II is at least as hard as a new record on the shifted-prime
+problem, unless the method exploits that `N` is much larger than `P` (no such mechanism is known to us).
