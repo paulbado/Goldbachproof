@@ -44,8 +44,10 @@ $\sum_q\log q\cdot\#\{\ell\le P:\ q\mid N-\ell\}$, including a twisted reciproca
 vanishing of the contribution of the top range of moduli, and a bounded sieve constant for moduli above $P^{K-1}$ obtained
 by divisor switching. Fourth, two conditional exclusions of the band $P^{5/3}\le N\le P^{2-\eps}$: under the
 Elliott--Halberstam conjecture at an explicit level below $1$, and under a level of distribution for smooth numbers in
-short intervals. We isolate the single estimate that would close this band and explain why the available methods stop
-short of it. Neither wall is proved, and the paper does not claim a proof of the Goldbach conjecture.
+short intervals. Fifth, an unconditional average Brun--Titchmarsh inequality for the large residue $N$, with a bounded
+constant for moduli arbitrarily close to $P$, obtained from the oscillation of the zero frequency of completed Kloosterman
+sums; it gives a smoothness exponent and shows that fewer than $X^{1/2}$ heights in $[X,2X]$ can carry a bad family of the
+band. We isolate the single estimate that would close this band and explain why the available methods stop short of it. Neither wall is proved, and the paper does not claim a proof of the Goldbach conjecture.
 \end{abstract}
 
 \section{Introduction}
@@ -351,6 +353,230 @@ $\ell\bmod p$. Hence at most $(7.22+o(1))PL^2$ integers $N\le P^2$ carry a bad f
 an exceptional set: since every admissible sieve range exceeds $P$, the bound never falls below $1$, and it excludes no
 individual $N$.
 
+\section{An average Brun--Titchmarsh inequality for a large residue}\label{sec:hpp}
+
+This section proves an upper bound for $\sum_{q\sim Q}\log q\cdot n_N(q)$ that is uniform in $N$ and remains of bounded
+quality for moduli $q$ arbitrarily close to $P$. The large size of $N$ is used in an essential way: it makes the zero
+frequency of a completed Kloosterman sum oscillate. Throughout, $e(x)=e^{2\pi ix}$, $n=N/2$, $L=\log P$, and $\bar a$ denotes
+an inverse of $a$ for a modulus that is clear from the context.
+
+\begin{theorem}\label{thm:hpp}
+Fix $\frac53\le K_0<2$, a compact interval $\mathcal I\subset(\frac12,1)$ and $\eta>0$, and for $t\in\mathcal I$ put
+\[
+\lambda(t)=\frac{5-K_0-2t}{6}-\eta .
+\]
+Then, uniformly for $t\in\mathcal I$ and for even $N$ with $P^{5/3}\le N\le P^{K_0}$, writing $Q=P^t$,
+\[
+\sum_{\substack{Q<q\le2Q\\ q\ \mathrm{prime}}}\log q\cdot n_N(q)\le\Bigl(\frac{2}{\lambda(t)}+o(1)\Bigr)\frac{P\log2}{L}\qquad(P\to\infty).
+\]
+\end{theorem}
+
+The constant $2/\lambda(t)$ stays bounded as $t\to1$; the Brun--Titchmarsh inequality gives $2/(1-t)$ instead.
+
+\subsection{Tools}
+
+\begin{lemma}[Selberg's upper bound sieve]\label{lem:selberg}
+Let $z\ge2$. There are real numbers $\rho_d$, supported on odd squarefree $d\le z$, with $\rho_1=1$ and $|\rho_d|\le1$, such
+that
+\[
+\sum_{d_1,d_2}\frac{\rho_{d_1}\rho_{d_2}}{[d_1,d_2]}=\frac1{G(z)},\qquad G(z)=\sum_{\substack{d\le z\\ d\ \mathrm{odd}}}\frac{\mu^2(d)}{\varphi(d)}\ge\frac12\log z-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+The weights are Selberg's optimal weights for the density $1/d$ on odd squarefree $d$; the identity and the bound
+$|\rho_d|\le1$ are \cite[Th.~3.2 and (3.1.12)]{HR}. For the lower bound, every odd $m\le z$ factors uniquely as $m=dk$ with
+$d=\mathrm{rad}(m)$ and $k$ composed of primes dividing $d$, and $\mu^2(d)/\varphi(d)=d^{-1}\sum_{\mathrm{rad}(k)\mid d}k^{-1}$
+for odd squarefree $d$. Hence $G(z)\ge\sum_{m\le z,\ m\ \mathrm{odd}}1/m\ge\frac12\log z-1$.
+\end{proof}
+
+\begin{lemma}[Separation of variables]\label{lem:sep}
+Let $\omega$ be a fixed smooth function, equal to $1$ on $[1,2]$ and supported in $[\frac12,4]$. Let $\Phi$ be a Schwartz
+function and $c>0$. Put
+\[
+\psi_c(x,y,z)=\omega(x)\omega(y)\omega(z)\,\frac{1}{yz}\,\Phi\Bigl(\frac{cx}{yz}\Bigr).
+\]
+Then $\psi_c(x,y,z)=\int_{\mathbb R^3}\gamma_c(u)\,x^{iu_1}y^{iu_2}z^{iu_3}\,du$ for $x,y,z>0$, with $\int|\gamma_c|\ll_{\Phi,\omega}1$
+uniformly in $c>0$.
+\end{lemma}
+
+\begin{proof}
+Put $G(a,b,s)=\psi_c(e^a,e^b,e^s)$, a smooth function supported in $[-1,2]^3$. Each derivative of $\Phi(ce^{a-b-s})$ of total
+order $j$ is a combination of the terms $(ce^{a-b-s})^i\Phi^{(i)}(ce^{a-b-s})$ with $i\le j$, and $|v^i\Phi^{(i)}(v)|\ll_i1$.
+Hence every partial derivative of $G$ of order $\le4$ is $O(1)$ uniformly in $c$. Fourier inversion
+$G(a,b,s)=\int\widehat G(u)e^{i(u_1a+u_2b+u_3s)}du/(2\pi)^3$ and $|\widehat G(u)|\ll(1+|u|)^{-4}$ give the claim with
+$\gamma_c=\widehat G/(2\pi)^3$.
+\end{proof}
+
+\begin{lemma}[Completion]\label{lem:completion}
+Let $w$ be a fixed smooth function supported in $[\frac12,3]$. Let $m,Q\ge1$, $A\in\mathbb Z$, $B\in\mathbb R$ with
+$V:=|B|/Q\ge P^{\eta_0}$ for some fixed $\eta_0>0$. Then
+\[
+S:=\sum_{(q,m)=1}w(q/Q)\,e\Bigl(\frac{A\bar q}{m}+\frac Bq\Bigr)\ll\tau(m)^2\sqrt{mV}+O_{\eta_0}(P^{-100}).
+\]
+\end{lemma}
+
+\begin{proof}
+Splitting $q$ into classes modulo $m$ and applying Poisson summation gives
+$S=m^{-1}\sum_{j\in\mathbb Z}\widehat f(j/m)\,S(A,j;m)$, where $f(x)=w(x/Q)e(B/x)$, $S(a,b;c)$ is the Kloosterman sum and
+\[
+\widehat f(j/m)=Q\int w(u)\,e\Bigl(\frac{B}{Qu}-\frac{Qju}{m}\Bigr)du .
+\]
+The phase $\phi_j(u)$ has $\phi_j'(u)=-B/(Qu^2)-Qj/m$, $|\phi_j''(u)|\asymp V$, and $\phi_j^{(i)}\ll_iV$ on $[\frac12,3]$.
+
+\emph{Zero frequency.} For $j=0$, $|\phi_0'|\ge V/9$. Integrating by parts $k$ times \cite[Lemma~8.1]{BKY} gives
+$\widehat f(0)\ll_kQV^{-k}$. Since $|S(A,0;m)|\le m$ and $V\ge P^{\eta_0}$, this term is $O(P^{-100})$.
+
+\emph{Large frequencies.} If $|Qj/m|\ge16V$, then $|\phi_j'|\ge|Qj|/(2m)\ge8V$ and the same lemma gives
+$\widehat f(j/m)\ll_kQ(|Qj|/m)^{-k}$, whose sum over these $j$ is $O(P^{-100})$.
+
+\emph{Remaining frequencies.} For $1\le|j|\le J:=16mV/Q$, the second-derivative test \cite[Lemma~4.5]{Titchmarsh}, with partial
+summation for $w$, gives $\widehat f(j/m)\ll QV^{-1/2}$. Weil's bound in Estermann's form for an arbitrary modulus
+\cite[Cor.~11.12]{IK} gives $|S(A,j;m)|\le\tau(m)(A,j,m)^{1/2}m^{1/2}$. Finally,
+\[
+\sum_{1\le j\le J}(A,j,m)^{1/2}\le\sum_{e\mid(A,m)}e^{1/2}\,\#\{j\le J:\ e\mid j\}\le J\sum_{e\mid m}e^{-1/2}\le J\tau(m),
+\]
+using $\sqrt x\le\sum_{e\mid x}\sqrt e$. Altogether, these frequencies contribute at most
+$m^{-1}\cdot QV^{-1/2}\cdot\tau(m)m^{1/2}\cdot2J\tau(m)=32\,\tau(m)^2\sqrt{mV}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:hpp}}
+
+Fix $t\in\mathcal I$, $\lambda=\lambda(t)$, a small $\xi>0$ to be chosen in terms of $\eta$, and $\delta>0$. Put $D=P^\lambda$
+and $z=D^{1/2}$. Since $\lambda<\frac12<t$, we have $z<Q$.
+
+\emph{Step 1: reduction.} The primes $q\mid N$ in $(Q,2Q]$ satisfy $n_N(q)\le1$ and contribute at most $\log N$. Every prime
+$\ell\le z$ is counted for at most the primes $q$ dividing $N-\ell$, so these $\ell$ contribute at most
+$\sum_{\ell\le z}\log N\le z\log N$. Let $W\ge0$ be smooth, $W\ge1$ on $[0,1]$, supported in $[-\delta,1+\delta]$, with
+$\widehat W(0)\le1+3\delta$. A prime $\ell\in(z,P]$ is odd and coprime to every odd $d\le z$, so
+$(\sum_{d\mid\ell}\rho_d)^2=1$. Hence, for prime $q\in(Q,2Q]$ with $q\nmid N$,
+\[
+\#\{\ell\in I,\ \ell>z,\ q\mid N-\ell\}\le\sum_{d_1,d_2}\rho_{d_1}\rho_{d_2}A_{[d_1,d_2],q},\qquad
+A_{d,q}=\sum_{\substack{\ell\ \mathrm{odd},\ d\mid\ell\\ \ell\equiv N\ (q)}}W(\ell/P).
+\]
+Put $\alpha_d=\sum_{[d_1,d_2]=d}\rho_{d_1}\rho_{d_2}$. It is supported on odd squarefree $d\le D$, with
+$|\alpha_d|\le3^{\omega(d)}$, and $(d,q)=1$ because every prime factor of $d$ is at most $z<q$.
+
+\emph{Step 2: Poisson in $\ell$.} The conditions $\ell\equiv1\ (2)$, $\ell\equiv0\ (d)$, $\ell\equiv N\ (q)$ define one class $c$
+modulo $2dq$. By the Chinese remainder theorem $c/(2dq)\equiv\frac12+n\bar d/q\pmod1$, with $\bar d$ the inverse of $d$ modulo
+$q$. Poisson summation gives
+\[
+A_{d,q}=\frac{P}{2dq}\sum_{h\in\mathbb Z}(-1)^h\,\widehat W\Bigl(\frac{hP}{2dq}\Bigr)\,e\Bigl(\frac{hn\bar d}{q}\Bigr).
+\]
+By Lemma~\ref{lem:selberg}, the terms $h=0$ contribute
+$\sum_q\log q\cdot P\widehat W(0)/(2qG(z))\le(2(1+3\delta)/\lambda)(1+O(1/L))P\sum_{Q<q\le2Q}\log q/q$, which is
+$(2(1+3\delta)/\lambda+o(1))P\log2/L$ by Mertens' theorem. It remains to show that
+\[
+\mathcal R=\sum_{\substack{Q<q\le2Q\\ q\nmid N}}\log q\sum_{d\le D}\alpha_d\,\frac{P}{2dq}\sum_{h\ne0}(-1)^h\widehat W\Bigl(\frac{hP}{2dq}\Bigr)e\Bigl(\frac{hn\bar d}{q}\Bigr)\ll P^{1-\eta'}
+\]
+for some $\eta'>0$; then $\delta\to0$ concludes.
+
+\emph{Step 3: blocks and separation.} Split $d$ into dyadic ranges $d\sim E$ with $E\le D$, and $h$ by sign and into dyadic
+ranges $|h|\sim H'$. Since $\widehat W$ is a Schwartz function, the ranges with $H'>H:=4EQP^{\xi-1}$ contribute
+$O(P^{-100})$, so every range with $EQ\le P^{1-\xi}/4$ is negligible. On a remaining range, write $h=\pm H'x$, $d=Ey$,
+$q=Qz'$ with $x,y,z'\in[1,2]$. Then
+$\frac{P}{2dq}\widehat W(\frac{hP}{2dq})=\frac{P}{2EQ}\psi_c(x,y,z')$ in the notation of Lemma~\ref{lem:sep}, with
+$\Phi=\widehat W$ (or its reflection) and $c=H'P/(2EQ)$. By Lemma~\ref{lem:sep}, the range contributes at most
+\[
+\frac{P}{2EQ}\int|\gamma_c(u)|\,|T_u|\,du\ll\frac{P}{EQ}\sup_u|T_u|,\qquad
+T_u=\sum_{q\sim Q}\beta_q\sum_{d\sim E}a_d\sum_{h\sim H'}\nu_h\,e\Bigl(\frac{hn\bar d}{q}\Bigr),
+\]
+with $\beta_q=\log q\,(q/Q)^{iu_3}\mathbf 1_{q\ \mathrm{prime},\,q\nmid N}$, $a_d=\alpha_d(d/E)^{iu_2}$ and
+$\nu_h=(-1)^h(|h|/H')^{iu_1}$. These coefficients satisfy $|\beta_q|\le2L$, $|a_d|\le3^{\omega(d)}=P^{o(1)}$ and $|\nu_h|=1$.
+
+\emph{Step 4: Cauchy--Schwarz and reciprocity.} For every integer $q$ put
+$X_q=\sum_{d\sim E,\,(d,q)=1}a_d\sum_h\nu_he(hn\bar d/q)$. For primes $q$ this is the inner sum of $T_u$. With a smooth
+$w\ge0$, equal to $1$ on $[1,2]$ and supported in $[\frac12,3]$,
+\[
+|T_u|^2\le\Bigl(\sum_q|\beta_q|^2\Bigr)\sum_{q\in\mathbb Z}w(q/Q)|X_q|^2\ll QL^2\sum_{d_1,d_2,h_1,h_2}|a_{d_1}a_{d_2}|\,|S(d_1,d_2,h_1,h_2)|,
+\]
+where $S=\sum_{(q,d_1d_2)=1}w(q/Q)e(n(h_1\bar d_1-h_2\bar d_2)/q)$. Write $g=(d_1,d_2)$, $d_1=gu$, $d_2=gv$, $m=guv$ and
+$k=h_1v-h_2u$. Then $(q,d_1d_2)=1$ if and only if $(q,m)=1$, and $h_1\bar d_1-h_2\bar d_2\equiv k\bar m\pmod q$. Additive
+reciprocity $\bar m/q+\bar q/m\equiv1/(mq)\pmod1$ gives
+\[
+S=\sum_{(q,m)=1}w(q/Q)\,e\Bigl(-\frac{nk\bar q}{m}+\frac{B}{q}\Bigr),\qquad B=\frac{nk}{m}.
+\]
+
+\emph{Step 5: the diagonal $k=0$.} Here $|S|\le4Q$. Since $(u,v)=1$, $k=0$ forces $h_1=us$, $h_2=vs$ with
+$0<|s|\le2H/\max(u,v)$. As $u,v\in(E/g,2E/g]$, the number of such tuples is at most
+$\sum_{g\le2E}(2E/g)^2\cdot4Hg/E\ll EH\log P$. The diagonal therefore contributes $\ll QEH\log P$.
+
+\emph{Step 6: $k\ne0$.} Here $1\le|k|\le8HE/g$ and $E^2/g<m\le4E^2/g$, so
+\[
+\frac{n}{4E^2Q}\le V:=\frac{|B|}{Q}=\frac{n|k|}{mQ}\le\frac{8nH}{EQ}\le32\,nP^{\xi-1}.
+\]
+Since $E\le D$, $V\ge P^{K-2\lambda-t}/8$. Now $2\lambda+t<(5-K_0+t)/3\le13/9<5/3\le K$, so $V\ge P^{\eta_0}$ with
+$\eta_0=\frac29$. Lemma~\ref{lem:completion} gives
+$|S|\ll\tau(m)^2\sqrt{mV}\ll P^{o(1)}E\,(N/P)^{1/2}P^{\xi/2}$. There are at most $16E^2H^2$ tuples, so these terms
+contribute $\ll P^{o(1)+\xi}E^3H^2(N/P)^{1/2}$.
+
+\emph{Step 7: conclusion.} Combining Steps~5 and~6 with $H\le4EQP^{\xi-1}$, each range contributes
+\[
+\ll\frac{P}{EQ}\,Q^{1/2}L\,P^{o(1)}\bigl(QEH+E^3H^2P^{\xi}(N/P)^{1/2}\bigr)^{1/2}
+\ll P^{o(1)+O(\xi)}\Bigl(P^{\frac12}Q^{\frac12}+Q^{\frac12}E^{\frac32}(N/P)^{\frac14}\Bigr).
+\]
+With $Q=P^t$, $E\le P^\lambda$ and $N\le P^{K_0}$, the exponents are $\frac{1+t}2<1$ and
+$\frac t2+\frac{3\lambda}2+\frac{K_0-1}4=1-\frac{3\eta}{2}$. Choosing $\xi$ small in terms of $\eta$ and $\mathcal I$, and summing over
+the $O(L^2)$ ranges, gives $\mathcal R\ll P^{1-\eta'}$ uniformly in $t\in\mathcal I$ and $N$. Together with the terms
+$z\log N=P^{\lambda/2+o(1)}$ and $\log N$ from Step~1, this proves the theorem. \qed
+
+\begin{remark}
+The large residue is essential. For $K=1$, the condition $2\lambda+t<K$ under which the zero frequency is negligible would
+be weaker than the trivial level $1-t$, so Theorem~\ref{thm:hpp} gives nothing for the classical problem of shifted primes.
+\end{remark}
+
+\subsection{Consequences}
+
+\begin{corollary}[Smoothness exponent]\label{cor:exponent}
+For $\frac32<K<2$ put $C_K(t)=2/\max\bigl(1-t,\frac{5-K-2t}6\bigr)$ and let $\theta_*(K)$ be the solution of
+$\frac12+\int_{1/2}^{\theta}C_K(t)\,dt=K$. For every $\theta<\theta_*(K)$ and $P$ large, no even $N$ with
+$\log N/\log P=K$ has all its rows $N-\ell$, $\ell\in I$, free of prime factors above $P^\theta$. Numerically,
+$\theta_*(5/3)=0.7242\ldots$
+\end{corollary}
+
+\begin{proof}
+If all rows are $P^\theta$-smooth, Lemma~\ref{lem:L1} and the argument of Theorem~\ref{thm:anomaly} give
+$\sum\Lambda(d)n_N(d)\ge(K-o(1))P$, over the prime powers $d\le P$ of primes $\le P^\theta$. Bombieri--Vinogradov bounds the
+moduli up to $\sqrt P$ by $(\frac12+o(1))P$. The Montgomery--Vaughan form of the Brun--Titchmarsh inequality \cite{MV73} and
+Theorem~\ref{thm:hpp}, summed over dyadic ranges, bound the primes in $(\sqrt P,P^\theta]$ by $P\int_{1/2}^\theta C_K+o(P)$.
+Proper prime powers contribute $o(P)$.
+\end{proof}
+
+For $K=1$ the same argument with $C(t)=2/(1-t)$ is Motohashi's bound $1-\frac12e^{-1/4}$ for the largest prime factor of
+shifted primes. Theorem~\ref{thm:hpp} makes the profile $C_K$ integrable up to $t=1$:
+$\int_{1/2}^1C_{5/3}=3.2437\ldots$, against the budget $K-\frac12=\frac76$ that a pointwise exclusion of the band at
+$K=5/3$ would require. The remaining factor of about $2.8$ is the quantitative form of the obstruction of
+Section~\ref{sec:obstruction}.
+
+\begin{theorem}[Exceptional heights]\label{thm:LSplus}
+Let $\frac12<\theta<1$ and $F_\theta(N)=\sum_{\sqrt P<q\le P^\theta}\log q\,(n_N(q)-|I|/q)$, the sum being over primes.
+For every interval $J$ of length $Y$, $\sum_{N\in J}|F_\theta(N)|^2\ll(Y+P^{2\theta})PL^2$. Consequently, for
+$\frac53\le K_0<2$ there is an exponent $\beta<\frac12$ with the following property: for $X$ large, at most $X^{\beta}$ even
+integers $N\in[X,2X]$ carry a bad family $(P,N)$ with $\frac53\le\log N/\log P\le K_0$.
+\end{theorem}
+
+\begin{proof}
+With $A(\alpha)=\sum_{\ell\in I}e(-\ell\alpha)$ one has $n_N(q)=q^{-1}\sum_{a\bmod q}A(a/q)e(aN/q)$, and the term $a=0$ is
+$|I|/q$. The arithmetic large sieve on each dyadic range $q\sim Q\ge\sqrt P$ gives
+$\sum_{q\sim Q}\sum_{a\ne0}|A(a/q)|^2\le(P+4Q^2)|I|$, hence $\sum_{q,a}|\log q\,A(a/q)/q|^2\ll PL^2$. The frequencies $a/q$
+are $P^{-2\theta}$-spaced, and the dual large sieve in $N\in J$ \cite{MV73} gives the first claim.
+
+For the second, cover the ranks by the points $x$ of the grid $(1+\rho)^j$, with $x\le P<(1+\rho)x$. A bad family at rank $P$
+gives a family at level $x$ whose rows are $(1+\rho)x$-smooth. Moduli in $(x,(1+\rho)x]$ divide at most one row each and cost
+at most $(\rho+o(1))x$. Bombieri--Vinogradov handles the moduli up to $\sqrt x$, and Theorem~\ref{thm:hpp} together with
+Theorem~\ref{thm:switch} on a short top range handles the moduli in $(x^\theta,x]$. Outside the set where
+$|F_\theta|\ge\eta x$, this contradicts Theorem~\ref{thm:anomaly} as soon as
+$\theta+\int_\theta^1C_{K}(t)\,dt<K$ (with $\rho,\eta$ small). By the first claim, the exceptional set at level $x$ has at most
+$(X/x+x^{2\theta-1})X^{o(1)}$ elements, and there are $O(\log X)$ grid points. Taking $\theta=\theta_{\min}(K)$, the minimal value
+allowed by this condition, gives the exponent $\max(1-1/K,(2\theta_{\min}(K)-1)/K)$. Numerically it equals $0.4925\ldots$ at $K=5/3$,
+stays below $0.4975$ on $[\frac53,1.99]$, and is below $\frac12$ for every $K<2$.
+\end{proof}
+
+This bound concerns the size of an exceptional set and excludes no individual $N$. Moreover, the conditions on a first
+failure do not remove it: two congruences already make $\gg P^{7/6}/L^2$ integers $N\asymp P^{5/3}$ satisfy every
+rank-chain condition, which is more than the exceptional set.
+
+
 \section{Conditional exclusions of the band $P^{5/3}\le N\le P^{2-\eps}$}\label{sec:conditional}
 
 \subsection{Under the Elliott--Halberstam conjecture}
@@ -488,6 +714,14 @@ Note Series~126, Cambridge University Press, 1991.
 \bibitem{HR}
 H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Society Monographs~4, Academic Press, London,
 1974.
+
+\bibitem{BKY}
+V.~Blomer, R.~Khan and M.~Young, Distribution of mass of holomorphic cusp forms, \emph{Duke Math. J.}~162 (2013),
+2609--2644.
+
+\bibitem{IK}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications~53, American Mathematical Society,
+Providence, RI, 2004.
 
 \bibitem{MV73}
 H.~L.~Montgomery and R.~C.~Vaughan, The large sieve, \emph{Mathematika}~20 (1973), 119--134.
