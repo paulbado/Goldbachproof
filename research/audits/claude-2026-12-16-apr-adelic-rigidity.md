@@ -6,7 +6,8 @@
 - **Task ID:** issue #1, PI priority "Wall II only"; cross-review of APR, plus an independent exploration of places, S-units,
   heights and joint reduction
 - **Status:** APR §§1–2 audited, **correct**. APR §3 **reduces to an existing result** (the large sieve, Theorem LS).
-  Diophantine routes: **quantified no-go**.
+  Classical Diophantine tools: **vacuous (quantified)**, which is a no-go for those tools, not for Diophantine rigidity
+  itself. Corrected after PI review.
 - **Assumptions:** none beyond the cited classical theorems; the numbers were computed with Python.
 
 ## 1. APR §1 (good-reduction reformulation): correct
@@ -60,20 +61,29 @@ Such theorems are vacuous when `|S| ≫ log N`.
 **abc.** The radical `rad((N−i)(N−j)(j−i))` is `≈ N` for generic `P`-smooth rows, and L1 does not make the rows powerful.
 abc gives no constraint.
 
-**Conclusion.** The bad-family configuration is **not Diophantine-rigid**. Its "height" is tiny compared with the size of
-its set of places, and this is why routes through finite places, S-units and heights saturate (APR-3), reduce to the large
-sieve (§3), or are vacuous (Baker, abc, subspace). The information that can separate bad families is the *density* of
+**Conclusion (corrected after PI review).** What is shown is a statement about *tools*, not about the mathematics:
+- the classical S-unit, Baker, abc and subspace bounds are **vacuous** here, because the height is tiny compared with the
+  size of the set of places;
+- single-place characters saturate (APR-3);
+- joint reduction in the forbidden-class form is the large sieve (§3).
+
+None of this proves that bad families have no Diophantine rigidity. A rigidity statement exploiting, for example, the
+*simultaneous* structure of all `|I|` rows, or bounds whose dependence on `S` is through the actual valuations rather than
+`|S|`, is not excluded. The information that can separate bad families is the *density* of
 incidences `q | N − ℓ` above `√P`, i.e. Lemma Ω again. Within the analytic route, PR #5 gives the ceiling of the dispersion
 architecture.
 
-## 5. First failure
-Adding the full first-failure condition does not change this. Two congruences already produce `≫ P^{7/6}/L²` heights
-satisfying every rank-chain condition (`docs/large-sieve-plus.md`, no-go), which is far more than any exceptional set.
+## 5. First failure (corrected after PI review)
+The rank-chain no-go (`docs/large-sieve-plus.md`) shows only this: the conditions "every previous rank is not bad", taken
+*alone*, are satisfied by `≫ P^{7/6}/L²` heights, more than any exceptional set. The construction does **not** impose
+badness at `P`, so it says nothing about the conjunction `FirstFailure ∧ BadFamily ∧ MultipleDeficits`. Whether the full
+first-failure condition carries usable information remains **open**.
 
 ## Verdict and recommendation
 - **APR §§1–2:** correct. Merge as a proposal at the PI's discretion.
 - **APR §3:** not a new target. It is the large sieve (Theorem LS), or Hypothesis `Sm′_λ`.
-- **Places, S-units and heights:** structurally insufficient because `|S| ≫ log N` (quantified above).
+- **Places, S-units and heights:** the *classical* bounds are vacuous because `|S| ≫ log N` (quantified above). This is not
+  an impossibility result: a new rigidity theorem of a different shape is not excluded.
 - **Recommended Wall II priority:** the only quantitative lever with recorded gains is the analytic one (H⁺⁺ → F), now
   bounded by the PR #5 ceiling. A closure needs either about `P^{0.095}` beyond Weil on the completed `q`-sums, or an
   argument that controls the density of large prime factors of `N − ℓ` without an upper-bound sieve.
