@@ -86,3 +86,28 @@ exponent is `β(K,θ) = max(1 − 1/K, (2θ_min − 1)/K)`.
   bad family in the whole band. For example, the maximum of `(2θ_min − 1)/K` over `[5/3, 1.99]` is 0.497487.
 
 **Limit (unchanged).** This is still an exceptional set. Closing needs a pointwise contradiction specific to the first failure.
+
+## No-go: the chain of previous ranks is compatible with equidistribution
+
+**Status: proved (audited). A negative result: the first-failure chain alone cannot push `N` into the exceptional set.**
+Origin: proposal by I. O. Bado.
+
+*Witnesses.* If `(P, N)` is a first failure, every prime rank `q < P` needs a witness: primes `i, r` with `3 ≤ i ≤ q ≤ r < P` and
+`r | N − i`. Indeed, `(q, N)` is not bad, and no row is prime because `(P, N)` is bad.
+
+*Two witnesses suffice.* Take primes `√P < r ≤ 2√P` and `5 ≤ j ≤ √P`, and impose by CRT
+`N ≡ 0 (2)`, `N ≡ 3 (r)`, `N ≡ j (p)`, where `p` is the prime preceding `P`. The intervals `[3, r]` and `[j, p]` then cover all
+prime ranks `< P`.
+
+*Counting in `[X, 2X]`, `X = P^{5/3}`.*
+- Each pair `(r, j)` gives `≍ X/(2rp) ≍ P^{1/6}` integers `N`.
+- There are `≍ P/L²` pairs `(r, j)`.
+- Multiplicity is bounded: `j = N mod p` is determined by `N`, and `N − 3 < P²` has at most 3 prime factors `> √P`.
+
+Hence `≫ P^{7/6}/L²` integers `N` satisfy the whole chain. This exceeds every exceptional-set bound available
+(`P^{0.98}` with LS⁺ + S, `P^{0.82}` with H⁺⁺). It stays true after adding any extra congruence `N ≡ a (M)` with
+`M ≤ P^{1/6−δ}`, even `M ≤ P^{0.34}` against the bound `P^{0.82}`.
+
+*Consequence.* A pointwise contradiction must use the joint structure `FirstFailure ∧ BadFamily ∧ MultipleDeficits`: two
+deficient rows whose prime powers are all shared with other rows, and `gcd(N−i, N−j) | i − j`. It cannot come from the rank
+chain or from local congruences alone.
