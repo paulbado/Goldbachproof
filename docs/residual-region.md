@@ -480,6 +480,9 @@ restricted-support $N$, its bound must exceed $\max_N\mathcal M(N)$.
 
 ### 7.10 Theorem LS (large sieve; proved — **exceptional set, not pointwise**)
 
+> See [`large-sieve-plus.md`](large-sieve-plus.md): Theorem LS⁺ improves this polynomially on each band `N ≍ P^K`: at most `P^{0.9817}` exceptions at `K = 5/3` with Theorem S, `P^{0.8209}` with H⁺⁺.
+
+
 > **Theorem LS.** Let $P \ge P_0$, let $J$ be any interval of length $Y \ge 1$, and let $Q \in (P, P^2]$. Then
 > $$\#\{N \in J : N \text{ carries a restricted-support family}\} \le \frac{Y + Q^2}{(\pi(P)-1)\sum_{P<p\le Q}1/p}.$$
 > In particular:
