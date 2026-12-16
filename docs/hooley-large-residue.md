@@ -247,7 +247,8 @@ poles, which is `≍ √p` and not a Ramanujan sum.
 | H′ | `λ_A` | audited, same caveats |
 | H⁺ | `λ_{H⁺}` | audited (§8) |
 | H⁺⁺ | `(5 − K − 2t)/6`, non-degenerate as `t → 1` | audited (§9) |
-| reduction of the full-range cost from 3.08 to < 7/6 | — | open |
+| H‴ | `min((4−3t)/5, (13−K−9t)/14, (12−10t)/13)` | audited (§10) |
+| reduction of the full-range cost from 3.07 to < 7/6 | — | open |
 
 ## 9. Proposition H⁺⁺: the zero frequency oscillates, so the level no longer degenerates
 
@@ -290,3 +291,55 @@ Closing Wall II by this route now requires dividing the whole-range cost by abou
 cost of `½`. What remains is a *quantitative* gap, no longer a divergence. The limiting term is `E^{3/2}Q^{1/2}P^{(K−1)/4}`: Weil's
 bound applied to each `m` separately, with the archimedean height `V ≍ N/P`. This is exactly where an average over `m`
 (Kloosterman / spectral methods) or a van der Corput differencing (as in H′) must act on the whole range.
+
+## 10. Proposition H‴: determinant lemma and the zero frequency after differencing
+
+**Status: audited, correct** (same caveats as H, H′). Origin: proposal by I. O. Bado.
+
+    λ_{H‴}(K,t) = min{ (4 − 3t)/5, (13 − K − 9t)/14, (12 − 10t)/13 }.
+
+The constraint `4(1 − t)/3` of H′ is replaced by `(12 − 10t)/13`.
+
+**Determinant lemma (checked).** Fix `g` and `k ≠ 0`, with `u, v ≍ U = E/g` and `0 < |h_i| ≤ H`. Then
+
+    Σ_{h₁v − h₂u = k} √((nk,m))/√m ≪ H P^{o(1)}.
+
+*Proof.* Put `x = h₁v`, `y = h₂u = x − k`. For each `x`, at most `τ(x)τ(y)` tuples correspond.
+
+- *Common factors with `k`.* `(k,u) = (h₁,u)` and `(k,v) = (h₂,v)` both divide `x`. Since `uv` is squarefree,
+  `(k,uv) | (k,x)`.
+- *Common factors with `n`.* Let `n₀` be `n` with the primes of `k` removed. Then `(nk,uv) = (k,uv)(n₀,uv)` and
+  `(n₀,u)(n₀,v) ≤ (n₀,y)(n₀,x)`.
+- *Summing over `x`.* By AM–GM, divisor expansion and `(k,n₀) = 1`,
+  `Σ_{0<|x|≤X} √((k,x)) (n₀,x) ≤ X τ(n₀) Σ_{a|k} a^{−1/2}`. The same bound holds for `y`, since `(k,y) = (k,x)`.
+
+Take `X ≍ UH` and divide by `√(uv) ≍ U`. `□`
+
+**Zero frequency after differencing (checked).**
+1. *Phase.* The archimedean phase of `S_a` is `B(1/x − 1/(x+a))`. It has height `V_a ≍ N|k|a/(mQ²)` and is monotone without
+   a stationary point. Hence `f̂_a(0) ≪_A Q(1 + V_a)^{−A}`.
+2. *Average over the shifts.* Over `a ≤ R`, this gives `Q√((nk,m))/√m · min(1, Y/R)`, with `Y = mQ²/(N|k|)`.
+3. *Sum over tuples.* With `m ≍ E²/g`, the determinant lemma and `Σ_k min(1, Y₁/|k|) ≪ Y₁ log P`, the sum over the tuples with
+   `k ≠ 0` is `≪ P^{o(1)} HE²Q³/(NR)`.
+
+Compared with H′, the term `E^{3/4}Q` gains the factor `min(1, PQ/(NR))^{1/4}`.
+
+**Block bound and optimisation (re-derived).** Each block is bounded by
+
+    P^{O(ξ)} [ P^{1/2}Q^{1/2} + EQ/R^{1/4} + E^{3/4}Q·min(1, PQ/(NR))^{1/4} + E^{5/4}Q^{3/4}(1 + NR/(PQ))^{1/8} ].
+
+This requires:
+- `r > 4(λ+t−1)` and `r > 3λ + 5t − K − 3`;
+- `10λ + 6t < 8`;
+- `10λ + 5t + K + r < 9`.
+
+Eliminating `r` gives exactly `λ_{H‴}`. The side conditions `r < t` and `r ≥ 0` are weaker.
+
+**Numbers (recomputed, K = 5/3).** The best level improves on `0.75 < t < 0.82`, for example 0.3067 → 0.3145 at `t = 0.77`. The
+full-range cost goes from 3.07844735 to **3.06933431**; the budget is 7/6. `θ*` is unchanged (0.7486009…).
+
+**Assessment.** The elementary gains of this architecture are essentially exhausted: H, H′, H⁺, H⁺⁺ and H‴ together bring the
+cost to 3.07, still 2.6 times the budget. The next step has to be a *signed* average of Kloosterman sums over the moduli
+`m = guv`. Sums of Kloosterman sums (Deshouillers–Iwaniec) or the spectral large sieve (Pascadi) must enter before Weil's bound
+is applied to each modulus and before the successive Cauchy–Schwarz steps. The determinant lemma is the natural way to group the
+coefficients for that.
