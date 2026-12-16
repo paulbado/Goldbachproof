@@ -150,7 +150,7 @@ confirmed in the 1982 paper; it equals Montgomery–Vaughan at `t = 2/3`. Solvin
 | Montgomery–Vaughan (Theorem E) | 0.7210 |
 | + Iwaniec | 0.7336 |
 | + Proposition H | **0.7387** |
-| + profile `λ_A` (van der Corput, proof not provided) | 0.7486 |
+| + Proposition H′ (profile `λ_A`, §7) | **0.7486** |
 | Hooley 6/(2 − t), if transferable | 0.7651 |
 | Wall II | 1 |
 
@@ -161,6 +161,43 @@ The proposition beats `1 − t` exactly for `t > (K+1)/4` (= 2/3 at `K = 5/3`).
 1. Independent audit, especially of §2 (Mellin separation: constants, plus the `O(L)` dyadic blocks in `h`) and of the Selberg
    main term.
 2. The range of Iwaniec's constant `8/(6 − 7t)`.
-3. The `λ_A` profile (its proof was interrupted).
+3. Proposition H′ (§7): write it in full with the same care as H.
 4. The loss `P^{(K−1)/4}` comes from the reciprocal phase. Averaging Kloosterman sums over `m` with spectral methods
    (Deshouillers–Iwaniec) is the natural way to remove it.
+
+## 7. Proposition H′: van der Corput differencing before completion (profile `λ_A`)
+
+**Status: argument audited, consistent; same technical caveats as H (Mellin separation, sieve coefficients).**
+Origin: continuation sent by I. O. Bado.
+
+    λ_A(K,t) = min( 4(1−t)/3, (4 − 3t)/5, (13 − K − 9t)/14 ).
+
+**Argument.**
+1. *Weyl–van der Corput differencing.* For `S(m,k)` as in §3 and `1 ≤ R ≤ Q`:
+   `|S|² ≪ Q²/R + (Q/R) Σ_{1≤a≤R} |S_a|`.
+2. *Shape of the differenced sum.*
+   - The modular phase of `S_a` is `nk(1/X − 1/(X+a))/m`. For a prime `p | m` with `p ∤ nka`, this rational function has two
+     simple poles. Weil's bound for rational additive sums, plus a linear term from completion, gives `≪ √p` per prime. By CRT,
+     the loss is `C^{ω(m)}`; primes `p | a` cost an extra `√((a,m))`.
+   - The archimedean height drops to `V_a ≤ 1 + P^{K−1} a/Q`.
+3. *Bound for `S_a`.* Completion gives `|S_a| ≪ P^{o(1)} √((nk,m)(a,m)) (Q/√m + √(m V_a))`. We use
+   `Σ_{a≤R} √((a,m)) ≤ Rτ(m)`.
+4. *Summing over tuples.* Over the `≍ E²H²` tuples `(d₁,d₂,h₁,h₂)`, with the gcd sums of §5:
+   `Σ|S|² ≪ P^{o(1)} (E²H²Q²/R + Q²EH² + QE³H² V_R^{1/2})`. Then Cauchy–Schwarz gives `Σ|S| ≤ EH (Σ|S|²)^{1/2}`.
+5. *Back to `T`.* We have `|T|² ≪ Q Σ|S|`. With the factor `P/EQ` and `H = EQP^{ξ−1}`, the block contributes
+   `≪ P^{O(ξ)} (EQ R^{−1/4} + E^{3/4} Q + E^{5/4} Q^{3/4} V_R^{1/8})`. I re-derived this.
+6. *Choice of `R`.* Take `R = P^r` with `r` just above `4(λ + t − 1)`. Then:
+   - the second term requires `λ < 4(1 − t)/3`;
+   - the third term, in the case `K − 1 + r ≥ t`, requires `λ < (13 − K − 9t)/14`;
+   - in every case the third term requires `λ < (4 − 3t)/5`;
+   - `R ≤ Q` requires `λ ≤ (4 − 3t)/4`, which is weaker than the previous condition.
+
+**Comparison.** The second term `E^{3/4}Q` is worse than `QE^{1/2}` in H, because of the extra Cauchy–Schwarz. That is why H′
+helps only where the reciprocal phase dominates. At `K = 5/3`, H′ beats both H and `1 − t` for `0.6 ≤ t ≤ 0.777`.
+
+**Threshold.** Taking `C = 2/max(1 − t, λ_H, λ_A)`, with Iwaniec on `t ≤ 2/3`, I obtain **θ*(5/3) ≈ 0.7486**. The value
+0.746183 given in the proposal corresponds to a less favourable combination of the profiles.
+
+**Remaining obstruction.** The term `E^{5/4}Q^{3/4}V^{1/8}` comes from applying Weil's bound to each composite modulus
+`m = guv` separately. The next gain must come from cancellation on average over `m` (Kloosterman/spectral methods), not from
+further differencing steps.
