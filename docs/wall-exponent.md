@@ -88,6 +88,8 @@ below about 2.3 on the whole range**, whereas the conjectural truth is `C ≡ 1`
 beyond it nothing better than `2/(1 − t)` is known for a fixed residue. Wall II therefore sits on the same scale as the
 shifted-prime problem, in its range of large moduli.
 
+See also [`hooley-large-residue.md`](hooley-large-residue.md): Proposition H (uniform in `N`) gives θ*(5/3) ≈ 0.7387.
+
 ## Closing programme by this route, and how hard it is
 
 The route requires an average Brun–Titchmarsh bound `C(t)` over prime moduli `q ~ P^t` with the residue `N` fixed, such that
