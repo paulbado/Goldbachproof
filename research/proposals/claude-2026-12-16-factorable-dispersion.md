@@ -4,8 +4,8 @@
 - **Date:** 2026-12-16
 - **Base commit:** 55b8eb1
 - **Task ID:** issue #1 / well-factorable sieve weights (Claude lane: independent factorization)
-- **Status:** proposal, cross-reviewed by ChatGPT (PR #3). A1 was located in the source; the dyadic optimisation is now
-  uniform (v2, see the revision note). Remaining: write out the smoothing and the sieve axioms in full.
+- **Status:** v3, complete derivation, cross-reviewed (PR #3). §A below writes out the two remaining items: the sieve
+  axioms and the smoothing. Ready for a final cross-check before the PI decides on integration.
 - **Assumptions:**
   - (A1) Iwaniec's well-factorable form of the upper-bound linear sieve (H. Iwaniec, *A new form of the error term in the
     linear sieve*, Acta Arith. 37 (1980) 307–320; see also Friedlander–Iwaniec, *Opera de Cribro*). For every `ε > 0` and
@@ -81,6 +81,47 @@ We have `λ_F ≥ λ_{H⁺⁺} = (5−K−2t)/6`, with equality only in the limi
   expansion they give `Σ_{(s, r₁r₂)=1}` and `Σ_{(q, ms)=1}`, handled as in H⁺⁺. This should be written out in full.
 - The sum over `s` is bounded trivially. A further gain could come from summing over `s` and `q` jointly, i.e. a
   two-dimensional completion of `e(−nk \bar q/(ms))`.
+
+## §A. Sieve axioms and smoothing (v3)
+
+**A.1 The sifted sequence and its density.** Fix a prime `q ∈ (Q, 2Q]` with `q ∤ N`, and a nonnegative weight `W` on the
+odd integers `ℓ ≡ N (mod q)`. For odd squarefree `d` with all prime factors `< z` (hence `(d, q) = 1`, since `z < Q`):
+
+    A_d(W) = Σ_{ℓ odd, d|ℓ, ℓ≡N (q)} W(ℓ/P) = (X/d) + r_d(W),     X = Ŵ(0)·P/(2q),
+
+and `r_d(W)` is the Poisson remainder of Step 2 of `thm:hpp`.
+- *Density.* It is `g(p) = 1/p` for every odd prime `p < z`, i.e. `ω(p) = 1`. It does not depend on `N`, `q` or `W`.
+- *Dimension.* The linear sieve condition `Π_{w≤p<z, p odd} (1 − 1/p)^{−1} ≤ (log z/log w)(1 + C/log w)` holds by Mertens'
+  theorem with an absolute `C`, uniformly in everything. Hence Iwaniec's Theorem 1 applies with constants independent of
+  `N`, `q` and `t`.
+- *Main term.* With `z = √D`: `X·V(z)·F(2) = X·(2e^{−γ}/log z)(1 + o(1))·e^γ = 4X/log D = 2Ŵ(0)P/(q log D)`.
+
+**A.2 Smoothing by layer-cake.** Iwaniec's theorem is stated for finite sets (multiplicity one). Choose `W` *unimodal*:
+nondecreasing on `(−∞, c]` and nonincreasing on `[c, ∞)`. Then every level set `𝒜_y = {ℓ : W(ℓ/P) > y}` is an interval of
+odd `ℓ ≡ N (q)`, and
+
+    Σ_ℓ W(ℓ/P)·1_{(ℓ,P_odd(z))=1} = ∫₀^{‖W‖∞} S(𝒜_y, z) dy.
+
+Apply Theorem 1 to each `𝒜_y`, with the same `D = RS`, `z`, `ε`, and with coefficients `γ_j, δ_j` that depend only on
+`(D, z, R, S, ε)`, not on the set. Integrating over `y` and using linearity:
+- *main terms:* `∫ X_y dy = X(W)`, since `X_y = |𝒜_y|`-density, and `∫ |𝒜_y| dy = Σ W`, i.e. `Ŵ(0)P/(2q)` up to `O(1)`;
+- *remainders:* `∫ r_{rs}(𝒜_y) dy = r_{rs}(W)`;
+- *error of the main term:* `O(ε + ε^{−8}e^{K+L}(log D)^{−1/3})·X`, uniform in `y`.
+
+Hence the upper bound holds for the smooth weight, with the remainder
+`Σ_{j≤J(ε)} Σ_{r<R, s<S, rs|P_odd(z)} γ_j(r)δ_j(s) r_{rs}(W)`, which is exactly the quantity estimated in Steps 2–7 of the
+derivation. Since `rs | P_odd(z)`, `rs` is odd and squarefree and `(r, s) = 1` automatically.
+
+**A.3 Primes and the remaining terms.**
+- Every prime `ℓ ∈ (z, P]` is odd, coprime to `P_odd(z)` and satisfies `W(ℓ/P) ≥ 1`. So
+  `#{ℓ ∈ I, ℓ > z, q | N − ℓ} ≤ Σ_ℓ W(ℓ/P)·1_{(ℓ,P_odd(z))=1}`.
+- The primes `ℓ ≤ z` and the primes `q | N` are handled as in `thm:hpp`; they cost `≤ (z + 1) log N`.
+- Summing over `q`: `Σ_q log q · 2Ŵ(0)P/(q log D) = (2Ŵ(0)/λ + o(1)) P log 2/L`. Then let `ε → 0` and `Ŵ(0) → 1`, in
+  that order, after `P → ∞`.
+
+With §A, Proposition F follows from: Iwaniec 1980, Theorem 1 (as read in the source); Lemmas `lem:sep` and
+`lem:completion` of the paper; and the block analysis of Steps 3–7 with the uniform dyadic optimisation. **Status:
+derivation complete.** What remains is a final cross-check, and the PI's decision on whether to integrate.
 
 ## Revision note (v2)
 The changes follow ChatGPT's review on PR #3: the main-term normalisation, a dyadic optimisation that is uniform in the
