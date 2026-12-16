@@ -60,3 +60,30 @@ Hence `M_θ(N) ≤ (½ + 2 log(1/(2(1 − θ))) + o(1)) P`.
 - **Next target.** Replace Brun–Titchmarsh on `(√P, P^θ]` by any bound with constant `c(t) < 2/(1−t)` on a positive-measure set of
   scales `t`, uniformly in the residue. Every such gain increases `θ*(K)` explicitly via
   `½ + ∫_{1/2}^{θ} c(t) dt = K`.
+
+## Exponential sums: Theorem E is Motohashi's bound, and the record methods transfer
+
+**Identification.** At `K = 1` the formula gives `θ*(1) = 1 − ½e^{−1/4} ≈ 0.6105`, which is exactly Motohashi's 1970 exponent for
+the largest prime factor of shifted primes `p − a`. Theorem E is the same Chebyshev–Hooley argument with rows of height `P^K`
+instead of `P`. The sufficient condition reads, in the normalisation `π(x;q,a) ≤ C(t)·x/(φ(q) log x)` for almost all `q ~ x^t`
+with fixed residue:
+
+    ½ + ∫_{1/2}^{θ} C(t) dt < K.
+
+With `K = 1` this is the classical condition `∫ C < ½` used by Hooley, Deshouillers–Iwaniec, Fouvry, Baker–Harman and R. Li
+(arXiv:2508.18285, exponent 0.679). Those improvements come precisely from exponential sums: incomplete Kloosterman sums with Weil's
+bound (Hooley), sums of Kloosterman sums through the spectral theory of automorphic forms (Deshouillers–Iwaniec), BFI-type level of
+distribution and Harman's sieve (Fouvry, Baker–Harman, Li), and trace functions / arithmetic exponent pairs (Xi–Zheng 2024–25).
+The weighted sum is the same as ours: `Σ_p log p · π(x; p, a)` over prime moduli.
+
+**Transfer (conditional).** If Li's average constants hold for the residue `a = N` (i.e. `∫_{1/2}^{0.679} C = ½`), Montgomery–Vaughan
+beyond `0.679` gives `θ ≥ 1 − 0.321·e^{−(K−1)/2}`: **0.770** at `K = 5/3`, 0.776 at `K = 1.75`, 0.787 at `K = 1.9` (vs 0.721, 0.732, 0.752).
+The missing input is **uniformity in `a`**: these theorems are stated for fixed `a`, essentially `|a| ≤ x`; here `|a| = N = x^K` with
+`K ∈ (5/3, 2)`. In the switched form `N − ℓ = q·m`, the cofactor `m ~ N/q` is longer than `x/q`, which changes the bilinear
+ranges. This is a well-posed problem, not yet done.
+
+**What closing would require.** Wall II in the band follows from an average Brun–Titchmarsh bound for prime `q ∈ (x^{1/2}, x^{1−κ}]`,
+residue `N` fixed, with `∫_{1/2}^{1−κ} C(t) dt < K − ½ − 0.02` (Theorem S covers the top). For `K = 5/3` this is a **mean constant
+below about 2.3 on the whole range**, whereas the conjectural truth is `C ≡ 1`. Current methods control `C` well only up to `t ≈ 0.68`;
+beyond it nothing better than `2/(1 − t)` is known for a fixed residue. Wall II therefore sits on the same scale as the
+shifted-prime problem, in its range of large moduli.
