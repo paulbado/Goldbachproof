@@ -246,7 +246,7 @@ poles, which is `≍ √p` and not a Ramanujan sum.
 | H | `λ_H` | complete proof (§§1–6), independent audit to do |
 | H′ | `λ_A` | audited, same caveats |
 | H⁺ | `λ_{H⁺}` | audited (§8) |
-| H⁺⁺ | `(5 − K − 2t)/6`, non-degenerate as `t → 1` | audited (§9) |
+| H⁺⁺ | `(5 − K − 2t)/6`, non-degenerate as `t → 1` | audited (§9); **independent referee audit: correct, cosmetic fixes only**; written up as Theorem `thm:hpp` of the paper |
 | H‴ | `min((4−3t)/5, (13−K−9t)/14, (12−10t)/13)` | audited (§10) |
 | reduction of the full-range cost from 3.07 to < 7/6 | — | open |
 
@@ -389,3 +389,41 @@ So the sieve route can close Wall II only with Elliott–Halberstam-type informa
 **Remark on first bad families (correct).** If `(P, N)` is the first bad family and `p′` is the prime preceding `P`, then
 `(p′, N)` is not bad. Since no row is prime, some row has a prime factor `r ≥ p′` with `r < P`, i.e. `r = p′`. A first bad family
 is therefore never `θ`-bad for `θ < 1`. Theorem E measures the distribution; it is not a structural step towards first families.
+
+## 12. Spectral methods on the signed coefficients `B_{m,k}`: what they can and cannot do
+
+**Independent audit of H⁺⁺ (16 Dec. 2026).** A separate referee pass, which had not seen the derivation, re-derived every step.
+- CRT phase: checked on 2000 random cases.
+- Truncation, separation, Cauchy–Schwarz, reciprocity, height `V`, zero frequency, gcd averaging, block bound: all re-derived.
+- Selberg normalisation: `G(z) − ½ log z ≈ 0.840` numerically.
+- Small primes: checked.
+- Toy computation at `P = 10⁶`: the true ratio is 1.06–1.11 against the bound 6–10.
+
+Verdict: **correct**, with constant-level fixes only (`|h| ≤ 2H`, `V ≤ 32nP^{ξ−1}`, and `V ≥ P^ξ` stated off the diagonal). The
+paper's Theorem `thm:hpp` already uses these constants. Its separation of variables (Lemma `lem:sep`) uses Fourier inversion
+in logarithmic variables with `∫|γ| ≪ 1`, so it has no `P^ξ` loss.
+
+**Pascadi, *Sums of Kloosterman fractions and applications* (arXiv:2611.34917).**
+- Theorem 1.1: for arbitrary `α, β` and `|a| ≪ N^{4/3}`, `Σ_{m,n≤N} α_m β_n e(a m̄/n) ≪ ‖α‖‖β‖N^{11/12+o(1)}`.
+- Theorem 1.2: the trilinear version with `a ≤ A ≪ N^{1/14}`.
+- Theorem 4.1: a large sieve over exceptional Maass forms, averaged over levels.
+
+*Obstruction 1 (size of the multiplier).* In our sums the multiplier is `a = hn`, with `n ≍ P^K`. The variables have size
+`≤ P^t ≤ P`. The condition `|a| ≪ N^{4/3}` would need `K + λ + t − 1 ≤ 4t/3`, which is false for every `K ≥ 5/3`. The ratio
+`NH/(EQ) = P^{K−1}` measures the excess. This is the same large-residue effect that, in H⁺⁺, *helps* the zero frequency.
+
+*Obstruction 2 (Kuznetsov regime).* After reciprocity and completion, the sums are
+`Σ_{m,k,j} (B_{m,k}/m) S(−nk, j; m) 𝒲`, with Bessel parameter `Z = 4π√(n|kj|)/m`. At the relevant frequencies
+`|j| ≍ n|k|/Q²`, one has `Z ≍ n|k|/(mQ) ≍ V ≍ P^{K−1}`, which is large. In that regime the Kuznetsov transform concentrates on
+spectral parameters `≍ Z`, and the Deshouillers–Iwaniec bounds give no saving over Weil. In addition, `B_{m,k}` depends on the
+modulus `m`, whereas Deshouillers–Iwaniec require coefficients on the arguments and a smooth weight in the modulus.
+
+**The usable structure: well-factorable sieve weights.** The coefficients `α_d` come from the sieve. Iwaniec's linear sieve
+weights (Rosser–Iwaniec) are *well-factorable*: for every factorization `D = RS`, they split as a bounded number of
+convolutions `γ * δ` with `γ` supported on `r ≤ R` and `δ` on `s ≤ S`. Their upper-bound constant at level `D` is the same
+`2/λ` as Selberg's, since `F(s) = 2e^γ/s` for `s ≤ 3`. This is the mechanism by which Bombieri–Friedlander–Iwaniec and Fouvry
+pass the level `1/2` for a fixed residue.
+
+In our setting it allows a different arrangement: put `r` with the modulus `q` (moduli `qr`, smooth in `q` after
+Cauchy–Schwarz), and keep `s` outside. This changes the shapes of the Kloosterman sums before Weil is applied, and it is the
+concrete next step. **Not done yet; no gain is claimed.**
