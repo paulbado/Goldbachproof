@@ -111,3 +111,39 @@ Hence `≫ P^{7/6}/L²` integers `N` satisfy the whole chain. This exceeds every
 *Consequence.* A pointwise contradiction must use the joint structure `FirstFailure ∧ BadFamily ∧ MultipleDeficits`: two
 deficient rows whose prime powers are all shared with other rows, and `gcd(N−i, N−j) | i − j`. It cannot come from the rank
 chain or from local congruences alone.
+
+## Joint deficits: the elementary budgets are correct but never binding
+
+**Status: lemmas audited (all correct and elementary). Assessment: they cannot produce the contradiction.** Origin: proposals by
+I. O. Bado.
+
+Notation: `D` is the set of deficient rows, `z = |D|`, and `m_D(q^a) = #{ℓ ∈ D : q^a | N − ℓ}`; `m_I` and `m_C` are the same
+counts over all rows and over the rows outside `D`.
+
+**Checked lemmas.**
+- *Two deficient rows.* `gcd(N−ℓ₁, N−ℓ₂) = gcd(N−ℓ₁, ℓ₂−ℓ₁) < P`. With the coprime quotients `A, B`,
+  `log lcm ≥ 2 log(N−P) − log P`.
+- *Common witnesses.* If `d | A` and `e | B` share a witness row, then `de | N − r`, so there are at most `1 + (P−3)/(de)`
+  common witnesses.
+- *Multiplicity.* `m_D(q^a) ≤ 1 + (P−3)/(2q^a)` for odd `q`, because differences of odd primes are even. Hence an odd prime
+  power `> (P−3)/2` dividing a row is a private certificate. So every odd prime power dividing a deficient row is `≤ (P−3)/2`.
+  This is consistent with the Lean certificates in `WilliamsonCertificates.lean`.
+- *Large certificate.* At most one base with `q^v > √N` per row.
+- *Difference budget.* `Σ_{q,a} C(m_D(q^a), 2) log q = Σ_{i<j} log gcd ≤ Σ_{i<j} log|ℓ_i − ℓ_j|`.
+  - Discriminant version: `Π q^{2C(m_D,2)} | Disc(F_D)`.
+  - Resultant version: `Π q^{m_D m_C} | Res(F_D, F_C)`.
+  - High multiplicity: `Σ_{m_D ≥ k} m_D log q ≤ z(z−1) log P/(k−1)`.
+
+**Why they cannot close the wall.**
+- *They hold for every `N`.* None of these inequalities uses badness, apart from the trivial consequences of deficiency.
+- *They have large slack for ordinary `N`.* With `P = 10007` and random even `N ≍ P^{5/3}`, over all pairs of rows,
+  `Σ log gcd / Σ log|Δ|` is between 0.034 and 0.075. The budget is used only at the rate `O(1/log P)`
+  (`scripts/joint_deficit_budget.py`).
+- *Deficiency needs no extra global mass.* A row `ℓ` is deficient iff every prime power of `N − ℓ` divides another row. For
+  example, if `q > √P`, this asks for one prime `ℓ′ ≡ ℓ (mod q)` in `[3, P]`, which is expected about `P/(q log P)` times. For
+  a single row, deficiency is therefore not a rare event. Summed over `ℓ ∈ D`, the resultant budget allows `≈ z·|I|·log P`,
+  far above the `≈ zK log P` that deficiency consumes.
+
+**Conclusion.** The joint-deficit route reduces, again, to the density of incidences above `√P` (Lemma Ω). The
+discriminant/resultant formulation adds no information that would tighten any budget. Further elementary lemmas of this kind
+should not be accumulated.
