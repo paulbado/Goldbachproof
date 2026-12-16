@@ -246,4 +246,47 @@ poles, which is `≍ √p` and not a Ramanujan sum.
 | H | `λ_H` | complete proof (§§1–6), independent audit to do |
 | H′ | `λ_A` | audited, same caveats |
 | H⁺ | `λ_{H⁺}` | audited (§8) |
-| spectral, non-degenerate level as `t → 1` | — | to be built |
+| H⁺⁺ | `(5 − K − 2t)/6`, non-degenerate as `t → 1` | audited (§9) |
+| reduction of the full-range cost from 3.08 to < 7/6 | — | open |
+
+## 9. Proposition H⁺⁺: the zero frequency oscillates, so the level no longer degenerates
+
+**Status: audited, correct within the framework of §§1–6.** The caveats are the same: Mellin separation and the Selberg
+coefficients. Origin: proposal by I. O. Bado.
+
+    λ_{H⁺⁺}(K,t) = (5 − K − 2t)/6,     limit as t → 1⁻: (3 − K)/6  (= 2/9 at K = 5/3).
+
+**Argument, checked.**
+
+1. **The zero frequency is negligible off the diagonal.** In Lemma C, `f̂(0) = Q∫w(u) e(B/(Qu)) du`. The phase has derivative
+   `≍ |B|/Q` and no stationary point, so `f̂(0) ≪_A Q(1 + |B|/Q)^{−A}`. For `k ≠ 0` and `m ≤ 4E²`,
+   `|B|/Q ≥ n/(4E²Q) ≫ P^{K−2λ−t}`. This is a positive power whenever `2λ + t < K`. The condition is implied by
+   `λ < (5 − K − 2t)/6`, since `5 + t < 4K` for `K ≥ 5/3`.
+
+   *The large residue is essential here.* At `K = 1`, the condition `2λ + t < 1` would be worse than the trivial bound. So this
+   gain does not transfer to the classical shifted-prime problem, and there is no conflict with the 0.679 record.
+
+2. **Averaging the gcd over the frequencies.** We have `Σ_{1≤j≤J} √((a,j,m)) ≤ Σ_{d|(a,m)} √d ⌊J/d⌋ ≤ Jτ(m)`. Hence, off the
+   diagonal, `|S(m,k)| ≪ P^{o(1)+O(ξ)} √(mV)`, and no factor `(nk,m)` remains.
+
+3. **Block bound (re-derived).** The diagonal gives `QEH log E`. The off-diagonal terms give
+   `≤ E²H² · 2E · V^{1/2} = E³H²V^{1/2}`. Hence
+   `R(E,Q) ≪ P^{O(ξ)} (P^{1/2}Q^{1/2} + E^{3/2}Q^{1/2}P^{(K−1)/4})`. The only condition is `λ < (5 − K − 2t)/6`.
+   The small sieve primes are handled as in §8.
+
+**Consequences (recomputed).**
+- `θ*(5/3)` stays at **0.7486009…**: H⁺⁺ coincides with H on `t ≤ (K+7)/10`.
+- For the first time, the constant `C(t) = 2/max(1 − t, λ_A, λ_{H⁺⁺})`, with Iwaniec on `t ≤ 2/3`, is **integrable up to
+  `t = 1`**. Its total cost `∫_{1/2}^{1} C(t) dt` compares with the closing budget `K − ½` as follows:
+
+| `K` | cost `∫_{1/2}^{1} C` | budget `K − ½` | ratio | `C(1⁻) = 12/(3−K)` |
+|---|---|---|---|---|
+| 5/3 | 3.0784 | 1.1667 | 2.64 | 9.0 |
+| 1.75 | 3.1880 | 1.25 | 2.55 | 9.6 |
+| 1.85 | 3.3298 | 1.35 | 2.47 | 10.4 |
+| 1.95 | 3.4849 | 1.45 | 2.40 | 11.4 |
+
+Closing Wall II by this route now requires dividing the whole-range cost by about 2.4–2.6. The truth would be `C ≡ 1`, i.e. a
+cost of `½`. What remains is a *quantitative* gap, no longer a divergence. The limiting term is `E^{3/2}Q^{1/2}P^{(K−1)/4}`: Weil's
+bound applied to each `m` separately, with the archimedean height `V ≍ N/P`. This is exactly where an average over `m`
+(Kloosterman / spectral methods) or a van der Corput differencing (as in H′) must act on the whole range.
