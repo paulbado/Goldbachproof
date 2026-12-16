@@ -77,7 +77,7 @@ distribution and Harman's sieve (Fouvry, Baker–Harman, Li), and trace function
 The weighted sum is the same as ours: `Σ_p log p · π(x; p, a)` over prime moduli.
 
 **Transfer (conditional).** If Li's average constants hold for the residue `a = N` (i.e. `∫_{1/2}^{0.679} C = ½`), Montgomery–Vaughan
-beyond `0.679` gives `θ ≥ 1 − 0.321·e^{−(K−1)/2}`: **0.770** at `K = 5/3`, 0.776 at `K = 1.75`, 0.787 at `K = 1.9` (vs 0.721, 0.732, 0.752).
+beyond `0.679` gives `θ ≥ 1 − 0.321·e^{−(K−1)/2}`: **0.770** at `K = 5/3`, 0.779 at `K = 1.75`, 0.795 at `K = 1.9` (vs 0.721, 0.732, 0.752).
 The missing input is **uniformity in `a`**: these theorems are stated for fixed `a`, essentially `|a| ≤ x`; here `|a| = N = x^K` with
 `K ∈ (5/3, 2)`. In the switched form `N − ℓ = q·m`, the cofactor `m ~ N/q` is longer than `x/q`, which changes the bilinear
 ranges. This is a well-posed problem, not yet done.
