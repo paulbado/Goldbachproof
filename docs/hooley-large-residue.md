@@ -343,3 +343,49 @@ cost to 3.07, still 2.6 times the budget. The next step has to be a *signed* ave
 `m = guv`. Sums of Kloosterman sums (Deshouillers–Iwaniec) or the spectral large sieve (Pascadi) must enter before Weil's bound
 is applied to each modulus and before the successive Cauchy–Schwarz steps. The determinant lemma is the natural way to group the
 coefficients for that.
+
+## 11. Signed dispersion coefficients (Proposition J) and the size of the missing cancellation
+
+**Status: Proposition J audited (correct). Section on the needed savings: conditional computations, re-done.** Origin: proposal
+by I. O. Bado.
+
+**Proposition J.** Define `B_{m,k} = Σ_{[d₁,d₂]=m, h₁v−h₂u=k} α_{d₁}ᾱ_{d₂}ν_{h₁}ν̄_{h₂}`. On `m ≍ M`:
+
+    |B_{m,k}| ≪ P^{o(1)}(1 + HE/M),     Σ_{m~M, k≠0} |B_{m,k}|² ≪ P^{o(1)} E²H²(1 + HE/M).
+
+*Proof, checked.*
+- For fixed `(g,u,v)`, the solutions of `h₁v − h₂u = k` are `(h₁ + us, h₂ + vs)`, so there are `≤ 1 + 2H/u ≍ 1 + Hg/E` of
+  them.
+- We have `g = d₁d₂/m ≍ E²/M`.
+- There are at most `3^{ω(m)}` pairs `(d₁,d₂)` with `[d₁,d₂] = m`.
+- The ℓ² bound follows from `Σ|B| ≤ E²H²`.
+
+**Kuznetsov shape (checked).** After completion, `𝓑 = Σ_{m,k,j} (B_{m,k}/m) S(−nk, j; m) 𝒲_{m,k,j}`. The weight depends on
+`Z = 4π√(n|kj|)/m` through `x₀∫w(x₀u/Q) exp(i sgn(k) Z(u + 1/u)/2) du`, which is the Bessel transform of Kuznetsov's formula with
+modulus `c = m`. The obstruction is that `B_{m,k}` depends on the modulus `m` itself, whereas Kuznetsov and Deshouillers–Iwaniec
+need coefficients on the arguments `(a, b)`, or smooth or factorable weights in `c`. Pascadi's Theorem 4.1 (level-dependent
+phases) allows some dependence on `c`, under precise conditions that remain to be checked here.
+
+**Required saving (recomputed).** A saving `P^{−δ}` on `𝓑` gives the level `λ_δ = (5 − K − 2t + 2δ)/6`, capped at 1.
+At `K = 5/3`:
+
+| δ | 0 | 0.5 | 1 | 1.5 | 2 |
+|---|---|---|---|---|---|
+| cost `∫_{1/2}^{1} C` | 3.0693 | 2.1297 | 1.5742 | 1.2458 | 1.0400 |
+
+The cost equals the budget 7/6 at **δ* = 1.66286**.
+
+**Square-root cancellation is not enough.** Square-root cancellation over the `E²H²` tuples would give `|𝓑| ≪ E²H P^{(K−1)/2}`.
+The block bound becomes `P^{1/2}E^{1/2}P^{(K−1)/4}`, hence `λ < (3 − K)/2 = 2/3`, a cost of about 1.5, still above 7/6.
+
+**Structural limit of the sieve route.** The Selberg upper bound sieve at level `P^λ` gives the constant `2/λ ≥ 2`, which is the
+parity barrier, even at `λ = 1`. The condition `∫_{1/2}^{1} 2/λ(t) dt < K − ½` therefore forces a mean level close to 1:
+- with a constant level, `λ > 1/(K − ½) = 6/7 ≈ 0.857` at `K = 5/3`;
+- the minimal possible cost is 1, against a budget of 7/6.
+
+So the sieve route can close Wall II only with Elliott–Halberstam-type information (level ≈ 0.86 to 1, for every modulus scale
+`t`), consistent with Corollary EH. The margin above the parity limit is only 7/6 versus 1.
+
+**Remark on first bad families (correct).** If `(P, N)` is the first bad family and `p′` is the prime preceding `P`, then
+`(p′, N)` is not bad. Since no row is prime, some row has a prime factor `r ≥ p′` with `r < P`, i.e. `r = p′`. A first bad family
+is therefore never `θ`-bad for `θ < 1`. Theorem E measures the distribution; it is not a structural step towards first families.
