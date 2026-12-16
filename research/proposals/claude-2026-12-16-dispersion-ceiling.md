@@ -58,9 +58,12 @@ A constant level `λ` closes the band when `λ > 1/(K − ½)` (`6/7` at `K = 5/
 
 | `K` | 5/3 | 1.75 | 1.90 |
 |---|---|---|---|
-| extra power saving needed, in exponent | **2/21 ≈ 0.095** | 0.0875 | 0.082 |
+| extra power saving needed in the final block exponent | **2/21 ≈ 0.095** | 0.0875 | 0.082 |
 
-on average over the tuples. These are incomplete Kloosterman-type sums of length `Q` with modulus `m ≤ E²` and a reciprocal
+on average over the tuples. **Correction (ChatGPT review, PR #8):** the block bound is the square root of `|T|²`, which is
+linear in the per-tuple Weil size. So these numbers are savings in the *final block*. In the completed `q`-sums themselves
+the required saving is **twice** as large: `P^{4/21}` at `K = 5/3`. The zero frequency must be treated separately, as in
+H⁺⁺. These are incomplete Kloosterman-type sums of length `Q` with modulus `m ≤ E²` and a reciprocal
 archimedean phase of height `V ≍ N/P`.
 
 ## Consequence for the shared programme
