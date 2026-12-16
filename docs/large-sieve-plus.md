@@ -57,3 +57,32 @@ even integers.
   need either a structural property preventing a *first* bad family from lying in the exceptional set, or a pointwise estimate.
 - **Bands only.** Over all `N ≤ P²` (`Y = P²`), the bound is again `≪ PL²`, as for Theorem LS. The gain concerns the bands
   `N ≍ P^K` with `K < 2θ_min`.
+
+## Theorem LS⁺⁺: global exceptional set (all ranks at once)
+
+**Status: proved (audited); the exponent with H⁺⁺ depends on H⁺⁺.** Origin: proposal by I. O. Bado.
+
+Let `𝓔(X; K₀, δ)` be the set of even `N ∈ [X, 2X]` for which there is a prime `P` with `(P, N)` a bad family and
+`K₀ ≤ log N/log P ≤ K₀ + δ`.
+
+> For every `η > 0` there is `δ > 0` with `|𝓔(X; 5/3, δ)| ≪_η X^{0.589046+η}` (LS⁺ + Theorem S), and `≪ X^{0.492542+η}` with
+> H⁺⁺.
+
+**Proof (checked).** Take the grid `x_j = (1+ρ)^j` and, for each bad `P`, the point with `x ≤ P < (1+ρ)x`.
+
+- *Restricted family.* The rows `N − ℓ`, for primes `ℓ ≤ x`, are a subset of the family, and each is `(1+ρ)x`-smooth.
+- *Mass.* With `K_x = log N/log x`, their mass is `(K_x − o(1))x`; Lemma L1 applies, since `N − x > x^{3/2}`.
+- *Moduli in `(x, (1+ρ)x]`.* Each such modulus divides at most one row, so these moduli cost `≤ (ρ + o(1))x`. This is absorbed by
+  the strict margin for small `ρ`.
+- *Moduli up to `x`.* Bombieri–Vinogradov, then LS⁺ at level `x` with `J = [X, 2X]`, then Theorem S at level `x`, which holds
+  for every `N`.
+
+This gives `|𝓔_x| ≪ (X/x + x^{2θ−1}) log² x` for each grid point. With `x = X^{1/K + o(1)}` and `O_ρ(log X)` grid points, the
+exponent is `β(K,θ) = max(1 − 1/K, (2θ_min − 1)/K)`.
+
+**Over the whole residual band `5/3 ≤ K ≤ 2 − ε` (recomputed by covering with finitely many `δ`-bands):**
+- with Theorem S, the supremum of `β` is attained at `K = 5/3`: **`X^{0.589046+η}`**;
+- with H⁺⁺, `sup β = max(sup_K (2θ_min−1)/K, 1 − 1/(2−ε)) < ½`: **fewer than `X^{1/2}`** heights `N ∈ [X, 2X]` can carry a
+  bad family in the whole band. For example, the maximum of `(2θ_min − 1)/K` over `[5/3, 1.99]` is 0.497487.
+
+**Limit (unchanged).** This is still an exceptional set. Closing needs a pointwise contradiction specific to the first failure.
