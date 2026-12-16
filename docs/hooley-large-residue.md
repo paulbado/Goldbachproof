@@ -201,3 +201,49 @@ helps only where the reciprocal phase dominates. At `K = 5/3`, H′ beats both H
 **Remaining obstruction.** The term `E^{5/4}Q^{3/4}V^{1/8}` comes from applying Weil's bound to each composite modulus
 `m = guv` separately. The next gain must come from cancellation on average over `m` (Kloosterman/spectral methods), not from
 further differencing steps.
+
+## 8. Proposition H⁺: exact zero frequency and the size of `k` (profile `λ_{H⁺}`)
+
+**Status: audited, correct.** It is a strict improvement of H for `t > (K+7)/10` (≈ 0.867 at `K = 5/3`). It does not change
+`θ*`, which is ≈ 0.749 and lies below that range. Origin: proposal by I. O. Bado.
+
+    λ_{H⁺}(K,t) = min( (5/2)(1 − t), (5 − K − 2t)/6 ).
+
+**Three refinements, checked.**
+
+1. **Lemma C⁺.** Keep the `j = 0` term of Lemma C as an exact Ramanujan sum, `|c_m(A)| ≤ (A,m)`. Bound the number of
+   frequencies `j ≠ 0` by `O(mVP^ξ/Q)`; there are none if this is `< 1`. This gives, for `V ≥ 1`,
+
+       S ≪ P^{O(ξ)} τ(m) ( Q(A,m)/m + √(mV(A,m)) ).
+
+   This follows directly from the proof of Lemma C. It is stronger, because `(A,m)/m ≤ ((A,m)/m)^{1/2}`.
+
+2. **Size of `k`.** For `k ≠ 0`, `(k,g) ≤ min(g, |k|) ≤ min(g, 8HE/g)`. Then, with the gcd sums of §5,
+
+       Σ_{k≠0} (nk,m)/m ≪ P^{o(1)} H² Σ_{g≤2E} (n,g) min(1, HE/g²) ≪ P^{o(1)} H² (HE)^{1/2}.
+
+   The diagonal `k = 0` still contributes `≪ QEH log E` (§5).
+
+3. **Small primes of the sieve.** Replace the term `z` per modulus by
+   `Σ_{ℓ≤z} Σ_{q | N−ℓ, q~Q} log q ≤ z log N`. This removes the condition `λ < 2(1 − t)` that came from §1.
+
+**Block bound (re-derived).** The block contributes
+
+    P^{O(ξ)} ( P^{1/2}Q^{1/2} + Q E^{1/2} (Q/P)^{1/4} + E^{3/2} Q^{1/2} P^{(K−1)/4} ).
+
+- The first term (diagonal) is always `< P`.
+- The second is `< P` iff `λ < (5/2)(1 − t)`.
+- The third is unchanged.
+
+**Strategic remark (correct).** Even with the third term removed, say by spectral methods, the profile stays
+`λ ≤ (5/2)(1 − t)`, and `C(t) = 4/(5(1 − t))` still has a divergent integral at `t → 1`. Closing therefore also requires a
+different dispersion architecture: the losses from Cauchy–Schwarz and from the diagonal must be overcome, not only Weil's bound
+improved. Note that Lemma C⁺ does not improve H′: there, the zero frequency of `S_a` is a sum of a rational function with two
+poles, which is `≍ √p` and not a Ramanujan sum.
+
+| Proposition | Profile | Status |
+|---|---|---|
+| H | `λ_H` | complete proof (§§1–6), independent audit to do |
+| H′ | `λ_A` | audited, same caveats |
+| H⁺ | `λ_{H⁺}` | audited (§8) |
+| spectral, non-degenerate level as `t → 1` | — | to be built |
