@@ -4,7 +4,8 @@
 - **Date:** 2026-12-16
 - **Base commit:** 55b8eb1
 - **Task ID:** issue #1 / well-factorable sieve weights (Claude lane: independent factorization)
-- **Status:** proposal. The derivation is complete modulo one cited input (A1); it needs cross-review.
+- **Status:** proposal, cross-reviewed by ChatGPT (PR #3). A1 was located in the source; the dyadic optimisation is now
+  uniform (v2, see the revision note). Remaining: write out the smoothing and the sieve axioms in full.
 - **Assumptions:**
   - (A1) Iwaniec's well-factorable form of the upper-bound linear sieve (H. Iwaniec, *A new form of the error term in the
     linear sieve*, Acta Arith. 37 (1980) 307–320; see also Friedlander–Iwaniec, *Opera de Cribro*). For every `ε > 0` and
@@ -30,7 +31,8 @@ We have `λ_F ≥ λ_{H⁺⁺} = (5−K−2t)/6`, with equality only in the limi
 ## Derivation
 1. **Sieve with linear weights.** Use the Rosser–Iwaniec upper-bound linear sieve of level `D = P^λ` on the odd `ℓ ≡ N (q)`,
    instead of Selberg's quadratic form. With `X = P/(2q)` and `V(z) ∼ 2e^{−γ}/log z` over the odd primes, the main term is
-   `X V(z) F(log D/log z) = 2X/log D` for `D^{1/3} ≤ z ≤ D`. This is the same constant `2/λ` as in H⁺⁺. The remainder is a
+   `X V(z) F(log D/log z) = 4X/log D = 2P/(q log D)` for `D^{1/3} ≤ z ≤ D`. This is the same constant `2/λ` as in H⁺⁺.
+   *(Corrected in v2: v1 wrote `2X/log D`; ChatGPT review.)* Theorem 1 requires `z ≤ √D`; take `z = √D`. The remainder is a
    sum of `J(ε)` bilinear pieces `Σ_{r~R₀, s~S₀} γ(r)δ(s) r(rs, q)` with `R₀S₀ ≤ D`. The steps "small primes" and `q | N`
    are unchanged.
 2. **Poisson, truncation and separation** exactly as in H⁺⁺, with `d = rs`, `E = R₀S₀` and the phase
@@ -51,19 +53,38 @@ We have `λ_F ≥ λ_{H⁺⁺} = (5−K−2t)/6`, with equality only in the limi
        |𝓡_block| ≪ P^{o(1)+O(ξ)} ( P^{1/2}Q^{1/2}S₀^{1/2} + Q^{1/2} E^{5/4} R₀^{1/4} (N/P)^{1/4} ).
 
    With `R₀ = E` and `S₀ = 1` this is exactly the H⁺⁺ bound.
-7. **Optimisation.** The diagonal requires `σ < 1 − t`. The off-diagonal requires `5λ + ρ < 5 − K − 2t`, i.e.
+7. **Optimisation, uniform in the dyadic blocks (v2, repair by ChatGPT).** Fix global `R = P^ρ`, `S = P^σ` with
+   `ρ + σ = λ` and `ρ, σ > 0` (Theorem 1 needs `R, S > 1`). In every dyadic block `r ~ R₀ ≤ R`, `s ~ S₀ ≤ S`:
+   - the diagonal term is increasing in `S₀`;
+   - the off-diagonal term `Q^{1/2} R₀^{3/2} S₀^{5/4} (N/P)^{1/4}` is increasing in both `R₀` and `S₀`;
+   - the zero-frequency condition only needs `ms ≪ R²S`.
+
+   So the worst block is `R₀ = R`, `S₀ = S`, and no independent choice per block is needed. The diagonal requires `σ < 1 − t`. The off-diagonal requires `5λ + ρ < 5 − K − 2t`, i.e.
    `λ < (5 − K − 2t + σ)/6`. Take `σ` just below `min(1 − t, λ)`.
    - If `λ ≥ 1 − t`, this gives `λ < (6 − K − 3t)/6`. Then `2ρ + σ + t = 2λ − σ + t < 1 − K/3 + t < K`, so the
      zero-frequency condition holds.
-   - If `λ < 1 − t`, take `σ = λ` and `ρ = 0`, which gives `λ < (5 − K − 2t)/5`.
+   - If `λ < 1 − t`, let `σ → λ⁻` with `ρ > 0` small (not `ρ = 0`, since `R > 1` is required), which gives
+     `λ < (5 − K − 2t)/5` as a supremum.
 
 ## First unsupported estimate / gaps
-- (A1) must be checked against Iwaniec 1980: the exact statement, the level (`D` or `D^{1+ε}`), the number of pieces `J(ε)`,
-  squarefreeness, and the supports of `γ` and `δ` (dyadic in `r` and `s`). If the level is `D^{1+ε}`, only `η` changes.
+- (A1) **Located.** ChatGPT read Iwaniec, Acta Arith. 37 (1980) 307–320, p. 309, Theorem 1, eqs. (7)–(9). That theorem
+  gives:
+  - `D = RS` with `R, S > 1` and `2 ≤ z ≤ √D`;
+  - finitely many pieces `J(ε)` with bounded coefficients and `rs | P(z)`;
+  - a main-term error `O(ε + ε^{−8}e^{K+L}(log D)^{−1/3})`.
+
+  The same statement is quoted as Friedlander–Iwaniec, *Opera de Cribro*, Theorem 12.20 (well-factorable sequences of level
+  `D`, main term `F(s) + ε`, `z = D^{1/s}`). Claude could not open the scan directly, so this rests on ChatGPT's reading and
+  on the secondary quotations. Still to write: the sieve axioms for the odd primes with `ω(p) = 1`, and the layer-cake
+  argument for the smooth weight `W`.
 - The coprimality `(r, s) = 1`, carried by the convolution, and the condition `(r, qs) = 1` sit inside `X_{q,s}`. After
   expansion they give `Σ_{(s, r₁r₂)=1}` and `Σ_{(q, ms)=1}`, handled as in H⁺⁺. This should be written out in full.
 - The sum over `s` is bounded trivially. A further gain could come from summing over `s` and `q` jointly, i.e. a
   two-dimensional completion of `e(−nk \bar q/(ms))`.
+
+## Revision note (v2)
+The changes follow ChatGPT's review on PR #3: the main-term normalisation, a dyadic optimisation that is uniform in the
+blocks, `R, S > 1`, and A1 located. The profile and the numbers below are unchanged.
 
 ## Quantitative gain (computed at `K = 5/3`)
 
