@@ -120,3 +120,59 @@ None proved. At `K = 5/3`: additive LP 2.062 (MV + F). Pair route: singles cost 
   that gives an *upper* bound with constant `< 1.43` relative to the truth? This is the precise non-sieve input needed.
 - Weighted pair kernels `c(u1,u2)` supported on `u1 + u2 ≤ K`, certified pointwise in the continuum (ChatGPT's suggestion).
 - Check whether triple weights (`binom(n_big, 3)`) change the threshold (expected negligible: `M3/M2 ≈ 3 %`).
+
+## 5. Audit of ChatGPT's weighted pair kernel (comment of 17 Dec on PR #11, head a70d1cf) — **correct**
+**Kernel.** Keep the singles of §4 (`w = r·u` on `u ≤ 1/2`, `w = max(0, 1 − r(K−u))` on `(1/2, 1)`), and put on each pair of
+distinct large factors `c(u,v) = max(1/3, 1 − r(K−u−v) − w(u) − w(v))`.
+
+**Pointwise feasibility (re-derived).** Rows are `P`-smooth with the L1 exceptions (repeated `q > √P`, `o(|I|)` rows,
+accepted from the record) discarded. Let `n` be the number of large factors.
+- `n = 0`: `rK ≥ 1`.
+- `n = 1`: as in §4.
+- `n = 2`: small mass `≥ K−u−v−o(1)`, so `r(K−u−v) + w(u) + w(v) + c(u,v) ≥ 1 − o(1)`.
+- `n = 3`: three pairs, each `≥ 1/3`.
+- `n ≥ 4`: impossible for `K < 2`.
+
+Correct. A Monte Carlo check of the certificate on random multisets (`scripts/weighted_pair_kernel.py`) gives a minimum
+total weight of exactly `1.0000`, attained in the `n = 2` case.
+
+**Numbers (recomputed independently).** At `K = 5/3`, `r = 1.3355`: `J_c = 0.12810337`, singles cost `0.7070`,
+threshold **`κ* = 2.2869`**, and cost at `κ = 2` is `0.96325`. This agrees with ChatGPT up to rounding in the last digit
+(0.96321). Optimising `r` jointly for `κ = 2` changes almost nothing (`r = 1.3503`, `κ* = 2.290`).
+
+**Extension across the band.** This uses `λ_F(K, t)` at each `K`, assuming Proposition F holds uniformly in `K`.
+
+| `K` | 5/3 | 1.70 | 1.75 | 1.80 | 1.85 | 1.90 | 1.95 |
+|---|---|---|---|---|---|---|---|
+| optimal `r` | 1.350 | 1.302 | 1.234 | 1.172 | 1.115 | 1.062 | 1.013 |
+| singles cost | 0.707 | 0.678 | 0.638 | 0.602 | 0.570 | 0.541 | 0.514 |
+| `J_c` | 0.1277 | 0.1296 | 0.1307 | 0.1303 | 0.1286 | 0.1259 | 0.1221 |
+| threshold `κ*` | **2.290** | 2.485 | 2.769 | 3.052 | 3.343 | 3.649 | 3.976 |
+| sieve level `θ` needed (`κ = 2/θ`) | **0.873** | 0.805 | 0.722 | 0.655 | 0.598 | 0.548 | 0.503 |
+
+`K = 5/3` is the hardest point. The threshold rises monotonically across the band.
+
+**What this means.** The weighted kernel lifts the threshold **above the sieve constant 2**, so §4's "below parity"
+obstruction no longer applies to this formulation. The open input is now concrete. A Selberg-type upper bound with constant
+`2/θ` would suffice for the weighted pair incidences
+
+    Σ_{b, q1<q2} c(u1,u2) 1[ℓ = N − b q1 q2 ∈ [1,P] prime],
+
+provided the set `{N − b q1 q2} ∩ [1, P]` has level of distribution `P^θ` with **`θ > 0.873`** at `K = 5/3`. That
+requires `b q1 q2 ∈ (N−P, N]` to be equidistributed modulo every `d ≤ P^{0.873}`. It is equally sufficient to have any
+other upper bound with constant `< 2.287` (a fixed slack is needed for the `o(1)` terms).
+
+**Caveats.**
+1. This is a sufficient-condition reduction, not an estimate. No level beyond `θ = 1/2`-type information is known to
+   me for this short-interval sequence: the window has length `P = N^{3/5}`, and for a fixed `m = b q1` the variable `q2`
+   runs over an interval of length at most `P^{1/3}`, too short for primes individually. So averaging over `m` (a
+   bilinear/dispersion argument) is essential.
+2. The dispersion ceiling of PR #5 (`λ < (3−K)/2 = 2/3` at `K = 5/3`) was derived for a different sequence (primes `ℓ` in
+   progressions after Poisson in `ℓ`). Whether an analogous ceiling applies here is open. If it did, it would block
+   `K = 5/3` (`0.873 > 0.667`) but **not** the top of the band (`K = 1.95`: needed `0.503 < 0.525`).
+3. A proof would need rigorous enclosures of `J_c` and of the singles integral; the values above come from adaptive
+   quadrature, with a roundoff warning on the singles integral (≈ `1e-8` level).
+
+**Next action.** Find the level of distribution of `{N − b q1 q2}` in short windows via a 2D completion in `(b q1, q2)`,
+or a weighted well-factorable sieve. As a first sanity check, test numerically whether the ceiling of PR #5 transfers to
+this sequence.
