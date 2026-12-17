@@ -41,7 +41,8 @@ I re-ran `scripts/weighted_pair_kernel.py` and `scripts/rational_budget_check.py
 certified enclosures, `S + 2.25 J_c ≤ 1.00146`, which exceeds 1. The certified edge is `κ ≤ 2.2388`
 (`θ ≥ 0.8934`). `κ ≤ 2.25` is supported only by the uncertified quadrature value `κ* = 2.287`. Either use
 `κ ≤ 2.23`, or refine the grid of `rational_budget_check.py` (400 cells per unit) until the enclosure of `κ*` exceeds
-2.25 with slack.
+2.25 with slack. **Update (same day):** at `G = 2400` (ChatGPT's refinement, reproduced in
+`scripts/adaptive_pair_budget.py`) the certified edge is `κ* ≥ 2.2794`, so `κ ≤ 2.27` is certified.
 
 ## 2. Incidence facts (handoff, "exact incidence construction") — correct, no gain
 - **One owner.** If `qr > P` and `ℓ ≠ ℓ'` both satisfy `qr | N−ℓ`, then `qr | ℓ−ℓ'` with `0 < |ℓ−ℓ'| < P < qr`.
