@@ -7,7 +7,7 @@ import numpy as np
 from scipy.optimize import linprog
 from scipy.integrate import dblquad
 K=5/3; h=0.01; U=np.round(np.arange(h,1.0,h),4); n=len(U)
-J=dblquad(lambda b,a:1/(a*b),0.5,1,lambda a:a,lambda a:min(1,K-a))[0]
+J=dblquad(lambda b,a:1/(a*b),0.5,K/2,lambda a:a,lambda a:min(1,K-a))[0]
 def lamF(t):
     l1=(6-K-3*t)/6
     return max(1-t, l1 if l1>=1-t else (5-K-2*t)/5)
@@ -42,3 +42,11 @@ print("J =",round(J,4))
 for ideal,name in [(2.0,"C=2 parity-ideal singles"),(None,"MV+F singles")]:
     for kappa in [0,1,1.5,2,3,5,8]:
         v,c=solve(kappa,ideal); print(f"{name:26s} kappa={kappa:<4} LP={v:.4f} pair weight c={c:.3f}")
+# Continuum certificate (no grid): small weight r*u (u<=1/2), large weight max(0,1-r(K-u)) on (1/2,1), pair weight c=1.
+# Pointwise: <=1 large factor u_b => small mass >= K-u_b, so r(K-u_b)+max(0,1-r(K-u_b)) >= 1; no large => rK>=1 (r>=1/K);
+# >=2 large => pair term >= 1.  Cost = r/2 + int_{1/2}^1 max(0,1-r(K-u)) C(u) du/u + kappa*J.
+from scipy.integrate import quad
+from scipy.optimize import minimize_scalar
+def ccost(r): return r/2+quad(lambda u:max(0,1-r*(K-u))*Cf(u,None)/u,0.5,1,limit=200)[0]
+o=minimize_scalar(ccost,bounds=(1/K,1.5),method='bounded')
+print(f"continuum certificate: r={o.x:.4f} singles cost={o.fun:.4f}; r=1/(K-1) gives {ccost(1/(K-1)):.4f}; closes iff kappa < {(1-o.fun)/J:.3f}")

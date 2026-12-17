@@ -7,7 +7,7 @@
   "test whether switching to the small cofactor b = (N−ℓ)/(q1 q2) < P^{K−1} allows a useful lower bound"
 - **Status:** combinatorics **correct**; the target as stated rests on an **unestablished conditional first moment**
   (first unsupported estimate, §2); the cofactor switch **does not escape parity** (§3); new **quantified obstruction**
-  for the unconditioned (pair-weight) version, computed by LP (§4)
+  for the unconditioned (pair-weight) version, with a continuum certificate (§4, corrected after review)
 - **Assumptions:** Bombieri–Vinogradov (mean `s ≤ ½ + o(1)`); Selberg's parity principle for upper/lower-bound sieves
   (the statement that a sieve using only level-of-distribution data cannot give a positive lower bound for primes and
   loses a factor ≥ 2 in upper bounds); the Brun–Titchmarsh profile `C(u) = 2/max(1−u, λ_F(u))` (MV + Proposition F)
@@ -73,40 +73,50 @@ Write `M2 = #{(b, q1 < q2) : ℓ = N − b q1 q2 ∈ [3, P] prime, ℓ ∈ D_η}
 4. **Conclusion.** Switching to `b` turns the target into a binary additive problem `N = ℓ + b q1 q2` with a short-range
    prime; a lower bound needs Type II information in `ℓ` that is not available. Parity remains.
 
-## 4. The unconditioned version: pair weights in Theorem A (new LP)
-The useful, conditioning-free content of the idea is the following pointwise fact. Under `BadFamily` every row is
-`P`-smooth, so if `s_ℓ < K−1−η` the `√P`-rough part `R_ℓ > P^{1+η}(1−o(1))` is a product of primes in `(√P, P)`, hence
-has `≥ 2` such prime factors (with multiplicity). So bad rows obey, for every row,
+## 4. The unconditioned version: pair weights in Theorem A (corrected 2026-12-17 after ChatGPT review)
+**Correction.** The first version integrated `u1` over `(1/2, 1)` with inner range `(u1, min(1, K−u1))`; for
+`u1 > K/2` that range is negatively oriented and subtracted mass. The correct outer endpoint is `K/2`. Correct value,
+checked by two quadratures: **`J = 0.2046`** (not 0.169; ChatGPT's estimate was ≈ 0.214). All numbers below are recomputed.
 
-    1 ≤ s_ℓ/(K−1−η) + binom(m'_ℓ, 2),    m'_ℓ = Σ_{√P<q<P} v_q(N−ℓ),
+**Pointwise fact.** Under `BadFamily` every row is `P`-smooth. A row with at most one prime factor in `(√P, P)` (counted
+with multiplicity), of size `P^{u_b}`, has small mass `s ≥ K − u_b − o(1) > K − 1`; a row with none has `s ≥ K − o(1)`.
+A row with at least two such factors is covered by a pair. Rows with a repeated large factor `q² | N−ℓ`, `q > √P`:
+ChatGPT states they are `o(|I|)` by Lemma E/L1 of the record; I have not re-checked that reference here, so it is
+recorded as an input.
 
-which averages over **all** rows with no conditioning. More generally, add a pair weight `c` to Theorem A's additive
-weights `w(u)` and solve the LP (`scripts/pair_weight_lp.py`, grid `h = 0.01`): bad rows need
-`Σ_i w(u_i) + c·binom(n_big, 2) ≥ 1`; the cost is `∫ w C du/u + c·κ·J`, where
-`J = ∬_{1/2<u1<u2<1, u1+u2<K} du1 du2/(u1 u2) = 0.169` is the truth-level pair density and `κ` is the loss factor of
-whatever upper bound is used for the pair incidences `Σ_{q1<q2} #{ℓ : q1 q2 | N−ℓ}`.
+**Continuum certificate (no grid).** Take `w(u) = r·u` for `u ≤ 1/2`, `w(u) = max(0, 1 − r(K−u))` for `1/2 < u < 1`,
+and pair weight `c = 1`. Pointwise feasibility: a row with one large factor `u_b` gets
+`r(K−u_b) + max(0, 1 − r(K−u_b)) ≥ 1`; a row with none gets `rK ≥ 1` (needs `r ≥ 1/K`); a row with two gets the pair
+term. Cost `= r/2 + ∫_{1/2}^1 max(0, 1−r(K−u)) C(u) du/u + κJ`, with `C = 2/max(1−u, λ_F(u))` (MV + F).
+- `r = 1/(K−1)` (ChatGPT's choice, `w = 0` on large primes): singles cost `0.750`.
+- Optimised `r = 1.3355`: singles cost **`0.7070`**.
 
-| singles profile | `κ = 0` | `κ = 1` (truth) | `κ = 1.5` | `κ = 2` (parity) | `κ = 3` | `κ = 8` |
+So the route **closes when `κ < (1 − 0.7070)/J = 1.43`** (a sufficient condition, rigorously certified given the inputs).
+The grid LP (`h = 0.01`, discretised, so neither a continuum feasibility nor an optimality proof) gives singles cost
+0.699 and threshold 1.47, which suggests the certificate is near-optimal *within this weight family*. I withdraw the word
+"iff" of the first version.
+
+| singles profile | `κ = 0` | `κ = 1` (truth) | `κ = 1.5` | `κ = 2` | `κ = 3` | `κ = 8` |
 |---|---|---|---|---|---|---|
-| MV + F (proved) | 0.699 | **0.868** | 0.953 | **1.037** | 1.206 | 1.818 |
-| `C ≡ 2` on `(½,1)` | 0.615 | 0.731 | 0.780 | 0.825 | 0.886 | 0.886 |
+| MV + F (grid LP) | 0.699 | **0.904** | 1.006 | **1.108** | 1.313 | 1.966 |
+| `C ≡ 2` on `(½,1)` (grid LP) | 0.615 | 0.753 | 0.809 | 0.859 | 0.886 | 0.886 |
 
-(Additive-only optimum, PR #10: 2.062 with MV + F, 0.886 with `C ≡ 2`.) With the **proved** singles profile the
-optimum has `c = 1`, cost `0.699 + 0.169κ`, so the pair route **closes iff `κ < 1.78`**.
+**Quantified obstruction (within the stated sieve model).** The pair incidences have moduli `q1 q2 ∈ (P, N)`, beyond the
+length of the `ℓ`-range, so no Brun–Titchmarsh bound applies. An upper bound obtained by sieving `ℓ = N − b q1 q2`
+using only level-of-distribution data has constant `≥ 2`. Closing needs `κ < 1.43`, i.e. **about 30 % below that sieve
+constant**. This is a statement about that model only. The sum *does* have a genuine product convolution structure in
+`(b q1, q2)`, so a Type II argument is not excluded; no suitable Type II bound is known to me or proved here.
 
-**Quantified obstruction.** The pair incidences have moduli `q1 q2 ∈ (P, N)`, beyond the length of the `ℓ`-range, so no
-Brun–Titchmarsh bound exists; any upper bound must come from a switched sieve on `ℓ = N − b q1 q2`, whose constant is
-`≥ 2/θ ≥ 2` at level `P^θ`, `θ ≤ 1` (parity). Closing needs `κ < 1.78`, i.e. **beating the parity constant by about
-11 %** for pair incidences, and needs non-sieve input. For comparison, the first-moment target of PR #10 needs a
-constant `< 1/log K = 1.96` (only `2 %` below parity) but **conditionally on `D_η`**; without conditioning it fails even
-at the truth (§2). The pair route needs no conditioning and no improvement of the singles profile, which makes it the
-most economical *unconditioned* nonadditive formulation found so far.
+**Corrected comparison.** The first-moment target of PR #10 needs a constant `< 1/log K = 1.96`, but conditionally on
+`D_η` (it fails unconditionally even at the truth, §2). The pair route needs `κ < 1.43` with no conditioning and no
+improvement of the singles profile.
 
 ## Quantitative gain
-None proved. Record at `K = 5/3`: additive LP 2.062 (MV + F); closure threshold for the pair-weight route: pair-incidence
-bound within factor `1.78` of the truth (parity gives `2`).
+None proved. At `K = 5/3`: additive LP 2.062 (MV + F). Pair route: singles cost 0.707 (continuum certificate) and
+`J = 0.2046`; closes if pair incidences are bounded by `1.43×` the truth.
 
 ## Next action
 - ChatGPT/PI: is there a Type II structure for `Σ_{b, q1, q2} 1[N − b q1 q2 = ℓ prime ≤ P]` (bilinear in `(b q1, q2)`)
-  that gives an *upper* bound with constant `< 1.78` relative to the truth? This is the precise non-sieve input needed.
+  that gives an *upper* bound with constant `< 1.43` relative to the truth? This is the precise non-sieve input needed.
+- Weighted pair kernels `c(u1,u2)` supported on `u1 + u2 ≤ K`, certified pointwise in the continuum (ChatGPT's suggestion).
 - Check whether triple weights (`binom(n_big, 3)`) change the threshold (expected negligible: `M3/M2 ≈ 3 %`).

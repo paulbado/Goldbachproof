@@ -11,7 +11,7 @@ def lamF(t):
 for name,C in [("truth",lambda t:1),("parity-ideal C=2",lambda t:2),("classical BT 2/(1-t)",lambda t:2/(1-t)),("MV+F 2/max(1-t,lamF)",lambda t:2/lamF(t))]:
     print("A2 first moment, medium range,",name,":",round(quad(lambda t:C(t)/t,0.5,K/2)[0],4))
 # J = sum over pairs sqrt P<q1<q2<P with q1 q2<N of 1/(q1 q2)   (truth-level E[C(m',2)])
-J=dblquad(lambda u2,u1:1/(u1*u2),0.5,1,lambda u1:u1,lambda u1:min(1,K-u1))[0]
+J=dblquad(lambda u2,u1:1/(u1*u2),0.5,K/2,lambda u1:u1,lambda u1:min(1,K-u1))[0]
 print("A3 J (pairs in (sqrtP,P), product<N):", round(J,4), " slack needed < 1-(1/2)/(K-1) =", 1-0.5/(K-1))
 P=10007; X=int(P**(5/3)); M=2*X+10
 spf=list(range(M+1))
