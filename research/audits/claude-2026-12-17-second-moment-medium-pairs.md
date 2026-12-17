@@ -176,3 +176,59 @@ other upper bound with constant `< 2.287` (a fixed slack is needed for the `o(1)
 **Next action.** Find the level of distribution of `{N − b q1 q2}` in short windows via a 2D completion in `(b q1, q2)`,
 or a weighted well-factorable sieve. As a first sanity check, test numerically whether the ceiling of PR #5 transfers to
 this sequence.
+
+## 6. Rigorous rational budget at K = 5/3 (ChatGPT cross-review of e394fbb) — **reproduced exactly**
+**Checker.** `scripts/rational_budget_check.py` uses exact `Fraction` arithmetic and no floating point in the bounds. It
+does three things:
+1. It asserts that the integer encodings `W(i) = 2400000·w(i/400)` and `F(i) = 36000·λ_F(i/400)` agree with the
+   definitions used in §4–§5. ChatGPT's `max(1−t, min(l1, l2))` equals Proposition F's piecewise rule, because
+   `l1 ≥ 1−t ⟺ t ≥ 5/9 ⟺ l1 ≤ l2`.
+2. It asserts the monotonicity it relies on: `W` nondecreasing, `F` decreasing and positive on `[1/2, 1]`.
+3. It sums the cell upper bounds, rounding each term up to `10^{-10}`.
+
+Output:
+
+    S  ≤ 7083903192/10^10 = 0.7083903192
+    Jc ≤ 1302522503/10^10 = 0.1302522503
+    S + 2 Jc    ≤ 0.9688948198
+    S + 2.23 Jc ≤ 0.998852837369 < 1
+    certified κ* ≥ 2.23880,  i.e. θ ≥ 0.89334 suffices
+
+This matches ChatGPT's numbers digit for digit. The certified threshold is slightly sharper than the rounded `2.23`
+(`θ ≥ 200/223 ≈ 0.8969`).
+
+**Cell bounds checked.**
+- *Singles:* on `[i, i+1]/400`, `w ≤ w((i+1)/400)`, `1/λ_F ≤ 1/λ_F((i+1)/400)` and `1/u ≤ 400/i`. This gives
+  `72000·W(i+1)/(2400000·i·F(i+1))`. Correct.
+- *Pairs:* `1 − r(K−u−v)` is increasing in `u+v`, so it is bounded at `(i+j+2)/400`. `−w(u) − w(v)` is decreasing, so it
+  is bounded at the lower endpoints. The floor `1/3` corresponds to the term 800000, and `1/(uv) ≤ 400²/(ij)`.
+- *Domain:* cells with `i ≤ j` and lower corner `3(i+j) < 2000` cover `{u < v, u + v < K}`. Diagonal and boundary cells
+  over-cover with a nonnegative integrand.
+
+All correct. **This certifies the budget only.** It does not certify the distribution level, nor that it transfers to the
+weighted pair convolution.
+
+**Normalisation of the pair main term, unordered pairs, local densities.**
+- *Unordered pairs.* `J_c` integrates over `u < v`, and the certificate charges `binom(n,2)` *unordered* pairs.
+  Consistent.
+- *Main term.* The weighted multiset `A = {N − b q1 q2 ∈ [1,P]}` with weights `c(u1,u2)` has mass
+  `X = Σ_{q1<q2} c·(P/(q1 q2) + O(1))`. With Mertens (`Σ_{q ~ P^u} 1/q ≈ du/u`), this is `X = P·J_c(1+o(1))`, provided
+  the `O(1)` per pair is handled. That term matters: there are `≍ P^{2}/log² P` pairs with `q1 q2 < N`, each
+  contributing 0 or 1. It is **not** negligible pointwise, so `X` must be taken as the actual count and its asymptotic
+  `P·J_c` is itself an equidistribution statement (`N mod q1 q2` uniform on average over pairs). This is part of the
+  level-of-distribution hypothesis at `d = 1` and must be stated, not assumed. The truth for the prime count is then
+  `X/log P`, and `|I| ~ P/log P`, so the normalisation by `|I|` is consistent.
+- *Upper-bound sieve and `2/θ`.* With level `D = P^θ` (`Σ_{d ≤ D} |A_d − X/d|` small for squarefree `d`), Selberg's sieve
+  gives `#{primes in A} ≤ (2 + o(1))X/log D = (2/θ)·X/log P`. So `κ = 2/θ` relative to the truth.
+- *Local densities when `d` shares `q1` or `q2`.* An upper-bound sieve sifts only by primes `p < z = D^{1/2} = P^{θ/2}`,
+  and `θ/2 < 1/2`, so the moduli `d ≤ D` built from them are coprime to every `q_i > √P`; the case `q_i | d` never
+  occurs. For `p ∤ N`: averaged over `(b, q1, q2)`, the residue of `b q1 q2` is equidistributed mod `p`, so `ω(p) = 1`.
+  For `p | N`: `p | ℓ ⟺ p | b`, which also gives `ω(p) = 1`. This is the same linear-sieve dimension as for primes in an
+  interval, so there is no extra singular-series factor in the main term. (Rows with `q_i | N` force `ℓ = q_i`; they
+  contribute `O(π(√N))` incidences, which is negligible.)
+- *Log weights.* The sieve counts primes in `[1, P]`, and the truth is counted the same way, so no `Λ` weights are
+  needed. Primes `ℓ < P^{1−ε}` are negligible.
+
+**Status.** The sufficient condition is rigorous at `K = 5/3`: the conjunction closes if the weighted multiset `A`
+(i) has mass `X = P·J_c(1+o(1))` and (ii) has level of distribution `P^θ` with `θ ≥ 0.8934`, in the sense above. The
+band table of §5 is numerical, not a uniform proof.
