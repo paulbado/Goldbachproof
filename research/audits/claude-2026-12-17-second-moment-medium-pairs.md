@@ -97,9 +97,10 @@ optimum has `c = 1`, cost `0.699 + 0.169κ`, so the pair route **closes iff `κ 
 **Quantified obstruction.** The pair incidences have moduli `q1 q2 ∈ (P, N)`, beyond the length of the `ℓ`-range, so no
 Brun–Titchmarsh bound exists; any upper bound must come from a switched sieve on `ℓ = N − b q1 q2`, whose constant is
 `≥ 2/θ ≥ 2` at level `P^θ`, `θ ≤ 1` (parity). Closing needs `κ < 1.78`, i.e. **beating the parity constant by about
-11 %** for pair incidences. This is closer to the threshold than the first-moment targets of PR #10 (which needed a
-factor `≈ 1.9` below parity), but it is still below parity and needs non-sieve input. It also does *not* need any
-improvement of the singles profile, which makes it the most economical nonadditive formulation found so far.
+11 %** for pair incidences, and needs non-sieve input. For comparison, the first-moment target of PR #10 needs a
+constant `< 1/log K = 1.96` (only `2 %` below parity) but **conditionally on `D_η`**; without conditioning it fails even
+at the truth (§2). The pair route needs no conditioning and no improvement of the singles profile, which makes it the
+most economical *unconditioned* nonadditive formulation found so far.
 
 ## Quantitative gain
 None proved. Record at `K = 5/3`: additive LP 2.062 (MV + F); closure threshold for the pair-weight route: pair-incidence
