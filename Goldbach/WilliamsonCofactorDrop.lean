@@ -1,6 +1,5 @@
 import Goldbach.WilliamsonFirstHeight
 import Goldbach.WilliamsonShiftedRows
-import Goldbach.WilliamsonTopRows
 
 /-! # A forced decrease of the odd cofactor at a translated row
 
