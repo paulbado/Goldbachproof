@@ -17,3 +17,4 @@ import Goldbach.WilliamsonFirstHeight
 import Goldbach.WilliamsonTopRows
 import Goldbach.WilliamsonShiftedRows
 import Goldbach.WilliamsonCofactorDrop
+import Goldbach.WilliamsonFirstRankGap
