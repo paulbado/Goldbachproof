@@ -13,6 +13,7 @@ import Goldbach.WilliamsonWallII
 import Goldbach.WilliamsonDual
 import Goldbach.WilliamsonSmoothRows
 import Goldbach.WilliamsonCertificates
+-- First failure, exact absences and shifted witnesses for the two walls
 import Goldbach.WilliamsonFirstHeight
 import Goldbach.WilliamsonTopRows
 import Goldbach.WilliamsonShiftedRows
