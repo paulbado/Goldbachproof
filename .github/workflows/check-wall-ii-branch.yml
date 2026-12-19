@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           files=(Goldbach/WilliamsonParityRows.lean)
-          for path in Goldbach/WilliamsonBalancedRows.lean Goldbach/WilliamsonManyDrops.lean; do
+          for path in Goldbach/WilliamsonPowerBound.lean Goldbach/WilliamsonBalancedRows.lean Goldbach/WilliamsonManyDrops.lean; do
             if test -f "$path"; then files+=("$path"); fi
           done
           if grep -nE '\bsorry\b|\badmit\b|^\s*axiom\s|native_decide' "${files[@]}"; then exit 1; fi
