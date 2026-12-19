@@ -19,11 +19,11 @@ jobs:
         with:
           use-mathlib-cache: true
           build-args: 'Goldbach.WilliamsonBalancedRows'
-      - name: Check the row packing and the axioms in its finite proofs
+      - name: Check the packing and the pointwise original-pair bounds
         shell: bash
         run: |
           set -euo pipefail
-          files=(Goldbach/WilliamsonRowPacking.lean)
+          files=(Goldbach/WilliamsonRowPacking.lean Goldbach/WilliamsonPairCharge.lean)
           if grep -nE '\bsorry\b|\badmit\b|^\s*axiom\s|native_decide' "${files[@]}"; then exit 1; fi
           lake build "${files[@]}" | tee report.txt
           if grep -q sorryAx report.txt; then exit 1; fi
