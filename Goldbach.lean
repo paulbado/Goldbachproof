@@ -19,3 +19,7 @@ import Goldbach.WilliamsonTopRows
 import Goldbach.WilliamsonShiftedRows
 import Goldbach.WilliamsonCofactorDrop
 import Goldbach.WilliamsonFirstRankGap
+import Goldbach.WilliamsonParityRows
+import Goldbach.WilliamsonPowerBound
+import Goldbach.WilliamsonBalancedRows
+import Goldbach.WilliamsonManyDrops
