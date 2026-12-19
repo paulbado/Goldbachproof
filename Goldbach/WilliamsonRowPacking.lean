@@ -118,7 +118,7 @@ theorem row_packing_obstruction (r N : ℕ) (L J : Finset ℕ) :
     ∃ S : Fin r → Finset ℕ, U = packedRows S ∧ RowPack N L J S)
   have hne : good.Nonempty := by
     refine ⟨∅, mem_filter.2 ⟨mem_powerset.2 (empty_subset _), fun _ => ∅,
-      by simp [packedRows], ?_⟩⟩
+      by ext i; simp [mem_packedRows], ?_⟩⟩
     simp [RowPack, SameCounts]
   obtain ⟨U, hu, hm⟩ := exists_max_image good Finset.card hne
   obtain ⟨_, S, rfl, hs⟩ := mem_filter.1 hu
