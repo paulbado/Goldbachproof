@@ -17,16 +17,24 @@ Take $P^{.00001}\le d\le P^{.499}$, $(d,N)=1$. In each list, sort the distinct p
 
 | Statistic | Necessary under restricted support | Upper at every height | Upper outside the exceptional set of the consecutive test |
 |---|---:|---:|---:|
-| $A/C_N$ | $>.6333$ with the elementary single-prime profile, $>.6543$ with absolute completion, $>.6613$ with signed dispersion | $<379$ | No new estimate |
-| $G_8$ | $>.1277$ | $<.4422$ | $<.088$ |
-| $G_{36}$ | $>.1502$ | $<.4422$ | $<.088$ |
+| $A/C_N$ | $>.6333$ with the elementary profile, $>.6543$ with absolute completion, $>.6668+.139(1-1/C_N)$ with signed dispersion and medium primes | $<379$ | No new upper estimate |
+| $G_8$ | $>.1285$ with signed dispersion | $<.43771$ | $<.08630$ |
+| $G_{36}$ | $>.151$ with signed dispersion | $<.43822$ | $<.08630$ |
 
-The last column is for fixed $P$, on each dyadic height interval $[X,2X]$ intersected with the band, outside $O(X^{1-c})$ heights for some $c>0$. Restricted support would force more than $.108M$ disjoint pairs of internally deficient indices with quotient gap below $H_{36}$. Even without any gap restriction, ordinary heights admit fewer than $.0909M$ disjoint pairs within these lists. Exceptional individual heights remain possible.
+The last column is for fixed $P$, on each dyadic height interval $[X,2X]$ intersected with the band, outside $O(X^{1-c})$ heights for some $c>0$. On these ordinary heights the lower bounds are $.05588$ and $.07835$ respectively for $G_8$ and $G_{36}$. The [ordinary-height comparison](chatgpt-2026-12-19-adjacent-model.md) also constructs composite indices with $G_{36}>.25315$ on an internally deficient family. This illustrates the importance of the prime-index requirement.
 
-A sufficient open estimate is $G_{36}\le.150+o(1)$ throughout the band. For the original normalized statistic $A/C_N\le.633+o(1)$ would suffice with the elementary single-prime profile. The two scales are different. None of these upper estimates follows from an average over heights.
+New consequences of [arbitrary cofactor selection](chatgpt-2026-12-19-cofactor-selection.md) under restricted support are as follows.
+
+- More than $.1099M$ disjoint pairs of internally deficient indices have quotient gap below $H_{36}$. Ordinary heights admit fewer than $.0909M$ disjoint pairs in the lists even without a gap restriction.
+- The part of $G_{36}(C)$ on $d>P^{.0671}$ exceeds $.00035$. Cofactors carrying any positive edge at this horizon have total singular mass $\sum_d\mathfrak S(Nd)/(dL)>.04024$.
+- One even shift $0<h<H_{36}$ occurs at more than $P^{.067}$ different cofactors $P^{.0671}<d\le P^{.499}$. For each of them there are more than $P^{.432}$ consecutive pairs $m=qr,\ m+h=q'r'$ in the deficient lists, with all index and quotient primes distinct across the selection. The shift between the prime indices is $dh$.
+
+A sufficient open estimate with signed dispersion is $G_{36}(I)\le.151+o(1)$ uniformly throughout the band, since the [medium-prime calculation](chatgpt-2026-12-19-medium-charge.md) gives strict slack even before the vanishing errors. With absolute completion the earlier $.150+o(1)$ target still suffices. For $A/C_N$, an upper bound of $.633+o(1)$ suffices with the elementary profile. The two scales are different. An isolated exceptional height remains possible.
 
 ### Proof dependencies
 
+- The [small-divisor square](chatgpt-2026-12-19-adjacent-selberg.md) uses an exact limiting second moment for polynomial divisor sums. It bounds both consecutive tests by $.438362$ without the shift-variance calculation. The [occupied-window argument](chatgpt-2026-12-19-window-union.md) uses that variance to obtain the upper column.
+- The [cofactor calculation](chatgpt-2026-12-19-cofactor-selection.md) keeps arbitrary bounded weights on the cofactors and evaluates the prime-index sieve after conditioning the local model on their prime divisors. Its conclusion is an estimate on the sum of the positive excesses. The error allows some individual lists to exceed the main term.
 - The [mixed moment](chatgpt-2026-12-19-grouped-dual.md) conjugates the dual cofactor polynomial inside its absolute value before grouping it with the smaller prime. This gives level $1-K/2$ on the whole discarded triangle. A separate [conductor shift](chatgpt-2026-12-19-pair-corner.md) supplies positive level on the remaining lower triangle through every compact subinterval of $5/3\le K<7/4$. The part of the original kernel in $(3-K)/2\le u<v\le K-1$ costs less than $.0128M$ through $K=1.68$.
 - The [charge for triples](chatgpt-2026-12-19-triple-charge.md) pays for the third prime with the residual logarithm after subtracting admissible smaller prime divisors within one common sieve square. The [fixed-progression estimates](chatgpt-2026-12-19-fixed-progression.md) give three variants for the single-prime cost. The tables in the triple-charge note include the local correction and the wider band through $1.70$.
 - The [two-shift upper estimate](chatgpt-2026-12-19-shift-variance.md) uses completion after differencing in the cofactor, alongside a log-mass budget. The [mean variance analysis](chatgpt-2026-12-19-mean-variance.md) separates two obstacles to a sharp average over heights. Neither analysis proves the missing pointwise estimate.
@@ -100,6 +108,11 @@ python3 scripts/triple_charge_20261219.py
 python3 scripts/shift_variance_20261219.py
 python3 scripts/mean_variance_20261219.py
 python3 scripts/adjacent_gaps_20261219.py
+python3 scripts/adjacent_selberg_20261219.py
+python3 scripts/medium_charge_20261219.py
+python3 scripts/adjacent_model_20261219.py
+python3 scripts/window_union_20261219.py
+python3 scripts/cofactor_selection_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
