@@ -56,8 +56,11 @@ theorem low_allowed (K t : ℝ) (ht : 0 < t) : Allowed K (lowSlope K) t := by
 
 theorem low_anti (K x y : ℝ) (hx : 0 < x) (hxy : x ≤ y) :
     lowSlope K y ≤ lowSlope K x := by
-  exact div_le_div₀ (max_le_max le_rfl (sub_le_sub_left (base_mono hxy) _))
-    (le_max_left _ _) hx hxy
+  unfold lowSlope
+  rw [div_le_div_iff₀ (hx.trans_le hxy) hx]
+  have hm : max 0 (1 / 3 - base K y) ≤ max 0 (1 / 3 - base K x) :=
+    max_le_max le_rfl (sub_le_sub_left (base_mono hxy) _)
+  exact mul_le_mul hm hxy hx.le (le_max_left _ _)
 
 private theorem pivot_lower {K : ℝ} (hK : 5 / 3 ≤ K) : 1 / 2 < pivot K := by
   unfold pivot rate
@@ -159,6 +162,32 @@ theorem triple_majorant {K x y z B C D : ℝ} {d : ℝ → ℝ}
     mul_nonneg (sub_nonneg.mpr h2) (sub_nonneg.mpr hyz),
     mul_nonneg (sub_nonneg.mpr (h2.trans h1)) (sub_nonneg.mpr (hxy.trans hyz))]
 
+/-- With a top prime of size t at least .948 in the critical range,
+the partner's majorant only needs a specific residual charge. -/
+theorem top_partner {K v t B : ℝ} {d : ℝ → ℝ}
+    (hK : K ≤ 1.68) (ht : 0.948 ≤ t) (hv : 1 / 2 ≤ v)
+    (hs : t + v ≤ K) (hb : B ≤ K - v - t) (hd : 0 ≤ d v) :
+    pair K v t = rate * v ∧
+    pair K v t ≤ charge K d v B + (rate * v - base K v - d v * (t - v)) := by
+  have h1 : single K v = 0 := by
+    unfold single rate
+    exact max_eq_left (by linarith)
+  have h2 : single K t = 1 - rate * (K - t) := by
+    unfold single rate
+    exact max_eq_right (by linarith)
+  have he : pair K v t = rate * v := by
+    unfold pair
+    rw [h1, h2]
+    unfold rate
+    rw [max_eq_right (by linarith : (1 : ℝ) / 3 ≤
+      1 - 2671 / 2000 * (K - v - t) - 0 - (1 - 2671 / 2000 * (K - t)))]
+    ring
+  refine ⟨he, ?_⟩
+  rw [he]
+  unfold charge
+  linarith [mul_le_mul_of_nonneg_left hb hd]
+
+#print axioms top_partner
 #print axioms low_allowed
 #print axioms low_anti
 #print axioms high_allowed
