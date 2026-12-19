@@ -204,6 +204,74 @@ theorem balanced_all_ranks {P N : ℕ} (hPN : P < N) (L J : Finset ℕ)
   · omega
   · exact le_trans (le_of_lt h.2) hQ
 
+/-- A maximal disjoint pair covers all but a set whose powerset fits in
+the original count capacity. Both halves have every label count in common. -/
+theorem balanced_partition {P N : ℕ} (hPN : P < N) (L J : Finset ℕ)
+    (hJ : ∀ i ∈ J, Index P i) (hL : powerLabels N J ⊆ L) (hone : 1 ∈ L) :
+    ∃ S ⊆ J, ∃ T ⊆ J, Disjoint S T ∧ SameCounts N L S T ∧ #S = #T ∧
+      (∏ j ∈ S, (N - j)) = (∏ j ∈ T, (N - j)) ∧
+      2 ^ #(J \ (S ∪ T)) ≤ countCapacity N L J ∧
+      ∀ j ∈ S ∪ T, Deficient P N j := by
+  classical
+  let good : Finset (Finset ℕ) := J.powerset.filter fun U =>
+    ∃ S T : Finset ℕ, U = S ∪ T ∧ Disjoint S T ∧ SameCounts N L S T
+  have hne : good.Nonempty := by
+    refine ⟨∅, mem_filter.2 ⟨mem_powerset.2 (empty_subset J),
+      ∅, ∅, by simp, by simp, ?_⟩⟩
+    intro t ht
+    rfl
+  obtain ⟨U, hu, hm⟩ := exists_max_image good Finset.card hne
+  obtain ⟨hsub, S, T, rfl, hst, he⟩ := mem_filter.1 hu
+  have hsu := mem_powerset.1 hsub
+  have hs : S ⊆ J := fun _ h => hsu (mem_union.2 (Or.inl h))
+  have ht : T ⊆ J := fun _ h => hsu (mem_union.2 (Or.inr h))
+  have hlow : ∀ i ∈ J, i < N := fun i hi => lt_of_le_of_lt (hJ i hi).2.2 hPN
+  have hf : CountFree N L (J \ (S ∪ T)) := by
+    intro X hx Y hy hxy hcounts
+    have hx' : X ⊆ J := fun _ h => (mem_sdiff.1 (hx h)).1
+    have hy' : Y ⊆ J := fun _ h => (mem_sdiff.1 (hy h)).1
+    have hd : Disjoint (S ∪ T) (X ∪ Y) := by
+      rw [disjoint_left]
+      intro i hi hj
+      exact (mem_sdiff.1 (union_subset hx hy hj)).2 hi
+    have hdx : Disjoint S X := hd.mono (fun _ h => mem_union.2 (Or.inl h))
+      (fun _ h => mem_union.2 (Or.inl h))
+    have hdy : Disjoint T Y := hd.mono (fun _ h => mem_union.2 (Or.inr h))
+      (fun _ h => mem_union.2 (Or.inr h))
+    have hbig : (S ∪ T) ∪ (X ∪ Y) ∈ good := by
+      refine mem_filter.2 ⟨mem_powerset.2 (union_subset hsu (union_subset hx' hy')),
+        S ∪ X, T ∪ Y, ?_, ?_, ?_⟩
+      · ext i
+        simp only [mem_union]
+        tauto
+      · rw [disjoint_left]
+        intro i h1 h2
+        rcases mem_union.1 h1 with h1 | h1 <;> rcases mem_union.1 h2 with h2 | h2
+        · exact disjoint_left.1 hst h1 h2
+        · exact disjoint_left.1 hd (mem_union.2 (Or.inl h1)) (mem_union.2 (Or.inr h2))
+        · exact disjoint_left.1 hd (mem_union.2 (Or.inr h2)) (mem_union.2 (Or.inl h1))
+        · exact disjoint_left.1 hxy h1 h2
+      · intro t htl
+        rw [filter_union, filter_union,
+          card_union_of_disjoint (hdx.mono (filter_subset _ _) (filter_subset _ _)),
+          card_union_of_disjoint (hdy.mono (filter_subset _ _) (filter_subset _ _)),
+          he t htl, hcounts t htl]
+    have hh := hm _ hbig
+    rw [card_union_of_disjoint hd, card_union_of_disjoint hxy] at hh
+    exact ⟨card_eq_zero.mp (by omega), card_eq_zero.mp (by omega)⟩
+  refine ⟨S, hs, T, ht, hst, he, by simpa using he 1 hone,
+    sameCounts_product hL hlow hs ht he,
+    countFree_size (fun _ h => (mem_sdiff.1 h).1) hf, ?_⟩
+  have hpar : PowerEven N (powerLabels N J) (S ∪ T) := by
+    intro t htl
+    have hd : Disjoint (S.filter (fun i => t ∣ N - i)) (T.filter (fun i => t ∣ N - i)) :=
+      hst.mono (filter_subset _ _) (filter_subset _ _)
+    rw [filter_union, card_union_of_disjoint hd, he t (hL htl)]
+    omega
+  exact parity_persistent hsu hpar (fun i hi => hJ i (hsu hi))
+    (fun i hi => hlow i (hsu hi))
+
+#print axioms balanced_partition
 #print axioms sameCounts_product
 #print axioms balanced_all_ranks
 
