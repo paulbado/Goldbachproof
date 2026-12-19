@@ -87,6 +87,7 @@ theorem interior_witness_of_gap {P p N : ℕ} (hf : FirstFailure P)
     ∃ h j r, 0 < h ∧ h ≤ 6 ∧ Even h ∧ Index p j ∧ j + h ≤ P ∧
       ¬ Nat.Prime (j + h) ∧ Nat.Prime r ∧ P ≤ r ∧ r ∣ N - (j + h) := by
   have hbound := (first_failure_previous_conditions hf hp hb).2.1
+  have hp3 := hp.1.2.1
   obtain ⟨u, hu, hdu⟩ := previous_prime_divides hp hb
     (hf.2.2 p hp.1.1 hp.1.2.1 hp.2.1 N (by omega))
   obtain ⟨h, hh, hh6, he, hn⟩ := owner_misses_shift hu
@@ -153,11 +154,15 @@ theorem previous_rank_two_shifts {P p N u : ℕ} (hf : FirstFailure P)
       hright | ⟨t, r, ht, hle, hn, hr, hPr, hd, hj⟩
     · left
       have hlo := hleft.2.1
-      have huo := idx_odd hu
-      have h₁ := index_three hleft
       have h₂ := index_three hu
-      have h₃ := index_three hright
-      omega
+      have hmod := Nat.mod_add_div u 3
+      rcases (show u % 3 = 1 ∨ u % 3 = 2 by omega) with h | h
+      · have hd : 3 ∣ u + 2 := ⟨u / 3 + 1, by omega⟩
+        have := (Nat.dvd_prime hright.1).1 hd
+        omega
+      · have hd : 3 ∣ u - 2 := ⟨u / 3, by omega⟩
+        have := (Nat.dvd_prime hleft.1).1 hd
+        omega
     · exact Or.inr ⟨t, r, ht, hle, hn, hr, hPr, hd, Or.inr hj⟩
   · exact Or.inr ⟨j + 2, r, by omega, hle, hn, hr, hPr, hd,
       Or.inl (by simpa using hj)⟩
