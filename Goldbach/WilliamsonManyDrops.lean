@@ -109,7 +109,7 @@ theorem drop_outside_blocked {P p N j b s h : ℕ} {B : Finset ℕ} {d : ℕ →
   have hdv : r ∣ N - (i + h) := ⟨m, by rw [mul_comm r m]; omega⟩
   exact (not_lt_of_ge hPr) ((hb.2.2 _ hidx).2 r hr hdv)
 
-/-- All but at most #B of the supplied shifts admit a drop outside B.
+/-- All but at most #B of the supplied shifts have a drop outside B.
 The sharper loss is the size of the explicit set of blocked residues. -/
 theorem many_cofactor_drops {P p N j b s H : ℕ} {E B : Finset ℕ} (d : ℕ → ℕ)
     (hf : FirstFailure P) (hp : PreviousPrime p P) (hb : BadFamily P N)
