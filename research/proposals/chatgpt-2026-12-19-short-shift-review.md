@@ -8,7 +8,18 @@
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
-## A direct route through $K=1.68$
+## A prime or a semiprime throughout the band
+
+The [logarithmic calculation](chatgpt-2026-12-19-semiprime-indices.md) uses only prime and semiprime indices when accounting for the prime divisors $q\le\sqrt P$ of $N-i$. It then bounds the log contribution from $\sqrt P<q\le P$ by allowing all indices without small prime factors. The resulting proposed bound for every $5/3\le K\le2$ is
+$$
+ \#\{1<i\le P:\ P^-(i)>P^{.1},\ \Omega(i)\le 2,\ P^+(N-i)>P\}>.30M .
+$$
+These witnesses can all be required squarefree and coprime to $N$. Absolute completion gives $>.20M$. The larger constant uses Iwaniec's bilinear remainder. The estimate permits every witness to be a product of two primes.
+
+- Under restricted support the [product rectangles](chatgpt-2026-12-19-semiprime-rectangles.md) then give more than $.006L$ complete rectangles of prime products $pr$, with every $N-pr$ having its own prime divisor above $P$ and a distinct cofactor. Both $N-p$ and $N-r$ would be smooth.
+- The [moving cutoff test](chatgpt-2026-12-19-composite-log.md) gives a separate route to a prime. In its notation, $W+D_2+D_3>.029$ with a strict limiting margin. Here $W$ is the logarithmic mass above $P$ at prime indices, and $D_j$ measures the deficit in divisibility by primes $\sqrt P<q\le P$ on certain indices with exactly $j$ prime factors. A pointwise bound $D_2+D_3\le.029+o(1)$ would suffice to exclude restricted support. The trimmed test uses just $P^{.501}<q\le P^{.999}$ with threshold $.014$. Both upper estimates remain open.
+
+## The earlier four-factor estimate through $K=1.68$
 
 The [large prime divisor calculation](chatgpt-2026-12-19-large-factor-indices.md) works with $N-i=bq$ for a prime $q>P$. In this range there is at most one such $q$ per index. The proposed proof gives more than $.955M$ distinct squarefree $1<i\le P$ coprime to $N$ with
 $$
@@ -141,6 +152,9 @@ python3 scripts/smooth_budget_20261219.py
 python3 scripts/aligned_gaps_20261219.py
 python3 scripts/index_cubes_20261219.py
 python3 scripts/large_factor_indices_20261219.py
+python3 scripts/semiprime_indices_20261219.py
+python3 scripts/semiprime_rectangles_20261219.py
+python3 scripts/composite_log_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
