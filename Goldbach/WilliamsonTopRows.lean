@@ -79,6 +79,7 @@ theorem mem_topMissing_iff {P N r : ℕ} (hNe : Even N) (hsize : P + 2 ≤ N) :
 theorem geomAbs_subset_topMissing {P N : ℕ} (h5 : 5 ≤ P)
     (hb : BadFamily P N) (hsize : P + 2 ≤ N) :
     geomAbsSet P N ⊆ topMissing P N := by
+  classical
   intro r hr
   have ha := geomAbs_subset_absent h5 hb hr
   have hlarge : P < 2 * r := (mem_filter.1 hr).2.2.1
