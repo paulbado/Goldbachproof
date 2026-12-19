@@ -8,7 +8,21 @@
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
-## A test using only composite indices in the critical range
+## Bounds for the actual composite count
+
+For $5/3\le K\le1.68$, put $W=M^{-1}\#\{\ell\le P:\ell\text{ odd prime},\ P^+(N-\ell)>P\}$ with $P^+$ the largest prime factor. The [conductor split](chatgpt-2026-12-19-triangle-transfer.md) and [direct lower estimates](chatgpt-2026-12-19-composite-lower.md) give these comparisons on the analytic inputs of those notes. Each row uses its **own** composite classes $B$ and rounded prediction $R$. The last column gives a sufficient lower bound for the corresponding row at a prescribed height.
+
+| Index selection for the original pair weight | Reference | Lower bound on $B$ | Sufficient lower estimate |
+|---|---|---|---|
+| Original two cutoffs, two through six factors | $26.968J_L+14.472J_U$ | $>.580R+.0006$ | $.956R-o(1)$ |
+| Least factor above $P^{1/28}$, two through six factors | $14.472J$ | $>.648R+.0003$ | $.947R-o(1)$ |
+| Least factor above $P^{1/28}$, every composite | $14.720J$ | $>.718R+.0002$ | $.931R-o(1)$ |
+
+Here $J=J_L+J_U$. In each row $W+pR-B>.00015$ with $p$ the last-column multiplier. There is also a single-cutoff version with two through five factors above $P^{1/25}$ throughout this interval. Its sufficient multiplier is $.994$. These arithmetic bounds do not reach the sufficient multipliers uniformly.
+
+In [every window of length $P$](chatgpt-2026-12-19-local-composite-heights.md) the original $B$ exceeds $.99R$ apart from $O(P^{1-c})$ heights with some $c>0$. This does not preclude the particular height of a first failure. [A joint model](chatgpt-2026-12-19-affine-pool.md) and [the endpoint law and marked test](chatgpt-2026-12-19-capped-law.md) show precisely why the nested rough sieve comparisons alone permit a large deficit. One prescribed factor of the index suffices to rule out the two proposed assignments to composite rows.
+
+## Earlier test using only composite indices in the critical range
 
 Start with [composite pair cuts](chatgpt-2026-12-19-composite-pair-cuts.md). For $5/3\le K\le1.68$ let $W$ count odd prime indices with a prime factor of $N-\ell$ above $P$, divided by $M$. Split the original pair prediction into $J_L$ where both exponents are at most $K-1$, and $J_U$ elsewhere. Set
 $$
@@ -257,6 +271,11 @@ python3 scripts/full_band_cuts_20261219.py
 python3 scripts/layer_cuts_20261219.py
 python3 scripts/planted_part_20261219.py
 python3 scripts/composite_pair_cuts_20261219.py
+python3 scripts/triangle_transfer_20261219.py
+python3 scripts/composite_lower_20261219.py
+python3 scripts/local_composite_heights_20261219.py
+python3 scripts/affine_pool_20261219.py
+python3 scripts/capped_law_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
