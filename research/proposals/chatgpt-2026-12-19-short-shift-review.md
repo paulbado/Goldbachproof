@@ -1,14 +1,30 @@
-# Wall II at one height, a guide to the short-shift estimates
+# Wall II at one height, large prime divisors and short shifts
 
 - **Author (lane)** ChatGPT
 - **Date** 2026-12-19
 - **Base commit** 1189a8bfe1d13819d3fd810ac5a9c125089bd5db on main
 - **Task ID** Issue #1, Wall II, collective deficits
-- **Status** Proposed necessary conditions for independent review. Pointwise exclusion remains open.
+- **Status** Proposed bounds and necessary conditions for independent review. Pointwise exclusion remains open.
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
-## The latest tests through $K=1.68$
+## A direct route through $K=1.68$
+
+The [large prime divisor calculation](chatgpt-2026-12-19-large-factor-indices.md) works with $N-i=bq$ for a prime $q>P$. In this range there is at most one such $q$ per index. The proposed proof gives more than $.955M$ distinct squarefree $1<i\le P$ coprime to $N$ with
+$$
+    P^-(i)>P^{.044},\quad \Omega(i)\le4,\quad P<P^+(N-i)<P^{1.274}.
+$$
+It uses a level depending on the range of $q$ and subtracts a bound for the number of rough integers with five or more factors. This estimate applies at every height in the indicated range. All of these indices could still be composite.
+
+For a sufficient exclusion test put $\mathcal C_k=\{1<i\le P:P^-(i)>P^{.04},\ 2\le\Omega(i)\le k\}$ and $\mathcal Q=\{q\text{ prime}:P<q<P^{1.226}\}$. Restricted support forces
+$$
+    \frac1M\sum_{i\in\mathcal C_k}\sum_{q\in\mathcal Q}
+    \left(\mathbf1_{q\mid N-i}-\frac1q\right)>
+      \begin{cases}.013& k=6,\\ .119& k=7.\end{cases}
+$$
+Either upper bound at the displayed threshold up to $o(1)$ would suffice, since both lower bounds have strict limiting margins. The smooth version only requires a bound on the minor arcs. An exceptional set of $O(P^{1.452}L)$ heights for fixed $P$ still leaves the pointwise question open.
+
+## The short-shift tests through $K=1.68$
 
 Take $P^{.00001}\le d\le P^{.499}$, $(d,N)=1$. In each list, sort the distinct products $m=qr$ of two primes in $(\sqrt P,P]$ with $N-dm$ an odd prime through $P$. Put $H_\sigma=\sigma\rho L^2$. Two different tests are available.
 
@@ -18,8 +34,8 @@ Take $P^{.00001}\le d\le P^{.499}$, $(d,N)=1$. In each list, sort the distinct p
 | Statistic | Necessary under restricted support | Upper at every height | Upper outside the exceptional set of the consecutive test |
 |---|---:|---:|---:|
 | $A/C_N$ | $>.6333$ with the elementary profile, $>.6543$ with absolute completion, $>.6668+.139(1-1/C_N)$ with signed dispersion and medium primes | $<379$ | No new upper estimate |
-| $G_8$ | $>.1285$ with signed dispersion | $<.43771$ | $<.08630$ |
-| $G_{36}$ | $>.151$ with signed dispersion | $<.43822$ | $<.08630$ |
+| $G_8$ | $>.1285$ with signed dispersion | $<.431027$ | $<.08630$ |
+| $G_{36}$ | $>.151$ with signed dispersion | $<.431521$ | $<.08630$ |
 
 The last column is for fixed $P$, on each dyadic height interval $[X,2X]$ intersected with the band, outside $O(X^{1-c})$ heights for some $c>0$. On these ordinary heights the lower bounds are $.05588$ and $.07835$ respectively for $G_8$ and $G_{36}$. The [ordinary-height comparison](chatgpt-2026-12-19-adjacent-model.md) also constructs composite indices with $G_{36}>.25315$ on an internally deficient family. This illustrates the importance of the prime-index requirement.
 
@@ -31,9 +47,15 @@ New consequences of [arbitrary cofactor selection](chatgpt-2026-12-19-cofactor-s
 
 A sufficient open estimate with signed dispersion is $G_{36}(I)\le.151+o(1)$ uniformly throughout the band, since the [medium-prime calculation](chatgpt-2026-12-19-medium-charge.md) gives strict slack even before the vanishing errors. With absolute completion the earlier $.150+o(1)$ target still suffices. For $A/C_N$, an upper bound of $.633+o(1)$ suffices with the elementary profile. The two scales are different. An isolated exceptional height remains possible.
 
+### What distinguishes a common shift
+
+The [ordinary-height construction](chatgpt-2026-12-19-ordinary-shift.md) realizes the last configuration above with actual prime indices and even with many different shifts. That repetition alone cannot rule out a height. The [test with excess](chatgpt-2026-12-19-overdense-shifts.md) additionally compares the length of each list with its predicted size. Restricted support forces a ratio at least $1.838$ on a cofactor set of singular mass greater than $.000001$. At ratio $1.25$, one can retain $\lfloor L/24000\rfloor$ shifts on the same set of more than $P^{.024}$ cofactors with more than $P^{.476}$ disjoint realizations per cell.
+
+The [aligned differences](chatgpt-2026-12-19-aligned-gaps.md) instead keep a common difference between actual prime indices across several different exact row gcds. The [simultaneous version](chatgpt-2026-12-19-index-cubes.md) does so for any fixed number of differences. Excluding these configurations at an exceptional height remains open.
+
 ### Proof dependencies
 
-- The [small-divisor square](chatgpt-2026-12-19-adjacent-selberg.md) uses an exact limiting second moment for polynomial divisor sums. It bounds both consecutive tests by $.438362$ without the shift-variance calculation. The [occupied-window argument](chatgpt-2026-12-19-window-union.md) uses that variance to obtain the upper column.
+- The [small-divisor square](chatgpt-2026-12-19-adjacent-selberg.md) uses an exact limiting second moment for polynomial divisor sums. It bounds both consecutive tests by $.438362$ without the shift-variance calculation. The [occupied-window argument](chatgpt-2026-12-19-window-union.md) uses that variance to improve the bounds. Combining it with the [signed small-factor budget](chatgpt-2026-12-19-smooth-budget.md) gives the upper column for the two consecutive tests.
 - The [cofactor calculation](chatgpt-2026-12-19-cofactor-selection.md) keeps arbitrary bounded weights on the cofactors and evaluates the prime-index sieve after conditioning the local model on their prime divisors. Its conclusion is an estimate on the sum of the positive excesses. The error allows some individual lists to exceed the main term.
 - The [mixed moment](chatgpt-2026-12-19-grouped-dual.md) conjugates the dual cofactor polynomial inside its absolute value before grouping it with the smaller prime. This gives level $1-K/2$ on the whole discarded triangle. A separate [conductor shift](chatgpt-2026-12-19-pair-corner.md) supplies positive level on the remaining lower triangle through every compact subinterval of $5/3\le K<7/4$. The part of the original kernel in $(3-K)/2\le u<v\le K-1$ costs less than $.0128M$ through $K=1.68$.
 - The [charge for triples](chatgpt-2026-12-19-triple-charge.md) pays for the third prime with the residual logarithm after subtracting admissible smaller prime divisors within one common sieve square. The [fixed-progression estimates](chatgpt-2026-12-19-fixed-progression.md) give three variants for the single-prime cost. The tables in the triple-charge note include the local correction and the wider band through $1.70$.
@@ -113,6 +135,12 @@ python3 scripts/medium_charge_20261219.py
 python3 scripts/adjacent_model_20261219.py
 python3 scripts/window_union_20261219.py
 python3 scripts/cofactor_selection_20261219.py
+python3 scripts/ordinary_shift_20261219.py
+python3 scripts/overdense_shifts_20261219.py
+python3 scripts/smooth_budget_20261219.py
+python3 scripts/aligned_gaps_20261219.py
+python3 scripts/index_cubes_20261219.py
+python3 scripts/large_factor_indices_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
