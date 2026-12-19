@@ -8,6 +8,24 @@
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
+## A test using only composite indices in the critical range
+
+Start with [composite pair cuts](chatgpt-2026-12-19-composite-pair-cuts.md). For $5/3\le K\le1.68$ let $W$ count odd prime indices with a prime factor of $N-\ell$ above $P$, divided by $M$. Split the original pair prediction into $J_L$ where both exponents are at most $K-1$, and $J_U$ elsewhere. Set
+$$
+ R=26.968J_L+14.472J_U.
+$$
+Let $B$ count weighted pair incidences divided by $M$ on **composite** indices $i\le P$ with two through six prime factors counted with multiplicity. Require the least prime factor to exceed $P^{1/53}$ on $L$ and $P^{1/28}$ on $U$. On the analytic inputs listed in that note the proposed comparisons are
+$$
+             W+R-B>.0808,\qquad W+.9613R-B>.0001 .
+$$
+Thus $B\ge.9613R-o(1)$ would suffice in this range. Proving that lower bound or excluding the accompanying deficit on every cut of a subset of reciprocal mass above $.00783$ remains open. Section 6 gives a five-factor version through $K=1.67$ using the additional [hybrid large-value estimate](chatgpt-2026-12-19-hybrid-values.md).
+
+## What a failure would force across the band
+
+- [Full-band cuts](chatgpt-2026-12-19-full-band-cuts.md) give $T_G/M>2.28J_G+.00008h(G)+.00007$ under restricted support for $5/3\le K\le2-\epsilon$. The selector $G$ may be defined entirely by composite deficits. Some sets inside $G$ would have prime incidence weight at least $2.28001$ times prediction across every cut. The [internal cut argument](chatgpt-2026-12-19-internal-cuts.md) supplies the subset estimates and a separate fixed-cutoff result.
+- [Simultaneous core](chatgpt-2026-12-19-simultaneous-core.md) forces high degrees for every divisor of a common product through $K=1.68$. [Layer cuts](chatgpt-2026-12-19-layer-cuts.md) impose every cut on one set throughout a divisor family over a common base. The base may exceed one. [Rank layers](chatgpt-2026-12-19-rank-layers.md) instead force repeated appearances of endpoints and exact cofactors in earlier, disjoint prime windows.
+- [A partition with a forced part](chatgpt-2026-12-19-planted-part.md) passes the listed size and cut tests. Section 7 of composite pair cuts uses two actual factor statistics to exclude its proposed assignment to composite rows. Other assignments remain possible.
+
 ## The partner test for the original weights
 
 For $5/3\le K\le1.68$ start with [the degree condition at every surviving modulus](chatgpt-2026-12-19-deficit-core.md). Under restricted support, take $F_i=1-(2671/2000)\sum_{p\le\sqrt P}v_p(N-i)\log_P p$. Use the set $G$ of primes $\sqrt P<q<P$ where the **signed** deficit of $F_i$ exceeds $.08775 M/q$ on composite indices with least prime factor above $P^{1/41}$ and at most ten factors. Then
@@ -230,6 +248,15 @@ python3 scripts/divisor_products_20261219.py
 python3 scripts/common_pair_cofactors_20261219.py
 python3 scripts/tilt_obstruction_20261219.py
 python3 scripts/deficit_core_20261219.py
+python3 scripts/original_kernel_20261219.py
+python3 scripts/internal_cuts_20261219.py
+python3 scripts/simultaneous_core_20261219.py
+python3 scripts/hybrid_values_20261219.py
+python3 scripts/rank_layers_20261219.py
+python3 scripts/full_band_cuts_20261219.py
+python3 scripts/layer_cuts_20261219.py
+python3 scripts/planted_part_20261219.py
+python3 scripts/composite_pair_cuts_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
