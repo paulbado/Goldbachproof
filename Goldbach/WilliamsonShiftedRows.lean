@@ -1,4 +1,5 @@
 import Goldbach.WilliamsonFirstHeight
+import Goldbach.WilliamsonResidual
 
 /-! # Interior composite witnesses below the preceding prime gap
 
@@ -15,16 +16,7 @@ theorem odd_index_unique {P N p t u : ℕ} (hPN : P < N)
     (ht3 : 3 ≤ t) (htP : t ≤ P) (hto : t % 2 = 1)
     (hu3 : 3 ≤ u) (huP : u ≤ P) (huo : u % 2 = 1)
     (hdt : p ∣ N - t) (hdu : p ∣ N - u) : t = u := by
-  obtain ⟨k, hk⟩ := dvd_difference N t u p (by omega) (by omega) hdt hdu
-  rcases Nat.lt_or_ge k 2 with h | h
-  · interval_cases k
-    · rw [mul_zero] at hk
-      omega
-    · rw [mul_one] at hk
-      omega
-  · have hmul := Nat.mul_le_mul_left p h
-    rw [mul_two] at hmul
-    omega
+  exact WilliamsonResidual.large_prime_unique_row hp hlarge htP huP ht3 hu3 hto huo hPN hdt hdu
 
 /-- For each shift in the gap either the owner shifts back to a prime row,
 or an interior composite index has a prime divisor at least P in its complement. -/
