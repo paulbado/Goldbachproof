@@ -8,6 +8,16 @@
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
+## Joint tests at one height
+
+Write $W=P^{-1}\sum_{\ell\le P,\ \ell\text{ odd prime}}\sum_{q>P,\ q\mid N-\ell}\log q$ with prime $q$. Restricted support means $W=0$. All of the following conditions must then hold at the same $N$.
+
+- The [marked indices](chatgpt-2026-12-19-marked-indices.md) give $W+\mathcal X(B_{11})>.036$ throughout the band. Here $\mathcal X$ measures the excess over the reference $1/q$ for $q\mid N-i$ with $\sqrt P<q\le P$. Each mark uses two prime divisors $r<p$ of $i$ with $r=P^-(i/p)$. All retained indices satisfy $3\le\Omega(i)\le11$ and $P^-(i)>P^{.011}$. A wider nonnegative weight gives $W+\mathcal X(B)>.241$.
+- The [crossing identity](chatgpt-2026-12-19-rough-crossing.md) gives $W+H>.260$ with signed coefficients. Its two-factor form uses $i=ac$ with $P^{.166}<a\le\sqrt P$ and $c>P^{.49999}$. The two new tests omit every semiprime.
+- The [earlier deficit](chatgpt-2026-12-19-composite-log.md) has the opposite sign on a different set of indices. Only triples can occur in both that test and the marks. The [marginal models](chatgpt-2026-12-19-composite-marginals.md) isolate a limitation of the specified first moments at $K=5/3$. They do not realize the congruences at an actual height.
+
+The [divisor switch](chatgpt-2026-12-19-composite-switch.md), [balanced Vaughan decomposition](chatgpt-2026-12-19-balanced-vaughan.md) and [free cofactor test](chatgpt-2026-12-19-free-cofactor-test.md) give other formulations of the remaining distribution problem. These bounds concern different weights. The constants cannot be added to infer a contradiction. For instance a uniform upper bound $\mathcal X(B_{11})\le.036+o(1)$ on potential counterexamples would suffice by the strict limiting margin. This step remains open.
+
 ## A prime or a semiprime throughout the band
 
 The [logarithmic calculation](chatgpt-2026-12-19-semiprime-indices.md) uses only prime and semiprime indices when accounting for the prime divisors $q\le\sqrt P$ of $N-i$. It then bounds the log contribution from $\sqrt P<q\le P$ by allowing all indices without small prime factors. The resulting proposed bound for every $5/3\le K\le2$ is
@@ -155,6 +165,12 @@ python3 scripts/large_factor_indices_20261219.py
 python3 scripts/semiprime_indices_20261219.py
 python3 scripts/semiprime_rectangles_20261219.py
 python3 scripts/composite_log_20261219.py
+python3 scripts/composite_marginals_20261219.py
+python3 scripts/composite_switch_20261219.py
+python3 scripts/balanced_vaughan_20261219.py
+python3 scripts/free_cofactor_test_20261219.py
+python3 scripts/marked_indices_20261219.py
+python3 scripts/rough_crossing_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
