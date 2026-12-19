@@ -8,6 +8,32 @@
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
+## The same residue classes must carry both signs
+
+Start with the [common-modulus estimate](chatgpt-2026-12-19-common-moduli.md). Normalize individual counts modulo $q$ by $M/q$ and put $\nu_q=(\log_P q)/q$. Let $m_q$ be the prime count on the residue class of $N$, $D_q$ the revised two- and three-factor deficit, $B_q$ the wide marked excess, $H_q$ the signed crossing excess and $L_q$ the marked excess restricted to three through eleven factors. For $\sqrt P<q\le P$ put
+$$
+ S_q=\min(m_q-1.4,D_q,B_q,H_q),\qquad T_q=\min(S_q,L_q).
+$$
+The proposed bounds are
+$$
+ W+\sum_q\nu_q S_q>1/12,\qquad W+\sum_q\nu_q T_q>.0106 .
+$$
+Under restricted support this gives more than $P^{.51}$ prime moduli with $S_q>.04$, and more than $P^{.5008}$ with $T_q>.01$. All counts in each minimum use the same residue class. The proof allows choosing which estimate to use separately at each prime modulus. An upper bound on this intersection at a prescribed height remains open.
+
+Separately the [nine-factor test](chatgpt-2026-12-19-nine-factor-marks.md) gives $W+\mathcal X(B_9)>.009$ throughout the band and $>.031$ for $5/3\le K\le1001/600$. Its new weights are used in an aggregate test only.
+
+## Stronger bounds on the same height
+
+The [combined calculation](chatgpt-2026-12-19-combined-levels.md) gives $W+D_2+D_3>.076$ for the original moving cutoff and $>1/12$ for the revised cutoff. Uniformly over the band more than $.339M$ prime or semiprime indices with least prime factor above $P^{.10}$ have a complement with a prime factor above $P$. More than $.021M$ still qualify when the cutoff rises to $P^{.18}$. At restricted support they must all be semiprimes. The new levels use three estimates.
+
+- [Shifts in the two original frequencies](chatgpt-2026-12-19-dual-shifts.md) keep the full box until both periodic weights have been removed.
+- [Shifts in the completed frequency](chatgpt-2026-12-19-dual-modulus.md) give a gain on the other side of $q=\sqrt N$.
+- [Third derivatives](chatgpt-2026-12-19-third-derivative.md) give a gain through the transition.
+
+The [disjoint comparisons](chatgpt-2026-12-19-disjoint-triples.md) remove the triples occurring in both tests. Even if an index is forbidden to occur on opposite sides at different moduli, the new statistic plus $2W$ must exceed $.171$. The [ten-factor test](chatgpt-2026-12-19-ten-factor-marks.md) separately gives $W+\mathcal X(B_{10})>.022$ on a support restricted to three through ten factors.
+
+At $K=5/3$ the [conditional model](chatgpt-2026-12-19-conditional-marginals.md) shows why the signs alone do not give a contradiction. With $W=0$, the prime partition law, the subpattern identities and the four original tests admit a joint model in which only triples supply the marked excess. The composite intensities are marginal. Actual congruences at a prescribed integer $N$ are a further constraint.
+
 ## Joint tests at one height
 
 Write $W=P^{-1}\sum_{\ell\le P,\ \ell\text{ odd prime}}\sum_{q>P,\ q\mid N-\ell}\log q$ with prime $q$. Restricted support means $W=0$. All of the following conditions must then hold at the same $N$.
@@ -132,7 +158,7 @@ Read the [new hybrid lower bounds](chatgpt-2026-12-19-short-hybrid.md), the [var
 
 ## Reproduction
 
-Run with Python 3 and assertions enabled from the repository root.
+Run with Python 3 and assertions enabled from the repository root. The nine-factor verifier uses NumPy. The common-modulus verifier reruns two companion scripts.
 
 ~~~sh
 python3 scripts/cofactor_bounds_20261219.py
@@ -171,6 +197,15 @@ python3 scripts/balanced_vaughan_20261219.py
 python3 scripts/free_cofactor_test_20261219.py
 python3 scripts/marked_indices_20261219.py
 python3 scripts/rough_crossing_20261219.py
+python3 scripts/conditional_marginals_20261219.py
+python3 scripts/dual_shifts_20261219.py
+python3 scripts/dual_modulus_20261219.py
+python3 scripts/third_derivative_20261219.py
+python3 scripts/combined_levels_20261219.py
+python3 scripts/ten_factor_marks_20261219.py
+python3 scripts/disjoint_triples_20261219.py
+python3 scripts/nine_factor_marks_20261219.py
+python3 scripts/common_moduli_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
