@@ -51,7 +51,7 @@ theorem topCandidate_iff {P N r t : ℕ} (hPN : P < N) (hNe : Even N)
     exact ⟨_, topCandidate_multiple hrN ht⟩
 
 /-- On the upper half the computable count captures all absent primes. -/
-theorem mem_topMissing_iff {P N r : ℕ} (hb : BadFamily P N) (hsize : P + 2 ≤ N) :
+theorem mem_topMissing_iff {P N r : ℕ} (hNe : Even N) (hsize : P + 2 ≤ N) :
     r ∈ topMissing P N ↔ r ∈ absentSet P N ∧ P - 3 < 2 * r := by
   constructor
   · intro h
@@ -60,7 +60,7 @@ theorem mem_topMissing_iff {P N r : ℕ} (hb : BadFamily P N) (hsize : P + 2 ≤
     refine ⟨mem_filter.2 ⟨hr, ?_⟩, hlarge⟩
     intro t ht hd
     have hi := mem_idxSet.1 ht
-    have he := (topCandidate_iff hb.1 hb.2.1 (by omega : r + 3 ≤ N) hlarge
+    have he := (topCandidate_iff (by omega : P < N) hNe (by omega : r + 3 ≤ N) hlarge
       hi.2.1 hi.2.2 (idx_odd hi)).1 hd
     rw [he] at hi
     exact hbad.elim (fun hlt => (not_lt_of_ge hi.2.2) hlt) (fun hnp => hnp hi.1)
@@ -82,14 +82,14 @@ theorem geomAbs_subset_topMissing {P N : ℕ} (h5 : 5 ≤ P)
   intro r hr
   have ha := geomAbs_subset_absent h5 hb hr
   have hlarge : P < 2 * r := (mem_filter.1 hr).2.2.1
-  exact (mem_topMissing_iff hb hsize).2 ⟨ha, by omega⟩
+  exact (mem_topMissing_iff hb.2.1 hsize).2 ⟨ha, by omega⟩
 
 theorem height_of_topMissing {P N k : ℕ} (hP : Nat.Prime P) (h5 : 5 ≤ P)
     (hb : BadFamily P N) (hsize : P + 2 ≤ N) (hk : k ≤ 1 + #(topMissing P N)) :
     (N - P) ^ k ≤ deficitBudget P k := by
   classical
   have hsub : topMissing P N ⊆ absentSet P N :=
-    fun _ hr => ((mem_topMissing_iff hb hsize).1 hr).1
+    fun _ hr => ((mem_topMissing_iff hb.2.1 hsize).1 hr).1
   have hc := card_le_card hsub
   have hz := one_add_absent_le_deficient hP (by omega) hb
   obtain ⟨D, hDsub, hDcard⟩ := exists_subset_card_eq (s := defSet P N) (n := k) (by omega)
