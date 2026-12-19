@@ -24,3 +24,4 @@ import Goldbach.WilliamsonPowerBound
 import Goldbach.WilliamsonBalancedRows
 import Goldbach.WilliamsonManyDrops
 import Goldbach.WilliamsonRowPacking
+import Goldbach.WilliamsonPairCharge
