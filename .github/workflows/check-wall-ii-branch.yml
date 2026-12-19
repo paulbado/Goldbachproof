@@ -19,7 +19,7 @@ jobs:
         with:
           use-mathlib-cache: true
           build-args: 'Goldbach.WilliamsonParityRows'
-      - name: Verify the newly imported modules and their axiom reports
+      - name: Check the disjoint partition and all four axiom reports
         shell: bash
         run: |
           set -euo pipefail
