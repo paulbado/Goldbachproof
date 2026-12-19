@@ -8,6 +8,21 @@
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
+## The partner test for the original weights
+
+For $5/3\le K\le1.68$ start with [the degree condition at every surviving modulus](chatgpt-2026-12-19-deficit-core.md). Under restricted support, take $F_i=1-(2671/2000)\sum_{p\le\sqrt P}v_p(N-i)\log_P p$. Use the set $G$ of primes $\sqrt P<q<P$ where the **signed** deficit of $F_i$ exceeds $.08775 M/q$ on composite indices with least prime factor above $P^{1/41}$ and at most ten factors. Then
+$$
+          T_G/M>.42\sum_{q\in G}1/q+.00022 .
+$$
+Here $T_G$ is the original weighted sum keeping only pairs with both endpoints in $G$. Repeated deletion of every modulus with remaining weighted degree at most $.42 M/q$ must leave a nonempty set, with reciprocal mass above $.056$. The same note gives a second threshold and a version with common cofactor divisors. **The missing estimate** is to exclude this concentration at a prescribed height. The number $.42$ refers to an internal degree, not to the multiplier of $J_c$.
+
+The dependencies and complementary results are as follows.
+
+- [Signed prime counts](chatgpt-2026-12-19-weighted-prime-pairs.md) give the row charge. [Two composite deficits on a prime row](chatgpt-2026-12-19-signed-pair-deficits.md) transfer this charge using both upper and lower sifting. With a different weight and moving cutoff, more than $.070 M$ rows must have both endpoints passing the tests up to $K=1.87$, and more than $.100 M$ up to $K=1.68$. [Unweighted prime pairs](chatgpt-2026-12-19-unweighted-prime-pairs.md) force two ordinary count deficits from $K=1.87$ onward.
+- [Pair values](chatgpt-2026-12-19-pair-values.md) improve the lower-triangle level to $1/12$ at $K=5/3$, with an additional extension through $K<75/41$ using Guth and Maynard. The critical-range comparisons use only the earlier large-value bound. The same estimates allow partner intervals chosen separately in a common ordering.
+- [Common products](chatgpt-2026-12-19-common-products.md) and [divisor differences](chatgpt-2026-12-19-divisor-products.md) propagate simultaneous tests to products with small primes. [Common pair cofactors](chatgpt-2026-12-19-common-pair-cofactors.md) impose the extensions at both ends on actual rows and keep the divisibility of their cofactor.
+- [The mixed small-prime constraint](chatgpt-2026-12-19-tilt-obstruction.md) rules out extending the conditional marginal model by a Poisson law tilted only by its total at the specified semiprime indices. Other conditional laws remain possible.
+
 ## The same residue classes must carry both signs
 
 Start with the [common-modulus estimate](chatgpt-2026-12-19-common-moduli.md). Normalize individual counts modulo $q$ by $M/q$ and put $\nu_q=(\log_P q)/q$. Let $m_q$ be the prime count on the residue class of $N$, $D_q$ the revised two- and three-factor deficit, $B_q$ the wide marked excess, $H_q$ the signed crossing excess and $L_q$ the marked excess restricted to three through eleven factors. For $\sqrt P<q\le P$ put
@@ -158,7 +173,7 @@ Read the [new hybrid lower bounds](chatgpt-2026-12-19-short-hybrid.md), the [var
 
 ## Reproduction
 
-Run with Python 3 and assertions enabled from the repository root. The nine-factor verifier uses NumPy. The common-modulus verifier reruns two companion scripts.
+Run with Python 3 and assertions enabled from the repository root. The nine-factor and signed pair checks use NumPy. Several scripts rerun companion checks from the same directory.
 
 ~~~sh
 python3 scripts/cofactor_bounds_20261219.py
@@ -206,6 +221,15 @@ python3 scripts/ten_factor_marks_20261219.py
 python3 scripts/disjoint_triples_20261219.py
 python3 scripts/nine_factor_marks_20261219.py
 python3 scripts/common_moduli_20261219.py
+python3 scripts/weighted_prime_pairs_20261219.py
+python3 scripts/unweighted_prime_pairs_20261219.py
+python3 scripts/pair_values_20261219.py
+python3 scripts/signed_pair_deficits_20261219.py
+python3 scripts/common_products_20261219.py
+python3 scripts/divisor_products_20261219.py
+python3 scripts/common_pair_cofactors_20261219.py
+python3 scripts/tilt_obstruction_20261219.py
+python3 scripts/deficit_core_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
