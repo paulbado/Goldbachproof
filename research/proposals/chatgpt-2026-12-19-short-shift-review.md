@@ -8,7 +8,30 @@
 
 Let $P^{5/3}\le N=P^K\le P^2$, $N$ even, $L=\log P$, $M=P/L$, $\rho=\varphi(N)/N$. The hypothesis for the counterexample lower bounds is that all prime factors of $N-i$ are at most $P$ for every odd prime $i\le P$. No minimality of a rank is needed. These are asymptotic proposals and have not been formalized in Lean.
 
-## The current numerical gap
+## The latest tests through $K=1.68$
+
+Take $P^{.00001}\le d\le P^{.499}$, $(d,N)=1$. In each list, sort the distinct products $m=qr$ of two primes in $(\sqrt P,P]$ with $N-dm$ an odd prime through $P$. Put $H_\sigma=\sigma\rho L^2$. Two different tests are available.
+
+1. The original $A=A_4^{\le .499}(I)$ counts **all** unordered pairs in each list with weight $(1-h/H_8)_+/M$, where $h$ is the product gap. Normalize by $C_N=\prod_{p\nmid N}(1+(p-1)^{-3})$.
+2. The [consecutive test](chatgpt-2026-12-19-adjacent-gaps.md) $G_\sigma$ counts **adjacent** pairs in the sorted list with weight $(K-.954-\log_P d)(1-h/H_\sigma)_+/M$. Each index starts at most one such edge.
+
+| Statistic | Necessary under restricted support | Upper at every height | Upper outside the exceptional set of the consecutive test |
+|---|---:|---:|---:|
+| $A/C_N$ | $>.6333$ with the elementary single-prime profile, $>.6543$ with absolute completion, $>.6613$ with signed dispersion | $<379$ | No new estimate |
+| $G_8$ | $>.1277$ | $<.4422$ | $<.088$ |
+| $G_{36}$ | $>.1502$ | $<.4422$ | $<.088$ |
+
+The last column is for fixed $P$, on each dyadic height interval $[X,2X]$ intersected with the band, outside $O(X^{1-c})$ heights for some $c>0$. Restricted support would force more than $.108M$ disjoint pairs of internally deficient indices with quotient gap below $H_{36}$. Even without any gap restriction, ordinary heights admit fewer than $.0909M$ disjoint pairs within these lists. Exceptional individual heights remain possible.
+
+A sufficient open estimate is $G_{36}\le.150+o(1)$ throughout the band. For the original normalized statistic $A/C_N\le.633+o(1)$ would suffice with the elementary single-prime profile. The two scales are different. None of these upper estimates follows from an average over heights.
+
+### Proof dependencies
+
+- The [mixed moment](chatgpt-2026-12-19-grouped-dual.md) conjugates the dual cofactor polynomial inside its absolute value before grouping it with the smaller prime. This gives level $1-K/2$ on the whole discarded triangle. A separate [conductor shift](chatgpt-2026-12-19-pair-corner.md) supplies positive level on the remaining lower triangle through every compact subinterval of $5/3\le K<7/4$. The part of the original kernel in $(3-K)/2\le u<v\le K-1$ costs less than $.0128M$ through $K=1.68$.
+- The [charge for triples](chatgpt-2026-12-19-triple-charge.md) pays for the third prime with the residual logarithm after subtracting admissible smaller prime divisors within one common sieve square. The [fixed-progression estimates](chatgpt-2026-12-19-fixed-progression.md) give three variants for the single-prime cost. The tables in the triple-charge note include the local correction and the wider band through $1.70$.
+- The [two-shift upper estimate](chatgpt-2026-12-19-shift-variance.md) uses completion after differencing in the cofactor, alongside a log-mass budget. The [mean variance analysis](chatgpt-2026-12-19-mean-variance.md) separates two obstacles to a sharp average over heights. Neither analysis proves the missing pointwise estimate.
+
+## Earlier bounds on the longer cofactor range
 
 Let $I$ be those odd prime indices and $\mathcal B=\{qr:\sqrt P<q<r\le P,\ q,r\ {\rm prime}\}$. For $P^{.00001}\le d\le P^{.999998}$ coprime to $N$, count
 $$
@@ -36,7 +59,7 @@ $$
 $$
 So the remaining cofactors must contribute more than $.0012 C_N$. This excludes concentration of the whole required score in that small region. It excludes no interval of heights.
 
-## Small cofactors and the failed universal bound
+## Earlier small-cofactor bounds and the failed universal bound
 
 Let $A$ denote the part of $A_4(I)$ with $d\le P^{.499}$. Here all contributing rows have exactly two prime factors above $\sqrt P$. For $5/3\le K\le1.68$ the original [truncated calculation](chatgpt-2026-12-19-truncated-a4.md) gives $A>.300$ under restricted support. Seeking $A\le.300+o(1)$ for every even height would now lead to a false statement.
 
@@ -72,6 +95,11 @@ python3 scripts/mean_obstruction_20261219.py
 python3 scripts/short_hybrid_20261219.py
 python3 scripts/variance_20261219.py
 python3 scripts/local_score_20261219.py
+python3 scripts/grouped_dual_20261219.py
+python3 scripts/triple_charge_20261219.py
+python3 scripts/shift_variance_20261219.py
+python3 scripts/mean_variance_20261219.py
+python3 scripts/adjacent_gaps_20261219.py
 ~~~
 
 The scripts check constants and selected finite identities. They do not establish uniform estimates over heights. In particular, the original $2.27$ multiplier, a contradiction from the collective deficits at a prescribed height, and Wall II remain open.
