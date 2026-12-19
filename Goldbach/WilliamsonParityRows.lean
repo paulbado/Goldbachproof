@@ -11,7 +11,7 @@ No height or support estimate is required for the finite construction. -/
 namespace WilliamsonMurII
 open Finset
 
-/-- All prime powers occurring on at least one of the selected rows. -/
+/- All prime powers occurring on at least one of the selected rows. -/
 open Classical in
 noncomputable def powerLabels (N : ℕ) (J : Finset ℕ) : Finset ℕ :=
   (range (N + 1)).filter fun t =>
