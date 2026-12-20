@@ -7,7 +7,7 @@ estimates or establish either wall at rank 74.
 """
 from fractions import Fraction as Q
 from itertools import combinations, product
-from math import isqrt
+from math import factorial, isqrt
 from pathlib import Path
 import runpy
 import subprocess
@@ -100,6 +100,77 @@ def check_integrals():
     assert 1-Q(".997842") == Q(".002158")
 
 
+def check_fixed_level():
+    """Rational margins in the shifted quadratic and the signed lower sieve."""
+    lo, hi = log_bounds(2)
+    assert log_bounds(1/Q(".568"))[1] < Q(".568")
+    assert Q(".568") + Q(1, 10*factorial(9)) < Q(".57")
+    # On U in [n,n+1), this bound decreases with integers n >= 24.
+    assert Q(20*26**2, factorial(10)) < Q(".01")
+    # gamma < H_1024 - log(1024)
+    harmonic = sum(Q(1, j) for j in range(1, 1025))
+    assert harmonic - 10*lo < log_bounds(Q("1.782"))[0]
+    a = Q(".57")
+    assert (a*(4*Q("1.782")-Q("6.5")+3*hi)+Q(".01"))/3 < Q(".519")
+
+    def primitive(y):
+        return Q(y**3, 3) - 2*y**2
+
+    tail = primitive(2) - 2*primitive(4) + primitive(5)
+    assert tail == Q(23, 3)
+    cost = Q(5, 2) + a*tail
+    assert a*cost/3 < Q("1.306")
+    assert cost/(3*factorial(18)) < Q(".0001")
+    loss = Q("3.826")
+    assert 2 + Q(".519") + Q("1.306") + Q(".0001") < loss
+    b = Q(17, 10)
+    assert 4*b - loss - 4*hi > Q(1, 5)
+    assert b/(1-b/12) < 2 and b/(1-b/60) < Q(7, 4)
+    assert b/(1000-b) < Q(".00171")
+    assert Q(1, 5)/(2*b) == Q(1, 17)
+    assert 40*lo*log_bounds(Q(6, 5))[0] > Q("5.055")
+    assert 60*Q(".568")*log_bounds(Q(6, 5))[1] < Q("6.214")
+    assert Q(".055")/Q("6.214") > Q(".00885")
+    print("Fixed-level losses and signed lower-sieve constant checked.")
+
+
+def check_vaughan():
+    """Compare the coefficient of each log(p) without floating point."""
+    limit = 512
+    divs = [[] for _ in range(limit+1)]
+    for d in range(1, limit+1):
+        for n in range(d, limit+1, d):
+            divs[n].append(d)
+    primes = [n for n in range(2, limit+1) if len(divs[n]) == 2]
+    mu = [1]*(limit+1)
+    for p in primes:
+        for n in range(p, limit+1, p):
+            mu[n] = 0 if n % (p*p) == 0 else -mu[n]
+    for n in range(1, limit+1):
+        assert sum(mu[j] for j in divs[n]) == int(n == 1)
+        for m in divs[n]:
+            assert mu[m]*mu[n] == mu[n//m]*mu[n]**2
+    for z, y in [(1, 1), (3, 7), (8, 5), (11, 11)]:
+        short = [sum(mu[d] for d in ds if d <= z) for ds in divs]
+        for n in range(2, limit+1):
+            if mu[n]:
+                assert short[n] == -mu[n]*sum(mu[d] for d in divs[n] if d*z < n)
+            for p in (q for q in divs[n] if q in primes):
+                powers = []
+                power = p
+                while n % power == 0:
+                    powers.append(power)
+                    power *= p
+                # The log(p) coefficient in log(n/d) counts the powers dividing n/d.
+                first = sum(mu[d]*sum((n//d) % e == 0 for e in powers)
+                            for d in divs[n] if d <= z)
+                second = sum(short[n//e] for e in powers if e <= y)
+                third = int(n <= y and n in powers)
+                fourth = -sum(short[n//e] for e in powers if e > y and n//e > z)
+                assert first-second+third+fourth == int(n in powers)
+    print("Cofactor signs and Vaughan identity checked through 512 at four cutoffs.")
+
+
 def check_hall_cores():
     # The sufficient upper bound in the last section is a target.
     # Check only its numerical implication, not the bound itself.
@@ -165,6 +236,8 @@ def check_small_ranks():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Remove -O to enable exact assertions")
+    check_fixed_level()
+    check_vaughan()
     check_hall_cores()
     check_reflected_example()
     check_height()

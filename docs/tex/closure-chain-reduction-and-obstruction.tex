@@ -56,14 +56,16 @@ Under full Elliott--Halberstam, bad families must have
 $N=P^{1+o(1)}$. In this range we prove a parity formula for
 reflected primes by splitting random intervals. It relates
 Goldbach representations to six-row Hall obstructions of span
-at most $P^{1/2+\eta}$ for each fixed $\eta>0$. The exclusion of
-individual exceptional heights remains open.
+at most $P^{1/2+\eta}$ for each fixed $\eta>0$. Under Elliott--Halberstam
+at level $1-\tau$, $0<\tau\le1/12$, we obtain $N=i+rq$ for sufficiently
+large even $N$, with $i,q$ prime and $r$ either $1$ or a prime
+at most $q^{2\tau}$. Excluding individual failures remains open.
 \end{abstract}
 
 \makeatletter
 \begingroup
 \small
-\def\l@section{\vskip 0.29em\@dottedtocline{1}{0pt}{2.1em}}
+\def\l@section{\vskip 0.12em\@dottedtocline{1}{0pt}{2.1em}}
 \tableofcontents
 \endgroup
 \makeatother
@@ -126,6 +128,16 @@ An unknown scalar, the normalized count of prime complements,
 determines the populations with any fixed number of large prime
 factors. Theorem~\ref{thm:eh-cores} expresses the same scalar using
 a packing of minimal Hall obstructions on six rows.
+
+We also quantify how the extra prime factor in a representation
+$N=i+rq$ can be restricted as the level of distribution approaches
+one (Theorem~\ref{thm:level}). Finally we prove that if prime
+complements are absent, sums of M\"obius signs over prime
+progressions must be large even on restricted sets of moduli
+(Theorem~\ref{thm:twist}). For one signed combination we obtain
+cancellation on multiples up to every fixed relative exponent
+below one. A single bilinear estimate with prescribed factor
+sizes would then suffice (Theorem~\ref{thm:balanced}).
 
 \section{Bad families and the two walls}\label{sec:defs}
 
@@ -297,6 +309,38 @@ These are the assertions \lean{private\_of\_dvd\_N} and
 above is \lean{deficient\_prod\_dvd\_exact}. Its two-row consequence
 gives $(N-P)^2\le yB_1(P)$. Since $\log B_1(P)\sim P/2$, a different
 estimate is needed at polynomial heights.
+
+\subsection{The ranks immediately before a failure}
+
+\begin{proposition}\label{prop:propagation}
+Suppose $(P,N)$ is bad and $p$ immediately precedes $P$.
+For every positive odd $b$, all odd prime ranks $S$ with
+\[
+          (N-3)/(b+2)<S<\min(P,N-bp)
+\]
+are bad at height $N$. If $N=bp+j$ with $j\in I(p)$,
+then throughout $(N-3)/(b+2)<S<P$ the rank $S$ succeeds
+exactly when $S\ge j$.
+\end{proposition}
+\begin{proof}
+If $S<N-bp$ succeeds, a prime index $i\le S$ gives
+$N-i=cq$ with $S\le q\le p$ prime, since the rank $P$ fails.
+Now $cq>bp$, so $c$ is odd and at least $b+2$. This contradicts
+$(b+2)S>N-3$. Conversely, for $S\ge j$ the row $N-j=bp$
+provides the witness.
+\end{proof}
+
+If $P$ is the first failure at this height and $j\ge5$,
+the prime $j^-$ immediately before $j$ therefore satisfies
+$(b+2)j^-\le N-3$. For fixed $b$ the prime number theorem gives
+\[
+    j\le\frac{b}{b+1}p+o(p),\qquad
+    \frac Np\le b+1-\frac1{b+1}+o(1).
+\]
+For bounded $j$, including $j=3$, these last bounds hold directly.
+For example at $b=3$ this excludes $N/p\ge15/4+\epsilon$ for
+any fixed $\epsilon>0$ at sufficiently large first failures.
+The sequence $N=3p+3$ satisfies the restriction identically.
 
 \section{Prime bases and the single-deficit branch}\label{sec:bases}
 
@@ -2943,6 +2987,682 @@ $\mathrm{PRC}$ this is $\gg P^{1/2}$. Thus shortening the
 rectangles to a fixed power below $1/2$ cannot yield a
 contradiction by this construction.
 
+\section{A small prime factor at a fixed level of distribution}
+\label{sec:level}
+
+We quantify the dependence on the level in the small-factor
+alternative. Unlike Section~\ref{sec:parity}, we use only one
+fixed level of distribution. We also allow the prime index to
+range over a shorter interval. The proof uses a shifted quadratic
+weight in the asymptotic sieve. For earlier work on the second
+generalized von Mangoldt function in the reflected problem, see
+Ramar\'e \cite[Section~8.3]{Ramare}.
+
+\begin{theorem}\label{thm:level}
+Fix $0<\tau\le1/8$ and $1-\tau\le\theta<1$.
+Assume the estimate of Section~\ref{sec:conditional} at level
+$\theta$. Let $N$ be even and sufficiently large, and let $P$
+be a real cutoff satisfying $N^{1-\tau}\le P^\theta$ and $P\le N$.
+Write
+\[
+   \mathcal C=\frac{\mathfrak S(N)\pi(P)}{\log N},\qquad
+   \alpha=\tau/3,\qquad \beta=17\tau/10 .
+\]
+Let $G$ count prime complements $N-i$ for $i\in I(P)$ and $E$ count rows $N-i=rq$
+with $i\in I(P)$, $r<q$ primes and $N^\alpha\le r<N^\beta$.
+Then
+\begin{equation}\label{eq:level}
+            G+2\beta E\ \ge\ \frac{\tau}{5}\mathcal C .
+\end{equation}
+For each fixed $\xi>\beta/(1-\beta)$, once $N$ is sufficiently
+large in terms of the parameters, at least $(\tau/5)\mathcal C$
+distinct indices admit a representation
+\[
+       N=i+rq,\qquad q\in\PP,\qquad
+       r=1\quad\text{or}\quad (r\in\PP,\ r\le q^\xi).
+\]
+One may take $\xi=2\tau$ for $0<\tau\le1/12$ and
+$\xi=7\tau/4$ for $0<\tau\le1/60$.
+\end{theorem}
+
+For example, take $P=N$ and $\theta=0.999$. Then $\tau=0.001$
+allows $\xi=0.00171$, hence $r\le q^{0.00171}$ in the second alternative. For $P=N$
+the symbol $I(P)$ retains its literal meaning $\PP\cap[3,P]$.
+The parameter $\tau$ is fixed independently of $N$.
+
+\subsection{Rough integers with and without the M\"obius sign}
+
+In this section put $X=N$, $l=\log X$, $z=X^\alpha$,
+$U=1/\alpha\ge24$, $t_m=\log m/l$. The variables $r,q$ denote
+primes. Let $\rho$ be Dickman's function, equal to one on
+$[0,1]$, and $\omega$ Buchstab's function. Thus
+\[
+ v\rho'(v)=-\rho(v-1)\quad(v>1),\qquad
+ v\omega(v)=1+\int_1^{v-1}\omega(y)\,dy\quad(v\ge1),
+\]
+where the integral is zero for $v\le2$. Set
+$h(v)=\rho(v-1)/v$ for $v\ge1$. We record the relevant
+normalizations to make the constants explicit.
+
+\begin{lemma}\label{lem:signs}
+On each fixed compact interval of $v\ge1$, the harmonic measures
+$\sum 1/d$ on squarefree $z$-rough $d>1$, at
+$v=\log d/\log z$ and restricted to $\mu(d)=+1$ or $-1$,
+converge respectively to
+\[
+          \tfrac12(\omega(v)-h(v))\,dv,\qquad
+          \tfrac12(\omega(v)+h(v))\,dv .
+\]
+For $Y=z^v$ and $v$ in a compact subset of $(1,\infty)$,
+\begin{equation}\label{eq:rough-counts}
+ \sum_{\substack{d\le Y\\d\ \text{$z$-rough}}}1
+    =\frac{Y}{\log z}(\omega(v)+o(1)),\qquad
+ \sum_{\substack{d\le Y\\d\ \text{$z$-rough}}}\mu(d)
+    =\frac{Y}{\log z}(-h(v)+o(1))
+\end{equation}
+uniformly as $z\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $g(v)=\mathbf1_{v\ge1}/v$ and use additive convolution.
+The contribution of $k$ distinct primes to the harmonic density
+is $g^{*k}/k!$ by Mertens' theorem, ordering the primes and then
+dividing by $k!$. Repeated primes contribute $o(1)$ by
+$\sum_{r\ge z}1/r^2=o(1)$. There are only boundedly many factors.
+For $\sigma=\pm1$ set $w_\sigma=\sum_{k\ge1}\sigma^k g^{*k}/k!$.
+Multiplication by $v$ and symmetry give
+\[
+       vw_\sigma(v)=\sigma\left(1+\int_1^{v-1}w_\sigma(y)\,dy\right).
+\]
+Thus $w_+=\omega$ and $w_-=-h$. Separating the signs gives
+the harmonic assertion. For ordinary counts use the prime number
+theorem on the last coordinate of each ordered product, with the
+product $D$ of the preceding coordinates at most $Y/z$. The main
+term after normalization by $Y/\log z$ is the same convolution,
+since the last factor contributes $1/(v-\log D/\log z)$ against
+the harmonic measure on $D$. The subtraction at $z$ is negligible.
+Indeed, for $k\ge2$ the boundary strip
+$Y/z^{1+\epsilon}<D\le Y/z$ has harmonic mass $O(\epsilon)+o(1)$
+by the bounded limiting density, and elsewhere the lower endpoint
+has relative cost $O(z^{-\epsilon})$. For $k=1$ use $v>1$.
+These estimates are uniform by convergence of the distribution
+functions on compact intervals with continuous limits. Square
+divisors cost $O(Y/z)$ in the ordinary count.
+\end{proof}
+
+Write $F,f$ for the upper and lower linear sieve functions. Their
+delay equations \cite{FI,Iwaniec} give, for $s\ge 2$,
+\begin{equation}\label{eq:sieve-width}
+ e^{-\gamma}F(s)=\omega(s)+h(s),\qquad
+ e^{-\gamma}f(s)=\omega(s)-h(s).
+\end{equation}
+Indeed the sum and difference satisfy the preceding recursions,
+starting with $sF(s)=2e^\gamma$, $sf(s)=0$ on $1\le s\le2$.
+We will use
+\[
+   0\le\omega(v)\le1\ (v\ge1),\quad
+   \omega(v)\le0.568\ (v\ge2),\quad
+   \omega(v)+h(v)\le0.57\ (v\ge10).
+\]
+On $[2,3]$ use $\omega(v)=(1+\log(v-1))/v$ and
+$\log(1/0.568)<0.568$. The bound propagates by the integral
+equation. Also $\rho(t)\le1/\lfloor t\rfloor!$ by
+$t\rho(t)=\int_{t-1}^t\rho(v)\,dv$ for $t\ge1$.
+
+\subsection{A shifted quadratic weight}
+
+\begin{lemma}\label{lem:quadratic}
+Under the assumptions of Theorem~\ref{thm:level},
+\[
+ \frac1{\mathcal C}
+ \sum_{\substack{i\in I(P)\\ n=N-i\ \text{$z$-rough},\ n>1}}
+ \left(\frac{\Lambda_2(n)}{l^2}-4\alpha\frac{\Lambda(n)}l\right)
+       \ge 2-3.826\tau-o_\tau(1).
+\]
+Here and below the errors may also depend on the fixed level $\theta$.
+\end{lemma}
+\begin{proof}
+Use the sets $\mathcal A=\{N-i:i\in I(P),\ i\nmid N\}$ and
+$\mathcal B=\{1,\ldots,X\}$ with normalizations $\mathcal C$ and
+$X/l$. In sums over $z$-rough elements of either set we may discard
+$n<X/l^6$, $n=1$ or nonsquarefree $n$ at normalized cost $o_\tau(1)$
+for bounded weights. For the first set, if $P<X/2$ there are no
+small $n$, and otherwise $P\asymp X$. The square error is
+$O(P/z+\sqrt X)$ in $\mathcal A$ and $O(X/z)$ in $\mathcal B$.
+All rough divisor sums here are bounded for fixed $\tau$, and
+discarding $i\mid N$ costs $O(l)$ indices.
+
+For $n>1$, subtracting the constant $4\alpha^2$ from
+$(t_{n/d}-2\alpha)^2$ leaves the divisor sum unchanged. This
+makes the term $d=n$ vanish. We use the identity
+\[
+  \sum_{d\mid n}\mu(d)t_{n/d}(t_{n/d}-4\alpha)
+           =\Lambda_2(n)/l^2-4\alpha\Lambda(n)/l .
+\]
+On $\mathcal B$ the normalized sum over rough $n$ is
+$2-6\alpha+o_\tau(1)$. Primes give $1-4\alpha+o(1)$ and products
+of two distinct primes give $1-2\alpha+o(1)$ by the prime number
+theorem as in Lemma~\ref{lem:prefix}. We compare the two normalized
+sums in two ranges.
+
+\paragraph{Divisors $d\le X^{1-5\alpha}$.}
+Replace $t_{n/d}$ by $1-t_d$. This costs $o_\tau(1)$ since the
+rough populations have bounded normalized size at fixed $\tau$
+by the upper sieve and \eqref{eq:rough-counts}, and $t_n=1+o(1)$
+on the retained rows. Write
+\[
+       u=t_d/\alpha,\qquad s=U-3-u\ge2.
+\]
+The weight becomes $\alpha^2 Q(s)$, where
+$Q(s)=(s+3)(s-1)>0$. Let $A_d,B_d$ be
+the respective counts of rough multiples of $d$. For rough
+squarefree $d$ coprime to $N$ the normalized count $A_d/\mathcal C$
+has lower and upper sieve main terms
+\begin{equation}\label{eq:common-sieve}
+       \frac{e^{-\gamma}f(s)}{\alpha d},\qquad
+       \frac{e^{-\gamma}F(s)}{\alpha d},
+\end{equation}
+with errors summable to $o_\tau(1)$ over these $d$.
+Indeed use auxiliary level $X^{1-\tau}/d=z^s$ and primes below
+$z$. The combined modulus determines its rough part $d$, and
+$X^{1-\tau}\le P^\theta$. Thus EH applies to the sum of the
+absolute remainder terms. The main terms follow from
+\eqref{eq:VN} with cutoff $z$, $d/\varphi(d)=1+o_\tau(1)$ and
+$\sum_{d\le X,\ d\ {\rm rough}}1/d=O_\tau(1)$.
+The $O(l)$ deletion cost per modulus is negligible since $\theta<1$.
+The same bounds hold for $B_d/(X/l)$ by the integer sieve.
+Omitting $d$ sharing a prime with $N$ costs $o_\tau(1)$ in the
+integer sum by \eqref{eq:rough-harmonic}. For $s$ in the fixed
+compact range used here all linear sieve errors are uniform.
+
+For $1\le u\le U-5$, \eqref{eq:rough-counts} gives the more
+precise integer term $(\omega(s+3)+o_\tau(1))/(\alpha d)$.
+Thus $c(s)=\omega(s+3)$ lies between the two coefficients
+$e^{-\gamma}f(s)$ and $e^{-\gamma}F(s)$ by the integer sieve.
+Write $a_s,b_s$ for these coefficients. For $\mu(d)=1$ the loss
+in passing from $\mathcal B$ to $\mathcal A$ is bounded using
+$c(s)-a_s$, and for $\mu(d)=-1$ using $b_s-c(s)$.
+By Lemma~\ref{lem:signs} the combined density of the loss before
+multiplication by $\alpha Q(s)$ is bounded by
+\[
+ \frac{\omega(u)-h(u)}2(c(s)-a_s)
+ +\frac{\omega(u)+h(u)}2(b_s-c(s))
+ \le(\omega(u)+h(u))\,\frac{\rho(s-1)}s .
+\]
+For $u\ge10$ the total loss is consequently at most
+\[
+  0.57\alpha\int_2^\infty \frac{Q(s)}{s}\rho(s-1)\,ds
+    =0.57\alpha(4e^\gamma-13/2+3\log 2).
+\]
+Here $\int_0^\infty\rho(t)\,dt=\int_0^\infty t\rho(t)\,dt=e^\gamma$
+and $\int_1^\infty\rho(t)/(1+t)\,dt=1-\log2$. The first two
+identities follow by taking the Laplace transform of Dickman's
+equation, giving
+$\int_0^\infty e^{-xt}\rho(t)\,dt
+=\exp(\gamma+\int_0^x(e^{-v}-1)\,dv/v)$, with the constant
+fixed by the asymptotic $1/x$ as $x\to\infty$. The last identity
+follows by integrating $-\rho'(1+t)$.
+For $u<10$, including $d=1$, the full width in
+\eqref{eq:common-sieve} costs at most
+$20\alpha(U+1)^2/\lfloor U-14\rfloor!+o_\tau(1)$, since
+$s\ge U-13$ and the limiting harmonic mass is at most ten.
+This is less than $0.01\alpha+o_\tau(1)$. Using $e^\gamma<1.782$
+(for instance, $\gamma<\sum_{j=1}^{1024}j^{-1}-\log 1024$)
+bounds the entire loss by $0.519\tau+o_\tau(1)$.
+
+\paragraph{Divisors $d>X^{1-5\alpha}$.}
+Write $m=n/d$. Necessarily $m\le z^5$, including $m=1$.
+The term $m=1$ vanishes. For $m>1$ put $y=\log m/\log z$.
+The absolute weight is $\alpha^2|y(y-4)|$. In $\mathcal B$ the
+inner sum of $\mu(d)$ on rough $X^{1-5\alpha}<d\le X/m$ is
+the difference of the two signed counts in
+\eqref{eq:rough-counts}. Since $U-y\ge19$, the first count is
+at most $(1/18!+o_\tau(1))X/(m\log z)$ in absolute value.
+The subtracted count costs $O(X^{1-5\alpha}/\log z)$ for each
+of $O(z^5/\log z)$ possible rough $m$, hence $o_\tau(1)$
+after normalization. By Lemma~\ref{lem:signs} the absolute
+contribution in $\mathcal B$ is at most
+\[
+  \frac{\alpha}{18!}\int_1^5 |y(y-4)|\omega(y)\,dy+o_\tau(1)
+         \le 0.0001\tau+o_\tau(1).
+\]
+
+In $\mathcal A$ bound absolutely and drop the lower cutoff on $d$.
+For rough squarefree $m\le z^5$, the available sieve parameter on
+multiples of $m$ is at least $U-8$. As in
+\eqref{eq:common-sieve}, the normalized rough count is at most
+$0.57/(\alpha m)$ up to summable errors. We may work on squarefree
+$n$, hence on squarefree $m$. The absolute cost is at most
+\begin{align*}
+ &0.57\alpha\int_1^5|y(y-4)|\omega(y)\,dy+o_\tau(1)\\
+ &\quad\le 0.57\alpha(5/2+0.57\cdot23/3)+o_\tau(1)
+       <1.306\tau+o_\tau(1).
+\end{align*}
+Here $\omega(y)=1/y$ on $[1,2]$, and
+$\int_2^5|y(y-4)|\,dy=23/3$. Subtracting all losses from
+$2-6\alpha$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:level}]
+Discard the same negligible sets as before. Prime complements
+contribute at most $G/\mathcal C$ to Lemma~\ref{lem:quadratic}.
+The terms counted by $E$ have weight $2t_rt_q\le2\beta$.
+For the remaining products $rq$, $\beta\le t_r\le1/2$, use
+the upper sieve on the quotient $q$ at level $X^{1-\tau}/r$
+and sifting limit $(X^{1-\tau}/r)^{1/2}$. The prime $q$ exceeds
+this limit since $n\ge X/l^6$ and $q>r$. Omit $r$ from the
+sifting primes if necessary, changing the main term by a factor
+$1+o(1)$. The total error is admissible under EH, since there
+are $O_\tau(1)$ choices of $r$ for each combined modulus.
+With $F(2)=e^\gamma$, the resulting normalized upper main term
+per $r\nmid N$ before weighting is
+$(2+o(1))/((r-1)(1-\tau-t_r))$.
+The remaining weighted contribution is thus at most
+\begin{align*}
+ 4\int_\beta^{1/2}\frac{1-t}{1-\tau-t}\,dt+o_\tau(1)
+ &=2-4\beta+4\tau\log\frac{1-\tau-\beta}{1/2-\tau}
+       +o_\tau(1)\\
+ &\le2-4\beta+4\tau\log2+o_\tau(1)
+\end{align*}
+by Mertens' theorem and $\beta\ge\tau$. Consequently
+\[
+ \frac{G+2\beta E}{\mathcal C}
+ \ge (6.8-3.826-4\log2)\tau-o_\tau(1)>\tau/5
+\]
+for large $X$. This proof gives the same lower bound with $E$
+restricted to $n\ge X/l^6$. On that set $q\ge X^{1-\beta}/l^6$,
+so $r\le q^\xi$ for any fixed $\xi>\beta/(1-\beta)$ once $X$
+is large. Since $2\beta<1$, this proves the count of indices.
+\end{proof}
+
+In particular, if $G=0$, the estimate requires at least
+$\mathcal C/17$ indices in the restricted window. The lower
+endpoint $N^{\tau/3}$ of that window grows with $N$.
+The fixed-level result does not justify using $\tau$ of order
+$1/\log N$ in Elliott--Halberstam.
+
+\section{A necessary divergence of M\"obius sums}\label{sec:twist}
+
+We return to $P<N$ and $K\to1$. A second way to distinguish
+prime complements from products of two primes is by a signed
+sum over residue classes. Huang and Li \cite{HL} use an additional
+M\"obius-twisted distribution hypothesis with a complementary
+level. Here we ask what a failure would force in a single
+prescribed range of moduli, which can be chosen away from both
+endpoints. The sums below are uncentred.
+
+Put
+\[
+  S_m=\sum_{\substack{i\in I(P)\\m\mid N-i}}\mu(N-i).
+\]
+Fix $0<u<w<1$ and $0<c<\min(u,1-w)$. Let $r$ run over primes in
+$(P^u,P^w]$ not dividing $N$, and define
+\[
+  D_r=\sum_{\substack{d\le P^c\\(d,N)=1}}\mu^2(d)|S_{rd}|,
+  \qquad D=\sum_r D_r .
+\]
+The moduli $rd$ are squarefree in the nonzero terms, and their
+largest prime factor determines $r$. In particular they lie in
+$(P^u,P^{w+c}]$ without repetition.
+
+\begin{theorem}\label{thm:twist}
+Assume full EH and let $P\to\infty$, $K\to1$.
+\begin{enumerate}
+\item If $D=O(B_N)$ then $G=(1+o(1))B_N$.
+\item If $G=o(B_N)$ then, for every fixed $C>0$,
+\[
+       \sum_{\substack{r\\(r-1)D_r\le C B_N}}\frac1{r-1}=o(1).
+\]
+In particular $D/B_N\to\infty$ along any sequence of bad families.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $z=P^a$ for fixed small $a>0$ and let $R_a(n)$ denote
+the indicator of $z$-roughness. Write $T(n)=\sum_{r\mid n}1$
+with the restricted primes above, and $J=\log(w/u)>0$. Then
+$T(n)\le2/u$ for $n\le N$ at large $P$.
+We use the linear sieve with coefficients of absolute value
+at most one, supported on squarefree products of primes below
+$z$ not dividing $N$ \cite{FI,Iwaniec}. Write
+$W^\pm(n)=\sum_{d\mid n}\gamma_d^\pm$ for the resulting divisor
+sums at level $z^s$ with fixed $s\ge3$, $sa\le c$.
+On $\mathcal A$ as in Section~\ref{sec:parity},
+$W^-\le R_a\le W^+$, and both weights are one on rough integers.
+For any subset $\mathcal R$ of the allowed primes, put
+$J_{\mathcal R}=\sum_{r\in\mathcal R}1/(r-1)$ and use $T_{\mathcal R}$
+for the restricted count. The normalized sums of
+$T_{\mathcal R} W^-$ and $T_{\mathcal R} W^+$ over $\mathcal A$
+are respectively bounded below and above by
+\[
+ \frac{e^{-\gamma}}a\,J_{\mathcal R}
+       \begin{cases}f(s)&\text{for the lower bound},\\
+                     F(s)&\text{for the upper bound}\end{cases}
+                  +o_{a,s}(1).
+\]
+Here the normalization is $B_N$. Indeed, $rd\le P^{w+c}$,
+$(r,d)=1$, and each such modulus occurs only once. Thus EH at
+$w+c<1$ and \eqref{eq:VN} apply uniformly in $\mathcal R$.
+The total cost of the indices $i\mid N$ removed from the signed
+sums is $O(L P^{o(1)})=o(B_N)$ by the divisor bound.
+For either sign we have
+\[
+  \left|\sum_{n\in\mathcal A}\mu(n)T_{\mathcal R}(n)W^\pm(n)\right|
+            \le\sum_{r\in\mathcal R}D_r+o(B_N).
+\]
+
+For the first assertion take $\mathcal R$ to be the entire set.
+Replacing $R_a$ by $W^+$ in the signed sum costs at most the
+unsigned sum of $T(W^+-W^-)$. By \eqref{eq:sieve-width} this gives
+\begin{equation}\label{eq:tw-gap}
+ \frac1{B_N}\left|\sum_{n\in\mathcal A}\mu(n)T(n)R_a(n)\right|
+       \le \frac{D}{B_N}+\frac{2J h(s)}a+o_{a,s}(1).
+\end{equation}
+On the other hand the left side before taking absolute values
+equals
+\begin{equation}\label{eq:tw-eval}
+ \frac1a\int_u^w
+ \left[h\left(\frac{1-t}a\right)
+       +(1-\lambda)\omega\left(\frac{1-t}a\right)\right]\frac{dt}t
+       +o_a(1),\qquad \lambda=G/B_N .
+\end{equation}
+To see this, the parity formula \eqref{eq:parity} gives
+\[
+ \frac1{B_N}\sum_{n\in\mathcal A}\mu(n)T(n)R_a(n)
+ =\frac{L}{P}\sum_{n\le P}(\mu(n)+1-\lambda)T(n)R_a(n)+o_a(1).
+\]
+On $\mathcal A$, $(n,N)=1$ makes $T$ the unrestricted count
+of prime factors in the chosen exponent interval. Thus the test
+does not depend on $N$. After discarding square multiples, only
+$k\le 2/a$ factors occur. For each $k$ use the test $T R_a$
+on the exponent tuple divided by $k!\prod t_j$,
+with a compact cutoff equal to one on the relevant region.
+Primes dividing $N$ in the chosen range may be removed from
+the integer comparison at cost $o(1)$ by
+$\sum_{r\mid N,\,r>P^u}1/r=O_u(P^{-u})$. The ordinary integer
+simplex integral follows by summing over the last prime first
+as in Lemma~\ref{lem:signs}. Here $k=1$ contributes zero since
+$w<1$, after discarding $n<P/L^6$. The multiplier in \eqref{eq:parity}
+times $(-1)^k$ is exactly $(-1)^k+1-\lambda$.
+Writing $n=rm$ in the ordinary sum now gives \eqref{eq:tw-eval}
+by \eqref{eq:rough-counts} and Mertens' theorem. Terms with
+$r\mid m$ cost $O(L\sum_{r>P^u}1/r^2)=o(1)$. The minus sign
+from $\mu(r)$ changes $-h$ to $h$.
+
+If $D/B_N$ is bounded, take any subsequence with $\lambda\to\lambda_0$.
+Multiply \eqref{eq:tw-gap} by $a$, pass to the limit at fixed
+$a,s$, then let $a\downarrow0$. Since $\omega(v)\to e^{-\gamma}$
+and $h(v)\to0$, this yields
+$|1-\lambda_0|e^{-\gamma}J\le 2J h(s)$.
+Now send $s\to\infty$. Thus every limit equals one.
+
+For the second assertion only the lower sieve at $s=3$ is needed.
+If $\lambda\to0$, the number of rough $n\in\mathcal A$ with
+$\mu(n)\ne1$ is $o_a(B_N)$, by \eqref{eq:parity} for the finitely
+many odd $k$, the square estimate and the possible single row $1$.
+Since $W^-\le0$ off the rough integers,
+\[
+       \mu(n)W^-(n)\ge W^-(n)-2R_a(n)\mathbf1_{\mu(n)\ne1}.
+\]
+Use the subset in the second assertion for $\mathcal R$. Then
+\[
+  C J_{\mathcal R}\ge
+  \frac1{B_N}\sum_{r\in\mathcal R}D_r
+     \ge \frac{2\log2}{3a}J_{\mathcal R}-o_a(1).
+\]
+Choose a fixed $a$ with $3a<c$ and $2\log2/(3a)>C$.
+This proves $J_{\mathcal R}=o(1)$. Since the total harmonic
+mass tends to $J$ and $C$ is arbitrary, $D/B_N\to\infty$.
+\end{proof}
+
+For example, the bound $D=O(B_N)$ for just
+$u=1/4$, $w=3/10$, $c=1/20$ would suffice on the candidate
+sequences. All moduli then lie between $P^{1/4}$ and $P^{7/20}$.
+The bound concerns the signs of the complements within the prime
+progressions. EH in Section~\ref{sec:conditional} supplies their
+unsigned counts. The distinction persists even at these small
+moduli.
+
+
+\subsection{Cancellation on multiples and a single bilinear estimate}
+
+We now fix $u=1/4$, $w=3/10$, $a=1/60$, $s=3$, $c=1/20$.
+Use the lower sieve coefficients $\gamma_d^-$ from the proof of
+Theorem~\ref{thm:twist}, extended by zero off their support. Put
+\[
+   U(k)=\sum_{d\le P^{1/20}}\gamma_d^-\,\mu(d)\mu(dk)S_{dk},
+   \qquad \mathcal I=(P^{1/4},P^{3/10}].
+\]
+In particular $U(k)=0$ unless $k$ is squarefree. For a prime
+$r\in\mathcal I$, $U(r)=-\sum_d\gamma_d^- S_{dr}$.
+The next result concerns signed sums over multiples in the
+variable $k$. It is a consequence of ordinary EH.
+
+\begin{proposition}\label{prop:type-one}
+Assume full EH and $K\to1$. For any fixed $0<\delta<1$,
+$A>0$ and integer $C\ge0$, uniformly in $P^{1/4}\le M\le P^{3/10}$,
+\begin{equation}\label{eq:type-one}
+ \sum_{b\le M^{1-\delta}}\tau(b)^C
+     \max_{I\subset(M,2M]}
+        \left|\sum_{\substack{k\in I\\ b\mid k}}U(k)\right|
+       \ll_{\delta,A,C} P/L^A .
+\end{equation}
+Here $I$ runs over intervals and $\tau(b)$ denotes the divisor
+function. The same bound holds with arbitrary coefficients of
+absolute value at most one in place of $\gamma_d^-$.
+\end{proposition}
+
+\begin{proof}
+We spell out two uniform estimates used below. For fixed
+$\nu>0$, $H>0$ and nonnegative integer $D$, EH gives
+\begin{equation}\label{eq:eh-max}
+ \sum_{q\le P^{1-\nu}}\tau(q)^D
+  \max_{\substack{(v,q)=1\\0\le x\le P}}
+   \left|\pi(x;q,v)-\frac{\pi(x)}{\varphi(q)}\right|
+      \ll_{\nu,H,D} P/L^H .
+\end{equation}
+First take $D=0$ and use a grid of step $P/L^B$, with $B>H+3$.
+At the positive grid points (including $P$) apply EH with
+exponent $1-\nu/2$ and a logarithmic saving exceeding $H+B+2$.
+Between consecutive points the change for each modulus is
+$O(P/(L^B\varphi(q))+1)$. This proves the assertion since
+$\sum_{q\le P}1/\varphi(q)\ll L$. Cauchy--Schwarz, the trivial
+bound $O(P/\varphi(q))$ and
+$\sum_{q\le P}\tau(q)^{2D}/\varphi(q)\ll_D L^{O_D(1)}$ give
+the weighted version. The last estimate follows by an Euler product.
+
+For fixed $\eta>0$, uniformly for $R\le P^3$ and intervals
+$I'\subset[P^\eta,P^2]$, we also have
+\begin{equation}\label{eq:mob-main}
+       \sum_{\substack{k\in I'\\(k,R)=1}}
+                \frac{\mu(k)}{\varphi(k)}\ll_{\eta,H} L^{-H}.
+\end{equation}
+Indeed, use the classical prime number theorem in the form
+$\mathcal M(x)=\sum_{n\le x}\mu(n)\ll_H x/(\log x)^H$ for $x\ge2$
+\cite{Davenport}. The coprime sum up to $x$ is
+$\sum_{j\mid R^\infty,\,j\le x}\mathcal M(x/j)$, where the
+notation allows precisely the prime divisors of $R$. For
+$j\le\sqrt{x}$ use $\sum_{j\mid R^\infty}1/j=R/\varphi(R)\ll L$.
+The other terms cost at most
+$x^{3/4}\prod_{p\mid R}(1-p^{-1/2})^{-1}=x^{3/4}P^{o(1)}$,
+uniformly even for $R\le P^6$ by the divisor bound.
+Thus there are arbitrary logarithmic savings for
+$x\ge P^{\eta/2}$. Inserting
+$n/\varphi(n)=\sum_{j\mid n}\mu^2(j)/\varphi(j)$ preserves these
+savings for $P^\eta\le x\le P^2$. For $j\le\sqrt x$ use the
+preceding estimate at $x/j$ with coprimality to $jR$ and sum
+$1/(j\varphi(j))$. Larger $j$ cost $O(x^{1/2+o(1)})$.
+Partial summation proves \eqref{eq:mob-main}.
+
+For \eqref{eq:type-one}, choose an interval $I_b$ for each $b$
+and take absolute values after summation over $k$, separating
+the terms with different $d$ by the triangle inequality.
+Write $n=N-i=dkj$. Since $dk\mid n$,
+\[
+         \mu(dk)\mu(n)=\mu(j)\mu^2(n).
+\]
+Since $B=bd$ divides $dk$, we need consider only squarefree $B$. We may impose
+$(j,B)=1$ before expanding $\mu^2(n)$. Discard $i\mid N$
+and $n<P/L^{A'}$ for a sufficiently large fixed $A'$.
+Their total cost is $O(P/L^{A+1})$, since the multiplicity per
+$n$ is bounded by $\tau(n)^{C+3}$, with summatory function
+$\ll_C x(\log(2x))^{O_C(1)}$ and individual size $P^{o(1)}$.
+
+Choose $0<\zeta<\min(\delta/16,1/20)$. Expand
+$\mu^2(n)=\sum_{t^2\mid n}\mu(t)$ and retain $t\le P^\zeta$.
+The rest costs at most
+$P^{o(1)}\sum_{P^\zeta<t\le\sqrt N}(P/t^2+1)\ll P^{1-\zeta+o(1)}$.
+For each $b,d,j,t$ the remaining condition on $i$ is an interval
+coming from $n/(dj)\in I_b$ and the cutoff on $n$, together with
+\[
+     i\equiv N\bmod q,\qquad q=[Bj,t^2]
+       \le bNt^2/M\le P^{1-\delta/4+2\zeta+o(1)} ,
+\]
+where brackets denote the least common multiple. The modulus is
+coprime to $N$ on the retained rows. For fixed $q$ there are
+at most $\tau(q)^4$ choices of $b,d,j,t$, all divisors of $q$.
+We may therefore count primes in these intervals using
+\eqref{eq:eh-max}, at total cost $O(P/L^{A+1})$. The omitted
+primes dividing $N$ and the endpoint $2$ cost $O(L)$ per tuple,
+also admissible.
+
+In the main term interchange the sum over $j$ and the count of
+primes in the interval without the congruence. For each such
+prime $i$, the range of $j$ is an interval with
+\[
+        P/(2dM L^{A'})\le j\le N/(dM).
+\]
+Write $j=ev$ with $e=(j,t)\mid t$. Since $t$ is squarefree, the
+nonzero terms have $(v,NBt)=1$, $(e,NB)=1$ and
+\[
+       \frac{\mu(j)}{\varphi([Bj,t^2])}
+          =\frac{\mu(e)}{\varphi([B,t^2])}
+             \frac{\mu(v)}{\varphi(v)}.
+\]
+As $v\ge P^{1/2}$ for large $P$, \eqref{eq:mob-main} applies.
+For completeness the remaining weights cost only powers of $L$.
+There are at most $\tau(B)$ factorizations $B=bd$. Splitting
+$B=B_1 B_2$ with $B_1\mid t$, $(B_2,t)=1$ gives
+\[
+  \sum_{\substack{B\le P\\ B\ {\rm squarefree}}}
+   \frac{\tau(B)^{C+1}}{\varphi([B,t^2])}
+      \ll_C \frac{\tau(t)^{C+2}}{\varphi(t^2)} L^{O_C(1)} .
+\]
+The sum over $t$ converges even with the extra $\tau(t)$
+choices of $e$. Taking $H$ large in \eqref{eq:mob-main} proves
+the proposition.
+\end{proof}
+
+Divide $\mathcal I$ into intervals $(M,M']$, starting at
+$M=P^{1/4}$ and taking $M'=\min(2M,P^{3/10})$ successively.
+Fix $0<\varepsilon<\kappa<1$ and set
+$Z_M=M^{\kappa-\varepsilon}$, $Y_M=M^{1-\kappa}$. Define
+\[
+ \mathcal T_{\kappa,\varepsilon}
+ =\sum_{(M,M']}\ \sum_{\substack{M<h\ell\le M'\\
+                    h>Z_M,\,\ell>Y_M,\ \ell\in\PP}}
+   \left(\sum_{\substack{j\mid h\\j\le Z_M}}\mu(j)\right)
+       \frac{\log\ell}{\log(h\ell)}\,U(h\ell).
+\]
+Each inner sum is confined to
+\[
+  M^{\kappa-\varepsilon}<h\le 2M^\kappa,\qquad
+  M^{1-\kappa}<\ell\le 2M^{1-\kappa+\varepsilon}.
+\]
+For instance $\kappa=1/2$ localizes both factors near the square
+root in logarithmic scale.
+
+\begin{theorem}\label{thm:balanced}
+Assume full EH, $P\to\infty$ and $K\to1$. For every fixed
+pair $(\kappa,\varepsilon)$ as above and every $A>0$,
+\begin{equation}\label{eq:balanced}
+ \mathcal T_{\kappa,\varepsilon}=-\sum_{r\in\mathcal I\cap\PP}U(r)
+                              +O_{\kappa,\varepsilon,A}(P/L^A).
+\end{equation}
+Moreover, for all sufficiently large $P$ along the sequence,
+\begin{equation}\label{eq:prime-trade}
+       \mathcal T_{\kappa,\varepsilon}+6.214\,G>5.055\,B_N .
+\end{equation}
+In particular, a uniform upper bound
+$\mathcal T_{\kappa,\varepsilon}\le 5B_N$ for one such pair would
+give $G>0.00885\,B_N$ in this range.
+\end{theorem}
+\begin{proof}
+The prime sum is $\sum_{k\in\mathcal I}U(k)\Lambda(k)/\log k$,
+since prime powers of exponent at least two have zero weight.
+On each block put $Z=Z_M$, $Y=Y_M$ and use Vaughan's identity
+\cite{Davenport} with subscripts denoting truncation,
+\[
+  \Lambda=\mu_{\le Z}*\log
+       -\mu_{\le Z}*\mathbf1*\Lambda_{\le Y}
+       +\Lambda_{\le Y}+(\mu_{> Z}*\mathbf1)*\Lambda_{> Y}.
+\]
+The first two terms have a divisor $b\le ZY=M^{1-\varepsilon}$
+with coefficients bounded by $\tau(b)L$. The remaining factors
+$1/\log k$ or $\log(k/b)/\log k$ have bounded variation uniformly
+on each block. Thus \eqref{eq:type-one} and partial summation
+save any power of $L$, even after summing the $O(L)$ blocks.
+The third term vanishes. In the last term only primes $\ell>Y$
+survive, and the other variable $h$ is greater than $Z$, with
+$(\mu_{>Z}*\mathbf1)(h)=-\sum_{j\mid h,\,j\le Z}\mu(j)$.
+This proves \eqref{eq:balanced}.
+
+To obtain \eqref{eq:prime-trade}, retain the cost of rows of
+negative sign in the lower sieve. Pointwise,
+\[
+       \mu(n)W^-(n)\ge W^-(n)-(1-\mu(n))R_a(n).
+\]
+Indeed $W^-=1$ on rough elements of $\mathcal A$ and $W^-\le0$
+elsewhere in $\mathcal A$. Multiply by the count $T(n)$ of selected
+primes from Theorem~\ref{thm:twist}. The sum of $T W^-$ is at
+least $(2J\log 2/(3a)-o(1))B_N$. The signed sum of $T W^-$
+with multiplier $\mu(n)$ is $-\sum_{r\in\mathcal I\cap\PP}U(r)$
+up to $o(B_N)$. Indeed, deleted indices cost $O(LP^{o(1)})$
+and primes $r\mid N$ cost $O(LP^c)$ since $r\mid N-i$
+forces $i=r$.
+
+For the subtracted term the argument of \eqref{eq:tw-eval} gives
+\begin{align*}
+ \frac1{B_N}\sum_{n\in\mathcal A}(1-\mu(n))T(n)R_a(n)
+ &=\frac{\lambda}{a}\int_u^w
+  \left(\omega\left(\frac{1-t}a\right)
+              -h\left(\frac{1-t}a\right)\right)\frac{dt}t+o(1)\\
+ &\le \frac{0.568\,J}a\,\lambda+o(1).
+\end{align*}
+In fact only odd numbers of prime factors contribute after squares
+are discarded, so \eqref{eq:parity} gives the multiplier $\lambda$.
+Writing $n=rm$ then gives $1+\mu(m)$ in the integer sum.
+Here $(1-t)/a\ge42$, so the bound on $\omega$ in
+Section~\ref{sec:level} applies. Since $0\le\lambda\le 2+o(1)$,
+substitution into \eqref{eq:balanced} gives the result using
+\[
+ 40\log 2\log(6/5)>5.055,\qquad
+ 60\cdot0.568\log(6/5)<6.214,\qquad
+ 0.055/6.214>0.00885.
+\]
+\end{proof}
+
+For squarefree $h\ell$ the coefficient of $\log\ell/\log(h\ell)$
+in the sum has the alternative expression
+\[
+  \left(\sum_{\substack{v\mid h\\ v<h/Z_M}}\mu(v)\right)
+  \sum_{\substack{d\le P^{1/20}\\(d,h\ell)=1}}\gamma_d^- S_{dh\ell}.
+\]
+Indeed, complement the divisors $j$ in $h$ using
+$\sum_{j\mid h}\mu(j)=0$. The resulting factor $-\mu(h)$
+cancels the identical factor in $U(h\ell)$. Thus the first sum
+requires only $v<2M^\varepsilon$, and for $\kappa<1/18$ one
+even has $h<P^{1/60}$ for large $P$.
+
+Proposition~\ref{prop:type-one} alone does not permit the
+prime restriction on $k$. For instance, the model sequence
+$U_0(k)=(40\log 2) B_N\mu(k)/k$ satisfies \eqref{eq:type-one} by the same
+coprime M\"obius estimate and partial summation, whereas its sum
+on the primes of $\mathcal I$ is
+$-(40\log 2\log(6/5)+o(1))B_N$. Thus its bilinear sum
+exceeds $5.055 B_N$ by the same Vaughan identity. This
+example concerns only the divisor estimates. It does not model
+all the properties of $U$.
+
 \section{The remaining pointwise problem}\label{sec:obstruction}
 
 For a single bad family, Theorem~\ref{thm:overview} bounds $K$
@@ -3013,6 +3733,19 @@ scale, one could prove $T_c\gg B_N$ for one fixed $c$ by
 \eqref{eq:least-eh}, would give binary Goldbach for all sufficiently
 large even integers. None is established here. The value $\lambda=0$ is
 consistent with the parity identities.
+
+Theorem~\ref{thm:twist} gives a further sufficient condition.
+It is enough to bound $D_r$ by $CB_N/(r-1)$ on a set of the
+specified primes with harmonic mass bounded below, for one
+fixed $C$ and one choice of $u,w,c$. The argument has not
+established this signed bound under ordinary EH. Alternatively,
+Theorem~\ref{thm:balanced} reduces the problem to the one-sided
+target $\mathcal T_{1/2,\,1/100}\le 5B_N$. We have proved the
+divisor estimate \eqref{eq:type-one} under EH, while the bilinear
+target remains open. Theorem~\ref{thm:level} gives no contradiction to the simultaneous
+presence of the required small-factor representations and the
+absence of prime complements.
+
 Even a proof excluding all sufficiently large bad ranks would
 leave the interval between the verified ranks and the analytic
 threshold to be checked for a result at every height. Both walls
@@ -3023,8 +3756,10 @@ The Lean results quoted in Section~\ref{sec:formal} concern the
 finite ranks and the formal implications. The analytic arguments
 are written proofs. The script
 \path{scripts/check_williamson_paper.py} checks the numerical
-inequalities, runs the rational integration checks, and checks
-the finite Hall configurations by subset enumeration.
+inequalities including the margins in Theorems~\ref{thm:level} and~\ref{thm:balanced},
+runs the rational integration checks, tests the cofactor signs and
+Vaughan identity through $512$, and verifies the finite Hall
+configurations by subset enumeration.
 Finite tests do not certify asymptotic estimates.
 The development used Claude (Anthropic) and ChatGPT (OpenAI) for
 parts of the analysis, drafting, computation and proof checking.
@@ -3084,6 +3819,11 @@ $1.2156$ exponent under WEH$(0.999)$, preprint, version 1.0.1 (2026),
 D.~R.~Heath-Brown, A new $k$-th derivative estimate for exponential
 sums via Vinogradov's mean value, \url{https://arxiv.org/abs/1601.04493}.
 
+\bibitem{HL}
+J.-J.~Huang and H.~Li, On the connection between the Goldbach
+conjecture and the Elliott--Halberstam conjecture,
+\url{https://arxiv.org/abs/2005.03811}.
+
 \bibitem{Iwaniec}
 H.~Iwaniec, A new form of the error term in the linear sieve,
 \emph{Acta Arith.}~37 (1980), 307--320.
@@ -3102,6 +3842,11 @@ K.~Matom\"aki, M.~Radziwi{\l}{\l}, X.~Shao, T.~Tao and J.~Ter\"av\"ainen, Singma
 \bibitem{HR}
 H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Society Monographs~4, Academic Press, London,
 1974.
+
+\bibitem{Ramare}
+O.~Ramar\'e, On Bombieri's asymptotic sieve,
+\emph{J. Number Theory} \textbf{130} (2010), 1155--1189,
+\href{https://doi.org/10.1016/j.jnt.2009.10.014}{doi:10.1016/j.jnt.2009.10.014}.
 
 \bibitem{Shao}
 X.~Shao, Character sums over unions of intervals,
