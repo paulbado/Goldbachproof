@@ -40,29 +40,30 @@
 \maketitle
 
 \begin{abstract}
-Given an even integer $N$ and an odd prime $P<N$, consider the
-integers $N-\ell$ for odd primes $\ell\le P$. A family is bad if
-none is prime and all their prime divisors are below $P$. A row is
-deficient if no prime power divides it alone. We prove that, uniformly
-over all bad families of sufficiently large rank, almost every row is
-deficient and $N<P^{51/5}$. The first assertion rules out the branch
-with a single deficient row. For every fixed $A>0$, the number of
-distinct even heights supporting a bad family at any prime rank in
-$[x,2x]$ is $O_A(x/(\log x)^A)$, with no height cutoff in the statement.
-In the range $P^{5/3}\le N\le P^2$ we obtain a power bound
-$O(x^{0.8144})$ and a uniform logarithmic incidence estimate under
-Elliott--Halberstam at level $0.9072$. At every height in
-this band, allowing prime or squarefree semiprime indices gives
-more than $0.30\,P/\log P$ indices whose complement has a prime
-factor above $P$. These
-results leave open the exclusion of individual exceptional heights
-and the binary Goldbach conjecture.
+Let $P$ be an odd prime and $N>P$ an even integer.
+Call $(P,N)$ bad if for all odd primes $\ell\le P$ the numbers
+$N-\ell$ are nonprime and have no prime divisor $\ge P$.
+At sufficiently large bad ranks we prove $N<P^{51/5}$ and show
+that almost every row lacks a prime power dividing it alone.
+For $N\le P^{11/8-\delta}$, $\delta>0$ fixed, we find disjoint
+Hall obstructions on at most eight rows. For each $A>0$ the
+number of distinct bad heights at ranks in $[x,2x]$ is
+$O_A(x/(\log x)^A)$. On $P^{5/3}\le N\le P^2$ this bound improves to
+$O(x^{0.8144})$, and allowing prime or squarefree semiprime
+indices gives more than $0.30\,P/\log P$ indices at each height
+whose complement has a prime factor above $P$.
+Under full Elliott--Halberstam, bad families must have
+$N=P^{1+o(1)}$. In this range we prove a parity formula for
+reflected primes by splitting random intervals. It relates
+Goldbach representations to six-row Hall obstructions of span
+at most $P^{1/2+\eta}$ for each fixed $\eta>0$. The exclusion of
+individual exceptional heights remains open.
 \end{abstract}
 
 \makeatletter
 \begingroup
 \small
-\def\l@section{\vskip 0.42em\@dottedtocline{1}{0pt}{2.1em}}
+\def\l@section{\vskip 0.29em\@dottedtocline{1}{0pt}{2.1em}}
 \tableofcontents
 \endgroup
 \makeatother
@@ -113,6 +114,18 @@ indices have a complement with a prime divisor above $P$
 give a covering inequality using pairs of divisors of the same
 complement (Theorem~\ref{thm:pair}). The two uses of a pair have
 different arithmetic content.
+
+Near the lower end of the height range the factorization of a
+single complement gives a different approach. A weighted linear
+sieve and a counting argument in short multiplicative intervals
+give bounded Hall obstructions (Theorem~\ref{thm:seven}).
+Under full Elliott--Halberstam all sequences of bad families of
+increasing rank lie in the range $\log N/\log P\to1$. There we
+derive a version of Bombieri's parity formula with a moving height.
+An unknown scalar, the normalized count of prime complements,
+determines the populations with any fixed number of large prime
+factors. Theorem~\ref{thm:eh-cores} expresses the same scalar using
+a packing of minimal Hall obstructions on six rows.
 
 \section{Bad families and the two walls}\label{sec:defs}
 
@@ -733,6 +746,162 @@ at most $P^\eta$ throughout $K\le61/40$. A Hall core is a set of indices
 of small cardinality. Its span can be large, so the short-interval
 criterion of \cite[Section~5]{BadoCC} does not exclude it merely
 from this cardinality bound.
+
+\subsection{Cores of bounded size at low heights}\label{sec:seven}
+
+By covering fewer rows one can bound the size of a core by an
+absolute constant. For even $N$ put
+\[
+ \mathfrak S(N)=2\prod_{r>2}\left(1-\frac{1}{(r-1)^2}\right)
+              \prod_{\substack{r\mid N\\r>2}}\frac{r-1}{r-2},
+ \qquad B_N=\frac{\mathfrak S(N)P}{L^2}.
+\]
+Throughout this subsection $r$ in sums and products runs over
+primes. In particular $B_N\gg P/L^2$.
+
+\begin{theorem}\label{thm:seven}
+Fix $1<K_0<11/8$. For all sufficiently large $P$, every bad
+family with $P<N\le P^{K_0}$ contains $\gg_{K_0} B_N$ pairwise
+row-disjoint Hall cores of size at most eight. If $K_0<299/250$,
+one can take the size to be six or seven.
+\end{theorem}
+
+\begin{proof}
+Restrict the prime indices to $(P/4,P/2]$, deleting those dividing
+$N$, and write $X=\pi(P/2)-\pi(P/4)$. For squarefree $d$ the
+reference count of multiples of $d$ among the complements is
+$X\rho_N(d)$, where $\rho_N$ is multiplicative with
+\[
+ \rho_N(r)=\begin{cases}0&r\mid N,\\1/(r-1)&r\nmid N.\end{cases}
+\]
+For each fixed $\theta<1/2$ the sum of absolute errors up to
+$P^\theta$ is $O_{A,\theta}(P/L^A)$ for every fixed $A>0$ by
+Bombieri--Vinogradov. Indeed, a divisor sharing a prime with $N$
+cannot occur after the deletion, and the deletion costs $O(L)$
+per modulus. The dimension-one sieve hypothesis is uniform, since
+the factors at primes dividing $N$ only decrease the inverse
+product on any interval. For fixed $v>0$,
+\begin{equation}\label{eq:VN}
+ V_N(P^v):=\prod_{r<P^v}(1-\rho_N(r))
+       =(1+o(1))\,\frac{e^{-\gamma}\mathfrak S(N)}{vL}.
+\end{equation}
+This follows from Mertens' product theorem and
+$\sum_{r\mid N,\,r\ge P^v}1/r\ll_{K_0,v}P^{-v}$, uniformly for
+$v$ in compact subsets of $(0,\infty)$.
+
+\paragraph{Two choices of sieve weights.}
+Call $n$ $z$-rough if every prime divisor of $n$ is at least $z$.
+Take $z=P^a$ and on rough complements $n=N-i$ use the weight
+$1-\sum_{r\mid n}W(\log r/L)$ for a nonnegative, bounded,
+piecewise continuous $W$ supported in $[a,b]$. We will use
+$1/8\le a<1/4$ and $b<1/2$, taking $\theta<1/2$ sufficiently
+close to $1/2$. By the linear sieve \cite{Iwaniec,FI}, the sum
+of the weights, divided by $2\mathfrak S(N)X/(\theta L)$, is at least
+\begin{equation}\label{eq:richert}
+ \log\frac{\theta-a}{a}
+   -\int_a^b\frac{\theta W(t)}{t(\theta-t)}\,dt+o(1).
+\end{equation}
+In fact the rough count uses $sf(s)=2e^\gamma\log(s-1)$ for
+$s=\theta/a\in(2,4]$. For $r=P^t$ in the penalty sum, sieve the
+quotient $n/r$ up to $P^{\min(a,(\theta-t)/2)}$ at level
+$P^\theta/r$. This is an upper bound with parameter in $[2,3]$,
+where $sF(s)=2e^\gamma$. The auxiliary primes are strictly below
+$r$. The upper main term is thus
+$(2+o(1))\mathfrak S(N)X\rho_N(r)/((\theta-t)L)$.
+The linear sieve with absolute remainder sums over squarefree
+moduli suffices. Each combined modulus has $O(1/a)$ choices for
+$r$, so the errors sum to $o(B_N)$. Partial summation over
+primes gives \eqref{eq:richert}.
+
+Take first $a=1/8$, $\max(1/3,K_0-1)<b<3/8$ and $W=1/2$ on
+$[a,b]$. At $\theta=1/2$ the limiting expression in
+\eqref{eq:richert} is
+\[
+              \log 3-\tfrac12\log\frac{3b}{1/2-b}>0.
+\]
+By continuity we use a fixed $\theta<1/2$ with a positive margin.
+We can exclude rows with a factor of exponent in
+$[K-1-\tau,K-1+\tau]$ for sufficiently small fixed $\tau>0$.
+Indeed, intersect this interval with $[a,b]$, choosing
+$K_0-1+\tau<b$. The upper sieve just used costs
+$O(\tau B_N)+o(B_N)$ there, uniformly by Mertens' theorem.
+Rough complements divisible by a square $r^2$ account for
+$O(P/z+\sqrt N)=o(B_N)$ indices by summing $P/r^2+1$.
+Hence $\gg_{K_0} B_N$ squarefree rows of positive weight remain.
+
+Such a row has at most one factor $\le P^b$. Its number $k$ of
+prime factors is at least two by badness and $n>N/2$, and at most
+four since $a+4b>K_0$. For $k=2$ the smaller factor exceeds
+$P^{K-1+\tau}$ for large $P$, since the larger is below $P$ and
+$n>N/2$, and we excluded the intervening window. For $k=3,4$
+all but the smallest exceed $P^b$.
+
+For the sharper assertion take instead $a=49/250$, $b=2/5$ and
+$W(t)=1-t/b$ on $[a,b]$. At $\theta=1/2$ the limiting lower bound is
+\[
+ \log\frac{1/2-a}{b}
+  +\left(\frac{1}{2b}-1\right)\log\frac{1/2-a}{1/2-b}
+ =\tfrac14\log\left(4(19/25)^5\right)>0 .
+\]
+Again fix a slightly smaller level. Among the $\gg B_N$ squarefree
+rows of positive weight we have $2\le k<1+K/b<4$. Now every
+factor is at least $P^a$ with $a>K_0-1$.
+
+\paragraph{Grouping the factors.}
+In either case write the factors in increasing order. Retain
+$\gg_{K_0} B_N$ tuples of the same length $k$ with disjoint
+coordinate sets. This is possible by independently colouring primes
+with $k$ colours and keeping a tuple when its $j$th prime has colour
+$j$, an event of probability $k^{-k}$.
+
+Put $R=N/P$. In the first construction for $k\ge3$ freeze the
+smallest prime as follows. Some dyadic interval $[D,2D)$ contains
+the smallest prime of $\gg B_N/L$ of the retained tuples. Fix one
+value $d$ there occurring in $\gg B_N/(DL)$ tuples. In every other
+case put $d=D=1$ and freeze nothing. The number $l$ of free
+coordinates is two or three, and all of them exceed $RP^\beta$
+for some fixed $\beta>0$ depending only on $K_0$.
+
+Partition each free axis into geometric intervals $[u,\lambda u)$
+with $\lambda=1+1/R$, starting at $1$. Each axis needs $O(RL)$
+intervals. Given the first $l-1$ intervals, the possible last
+coordinates lie in an interval of endpoint ratio at most
+\[
+ \lambda^{l-1}\frac{N-P/4}{N-P/2}\le\lambda^l.
+\]
+Thus some product cell contains
+$\gg B_N/(DL(RL)^{l-1})$ tuples. For its lower endpoints $u_j$,
+pad the coordinate sets with unused elements to sizes
+$X_j=\lceil u_j/R\rceil+1$. Each $X_j\gg P^\beta$, and
+\[
+   \prod_j X_j\ll\frac{N}{DR^l}
+                 =\frac{P}{DR^{l-1}} .
+\]
+The density $\rho$ in this cell is therefore $\gg L^{-l-2}$.
+
+Two different first coordinates have a common set of remaining
+tuples of density at least $\rho^2/2$. Indeed, sum the squared
+numbers of neighbours over the remaining tuples and use
+Cauchy--Schwarz, discarding the diagonal of relative size at most
+$1/(\rho X_1)$. For $l=2$ take three common neighbours if $d=1$,
+four if $d>1$. For $l=3$ repeat the argument on the common
+set to obtain two second coordinates with at least $\rho^4X_3/8$
+common third coordinates, and choose two.
+
+The resulting products are distinct by unique factorization.
+With no fixed prime use the $2$ by $3$ rectangle or delete one
+corner of the $2$ by $2$ by $2$ cube. With a fixed prime use the
+entire $2$ by $4$ rectangle or the full cube. In each case there
+is one more row than prime vertices, including $d$ if $d>1$.
+A proper subset using all vertices satisfies Hall's inequality.
+If it omits a vertex, the product of the remaining side sizes
+is at most their sum plus the number of fixed primes, as is
+checked directly in each of these four cases. This proves
+minimality. After deleting such a core, choose the fixed prime
+and the cell afresh from the globally retained tuples. All
+estimates still apply until at least half the tuples have been
+removed, giving the required packing.
+\end{proof}
 
 \section{Logarithmic mass at a prescribed height}\label{sec:analytic}
 
@@ -2369,6 +2538,411 @@ $|\sum_d u_d Z_d(\omega)|\gg JP/\log P$. By Cauchy--Schwarz over $O(D/\log P)$ p
 $\sum_d|Z_d(\omega)|^2\gg J^2P^2/(D\log P)$, as required.
 \end{proof}
 
+\section{Full Elliott--Halberstam and the last range of heights}
+\label{sec:fullEH}
+
+In this section full EH means the estimate of
+Section~\ref{sec:conditional} for every \emph{fixed} $\theta<1$,
+$0<\theta$. The modulus range will always be chosen before $P$
+tends to infinity. In sums and products throughout this section,
+$r$ and $q$ run over primes unless otherwise specified.
+
+\subsection{Localization of a possible failure}
+
+\begin{theorem}\label{thm:eh-mass}
+Assume full EH. For any fixed $A\ge2$, uniformly for even
+$P<N\le P^A$,
+\[
+  \frac{\Sigma_{\rm large}(N,P)}P=\frac12+o_A(1),\qquad
+  W_1^*(N,P)=K-1+o_A(1).
+\]
+At least $((K-1)/K-o_A(1))P/L$ rows have a prime divisor above $P$.
+In particular, for each fixed $\delta>0$ and all sufficiently large
+prime ranks, no bad family has $N\ge P^{1+\delta}$.
+\end{theorem}
+\begin{proof}
+Fix a sufficiently small $\eta>0$ in terms of $A$. As in
+Corollary~\ref{cor:EH}, the primes in $(\sqrt P,P^{1-\eta}]$
+contribute $(1/2-\eta+o_{A,\eta}(1))P$ by EH and Mertens' theorem.
+There are at most $2A$ prime divisors of $N$ in this range.
+The remaining nonnegative contribution is at most
+$(C_A\eta+o_{A,\eta}(1))P$ by \eqref{eq:compact-top} if $K\ge3/2$,
+and by Lemma~\ref{lem:lowbases} with parameters $1/8,\eta$ otherwise.
+Take the limit superior of the absolute error and then let
+$\eta\downarrow0$. Equation~\eqref{eq:mass} gives the second formula.
+The multiplicities in $W_1^*$ are needed above $P^2$. A row contributes
+at most $KL$ before division by $P$. For bad families
+Theorem~\ref{thm:allwalls} supplies a fixed $A$ and $W_1^*=0$.
+\end{proof}
+
+For a hypothetical unbounded sequence of even Goldbach failures,
+take at each height its own least failing prime rank $P$, which
+exists by the argument of Theorem~\ref{thm:reduction}. By
+Theorem~\ref{thm:height}, $P\to\infty$. The preceding prime
+satisfies $p/P\to1$ and $\mathrm{PRC}$ holds. Under full EH this gives
+\begin{equation}\label{eq:least-eh}
+        \frac{\log P}{\log N}\longrightarrow 1,\qquad
+        P\le(1/3+o(1))N .
+\end{equation}
+The first limit alone gives no constant lower bound for $P/N$.
+
+\subsection{A parity formula for reflected primes}\label{sec:parity}
+
+We now work along \emph{any} sequence of even heights with $P<N$,
+$P\to\infty$ and $K\to1$. Let
+\[
+ G=\#\{i\in I:N-i\in\PP\},\qquad \lambda=G/B_N,\qquad
+ t(r)=\frac{\log r}{L}.
+\]
+The normalizing factor $B_N$ is as in Section~\ref{sec:seven}.
+For $k\ge1$ use the simplex
+$\Delta_k=\{(t_1,\ldots,t_k): t_j>0,\ \sum_j t_j=1\}$,
+with measure $d\mathbf t=dt_1\cdots dt_{k-1}$ and unit mass for
+$k=1$. We count \emph{ordered} tuples. The alternating constants
+below are those of Bombieri's asymptotic sieve
+\cite{Bombieri,BombieriAS,FI78,TaoAS}. We give a proof for the
+varying reflected interval, keeping track of primes dividing $N$.
+The last step uses random subdivisions of the unit interval.
+
+\begin{theorem}\label{thm:eh-parity}
+Assume full EH. Then $0\le\lambda\le 2+o(1)$. For fixed $k\ge1$
+and continuous $H$ of compact support in $(0,\infty)^k$, write
+$t_j=t(r_j)$ and $\mathbf t=(t_1,\ldots,t_k)$. Then
+\begin{equation}\label{eq:parity}
+ \frac{1}{B_N}
+ \sum_{\substack{i\in I,\ N-i=r_1\cdots r_k\\
+                  r_j\ {\rm distinct\ primes}}}
+ H(\mathbf t)\prod_{j=1}^k t_j
+ =\left(1+(-1)^{k-1}(\lambda-1)\right)
+                 \int_{\Delta_k}H(\mathbf t)\,d\mathbf t+o(1).
+\end{equation}
+One may also use bounded functions of compact support whose
+discontinuities have simplex measure zero.
+\end{theorem}
+
+\subsubsection*{Comparison on rough integers}
+
+Write $\mathcal A=\{N-i:i\in I,\ i\nmid N\}$ and
+$\mathcal B=\{1,\ldots,\lfloor P\rfloor\}$. Their respective
+normalizations are $B_N$ and $P/L$. Deleting $i\mid N$ costs
+$O(L)$ rows. Fix a small $\eps>0$, put $z=P^\eps$ and
+$\delta=\eps^{3/4}$. For $z$-rough $b\le P^{1-\delta}$ let
+$A_b,B_b$ count $z$-rough multiples of $b$ in the two sets.
+
+\begin{lemma}\label{lem:rough-comparison}
+For some absolute $c>0$,
+\[
+ \sum_{\substack{b\le P^{1-\delta}\\b\ \text{$z$-rough}}}
+   \left|\frac{A_b}{B_N}-\frac{B_b}{P/L}\right|
+ \ll \eps^{-2}\exp(-c\delta/\eps)+o_\eps(1).
+\]
+For $2\delta<1-\delta$ we also have
+\[
+ \sum_{\substack{b\le P^{2\delta}\\ b\ \text{$z$-rough}}}
+ \left(\frac{A_b}{B_N}+\frac{B_b}{P/L}\right)
+ \ll \delta/\eps^2+o_\eps(1).
+\]
+\end{lemma}
+\begin{proof}
+For $(b,N)=1$ apply the fundamental lemma of the dimension-one
+sieve \cite{FI,HR} at auxiliary level $P^{\delta/2}$, with
+sifting primes below $z$. The main terms are
+\[
+ \frac{\pi(P)}{\varphi(b)} V_N(z),\qquad
+ \frac{P}{b}\prod_{r<z}(1-1/r),
+\]
+each with relative error $O(\exp(-c\delta/\eps))$ in addition to
+the distribution errors. The uniform dimension bound was checked
+before \eqref{eq:VN}. For a squarefree auxiliary modulus $d$
+supported below $z$, the product $bd$ determines both $b$ and $d$.
+Thus the sum of absolute distribution errors is
+$O_{\eps,H}(P/L^H)$ for every fixed $H$, by EH at $1-\delta/2$
+and the trivial rounding error in the second set. Removing the
+index $2$ and indices dividing $N$ costs $O(L)$ per modulus.
+If $(d,N)>1$, both counts for $bd$ in $\mathcal A$ vanish.
+
+For rough $b\le P$, $b/\varphi(b)=1+o_\eps(1)$ uniformly. By
+\eqref{eq:VN} the normalized main terms are both
+$(e^{-\gamma}+o_\eps(1))/(b\eps)$. For $z\le Y\le P$,
+\begin{equation}\label{eq:rough-harmonic}
+ \sum_{\substack{b\le Y\\ b\ \text{$z$-rough}}}\frac1b
+ \le \prod_{z\le r\le Y}(1-1/r)^{-1}
+ \ll \frac{\log Y}{\log z}.
+\end{equation}
+For $(b,N)>1$ the first count vanishes, and the integer sieve
+estimate still applies. The harmonic sum on such
+rough $b$ is $O(\eps^{-1}\sum_{r\mid N,\,r\ge z}r^{-1})=o_\eps(1)$.
+Summing proves both estimates.
+\end{proof}
+
+For an integer $j\ge0$ fix a nonnegative continuous $h$ supported
+on a compact subset of
+$\{t_1,\ldots,t_j>0,\ \sum_{\ell=1}^j t_\ell<1\}$.
+Extend $h$ by zero and put $w=1-\sum_{\ell=1}^j t_\ell$. The empty tuple is allowed,
+with $h$ constant and $w=1$. For $n$ rough define
+\[
+ U_h(n)=
+ \sum_{\substack{D=r_1\cdots r_j\mid n\\
+                 r_\ell\ {\rm distinct\ primes,\ ordered}}}
+ h(\mathbf t)\prod_{\ell=1}^j t_\ell\,
+                \frac{\Lambda_2(n/D)}{L^2},\qquad
+ \Lambda_2(m)=\sum_{d\mid m}\mu(d)\log^2(m/d).
+\]
+Here $D=1$ for the empty tuple. The identity
+$\Lambda_2=\Lambda\log+\Lambda*\Lambda$ gives nonnegativity.
+On squarefree arguments the only nonzero values are
+$\log^2 r$ and $2\log r\log q$ at $r$ and $rq$ respectively.
+
+\begin{lemma}\label{lem:prefix}
+For $\eps$ sufficiently small in terms of the support,
+\[
+ \frac1{B_N}\sum_{\substack{n\in\mathcal A\\ n\ \text{$z$-rough}}}
+      U_h(n)
+   = \int h(\mathbf t)\,2w\,dt_1\cdots dt_j
+        +O_h(\eps^{1/4})+o_{\eps,h}(1).
+\]
+\end{lemma}
+\begin{proof}
+Expand $\Lambda_2$ and first retain $b=Dd\le P^{1-\delta}$.
+Replace $\log(n/b)/L$ by $1-\log b/L$. For $n\ge P/L^6$ the
+difference is $o(1)$ uniformly, since $K\to1$. A rough $n\le N$
+has at most $2^{2/\eps}$ divisors, and the sum of the products of
+the $j$ weights over ordered prefixes dividing $n$ is at most
+$(\log n/L)^j$. Lemma~\ref{lem:rough-comparison} with $b=1$
+and its proof give $O_\eps(1)$ normalized rough mass in each set.
+There are only $O(P/L^6)$ smaller integers. Thus the replacement
+costs $o_{\eps,h}(1)$ in each normalized sum. The resulting
+coefficient of any $b$ is bounded by $\|h\|_\infty$ since
+$\sum_{D\mid b}^{\rm ordered}\prod t_\ell\le(\log b/L)^j$.
+The first comparison estimate therefore applies.
+
+In the omitted terms $m=n/(Dd)\le P^{2\delta}$ for large $P$
+at fixed $\eps$. For fixed $m\mid n$, the sum of the absolute
+prefix weights is at most $2^j\|h\|_\infty$ and
+$\log^2 m/L^2\le4\delta^2$. The second comparison estimate bounds
+the normalized tails in both sets by
+$O_h(\delta^3/\eps^2)+o_{\eps,h}(1)$. This is the source of the
+exponent $1/4$.
+
+It remains to evaluate the sum on $\mathcal B$. In either set
+rough integers divisible by a square $r^2$ cost
+$O(P/z+\sqrt N)=o_\eps(P/L^2)$ in cardinality, and $U_h$ is
+bounded at fixed $\eps$. For squarefree terms write $y=P/D$,
+so $\log y/L=w$. On the support, the prefix exponents are
+larger than $\eps$ and $w>2\eps$ with a fixed margin. By the prime
+number theorem,
+\[
+ \sum_{z\le r\le y}\frac{\log^2 r}{L^2}
+       =\frac{y}{L}(w+o(1)),\qquad
+ \sum_{\substack{r,q\ge z\\rq\le y}}\frac{\log r\log q}{L^2}
+       =\frac{y}{L}(w-2\eps+o(1)).
+\]
+For the second formula sum over $z\le r\le y/z$. Subtracting
+$q<z$ costs $O(y/L^2)$ by the prime number theorem. Now use
+$\sum_{z\le r\le y/z}(\log r)/r=\log(y/z^2)+O(1)$.
+The two orders supply the factor two at distinct primes. Restoring
+repetitions in these sums costs only the square error just estimated,
+with bounded multiplicities. Finally
+$\sum_{P^u<r\le P^v}t(r)/r=v-u+o(1)$ on fixed positive intervals.
+After division by $P/L$ the prefix sums thus give the integral
+with $2w-2\eps$ in place of $2w$. Absorb $O_h(\eps)$ and the
+exponentially small comparison error.
+\end{proof}
+
+\subsubsection*{Splitting a factor}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eh-parity}]
+Let $\nu_{k,P}$ be the positive measure on $(0,\infty)^k$
+defined by the left side of \eqref{eq:parity}. On every compact
+set these measures have bounded mass. Indeed, all the factors
+there exceed $P^\eps$ for some fixed $\eps>0$, and the normalized
+rough count is bounded. Their mass away from $\sum t_j=1$
+tends to zero on compact sets, since $K\to1$ and the rows with
+$n<P/L^6$ are negligible. Each row contributes at most
+$(\log n/L)^k$ before normalization. From any sequence take a common
+subsequence with vague limits $\nu_k$ for all $k$. These limits
+are supported on $\Delta_k$.
+
+Take $j=k-1$ in Lemma~\ref{lem:prefix}. Discarding the contribution
+with two primes left, nonnegativity gives
+\[
+    \int h(\mathbf t) w\,d\nu_k
+      \le 2\int h(\mathbf t) w\,dt_1\cdots dt_{k-1}.
+\]
+Indeed, in the single-prime term the extra factor in the measure
+is the last exponent, tending to $w$ on the limiting simplex.
+One may first apply a continuous cutoff equal to one near that
+simplex over the support of $h$, where all coordinates exceed
+$2\eps$, and then send $\eps$ to zero.
+Thus $\nu_k=f_k\,d\mathbf t$ with $0\le f_k\le2$ and a symmetric
+density, including a scalar $f_1$ for $k=1$.
+
+Now keep both contributions in the lemma. Repeated primes are
+negligible at fixed $\eps$ by the square estimate. The two orders
+in the last pair provide exactly the coefficient two in $\Lambda_2$.
+The cuts on their exponents at $\eps$ have zero limiting measure
+by absolute continuity. First pass to the subsequence limit, then
+let $\eps\downarrow0$. For almost every prefix we obtain
+\begin{equation}\label{eq:splitting}
+ w f_k(\mathbf t,w)
+ +\int_0^w f_{k+1}(\mathbf t,v,w-v)\,dv=2w .
+\end{equation}
+The passage from test functions to this identity is on the open
+prefix simplex, where $w>0$.
+
+Put $h_k=(-1)^{k-1}(f_k-1)$. By \eqref{eq:splitting} and symmetry,
+splitting any one coordinate at a uniform point preserves the
+mean of $h_k$. Let $Y_k$ be $h_k$ evaluated on the $k$ spacings
+of $k-1$ independent uniform points of $[0,1]$, adding one new
+point at each step. The spacings have constant density $(k-1)!$
+on $\Delta_k$ by ordering the points, so the almost-everywhere
+identities suffice. The next point chooses a spacing with probability
+equal to its length and splits it uniformly. Thus $(Y_k)$ is a
+martingale bounded by one.
+
+For fixed $k\ge2$ group $s(k-1)$ points into $s$ independent blocks.
+Let $Y_k^{(j)}$ use just block $j$ and put $Y=Y_{s(k-1)+1}$.
+The final spacings do not depend on the order of arrival. By
+permuting the blocks and using the martingale identity,
+$\mathbb E[Y\mid\text{block }j]=Y_k^{(j)}$. Hence
+\[
+ s\operatorname{Var}(Y_k)
+ =\operatorname{Cov}\left(Y,\sum_{j=1}^sY_k^{(j)}\right)
+ \le\sqrt{\operatorname{Var}(Y)\,s\operatorname{Var}(Y_k)} .
+\]
+Letting $s\to\infty$ shows that each $Y_k$ equals $Y_1$ almost
+surely. This proves $f_k=1+(-1)^{k-1}(f_1-1)$ almost everywhere.
+
+Finally, $\nu_{1,P}$ counts the primes with weight $\log n/L$.
+The rough count bounds $\lambda$, and this weight is $1+o(1)$
+outside $n<P/L^6$. Thus $\lambda\to f_1$ along the subsequence.
+Every initial sequence admits such a subsequence, proving the stated
+$o(1)$ formula with the actual value of $\lambda$. Approximation
+at continuity sets gives the last assertion.
+\end{proof}
+
+\subsection{A small extra prime and a three-factor criterion}
+
+For fixed $0<a<b<1/2$ let $E_{a,b}$ count rows with
+$N-i=rq$, $r<q$ primes and $P^a<r\le P^b$. Put
+\[
+ J(a,b)=\int_a^b\frac{dt}{t(1-t)}
+       =\log\frac{b(1-a)}{a(1-b)} .
+\]
+For $0<c<1/3$ let $T_c$ count rows with $N-i=r_1r_2r_3$
+for distinct primes $P^c<r_1<r_2<r_3$, and put
+\[
+ D_c=\int_{\substack{c<t_1<t_2<t_3\\ t_3=1-t_1-t_2}}
+                   \frac{dt_1\,dt_2}{t_1t_2t_3}>0 .
+\]
+
+\begin{corollary}\label{cor:eh-windows}
+Under full EH, along every sequence with $K\to1$ as above,
+\begin{equation}\label{eq:two-windows}
+  G+\frac{E_{a,b}}{J(a,b)}=2B_N+o(B_N),
+  \qquad T_c=D_c G+o(B_N).
+\end{equation}
+In particular, for any fixed $\xi>0$ there are at least
+$(2-o(1))B_N$ distinct indices $i\in I$ with
+\[
+       N=i+rq,\qquad q\in\PP,\qquad
+       r=1\ \text{or}\ (r\in\PP,\ r\le q^\xi).
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:parity} with the reciprocal product of coordinates
+on the indicated ordered regions. The ordering counts each row
+once. The tests can be cut off outside a compact subset of the
+positive orthant without loss, since $K\to1$ and all coordinates
+in these regions are bounded below. For the last assertion take
+\[
+   0<b<\min(1/2,\xi/(1+\xi)),\qquad
+   a=\frac{b}{b+e(1-b)} .
+\]
+Then $J(a,b)=1$. Apart from $o(B_N)$ rows with $N-i<P/L^6$,
+one has $q\ge P^{1-b}/L^6$ on the semiprime window, so
+$r\le P^b\le q^\xi$ for large $P$.
+\end{proof}
+
+For $0<\xi\le1$, in the notation of Li and Liu \cite{LiLiu} this gives the
+$(1+a)$ conclusion with $a=1+\xi$ under full EH, including
+the restriction $i\le P$ and a count of indices. For the ordinary height problem
+one may take $P=N-1$. Related conditional bounds for the exponent
+as the level approaches one are discussed by Gaudin \cite{Gaudin}.
+The parameters $a,b,\xi$ above are fixed before the limit.
+The result provides no uniform estimate for bounded $r$.
+
+There is also a uniform reading of the last assertion of
+Corollary~\ref{cor:eh-windows}. For each fixed $\xi>0$ and
+$0<\kappa<2$, there exist $\delta>0$ and $P_0$ such that the
+count is at least $\kappa B_N$ whenever $P\ge P_0$ and
+$P<N\le P^{1+\delta}$. Otherwise, choosing a counterexample
+with $\delta=1/j$ and $P\ge j$ for each $j$ would contradict
+the corollary along a sequence with $K\to1$.
+
+A failure would have $G=0$, so on each fixed window
+$E_{a,b}=(2J(a,b)+o(1))B_N$ and $T_c=o(B_N)$.
+In fact the number of its rows $N-i=rq$ with $r<q$ prime and $r\le q^\xi$,
+divided by $B_N$, would tend to infinity, since $J(a,b)$ can
+be made arbitrarily large by fixing a smaller $a>0$.
+Conversely, under full EH a lower bound $T_c\gg B_N$ at all
+candidate heights in this range would imply $G\gg B_N$.
+The existence of a single triple is insufficient for this argument.
+
+\subsection{Six-row cores in short intervals}
+
+The semiprime term in \eqref{eq:two-windows} has an interpretation
+in terms of the sets of Section~\ref{sec:small-hall}. Fix
+$0<\eta<1/4$, and now take
+\[
+       a=\tfrac12-\eta/4,\qquad b=\tfrac12-\eta/8 .
+\]
+Let $H_\eta$ be the maximum number of pairwise row-disjoint
+$2$ by $3$ rectangles among the rows counted by $E_{a,b}$, each
+of span at most $P^{1/2+\eta}$. A rectangle consists of all six
+products $r_jq_k$ with $r_1<r_2<q_1<q_2<q_3$. Its span is the largest difference of its indices.
+
+\begin{theorem}\label{thm:eh-cores}
+Along every sequence with $K\to1$,
+\[
+             0\le E_{a,b}-6H_\eta=o(B_N).
+\]
+Under full EH it follows that
+\[
+             G+\frac{6H_\eta}{J(a,b)}=2B_N+o(B_N).
+\]
+Thus under full EH, along any sequence of bad families with
+$P\to\infty$, the maximum number of such row-disjoint six-row
+Hall cores is $(J(a,b)/3+o(1))B_N$.
+\end{theorem}
+\begin{proof}
+The packing estimate uses no distribution hypothesis. Discard
+$N-i<P/L^6$, losing $o(B_N)$ rows. Then the larger prime exceeds
+$P^{1/2}$ and both primes are at most $P^{1/2+\eta/4+o(1)}$.
+Divide each prime axis into half-open intervals of length
+$H=P^{\eta/4}$. If a box with lower endpoints $uH,vH$ contains
+an edge $(r,q)$, then $u,v\ge1$ and $uv\le N/H^2$. Thus only
+$O(NL/H^2)$ boxes are occupied. Within each box, product differences
+are at most $2HP^{1/2+\eta/4+o(1)}\le P^{1/2+\eta}$.
+
+Remove rectangles greedily within each box. In the remaining
+bipartite graph any pair of left vertices has at most two common
+right neighbours. Thus $\sum_q\binom{\deg q}{2}\ll H^2$.
+Cauchy--Schwarz gives $O(H^{3/2})$ remaining edges per box and
+$O(NL/\sqrt H)=o(B_N)$ in all. Distinct products give distinct
+rows by unique factorization. Each removed rectangle is a minimal
+Hall obstruction as in Theorem~\ref{thm:seven}. This proves the
+first statement. Apply \eqref{eq:two-windows} and then
+Theorem~\ref{thm:eh-mass} for the last two.
+\end{proof}
+
+For a rectangle the larger prime on any edge exceeds
+$\sqrt{N-P}$ and divides the difference of two odd indices.
+Its span is therefore at least $2\sqrt{N-P}$. Under
+$\mathrm{PRC}$ this is $\gg P^{1/2}$. Thus shortening the
+rectangles to a fixed power below $1/2$ cannot yield a
+contradiction by this construction.
+
 \section{The remaining pointwise problem}\label{sec:obstruction}
 
 For a single bad family, Theorem~\ref{thm:overview} bounds $K$
@@ -2400,19 +2974,57 @@ representation as the sum of odd primes with one summand at most
 $P$. Even on this sequence, a count of exceptional heights does
 not give success at every rank.
 
-Thus the proof at large ranks excludes the single-deficit case
-and bounds the height in the multiple-deficit case. The interval
-between the finite computation and the unspecified large-rank
-threshold remains to be covered, as do individual exceptional
-heights. The two propositions at threshold $74$ and the binary
-Goldbach conjecture remain unresolved here.
+For $p=32359$, $P=32363$ and $N=97080=3p+3$, the indices
+$i=N-rq$ form a rectangle as in Theorem~\ref{thm:eh-cores}
+with $\eta=6/25$.
+\[
+ \begin{array}{c|rrr}
+ r\backslash q&641&643&647\\ \hline
+ 107&28493&28279&27851\\
+ 109&27211&26993&26557
+ \end{array}
+\]
+All six entries are prime, the span is $1936<P^{37/50}$, and
+the same height admits the prime pair $97080=7+97073$.
+
+Under full EH the only possible unbounded sequences of failures
+have $K\to1$. For a numerical target, take $a=1/4$ and $b=2/5$ in
+\eqref{eq:two-windows}. A bad family would require
+\[
+ \#\{i\in I:N-i=rq,\quad P^{1/4}<r\le P^{2/5},\quad
+             r<q\ \text{primes}\}=(2\log 2+o(1))B_N.
+\]
+An upper bound of $1.38 B_N$ along every such sequence of
+candidate heights satisfying $\mathrm{PRC}$ would therefore give
+$G>0.009 B_N$ for large $P$, since $2-1.38/\log 2>0.009$.
+The choice of $1.38$ is illustrative. Any fixed constant below
+$2\log 2$ would suffice.
+
+A second sufficient estimate would be, for some fixed $\eta$ as
+in Theorem~\ref{thm:eh-cores} and $\kappa>0$,
+\[
+        H_\eta\le (1-\kappa)\,\frac{J(a,b)}3 B_N
+\]
+along every sequence of candidate heights satisfying
+$\mathrm{PRC}$ with $P\to\infty$ and $K\to1$. It would imply $G\ge(2\kappa-o(1))B_N$.
+Equivalently for the purpose of a positive lower bound on this
+scale, one could prove $T_c\gg B_N$ for one fixed $c$ by
+\eqref{eq:two-windows}. Each of these estimates, together with full EH and
+\eqref{eq:least-eh}, would give binary Goldbach for all sufficiently
+large even integers. None is established here. The value $\lambda=0$ is
+consistent with the parity identities.
+Even a proof excluding all sufficiently large bad ranks would
+leave the interval between the verified ranks and the analytic
+threshold to be checked for a result at every height. Both walls
+at threshold $74$ and the binary Goldbach conjecture remain open.
 
 \section*{Verification and acknowledgements}
 The Lean results quoted in Section~\ref{sec:formal} concern the
 finite ranks and the formal implications. The analytic arguments
 are written proofs. The script
 \path{scripts/check_williamson_paper.py} checks the numerical
-inequalities and runs the rational integration checks used here.
+inequalities, runs the rational integration checks, and checks
+the finite Hall configurations by subset enumeration.
 Finite tests do not certify asymptotic estimates.
 The development used Claude (Anthropic) and ChatGPT (OpenAI) for
 parts of the analysis, drafting, computation and proof checking.
@@ -2430,6 +3042,15 @@ and computational certificates,
 The earlier source and numerical programs are archived at
 \href{https://github.com/paulbado/Goldbachproof/tree/b5cd99d379d39393f0c4b0e6b79e021559332aaf}{revision \texttt{b5cd99d}}.
 
+\bibitem{Bombieri}
+E.~Bombieri, On twin almost primes, \emph{Acta Arith.}~28 (1975),
+177--193. Corrigendum, ibid., 457--461.
+
+\bibitem{BombieriAS}
+E.~Bombieri, The asymptotic sieve, \emph{Mem. Accad. Naz. XL}
+(1975--1976), 243--269,
+\href{https://media.accademiaxl.it/memorie/S5-VI-II-1975-1976/Bombieri243-269.pdf}{original article}.
+
 \bibitem{BKY}
 V.~Blomer, R.~Khan and M.~Young, Distribution of mass of holomorphic cusp forms, \emph{Duke Math. J.}~162 (2013),
 2609--2644.
@@ -2443,6 +3064,22 @@ H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Ma
 \bibitem{EH70}
 P.~D.~T.~A.~Elliott and H.~Halberstam, A conjecture in prime number theory, \emph{Symposia Mathematica}~4 (1970), 59--72.
 
+\bibitem{FI78}
+J.~Friedlander and H.~Iwaniec, On Bombieri's asymptotic sieve,
+\emph{Ann. Scuola Norm. Sup. Pisa Cl. Sci.} (4) \textbf{5}
+(1978), 719--756.
+
+\bibitem{FI}
+J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro},
+Colloquium Publications~57, American Mathematical Society,
+Providence, RI, 2010.
+
+\bibitem{Gaudin}
+F.~Gaudin, A phase transition in the conditional $(k,a)$-Goldbach
+problem: parity obstruction, logarithmic approach, and a certified
+$1.2156$ exponent under WEH$(0.999)$, preprint, version 1.0.1 (2026),
+\url{https://zenodo.org/records/24416482}.
+
 \bibitem{HB}
 D.~R.~Heath-Brown, A new $k$-th derivative estimate for exponential
 sums via Vinogradov's mean value, \url{https://arxiv.org/abs/1601.04493}.
@@ -2454,6 +3091,10 @@ H.~Iwaniec, A new form of the error term in the linear sieve,
 \bibitem{IK}
 H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications~53, American Mathematical Society,
 Providence, RI, 2004.
+
+\bibitem{LiLiu}
+J.~Li and J.~Liu, Theorem $(1+1.9)$ on the Goldbach conjecture,
+preprint, 2026, \url{https://arxiv.org/abs/2606.05224}.
 
 \bibitem{MRSTT}
 K.~Matom\"aki, M.~Radziwi{\l}{\l}, X.~Shao, T.~Tao and J.~Ter\"av\"ainen, Singmaster's conjecture in the interior of Pascal's triangle, \url{https://arxiv.org/abs/2106.03335}, Lemma~4.1.
@@ -2470,6 +3111,10 @@ X.~Shao, Character sums over unions of intervals,
 J.~Stadlmann, On primes in arithmetic progressions and bounded gaps
 between many primes, \emph{Adv. Math.} (2025), article 110190,
 \href{https://doi.org/10.1016/j.aim.2025.110190}{doi:10.1016/j.aim.2025.110190}.
+
+\bibitem{TaoAS}
+T.~Tao, Notes on the Bombieri asymptotic sieve, 17 July 2016,
+\url{https://terrytao.wordpress.com/2016/07/17/notes-on-the-bombieri-asymptotic-sieve/}.
 
 \bibitem{Vaaler}
 J.~D.~Vaaler, Some extremal functions in Fourier analysis, \emph{Bull. Amer. Math. Soc.}~12 (1985), 183--216.

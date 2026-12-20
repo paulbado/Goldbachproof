@@ -6,6 +6,8 @@ The decimal conversions are for display. This script does not test asymptotic
 estimates or establish either wall at rank 74.
 """
 from fractions import Fraction as Q
+from itertools import combinations, product
+from math import isqrt
 from pathlib import Path
 import runpy
 import subprocess
@@ -98,6 +100,57 @@ def check_integrals():
     assert 1-Q(".997842") == Q(".002158")
 
 
+def check_hall_cores():
+    # The sufficient upper bound in the last section is a target.
+    # Check only its numerical implication, not the bound itself.
+    a, b = Q(1, 4), Q(2, 5)
+    assert b*(1-a)/(a*(1-b)) == 2
+    assert 2-Q("1.38")/log_bounds(2)[0] > Q("0.009")
+
+    # The two linear sieve margins in Section 5.1, at the limiting level.
+    # In the first, 3*b/(1/2-b) < 9 iff b < 3/8.
+    a, endpoint = Q(1, 8), Q(3, 8)
+    assert 3*endpoint == 9*(HALF-endpoint)
+    assert 1+endpoint == Q(11, 8) < a+4*Q(1, 3)
+    a, b = Q(49, 250), Q(2, 5)
+    assert 1+a == Q(299, 250) < 3*b
+    assert HALF/b-1 == Q(1, 4)
+    assert ((HALF-a)/b)**4 * ((HALF-a)/(HALF-b)) == 4*Q(19, 25)**5 > 1
+
+    # Each tuple is an edge. Labels in different coordinates are disjoint.
+    cases = [((2, 3), False, False), ((2, 2, 2), False, True),
+             ((2, 4), True, False), ((2, 2, 2), True, False)]
+    for sizes, fixed_prime, delete_corner in cases:
+        fixed = {(-1, 0)} if fixed_prime else set()
+        edges = [fixed | set(enumerate(t)) for t in product(*(range(v) for v in sizes))]
+        if delete_corner:
+            edges.pop()
+        assert len(set().union(*edges)) == len(edges)-1
+        for count in range(1, len(edges)):
+            for subset in combinations(edges, count):
+                assert len(set().union(*subset)) >= count
+    print("Both sieve margins and all four minimal Hall configurations checked.")
+
+
+def check_reflected_example():
+    def prime(n):
+        return n >= 2 and all(n % d for d in range(2, isqrt(n)+1))
+
+    p, cutoff, height = 32359, 32363, 97080
+    assert prime(p) and prime(cutoff) and height == 3*p+3
+    assert not any(prime(n) for n in range(p+1, cutoff))
+    left, right = (107, 109), (641, 643, 647)
+    assert all(prime(n) for n in left+right)
+    # eta=6/25, a=11/25, b=47/100, span exponent=37/50.
+    assert all(r**25 > cutoff**11 and r**100 <= cutoff**47 for r in left)
+    rows = [height-r*q for r, q in product(left, right)]
+    assert rows == [28493, 28279, 27851, 27211, 26993, 26557]
+    assert all(3 <= i <= cutoff and prime(i) for i in rows)
+    assert (max(rows)-min(rows))**50 < cutoff**37
+    assert prime(7) and height-7 == 97073 and prime(height-7)
+    print("The short six-row core and Goldbach witness at N=97080 coexist.")
+
+
 def check_small_ranks():
     # Reproduce the committed certificate source without overwriting it.
     with tempfile.TemporaryDirectory() as directory:
@@ -112,9 +165,10 @@ def check_small_ranks():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Remove -O to enable exact assertions")
+    check_hall_cores()
+    check_reflected_example()
     check_height()
     check_exception_bounds()
     check_integrals()
     check_small_ranks()
     print("All numerical checks passed.")
-
