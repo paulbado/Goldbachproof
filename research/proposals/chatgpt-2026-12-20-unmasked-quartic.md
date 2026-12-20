@@ -4,7 +4,9 @@
 
 [CRT and Fourier checks](../../scripts/unmasked_quartic.py) · [Pair bound](chatgpt-2026-12-20-crt-frequencies.md)
 
-This uses the [prime logarithm identity](chatgpt-2026-12-20-semiprime-maximal.md) and the [terminal sieve](chatgpt-2026-12-20-prescribed-crt.md), with classical inputs only. The numerical upper bound on the remaining oscillatory sum is open.
+This uses the [prime logarithm identity](chatgpt-2026-12-20-semiprime-maximal.md) and the [terminal sieve](chatgpt-2026-12-20-prescribed-crt.md), with classical inputs only. 
+
+> **Correction, 20 December 2026.** The [boundary calculation](chatgpt-2026-12-20-quartic-boundary.md) shows that the upper bounds proposed in (2) and §6 are **false**. The positive fourth moment includes even heights below $P$ outside Wall II. Already those heights force divergence, which survives the harmonic deletions. The necessary implications are retained below for reference. The revised localized test in §6 of the correction remains open.
 
 ## 1. The test
 
@@ -36,7 +38,7 @@ $$
   \left(1-\frac{H|k|}{2D}\right)e(kT/(2D))
           \prod_v B_{q_v}(h_v).                                     \tag{1}
 $$
-The two signs of $k$ give conjugates. A sufficient **unproved** upper bound for a witness at every prescribed even height in the band is
+The two signs of $k$ give conjugates. A sufficient but **false** upper bound for a witness at every prescribed even height in the band is
 $$
                     \max_T J^3 \sum_Q U_Q(T)\le .15+o(1).           \tag{2}
 $$
@@ -151,8 +153,8 @@ $$
 $$
 Indeed $N/H\le P^{-\varepsilon/2}$, so the weight in (4) is $1-o(1)$ uniformly. Also $H\le P^2/L^{24}$ eventually, which suffices for the diagonal bound. In §4 the discarded harmonics cost $O(P^{-\varepsilon/6}L^2)$ per block, still negligible after multiplication by any fixed power of $L$. Section 5 therefore applies without change. In particular **no phase depending on the exceptional height occurs in this test**. The dependence on $\varepsilon$ in the lower cutoff on $P$ is essential.
 
-The estimate $J^3\sum_Q U_Q(0)\le .197+o(1)$ would suffice since $.197<16/81$. This is a sufficient condition on the remaining products of four prime exponential sums. The fourth power and the sum over blocks make it potentially stronger than the desired pointwise conclusion. The result does not give an upper bound for the original signed pair sum.
+The disproved estimate $J^3\sum_Q U_Q(0)\le .197+o(1)$ would suffice since $.197<16/81$. This is a sufficient condition on the remaining products of four prime exponential sums. The fourth power and the sum over blocks make it potentially stronger than the desired pointwise conclusion. The result does not give an upper bound for the original signed pair sum.
 
 ## 7. Reproduction
 
-Run `python3 scripts/unmasked_quartic.py` from the repository root. The check covers the centering, the ordered distinct identity and the CRT phases, with a finite numerical comparison for the folded triangular transform. The asymptotic estimates are proved above. The last sufficient upper bounds remain open.
+Run `python3 scripts/unmasked_quartic.py` from the repository root. The check covers the centering, the ordered distinct identity and the CRT phases, with a finite numerical comparison for the folded triangular transform. The asymptotic estimates are proved above. See the correction at the top for the failure of the global bounds.
