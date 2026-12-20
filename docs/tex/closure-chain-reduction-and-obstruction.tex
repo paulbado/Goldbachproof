@@ -6,7 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Williamson closure chain for Goldbach: formal reduction, unconditional estimates and the exact obstruction},pdfauthor={Idriss Olivier Bado}}
+\hypersetup{pdftitle={Prime factors of reflected primes and the two walls in Williamson's approach to Goldbach},pdfauthor={Idriss Olivier Bado}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -24,356 +24,802 @@
 \newcommand{\lean}[1]{\texttt{#1}}
 \DeclareMathOperator{\lcm}{lcm}
 
-\title{The Williamson closure chain for Goldbach:\\ formal reduction, unconditional estimates\\ and the exact obstruction}
+
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\setlength{\parskip}{0.12em}
+\linespread{1.02}
+\setcounter{tocdepth}{1}
+
+\title{\vspace{-1.3em}Prime factors of reflected primes\\ and the two walls in Williamson's\\ approach to Goldbach}
 \author{Idriss Olivier Bado}
-\date{November 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-The binary Goldbach problem can be reformulated through \emph{bad families}: an even $N$ and a prime rank $P$ such that
-every complement $N-\ell$, with $\ell$ a prime in $[3,P]$, is composite with all its prime factors below $P$. The closure
-chain of the author's manuscript \emph{A Closure Chain Toward Williamson's Conjecture} splits the absence of first-failure
-bad families into two walls according to the number of \emph{deficient} rows. We report what is now established about
-this chain. First, a complete formal reduction in Lean~4 with Mathlib: Goldbach for every even $N\ge4$ follows from two
-explicit propositions $\mathrm{WallI}(74)$ and $\mathrm{WallII}(74)$, the ranks $5\le P<74$ being discharged by
-kernel-checked certificates whose completeness is proved. Second, a series of exact arithmetic constraints on deficient
-rows, all formally verified. Third, unconditional analytic estimates for the incidence sums
-$\sum_q\log q\cdot\#\{\ell\le P:\ q\mid N-\ell\}$, including a twisted reciprocal-phase estimate over primes, the
-vanishing of the contribution of the top range of moduli, and a bounded sieve constant for moduli above $P^{K-1}$ obtained
-by divisor switching. Fourth, two conditional exclusions of the band $P^{5/3}\le N\le P^{2-\eps}$: under the
-Elliott--Halberstam conjecture at an explicit level below $1$, and under a level of distribution for smooth numbers in
-short intervals. Fifth, an unconditional average Brun--Titchmarsh inequality for the large residue $N$, with a bounded
-constant for moduli arbitrarily close to $P$, obtained from the oscillation of the zero frequency of completed Kloosterman
-sums; it gives a smoothness exponent and shows that fewer than $X^{1/2}$ heights in $[X,2X]$ can carry a bad family of the
-band. We isolate the single estimate that would close this band and explain why the available methods stop short of it. Neither wall is proved, and the paper does not claim a proof of the Goldbach conjecture.
+Given an even integer $N$ and an odd prime $P<N$, consider the
+integers $N-\ell$ for odd primes $\ell\le P$. A family is bad if
+none is prime and all their prime divisors are below $P$. A row is
+deficient if no prime power divides it alone. We prove that, uniformly
+over all bad families of sufficiently large rank, almost every row is
+deficient and $N<P^{51/5}$. The first assertion rules out the branch
+with a single deficient row. For every fixed $A>0$, the number of
+distinct even heights supporting a bad family at any prime rank in
+$[x,2x]$ is $O_A(x/(\log x)^A)$, with no height cutoff in the statement.
+In the range $P^{5/3}\le N\le P^2$ we obtain a power bound
+$O(x^{0.8144})$ and a uniform logarithmic incidence estimate under
+Elliott--Halberstam at level $0.9072$. At every height in
+this band, allowing prime or squarefree semiprime indices gives
+more than $0.30\,P/\log P$ indices whose complement has a prime
+factor above $P$. These
+results leave open the exclusion of individual exceptional heights
+and the binary Goldbach conjecture.
 \end{abstract}
 
+\makeatletter
+\begingroup
+\small
+\def\l@section{\vskip 0.42em\@dottedtocline{1}{0pt}{2.1em}}
+\tableofcontents
+\endgroup
+\makeatother
+\clearpage
 \section{Introduction}
 
-For an even integer $N$ and a prime $P<N$, consider the \emph{rows} $N-\ell$ indexed by the primes $\ell$ with
-$3\le\ell\le P$. If one row is prime, $N$ is a sum of two odd primes. Williamson's approach asks for more: that some row
-has a prime factor at least $P$. A pair $(P,N)$ for which this fails, so that every row is composite with all prime factors
-below $P$, is a \emph{bad family}. Taking $P$ to be the largest prime below $N$, a bad family is exactly a counterexample to
-Goldbach at $N$, and a counterexample at the smallest possible rank is a \emph{first failure}.
+Williamson \cite{Williamson} asked whether, whenever none of the
+reflected numbers $N-\ell$ is prime, some $N-\ell$ must have a prime
+divisor at least as large as the last index $P$. At the largest prime
+below $N$ this is exactly the question of a Goldbach representation.
+At a smaller rank a composite integer can already give the required
+witness. The distinction is useful because the differences
+$(N-i)-(N-j)=j-i$ do not involve the height $N$.
 
-The manuscript \cite{BadoCC} develops a closure chain for first failures. A row is \emph{private} when some prime power
-divides it and no other row, and \emph{deficient} otherwise. Counting private certificates shows that every bad family
-has at least one deficient row, and the chain separates the case of a single deficient row (Wall~I) from the case of
-several (Wall~II). Both walls are stated for all prime ranks above a threshold, together with the arithmetic conditions
-inherited from the first failure at the preceding prime.
+The starting point of \cite{BadoCC} is a count of the rows on which
+a prime valuation attains its maximum strictly. There are more rows
+than available prime bases. If just one row lacks a strict maximum,
+every available prime must occur. If several rows lack a strict
+maximum, a product divided by its least common multiple measures how
+much of their factorization must be shared. We use the same count
+with one choice of a maximal row for each prime, including ties.
+This gives a preliminary height bound in both cases.
 
-This paper records, with proofs, what can at present be established about the chain, and where it stops. The
-formal part is complete and machine-checked: Section~\ref{sec:formal} reduces Goldbach to the two walls at the threshold
-$74$, with no further hypothesis. Sections~\ref{sec:rows} to~\ref{sec:conditional} concern Wall~II. The arithmetic of
-deficient rows yields exact divisibility relations (Section~\ref{sec:rows}), but these exclude only exponentially large
-heights. In the polynomial range $P^{5/3}\le N\le P^{2-\eps}$ the question becomes analytic. Section~\ref{sec:analytic}
-proves several unconditional estimates for the relevant incidence sums. Section~\ref{sec:conditional} shows that the band
-would be excluded either by the Elliott--Halberstam conjecture at a level slightly below $1$, or by a level of
-distribution $\lambda>2\rho(K)$ for smooth numbers in the short interval $[N-P,N]$. Section~\ref{sec:obstruction}
-describes the remaining obstruction precisely.
+The next step is to count the prime bases that can occur at all.
+In a dyadic interval near $P$ we sieve the two variables $q$ and
+$N-bq$ together. The local density, including at primes dividing $N$,
+allows the estimate to hold for a growing range of $\log N/\log P$.
+It forces the number of available bases to be small compared with
+the number of rows. It also reduces the height to a fixed power
+of $P$. We then use a second estimate for the same incidence sums
+to give a numerical exponent.
 
-The Lean development and all scripts mentioned below are in the public repository
-\url{https://github.com/paulbado/Goldbachproof}. Every formal statement quoted here compiles with the standard axioms
-\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only, without \lean{sorry} and without native code
-evaluation.
+For the remaining heights the decisive distinction is between a
+bound for a set of exceptions and a bound at a specified integer.
+We count exceptional heights using the fact that two distinct heights
+can be congruent only at prime divisors of their difference. We also
+keep the residue at the preceding prime fixed and count actual
+witnesses from other rows. The last sections identify the pointwise
+estimate still needed and test two proposed local densities.
+In particular, we revisit the cutoff in the local-density estimate
+of \cite[Section~19]{BadoCC}.
+
+A bilinear form of the sieve gives a pointwise statement in the full
+band $P^{5/3}\le N\le P^2$. If products of two distinct primes are
+allowed as indices as well as primes, more than $0.30\,P/\log P$
+indices have a complement with a prime divisor above $P$
+(Theorem~\ref{thm:two}). This is a count at each height. We also
+give a covering inequality using pairs of divisors of the same
+complement (Theorem~\ref{thm:pair}). The two uses of a pair have
+different arithmetic content.
 
 \section{Bad families and the two walls}\label{sec:defs}
 
-Throughout, $\ell$, $p$, $q$, $r$ denote primes when used as indices or factors, $I=I(P)=\{\ell\ \text{prime}:3\le\ell\le P\}$,
-$L=\log P$ and $K=\log N/\log P$.
-
-\begin{definition}
-Let $P$ be a prime and $N>P$ even. The pair $(P,N)$ is a \emph{bad family} if for every $\ell\in I$ the integer $N-\ell$
-is not prime and all its prime factors are $<P$. A row $i\in I$ is \emph{private} if there are a prime $r$ and $a\ge1$
-with $r^a\mid N-i$ and $r^a\nmid N-j$ for every $j\in I\setminus\{i\}$; otherwise it is \emph{deficient}.
-\end{definition}
-
-If $p$ denotes the largest prime below $P$, the conditions inherited from a first failure are
-$\mathrm{PRC}(p,P,N)$: $N\ge3p+3$ and $N\equiv j\pmod p$ for some prime $3\le j\le p$. With these, the two walls at a threshold
-$P_0$ read as follows.
-
-\begin{definition}
-$\mathrm{WallI}(P_0)$ asserts that for every prime $P\ge\max(P_0,5)$, every $p$ and every $N$ with $\mathrm{PRC}(p,P,N)$,
-a bad family $(P,N)$ has at least two deficient rows. $\mathrm{WallII}(P_0)$ asserts that under the same conditions a bad
-family has at most one deficient row.
-\end{definition}
-
-Together, the two walls say that no first-failure bad family exists above $P_0$. Their Lean versions are
-\lean{WallIAt} and \lean{WallIIAt} in \lean{Goldbach/WilliamsonMurII.lean}.
-
-We write $B_1(P)$ for the \emph{deficit budget}
+Write $\PP$ for the primes, $P$ for an odd prime, $N>P$ for an even
+integer, and put
 \[
-B_1(P)=\prod_{r<P}r^{e_r},\qquad e_r=\#\{a\ge1:\ 2r^a\le P-3\},
+ I=I(P)=\PP\cap[3,P],\quad m=|I|,\quad M_i=N-i,\quad
+ L=\log P,\quad K=\frac{\log N}{L}.
 \]
-which is the case $k=1$ of the budget $B_k(P)$ of \cite{BadoCC} (Lean: \lean{deficitBudget}).
+We write $n_N(d)=\#\{i\in I:d\mid M_i\}$. When we work at a real
+cutoff $x$, we use the same definitions with $P=x$ and indicate the
+cutoff when necessary. A sum over $q$ is over primes unless specified
+otherwise. We use $e(t)=\exp(2\pi it)$, $y_+=\max(y,0)$ and natural
+logarithms throughout.
 
-\section{The formal reduction}\label{sec:formal}
+\begin{definition}
+A pair $(P,N)$ is \emph{bad} if, for each $i\in I$, $M_i$ is not
+prime and every prime divisor of $M_i$ is below $P$. A prime $q$
+certifies row $i$ privately if some positive power of $q$ divides
+$M_i$ and no other row. A row with no private certificate is
+\emph{deficient}. We write $z$ for the number of deficient rows.
+\end{definition}
 
-\begin{theorem}\label{thm:reduction}
-If $\mathrm{WallI}(74)$ and $\mathrm{WallII}(74)$ hold, then every even integer $N\ge4$ is a sum of two primes.
+This definition includes the row $1$ if $N=P+1$. The guard $N\ge6$
+is part of the minimal-rank argument, since $(3,4)$ is bad.
+For $N\ge2P$ success is equivalent to a representation
+\[
+             N=i+bq,\qquad i\in I,\quad q\in\PP,\ q\ge P,
+                  \quad b\ge1\ \text{odd}.
+\]
+Indeed a prime complement itself is then at least $P$.
+
+\begin{proposition}[Deficit identity]\label{prop:balance}
+In a bad family, let $a$ count absent odd primes below $P$, let $t$
+count the primes at which the positive maximal valuation is attained
+at least twice, and let $c_i$ count the primes certifying row $i$.
+Then
+\[
+                  z=1+a+t+\sum_{i\in I}(c_i-1)_+ .
+\]
+\end{proposition}
+\begin{proof}
+A prime certifies a row exactly when its valuation has a unique
+positive maximum there. Hence $\sum_i c_i=m-1-a-t$. Counting the
+first certificate on each nonempty row gives the same sum as
+$m-z+\sum_i(c_i-1)_+$.
+\end{proof}
+
+Write $p$ for the prime immediately before $P$ when $P\ge5$.
+The preceding-rank conditions, denoted by $\mathrm{PRC}(p,P,N)$,
+are
+\[
+ N\ge3p+3,\qquad N\equiv j\pmod p
+            \quad\text{for some }j\in I(p).
+\]
+If $(P,N)$ is bad and $(p,N)$ succeeds then every row through $p$
+is nonprime and success must use $p\mid N-j$. The positive odd
+quotient is not one, so it is at least three. This proves
+$\mathrm{PRC}$ and gives $N=bp+j$ with $b$ odd and $j$ unique.
+
+\begin{definition}
+For a threshold $P_0$ consider every prime $P\ge\max(5,P_0)$ and every
+even $N>P$ satisfying $\mathrm{PRC}(p,P,N)$.
+\emph{Wall~I} at $P_0$ excludes bad families with $z=1$.
+\emph{Wall~II} at $P_0$ excludes bad families with $z\ge2$.
+\end{definition}
+
+Their Lean names are \lean{WallIAt} and \lean{WallIIAt} in
+\path{Goldbach/WilliamsonMurII.lean}. Both assertions quantify over all heights satisfying $\mathrm{PRC}$.
+Minimality of the failing rank is used to obtain this necessary
+condition. The converse is not assumed.
+
+\begin{theorem}[Large ranks]\label{thm:overview}
+There exists an absolute threshold $P_*$ such that every bad family
+of prime rank $P\ge P_*$ satisfies
+\[
+                   N<P^{51/5},\qquad z=(1-o(1))m
+\]
+uniformly in $N$. In particular Wall~I holds at $P_*$.
 \end{theorem}
 
-The Lean statement is \lean{goldbach\_of\_walls\_74}, combined with \lean{goldbach\_usual\_of\_goldbachAt} for the cases
-$N=4,6$. The proof has three ingredients. The bridge (\lean{badFamily\_iff\_not\_goldbach}) identifies, at the largest
-prime $P$ below $N$, bad families with failures of Goldbach in odd primes. A minimal counterexample produces a first
-failure at a rank $R\ge5$ and, with the preceding prime $p$, the conditions $\mathrm{PRC}(p,R,M)$. Finally the ranks below
-$74$ are excluded by the following two results.
+We prove the two estimates in Sections~\ref{sec:bases}
+and~\ref{sec:compact-height}. No numerical value of $P_*$ is asserted.
+The distinction between $P_*$ and the certified threshold $74$
+in the next section is essential.
 
-\begin{theorem}\label{thm:height}
-Every bad family of prime rank $P\ge3$ has a deficient row $\ell$ with $N-\ell\mid B_1(P)$. In particular
-$N\le P+B_1(P)$.
+\section{The finite threshold and the arithmetic of the rows}\label{sec:formal}
+
+\begin{theorem}\label{thm:reduction}
+If both walls hold at $74$, every even integer at least $4$ is
+a sum of two primes.
 \end{theorem}
 
 \begin{proof}
-By the private-owner count of \cite{BadoCC}, formalized as \lean{one\_add\_absent\_le\_deficient}, the number of
-deficient rows is at least one plus the number of absent primes, hence positive. For a deficient row every prime power
-dividing $N-\ell$ also divides some other row, hence divides an even difference $|\ell-j|\le P-3$. Its odd part therefore
-divides $B_1(P)$, and $N-\ell$ is odd. This is \lean{deficit\_product\_dvd\_budget} applied to a singleton, and the
-height bound follows from $N-P\le N-\ell$. (Lean: \lean{exists\_deficient\_dvd\_budget},
-\lean{badFamily\_height\_le\_budget}.)
+For an even $N\ge8$ take the largest prime $R<N$.
+Bertrand's postulate gives $R>N/2$. If a row $N-i$ is divisible
+by a prime $q\ge R$, the quotient is less than two, so $N-i=q$.
+Every odd prime summand of a representation is at most $R$.
+Consequently a Goldbach failure gives a bad family of rank $R$.
+Choose the least prime rank admitting a bad family at \emph{some}
+even height $M\ge6$. Rank three succeeds since $M-3$ is odd and
+at least three. At the chosen rank the preceding rank succeeds at
+this same $M$, giving $\mathrm{PRC}$. Theorem~\ref{thm:smallranks}
+excludes ranks below $74$. Above that cutoff the deficit identity
+and the two hypotheses give a contradiction. Finally
+$4=2+2$ and $6=3+3$.
+\end{proof}
+
+\subsection{Divisibility and simultaneous restrictions}\label{sec:rows}
+
+Put $y=(P-3)/2$ and let $B_1(P)=\lcm(1,\ldots,\lfloor y\rfloor)$,
+with the empty least common multiple equal to one. Equivalently
+$B_1(P)=\prod_{q<P} q^{\#\{a\ge1:q^a\le y\}}$.
+
+\begin{theorem}\label{thm:height}
+Every deficient row of a bad family divides $B_1(P)$.
+In particular $N\le P+B_1(P)$.
+\end{theorem}
+\begin{proof}
+For each exact power $q^a\Vert M_i$ there is another row divisible
+by that power. Thus $2q^a$ divides a nonzero difference of indices
+of size at most $P-3$. Each such power divides $B_1(P)$.
+There is at least one deficient row by Proposition~\ref{prop:balance}.
 \end{proof}
 
 \begin{theorem}\label{thm:smallranks}
-For every prime $5\le P<74$, every $p$ and every $N$ satisfying $\mathrm{PRC}(p,P,N)$, the pair $(P,N)$ is not a bad family.
+For every prime $5\le P<74$, no bad family satisfies $\mathrm{PRC}$.
 \end{theorem}
-
 \begin{proof}
-By Theorem~\ref{thm:height}, a bad family yields a deficient row $\ell\in I$ and an odd divisor $d$ of $B_1(P)$ with
-$N=\ell+d$. The Lean function \lean{candidates} enumerates all such $N$ that also satisfy $\mathrm{PRC}$. The
-completeness of this enumeration is proved, not assumed: \lean{mem\_divsF} shows that every divisor of a factored
-integer is listed, and \lean{mem\_idxList} together with \lean{primeB\_iff} identifies the index set. For each of the
-$59\,773$ candidates a witness $(i,r)$ is supplied, with $r\ge P$ prime and $r\mid N-i$, and the kernel checks every
-witness by \lean{decide}. The statement is \lean{small\_ranks\_clear}; the certificate file is generated by
-\lean{scripts/gen\_small\_rank\_certificates.py}.
+Theorem~\ref{thm:height} reduces the search to $N=i+d$ with
+$i\in I$ and $d$ an odd divisor of $B_1(P)$. The Lean development
+\cite{Repo} proves that this enumeration is complete and filters it
+by $\mathrm{PRC}$. The certificates for the resulting $59\,773$
+candidates counted with their row multiplicities are checked by the kernel in
+\lean{WilliamsonSmallRanksData} using \lean{decide}.
+The resulting statement is \lean{small\_ranks\_clear}.
 \end{proof}
 
-The same height bound weakens the small-rank hypothesis needed in general: only configurations satisfying $\mathrm{PRC}$ and
-$N\le P+B_1(P)$ have to be excluded (\lean{goldbach\_of\_walls\_prev}). Since $\log B_1(P)\sim P/2$, a certified enumeration
-cannot reach the thresholds at which the analytic arguments of \cite{BadoCC} apply.
-
-On the side of Wall~I, the condition that there is a single deficient row forces every prime of $[3,P)$ to divide some row
-(\lean{wallI\_absent\_empty}). Consequently $\mathrm{WallI}(P_0)$ follows from the statement that every first-failure bad
-family of rank $P\ge P_0$ misses some prime of $[3,P)$ (\lean{wallIAt\_of\_absent}). The manuscript proves such an absence only
-for $P$ beyond an effective but uncomputed threshold, so $\mathrm{WallI}(74)$ remains open. We do not pursue Wall~I further
-here.
-
-\section{Arithmetic of deficient rows}\label{sec:rows}
-
-Write $\operatorname{odd}(n)$ for the odd part of $n$. The uniform bound $\gcd(N-i,N-j)\le(P-3)/2$ for two rows can be
-replaced by an exact divisibility.
+The Lean theorem \lean{goldbach\_of\_walls\_74} treats $N\ge8$.
+The final step uses \lean{goldbach\_usual\_of\_goldbachAt}. The analytic threshold
+in Theorem~\ref{thm:overview} does not extend that enumeration.
+In particular, the interval $74\le P<P_*$ cannot be dropped from
+an application of Theorem~\ref{thm:reduction}.
 
 \begin{theorem}\label{thm:pairs}
-Let $(P,N)$ be a bad family and $D$ a set of deficient rows. Then
+Let $D$ be any set of deficient indices of size $k$.
+Writing $\operatorname{odd}(u)$ for the odd part of $u>0$, one has
 \[
-\prod_{i\in D}(N-i)\ \Bigm|\ B_1(P)\prod_{\substack{a,b\in D\\ b<a}}\gcd\bigl(B_1(P),\operatorname{odd}(a-b)\bigr).
+ \prod_{i\in D} M_i\ \Bigm|\ B_1(P)
+ \prod_{\substack{i,j\in D\\i<j}}
+      \gcd(B_1(P),\operatorname{odd}(j-i)).
 \]
-In particular $(N-i)(N-j)\mid B_1(P)\gcd(B_1(P),\operatorname{odd}|i-j|)$ for two deficient rows, and
-$(N-P)^{|D|}\le B_1(P)\bigl((P-3)/2\bigr)^{|D|(|D|-1)/2}$.
+In particular, $(N-P)^k\le B_1(P)y^{\binom{k}{2}}$.
 \end{theorem}
-
 \begin{proof}
-For any finite family of nonzero integers, the product divides the least common multiple times the product of the
-pairwise greatest common divisors over ordered pairs; this follows by induction from
-$\gcd(x,\lcm(y_1,\dots,y_k))\mid\prod\gcd(x,y_i)$. Each deficient complement divides $B_1(P)$ by
-Theorem~\ref{thm:height}, so their least common multiple does. The greatest common divisor of two complements is odd and
-divides their difference $|i-j|$, hence divides $\gcd(B_1(P),\operatorname{odd}|i-j|)$. (Lean:
-\lean{deficient\_prod\_dvd\_exact}, \lean{deficient\_pair\_prod\_dvd}, \lean{deficit\_pairwise\_height\_bound'}.)
+For each prime order the valuations on $D$ from largest to smallest.
+The first occurs in the least common multiple, and every subsequent
+valuation occurs in the gcd of that row with the first. Thus the
+product divides the least common multiple times the product of the
+gcds over unordered pairs. The least common multiple divides $B_1(P)$.
+Each gcd is odd and divides both $B_1(P)$ and the index difference.
 \end{proof}
 
-For two deficient rows this gives $(N-P)^2\le B_1(P)(P-3)/2$, whereas the manuscript's two-line budget gives
-$(N-P)^2\le B_1(P)^2$. The improvement concerns heights of size $e^{P/4}$ and has no effect in the polynomial range. Two
-further exact facts complete the picture.
+For an odd prime $q\le P$ dividing $N$ the only row it can divide is
+$M_q$, which it certifies privately. The preceding prime $p$ under
+$\mathrm{PRC}$ also certifies its row privately since $2p>P-3$.
+These are the assertions \lean{private\_of\_dvd\_N} and
+\lean{previous\_prime\_private\_of\_prc}. The joint divisibility
+above is \lean{deficient\_prod\_dvd\_exact}. Its two-row consequence
+gives $(N-P)^2\le yB_1(P)$. Since $\log B_1(P)\sim P/2$, a different
+estimate is needed at polynomial heights.
 
-\begin{proposition}\label{prop:certificates}
-Let $(P,N)$ be a bad family. If a prime $q\in I$ divides $N$, then $q$ is a private certificate of the row $q$, so this
-row is not deficient and $q$ is not absent. Under $\mathrm{PRC}(p,P,N)$ the preceding prime $p$ divides some row and is a
-private certificate of it.
-\end{proposition}
+\section{Prime bases and the single-deficit branch}\label{sec:bases}
 
-\begin{proof}
-If $q\mid N$ and $q\mid N-j$, then $q\mid j$, so $j=q$. For the second statement, $\mathrm{PRC}$ gives $p\mid N-j$ for a
-prime $j\le p$, and a prime $r$ with $2r>P-3$ divides at most one row, because two rows divisible by $r$ would differ by an
-even multiple of $r$ of absolute value at most $P-3$. Bertrand's postulate gives $2p>P-3$. (Lean:
-\lean{private\_of\_dvd\_N}, \lean{previous\_prime\_private\_of\_prc}, \lean{not\_absent\_of\_dvd\_N}.)
-\end{proof}
+\subsection{A preliminary height bound}\label{sec:preheight}
 
-These constraints are genuine but local. The script \lean{scripts/wall\_ii\_low\_height\_pairs.py} counts, for
-$P\in\{101,199,499\}$, the even $N\in[P^{5/3},P^2]$ with $\mathrm{PRC}$ that have at least two rows satisfying every
-condition that deficiency imposes on the row itself. For $P=499$ this holds for $18\,207$ of the $20\,576$ admissible
-heights. None of these heights is a bad family, because some other row has a prime factor at least $P$. Any
-contradiction in the polynomial range must therefore involve the rows that are not deficient, and this leads to the
-analytic problem of the next section.
+We give a version of the height argument of \cite[Sections~14--15]{BadoCC}.
+Assigning one maximum for each prime, including in case of a tie, allows us
+to use a single product for both branches.
 
-The non-deficient rows are controlled by an exact dual description. For $2P\le N$,
+\begin{lemma}\label{lem:preheight}
+Let $w=1+\log L$ and $M_i=N-i$. For any even $N>P$ at a sufficiently large
+prime rank $P$, put
 \[
-(P,N)\ \text{is not a bad family}\iff N=\ell+mr\ \text{for some}\ \ell\in I,\ r\ge P\ \text{prime},\ m\ge0
+ B=\frac{\prod_{i\in I}M_i}{\lcm_{i\in I}M_i}.
 \]
-(\lean{not\_badFamily\_iff\_rep}). Below $P^2$ a row has at most one prime factor $\ge P$, so the number of rows with such a
-factor equals $\sum_{P\le r\le N}\#\{\ell\in I:r\mid N-\ell\}$ (\lean{card\_good\_rows\_eq\_sum}).
-
-\section{Unconditional estimates for the incidence sums}\label{sec:analytic}
-
-For a modulus $d$ put $n_N(d)=\#\{\ell\in I:\ d\mid N-\ell\}$, and let
-\[
-\M(N)=\sum_{d\le P}\Lambda(d)\,n_N(d)=\sum_{\ell\in I}\log\gcd\bigl(N-\ell,\lcm(1,\dots,P)\bigr).
-\]
-
-\subsection{The anomaly of bad families}
-
-\begin{lemma}\label{lem:L1}
-For a bad family with $N-P>P^{3/2}$, all but at most $(2L+1)P^{K-1}+\sqrt{2P}$ rows divide $\lcm(1,\dots,P)$.
+Then $\log B\ll Pw$. If $(P,N)$ is a bad family, then
+$\log N\ll Lw$. Both implied constants are absolute.
 \end{lemma}
 
 \begin{proof}
-If a row does not divide $\lcm(1,\dots,P)$, some prime power $q^a\parallel N-\ell$ has $q^a>P$ with $q<P$, so $a\ge2$. A prime
-power $t>P-3$ divides at most one row (Lean: \lean{high\_power\_unique\_row}), so such rows inject into pairs $(q,a)$ with
-$q^a\le Pq$. For $a=2$, write $N-\ell=kq^2$ with $k<N/P$; for fixed $k$ the prime $q$ lies in an interval of length at most
-$P/(2\sqrt{k(N-P)})$, and summing over $k$ gives at most $P^{K-1}+\sqrt{2P}$. For $a\ge3$ the corresponding interval has
-length less than $1$ because $N-P>P^{3/2}$, and $a\le2L$, which gives at most $2LP^{K-1}$.
-\end{proof}
-
-\begin{theorem}\label{thm:anomaly}
-For every bad family with $5/3\le K\le2-\eps$ and $P\ge P_0(\eps)$ one has $\M(N)\ge(K-o(1))P$. For every $X\ge P^{5/3}$
-the average of $\M(N)$ over even $N\in(X,2X]$ equals $P(1+O(1/L))$.
-\end{theorem}
-
-\begin{proof}
-One has $\sum_\ell\log(N-\ell)=\M(N)+H$, where $H$ is the contribution of prime powers above $P$. By Lemma~\ref{lem:L1},
-$H\le((2L+1)P^{K-1}+\sqrt{2P})KL=o(P)$, while $\sum_\ell\log(N-\ell)\ge|I|\log(N-P)=(K+o(1))P$ by the prime number theorem
-with the bounds of Rosser and Schoenfeld \cite{RS62}. For the average, $N\equiv\ell\pmod d$ holds for a proportion
-$1/d+O(1/X)$ of even $N$ when $d$ is odd, and never when $d$ is even; Mertens' theorem then gives the stated value.
-\end{proof}
-
-A bad family thus forces $\M(N)$ to be about $K$ times its average. Excluding a band of heights amounts to proving
-$\M(N)\le(K-\eta)P$ pointwise for every even $N$ in the band. The moduli below $\sqrt P$ are controlled by the theorem of
-Bombieri and Vinogradov \cite[Ch.~28]{Davenport}, which is pointwise in $N$ because it bounds the maximum over residue
-classes. This yields the following lemma.
-
-\begin{lemma}\label{lem:T}
-For $P\ge P_0$ (ineffective) and every even $N$ with $P^{5/3}\le N\le P^2$,
+Write $n_N(d)=\#\{i\in I:d\mid M_i\}$. Comparing valuations gives
 \[
-\Sigma_{\rm large}(N):=\sum_{\sqrt P<q\le P}\log q\cdot n_N(q)\le\Bigl(K-\frac12+O\Bigl(\frac{\log L}L\Bigr)\Bigr)P.
+ \log B=\sum_{q\ \mathrm{prime}}\sum_{a\ge1}
+               (n_N(q^a)-1)_+\log q .
 \]
+A contributing power is odd, satisfies $q^a\le(P-3)/2$ by taking a
+difference of indices, and has $q\nmid N$ since otherwise only $i=q$ is
+possible. Brun--Titchmarsh \cite{MV73} bounds its count by
+$2P/(\varphi(q^a)\log(P/q^a))$. Powers with $a\ge2$ thus cost $O(P)$
+since $\sum_q\log q/(q-1)^2<\infty$. For $a=1$, the interval
+$P/2^{j+1}<q\le P/2^j$ with $j\ge1$ costs $O(P/j)$, using
+$\sum_{q\le x}\log q\ll x$. This proves the first assertion.
+
+Now assume badness. For each prime $q$ occurring in the product, assign
+its largest power $q^{b_q}$ to any one row attaining this maximum. Let
+$C_i$ be $M_i$ divided by all the powers assigned to it. Then
+$\prod_i C_i=B$. If $u$ rows receive no power, $a$ odd primes below $P$
+are absent, and $e$ counts the assignments beyond the first on nonempty
+rows, then
+\[
+ |I|-1-a=|I|-u+e,\qquad u=1+a+e.
+\]
+At most $a+2e\le2u$ odd primes below $P$ fail to be the sole assignment
+to some row. Also $(N-P)^u\le B$. This proves the height bound if
+$u\ge P/(16L)$. In every case $u\ge1$ gives $\log N\ll Pw$.
+
+Suppose now that $u<P/(16L)$ and $N>2P^2$. By the prime number theorem
+there are $\gg P/L$ primes $q\in(P/2,P)$ assigned alone, on distinct
+rows $i_q$. Since $\sum_i\log C_i\ll Pw$, a sufficiently large absolute
+constant $C$ gives $\gg P/L$ such primes with
+\[
+       N=C_{i_q}q^{b_q}+i_q,\qquad \log C_{i_q}\le H=CLw .
+\]
+For two of them, $q,r$, apply Matveev's bound in the form of
+\cite[Theorem~9.4]{BMS} to
+\[
+ 0<\left|q^{b_q}r^{-b_r}\frac{C_{i_q}}{C_{i_r}}-1\right|
+       =\frac{|i_r-i_q|}{N-i_r}\le\frac{P}{N-P}.
+\]
+The rational heights are bounded by $L,L,H$, the last factor can be
+omitted if it is $1$, and the logarithm of the maximum exponent is
+$O(L)$ by $\log N\ll Pw$. The logarithm of the expression in absolute
+value is therefore $\ge -O(L^3H)$. Hence $\log N\ll L^3H$, and all
+the exponents under consideration are at most $L^5$ for large $P$.
+
+Put $k=\lceil4H/L\rceil$ and $h=P^{1/(2(k+1))}$. Fix an exponent
+$2k+2\le b\le L^5$. If $k+1$ such primes $q_0<\cdots<q_k$ of exponent
+$b$ lie in an interval of length $h$, set $f(x)=N/x^b$. On their convex
+hull $1\le f\le2e^H$. The divided difference
+$D(f)=\sum_{j=0}^k f(q_j)/\prod_{l\ne j}(q_j-q_l)$ satisfies, for a
+point $\xi$ in this hull,
+\[
+ P^{-k}\le |D(f)|=\binom{b+k-1}{k}f(\xi)\xi^{-k}
+       \le 2e^H(2(b+k)/P)^k\le P^{-k/2}.
+\]
+Here $H\le kL/4$ and $2(b+k)\le P^{1/8}$ for large $P$. Replacing
+$f(q_j)$ by the integer $C_{i_{q_j}}$ changes the divided difference by
+at most $(k+1)P(2/P)^b=o(P^{-k})$. The resulting nonzero number has
+denominator dividing $\prod_{j<l}(q_l-q_j)\le h^{k(k+1)/2}=P^{k/4}$,
+which contradicts its upper bound $2P^{-k/2}$.
+
+Thus all exponents $b\ge2k+2$ together account for at most
+$O(L^5k(1+P/h))=o(P/L)$ primes, since $\log h\gg L/w$. Some selected
+prime has $b_q\le2k+1$, giving $N\le e^HP^{2k+1}+P$ as required.
+\end{proof}
+
+\subsection{Small heights and divisor switching}
+
+\begin{lemma}\label{lem:lowbases}
+Fix $0<\eta<1/4$. Uniformly for even $P<N\le P^{2-\eta}$ and
+$0<\delta<\eta/4$,
+\[
+ \sum_{P^{1-\delta}<q\le 2P}\!\!n_N(q)
+       \ll_\eta\left(\delta+\frac{(1+\log L)}{L}\right)\frac{P}{L}.
+\]
+The sum is over primes. If $N/P\ge L^\nu$ with $\nu>0$ fixed, the
+term $(1+\log L)/L$ may be replaced by $1/L$, with constant depending
+also on $\nu$.
 \end{lemma}
 
 \begin{proof}
-The trivial bound $\M(N)\le|I|\log N$ is combined with the lower bound $\sum_{d\le\sqrt P/L^B}\Lambda(d)n_N(d)\ge
-(\frac12-O(\log L/L))P$, which follows from Bombieri--Vinogradov. The moduli sharing a prime factor with $N$ cost
-$O(\log\log N)\cdot P/L$.
+Write $N-i=bq$. Terms with $(b,N)>1$ have $i\mid N$, hence cost
+$O(L)$ since $(P^{1-\delta})^2>N$. For the others,
+$(b,N)=1$ and $\max(1,(Y-1)/2)\le b\le YP^\delta$ with $Y=N/P$.
+Put $z=P^{\eta/8}$. The indices $i\le z$ cost $O(z)$.
+For fixed $b$, sieve $t(N-bt)$ over the interval of possible $q$ of
+length at most $P/b$. Modulo a prime $r$ there is one root if
+$r\mid bN$ and two otherwise. In particular there is one root at $2$.
+With $\nu_r$ this number of roots, Selberg's upper bound \cite{HR} gives
+\[
+ \ll \frac{P}{bG_b(z)}+z^2(1+\log z)^5,\qquad
+ G_b(z)=\sum_{d<z}\mu^2(d)\prod_{r\mid d}\frac{\nu_r}{r-\nu_r}.
+\]
+Indeed the errors for squarefree moduli $d<z^2$ are at most
+$2^{\omega(d)}$ before multiplication by sieve coefficients bounded
+by $3^{\omega(d)}$. Summing over $b$ costs
+$O(P^{1-\eta/2}(1+L)^5)$ in remainders.
+
+Grouping by radicals yields
+\[
+ G_b(z)\ge\sum_{\substack{uv<z\\(v,bN)=1}}\frac1{uv}
+       \gg_\eta \frac{\varphi(bN)}{bN}L^2 .
+\]
+In fact the local sum for positive exponents is $1/(r-1)$ for
+$r\mid bN$ and $(2r-1)/(r-1)^2\le2/(r-2)$ otherwise. For the last
+inequality restrict both variables to $[1,\sqrt z)$ and split off
+the part supported on primes dividing $bN$ in the harmonic sum.
+
+For $X\ge L^\rho$, with $\rho>0$ fixed, we claim
+\[
+ \sum_{\substack{X\le b<2X\\(b,N)=1}}\frac1{\varphi(b)}
+       \ll_\rho\frac{\varphi(N)}N .
+\]
+To see this, give each integer $b$ in the interval the weight
+$\sum_{d\mid b,(d,N)=1}\mu^2(d)/\varphi(d)$. This equals
+$b/\varphi(b)$ on the coprime integers. For any squarefree $e\mid N$
+the weight on multiples of $e$ is
+\[
+ \frac Xe\sum_{\substack{d<2X\\(d,N)=1}}\frac{\mu^2(d)}{d\varphi(d)}
+       +O(\log(2X)).
+\]
+Indeed $(e,d)=1$ and $\sum_{d<2X}\mu^2(d)/\varphi(d)\ll\log(2X)$
+by the Euler product. The main sum is bounded. Sieve by the primes of
+$N$ with Selberg cutoff $X^{1/4}$. The remainder is
+$O(X^{1/2}\log^3(2X))$ and the denominator is
+\[
+ \sum_{\substack{e\mid N\\e<X^{1/4}}}\frac{\mu^2(e)}{\varphi(e)}
+ \gg\prod_{\substack{r\mid N\\ r<X^{1/40}}}(1-1/r)^{-1}
+ \gg_\rho N/\varphi(N).
+\]
+For the first inequality, in the product expansion the weighted mean
+of $\log e$ is at most $\sum_{r<X^{1/40}}\log r/r=(\log X)/40+O(1)$.
+For the second, apply Mertens' estimate between $X^{1/40}$ and $L$
+if that range is nonempty, and use $\log N\le2L$ above $L$.
+The same argument gives $N/\varphi(N)\ll1+\log L$, so the remainder
+is absorbed. Dividing the weighted bound by $X$ proves the claim.
+
+For $b<L$ we instead use
+\[
+ \sum_{\substack{b<L\\(b,N)=1}}\frac1{\varphi(b)}
+ \le\prod_{\substack{r<L\\r\nmid N}}\left(1+\frac{r}{(r-1)^2}\right)
+ \ll (1+\log L)\frac{\varphi(N)}N
+\]
+by Mertens' estimate, since the local factors are
+$(1-1/r)^{-1}(1+O(1/r^2))$. There are $O(1+\delta L)$ dyadic
+intervals in the range of $b$. Apply the claim with $\rho=1$ to
+the part $b\ge L$, and the Euler product to the rest. When
+$Y\ge L^\nu$ the claim with $\rho=\nu/2$ suffices throughout.
+Multiplying these estimates by $PN/(\varphi(N)L^2)$ proves the lemma.
 \end{proof}
 
-Lemma~\ref{lem:T} is exactly the threshold: excluding the band is equivalent to beating it by $\eta P$. In particular the
-Brun--Titchmarsh inequality, which gives $\M(N)\le2P\log L+O(P)$, carries no information here.
+\subsection{A simultaneous sieve at the upper end}
 
-\subsection{Reciprocal-phase sums over primes}
+For a real cutoff $P$ define $\mathcal Q(N,P)$ to be the primes at
+most $P$ dividing at least one row. We first estimate the frequency
+of these bases, including the case of large $K$. No restriction on
+the prime factors of the rows is imposed in the next lemma.
 
-The remainders of the dual sieve problem for the moduli $q$ near $P$ reduce, after Vaaler's approximation
-\cite{Vaaler} and an expansion in Dirichlet characters, to sums $\sum\Lambda(n)\chi(n)e(Y/n)$. The following estimate is
-uniform in the character and the interval.
-
-\begin{proposition}\label{prop:recip}
-There are absolute effective constants $X_0$ and $C$ such that, for $X\ge X_0$, every integer $1\le d\le X^{1/10}$, every
-Dirichlet character $\chi$ modulo $d$, every interval $J\subseteq(3X/4,X)$ and every real $Y$ with $0<|Y|\le X^2$, writing
-$\rho=|Y|/X$ and $\mathcal L=\log X$,
+\begin{lemma}\label{lem:terminal}
+Let $w=1+\log L$ and fix $C_0>0$. There is an absolute $c>0$ such
+that, for $3/2\le K\le C_0w$ and $\delta=c/(1+K)^2$,
 \[
-\Bigl|\sum_{n\in J}\Lambda(n)\chi(n)\,e(Y/n)\Bigr|\le C\,X\bigl(\mathcal L^4\rho^{-1/2}+d^{1/62}\mathcal L^4X^{-1/248}\bigr).
+ \sum_{Q<q\le2Q}(\log q)n_N(q)
+             \ll \frac{P}{\delta^2L}
+         \qquad (P^{1-\delta}\le Q\le 2P).
 \]
-\end{proposition}
+The implied constant is absolute for $P$ sufficiently large in terms
+of $C_0$.
+\end{lemma}
 
 \begin{proof}
-The basic input is a bound for $\sum_{k\in J'}e(A/(k+s))$ with $J'\subseteq[Z,2Z]$, $0\le s<1$ and $F=|A|/Z\le Z^4$, namely
-$4Z/F+O(Z^{61/62})$. If $F\le Z/2$ the derivative of the phase lies in $[F/(5Z),F/Z]\subseteq(0,1/2]$ and is monotone, and
-the Kusmin--Landau inequality \cite[Th.~2.1]{GK} gives at most $10Z/(\pi F)$. Otherwise the $k$-th derivative test of van der
-Corput \cite[Th.~5.9, 5.13]{Titchmarsh}, with $k=\lfloor\log F/\log Z\rfloor+2\le6$, gives the exponent
-$1-1/62$ or better in every case.
+We first record the cancellation used for integer progressions.
+Put $Z=Q/d$, $1\le d\le P^{2\delta}$, $h\mid d$,
+$1\le j\le P^{10\delta}$, and let $Y=N$ or $N-P$. For $0\le s<1$
+consider
+\[
+          f(t)=\frac{jY}{hd(t+s)},\qquad F=\frac{jY}{hQ}.
+\]
+We may take $c<10^{-4}$. Then $Z\ge P^{0.99}$,
+$P^{0.48}\le F\le P^{K+1}$, and on any interval in $[Z,2Z]$,
+\begin{equation}\label{eq:reciprocal}
+             \left|\sum_t e(f(t))\right|\ll ZP^{-30\delta}.
+\end{equation}
+To see this when $F\le Z$, the second derivative test gives
+$O(\sqrt F+Z/\sqrt F)$. For $Z<F< Z^4$ use Heath-Brown's derivative
+estimate \cite[Theorem~3, (5)--(6)]{HB} at order $10$. In its notation
+the bound is
+$O_{\nu}(Z^{1-r+\nu}(F/Z)^p)$ with
+$p=2/(9^2\cdot12)$ and $r=28/(10\cdot9\cdot12)$.
+Here $r-3p>0$ and the derivative hypotheses hold since
+$|f^{(k)}(t)|\asymp_k FZ^{-k}$ for every $k\ge3$.
+Choose $\nu$ small. For $F\ge Z^4$ use the estimate of
+Matom\"aki, Radziwi{\l}{\l}, Shao, Tao and Ter\"av\"ainen
+\cite[Lemma~4.1]{MRSTT}. Indeed
+\[
+ \frac{t^k|f^{(k)}(t)|}{k!}
+   =F\frac Z{t+s}\left(\frac{t}{t+s}\right)^k
+                  \in[F/(3e),F]
+\]
+for $1\le k\le10\lceil\log F/\log Z\rceil+1=O_{C_0}(w)$.
+With parameter $3e$ their logarithmic condition holds since
+$(\log F)^2/(\log Z)^3\ll_{C_0} w^2/L=o(1)$.
+The resulting estimate is
+$\ll Z\exp(-2^{-18}(\log Z)^3/(\log F)^2)$.
+Taking $c$ sufficiently small in all three cases proves
+\eqref{eq:reciprocal}.
 
-Vaughan's identity \cite[Ch.~24]{Davenport} with $U=V=X^{1/5}$ splits the sum into Type~I and Type~II sums. In the Type~I
-sums, splitting the long variable into residue classes modulo $d$ makes $\chi$ constant and turns the phase into
-$A/(k+a/d)$ with normalized frequency $2\rho$, independent of the class. In the Type~II sums, the Cauchy--Schwarz
-inequality is applied over the longer variable. The character then appears only in coefficients of modulus at most $1$,
-and the remaining correlation sums carry no character and have phases $Y(m'-m)/(mm'k)$ of the same reciprocal shape.
-Summing these bounds over dyadic blocks gives the result. A separate audit found no gap; the full computation is in
-\lean{docs/prop-16-2-chi-top-range.md} of the repository.
+Consider all integer pairs $(v,b)$ with $Q<v\le2Q$ and
+$1\le i=N-bv\le P$. For squarefree $d\le P^{2\delta}$
+let $A_d$ count the pairs with $d\mid vi$. Put $a=(d,v)$ and
+$h=d/a$. There are precisely $\varphi(h)$ classes of $v\bmod d$
+with this gcd, and in each such class $b\equiv N\bar v\bmod h$.
+Here $\bar v$ is the inverse modulo $h$, taken as zero for $h=1$.
+This statement also holds when $(d,N)>1$.
+
+For a fixed class the interval for $b$ is
+$[(N-P)/v,N/v)$ of length $P/v$. The count in the specified
+progression is $P/(hv)$ plus the difference of two periodic
+sawtooth functions at $Y/(hv)-N\bar v/h$, with the same convention
+at integer endpoints. On writing $v=dt+r$ the bound
+\eqref{eq:reciprocal} applies to each nonconstant Fourier mode
+through $J=\lfloor P^{10\delta}\rfloor$, with at most two endpoint
+terms. The discrepancy inequality for intervals modulo one and
+partial summation for a function of bounded variation
+\cite{Vaaler} bound the total error in that class by
+\[
+ \ll Z/J+\sum_{j\le J}\frac{ZP^{-30\delta}+1}{j}
+ \ll ZP^{-9\delta}.
+\]
+We used $\delta L\gg_{C_0} L/w^2$. The sum of $1/v$ in one class is
+$(\log2)/d+O(1/Q)$. Summing over all classes gives
+\begin{align*}
+ A_d&=P\log2\,g(d)+O(QP^{-9\delta}+Pd/Q),\\
+ g(d)&=\frac1d\sum_{h\mid d}\frac{\varphi(h)}h
+          =\prod_{r\mid d}\frac{2r-1}{r^2}.
+\end{align*}
+In the product $r$ runs over prime divisors. In particular,
+$1-g(r)=(1-1/r)^2$ even at $r\mid N$.
+
+Apply Selberg's upper bound with $z=P^\delta$ to the product $vi$.
+For clarity, the optimal square on squarefree divisors up to $z$
+has coefficients bounded by one and main denominator
+\[
+ G(z)=\sum_{d\le z}\mu^2(d)\prod_{r\mid d}\frac{2r-1}{(r-1)^2}
+       \ge\sum_{n\le z}\frac{\tau(n)}n\gg(\log z)^2 .
+\]
+Here $\tau$ is the divisor function. The inequality follows by
+grouping integers by their radicals. Indeed
+$\sum_{a\ge1}(a+1)/r^a=(2r-1)/(r-1)^2$.
+The absolute error is bounded by the sum of the displayed errors
+for $A_d$ weighted by $3^{\omega(d)}$. Since
+$\sum_{d\le z^2}3^{\omega(d)}\ll z^2(1+\log z)^2$, this is
+$o(P/L^2)$. For $v=q$ prime and $i$ prime above $z$ the sieve
+square is one. The remaining prime indices $i\le z$ yield
+$O((1+K)z)$ pairs by counting prime divisors of $M_i$ larger than
+$Q$. Multiplication by $\log(2Q)$ proves the lemma.
 \end{proof}
 
-\subsection{The top range of moduli}
+\subsection{The single-deficit branch and a polynomial bound}
+\label{sec:poly}
 
-\begin{theorem}\label{thm:top}
-For every fixed $\mathcal T>1$ and $\eps\in(0,1/3)$,
+\begin{theorem}\label{thm:allwalls}
+Uniformly for bad families at sufficiently large prime ranks,
+$K=O(1)$ and
 \[
-\lim_{P\to\infty}\ \sup_{\substack{N\ \text{even}\\ P^{5/3}\le N\le P^{2-\eps}}}\ \frac1P\sum_{P/\mathcal T<q\le P}\log q\cdot n_N(q)=0.
+           |\mathcal Q(N,P)|=o(P/L),\qquad z=(1-o(1))m .
 \]
+In particular, almost all odd primes below $P$ are absent.
 \end{theorem}
 
 \begin{proof}
-Fix $\mathcal T$, a sifting limit $D$ and a truncation $H$. For $q>P/\mathcal T$, a row divisible by $q$ is $N-bq$ with $b$
-odd in an interval of length $(P-3)/q$. We sift the multiset $\{N-bq\}$, weighted by $\log q$, by the odd primes below $D$
-using Selberg's upper bound sieve \cite[Th.~3.2]{HR}. Since $q>D^2$, every sieve modulus $e$ is coprime to $q$. The condition
-$e\mid N-bq$ is then one class of $b$ modulo $e$, and together with the parity of $b$ one class modulo $2e$. The remainders
-are sawtooth sums. Vaaler's inequality reduces them to the sums of Proposition~\ref{prop:recip}, with $|Y|\le HN/2e<X^2$
-because $N\le P^{2-\eps}$, and with $\rho\gg P^{2/3}$. Each of the finitely many terms is therefore $o(P)$, uniformly in $N$.
-The main term is $(P/2)\log\mathcal T$ divided by $G(D)\ge\frac12\log D$, and the primes below $D$ add $O(DL)$. Letting
-$P\to\infty$ first, then taking $H=D^3$ and letting $D\to\infty$, gives the limit $0$.
+Lemma~\ref{lem:preheight} permits us to fix $C_0$ in
+Lemma~\ref{lem:terminal}. For $K<3/2$ apply Lemma~\ref{lem:lowbases} with
+$\eta=1/8$ and $\delta=(\log L)/L$. Counting smaller primes by
+the prime number theorem gives $|\mathcal Q|\ll wP/L^2$. For $3/2\le K\le C_0 w$, the primes up to $P/L$
+number $O(P/L^2)$. For the others use
+Lemma~\ref{lem:terminal} on $O(w)$ dyadic intervals and divide by
+$\log(P/L)$. This gives
+\begin{equation}\label{eq:active}
+ |\mathcal Q(N,P)|\ll (1+w\delta^{-2})P/L^2=o(P/L).
+\end{equation}
+The count holds at arbitrary heights in this range. For a bad family,
+every nondeficient row needs a distinct prime in $\mathcal Q$,
+so the assertion about $z$ follows.
+
+To bound $K\ge3/2$, let $S=\sum_{q\le P}(\log q)n_N(q)$. In the
+logarithm of the product of the rows, each further power $q^a$
+with $a\ge2$ contributes first at most one copy of $\log q$.
+All such first copies together cost at most
+$|\mathcal Q|\log N=o(P)$ by \eqref{eq:active}.
+The excess over the first copy costs $o(P)$, since by
+Brun--Titchmarsh its ratio to $P$ is bounded by
+\[
+  \sum_{\substack{a\ge2,\ q^a\le(P-3)/2\\q\nmid N}}
+         \frac{2\log q}{\varphi(q^a)\log(P/q^a)}=o(1).
+\]
+Use dominated convergence with $\log(P/q^a)\ge\log2$.
+Badness and the prime number theorem now imply
+$(K+o(1))P=S+o(P)$, using $K=O(w)$.
+
+Set $\tau=\delta^2$. The part of $S$ from
+$P^{1-\tau}<q\le P$ costs $O(P)$ by
+Lemma~\ref{lem:terminal} on $O(1+\tau L)$ intervals.
+For the rest, primes dividing $N$ cost at most $\log N$.
+On $P/2^{j+1}<q\le P/2^j$ with $j\gg \tau L$
+Brun--Titchmarsh gives $O(P/j)$ as in
+Lemma~\ref{lem:preheight}. Thus
+\[
+             K\ll 1+\log(1/\tau)\ll 1+\log(1+K).
+\]
+This bounds $K$ by an absolute constant.
 \end{proof}
 
-\subsection{Divisor switching}
+For later use, if $A\ge2$ is fixed and $3/2\le K\le A$, the same
+dyadic argument at arbitrary even heights gives, for each sufficiently
+small fixed $\sigma>0$,
+\begin{equation}\label{eq:compact-top}
+  \sum_{P^{1-\sigma}<q\le 2P}(\log q)n_N(q)
+           \le (C_A\sigma+o(1))P.
+\end{equation}
+The constant $C_A$ is independent of $\sigma$. Each fixed proportional
+interval $(P/T,2P]$ costs $O_{A,T}(P/L)$.
 
-For $q>P^{K-1}$ the cofactor $b=(N-\ell)/q$ runs over an interval of length $P/b$ that is a positive power of $P$. Switching
-the roles of $b$ and $q$ then gives a bounded sieve constant where Brun--Titchmarsh diverges.
+\section{Small Hall cores and repeated prime powers}\label{sec:small-hall}
 
-\begin{theorem}\label{thm:switch}
-Fix $\delta>0$. Let $N$ be even with $1+\delta\le K\le2-\delta$, and let $\theta_0\le1$ satisfy $1+\theta_0-K\ge\delta$. Then,
-uniformly in $N$,
+Here we use a Hall core in the sense of \cite[Section~5]{BadoCC}.
+For a set $U\subseteq I$, let $\Gamma(U)$ be the prime divisors of
+$\prod_{i\in U}(N-i)$. A core is a nonempty inclusion-minimal $J$
+with $|\Gamma(J)|<|J|$. In particular $|\Gamma(J)|=|J|-1$, by
+deleting one index. Our argument will use sets much smaller than $I$
+whose prime-power maxima survive many disjoint restrictions of the rows.
+
+\begin{theorem}\label{thm:small-hall}
+Fix $0<\eta<1/4$. There exist constants $c,\sigma>0$ depending only on
+$\eta$ such that the following holds for all sufficiently large $P$.
+If $(P,N)$ is a bad family with $P<N\le P^{2}$, there are pairwise
+disjoint sets $U\subset I$ covering at least $cP/L$ indices. Each
+such set satisfies $U\cap\Gamma(I)=\varnothing$ and
 \[
-\sum_{P^{\theta_0}<q\le P}\log q\cdot n_N(q)\le8P\Bigl[\frac1{1+\theta_0-K}-\frac1{2-K}\Bigr]\Bigl(1+O_\delta\Bigl(\frac{\log L}L\Bigr)\Bigr)+O_\delta\bigl(P^{1-\delta/3}\bigr).
+ |\Gamma(U)|+1\le P^{(K-61/40)_++\eta},\qquad
+ |U|\ge P^\sigma (|\Gamma(U)|+1).
 \]
+It admits a partition into at least $P^\sigma$ nonempty classes, each
+with exactly the same least common multiple of its complements as $U$.
+In particular every row is deficient within $U$, and $U$ contains a
+Hall core of size at most $P^{(K-61/40)_++\eta}$.
 \end{theorem}
 
 \begin{proof}
-Write $N-\ell=bq$ with $b$ odd in $[(N-P)/P,\,N/P^{\theta_0})$. The pairs with $\gcd(b,N)>1$ number $O(L)$. For fixed $b$
-coprime to $2N$, the theorem of Halberstam and Richert on linear forms \cite[Th.~5.7]{HR} applies to the forms $n$ and
-$N-bn$ on the interval of length $(P-3)/b$. That theorem imposes no sign condition on the coefficients. It bounds the
-number of admissible $q$ by $8\,\mathfrak S(b)\,w(b)(1+O(\log L/L))$, with $w(x)=(P/x)/\log^2(P/x)$ and
-$\mathfrak S(b)=2C_2\prod_{2<p\mid bN}\frac{p-1}{p-2}$. The mean value of $\mathfrak S(b)$ over $b\le x$ coprime to $2N$ equals
-$1$, since $(1-\frac1{(p-1)^2})(1+\frac1{p(p-2)})=1$ and the factors at primes dividing $N$ cancel exactly; the error is
-$O(x^{1/2}\log L+P^{o(1)})$. Partial summation and the substitution $v=\log(P/x)$ give the main term, and the weight
-$\log q\le L$ completes the bound.
+Put $t=\min(21/40,K-1)$ and $h=\eta/32$. We first show that
+$\gg_\eta P/L$ rows have a squarefree divisor $d$ of $M_i$ with
+\[
+         P^{t-2h}<d\le P^t\le N/P,\qquad
+         q\mid d\ \Longrightarrow\ q<P^{\eta/2}.
+\]
+If $t<2h$ take $d=1$. Otherwise put $t_0=h\lfloor t/h\rfloor$.
+Use Stadlmann's theorem \cite[Th.~1]{Stadlmann} at exponent
+$21/40-h/4$ and let $\beta>0$ be its smoothness parameter.
+Choose a fixed positive integer $k$ and reals
+$0<a<b<\min(\eta/2,\beta)$ with
+$t_0-h<ka<kb<t_0-h/4$. Only finitely many choices depending on
+$\eta$ are needed. Let $d$ range over products of $k$ distinct primes
+in $[P^a,P^b]$, avoiding the primes dividing $N$. These are squarefree
+moduli dividing $\prod_{q<P^\beta}q$. The theorem applies uniformly
+to the single residue $N$ common to all these moduli, giving
+\[
+ \sum_d n_N(d)=\pi(P)\sum_d\frac1{\varphi(d)}
+       +o(P/L)\gg_\eta P/L.
+\]
+Omitting the index $2$ and replacing the number of primes coprime
+to $d$ by $\pi(P)$ cost $O_k(P^{kb})$. The sum of reciprocal totients
+tends to $(\log(b/a))^k/k!$ by Mertens' theorem, since only
+$O(1/a)$ primes of this interval can divide $N$ and repeated factors
+give $o(1)$. Each complement contributes at most $2^{2/a}$ times,
+which proves the assertion on the number of rows.
+
+By Lemma~\ref{lem:lowbases} for $K<3/2$ with parameter $1/8$, and
+by summing Lemma~\ref{lem:terminal} for $K\ge3/2$, the number of
+rows with a prime factor in $(P^{1-\delta},P]$ is
+$\ll(\delta+o(1))P/L$ for small fixed $\delta>0$. Taking
+$0<\delta<\eta/4$ sufficiently small, badness lets us retain
+$\gg_\eta P/L$ of the preceding rows with every factor at most
+$P^{1-\delta}$. Discard also indices that occur as prime divisors of any row.
+This costs $o(P/L)$ indices by Theorem~\ref{thm:allwalls}. Call the
+remaining set $V$.
+
+Put $\gamma=(K-61/40)_++\eta/2$. Select each prime $q\le P$ independently
+with probability $\min(1,P^\gamma/q)$. A row survives if all its
+prime divisors are selected. For a row in $V$ this has probability at
+least $P^{\gamma-1+\delta}$. Indeed this is immediate for at most one
+distinct factor exceeding $P^\gamma$. Otherwise their product is at
+most $M_i/d\le P^{K-t+2h}$, so the probability is at least
+$P^{2\gamma-K+t-2h}\ge P^{\gamma-1+\delta}$ since
+$K-t=1+(K-61/40)_+$.
+
+The expected number of selected primes is $O(P^\gamma L)$. Conditional
+on the survival of any one row it increases by at most $O(L)$, since
+only the primes of that row are forced. Thus by Markov's inequality
+the conditional probability of selecting at most $S=P^\gamma L^2$
+primes is at least $1/2$ for large $P$. From any subset of $V$ containing
+at least half its original size, linearity of expectation now gives
+a choice of at most $S$ primes supporting $\gg_\eta P^{\gamma+\delta}/L$
+rows in that subset. Here we count survivors only on the event that
+the support has size at most $S$.
+
+Delete all rows having $N-i=1$, at most one. Repeatedly delete all rows
+containing a prime power occurring in at least one and fewer than
+$P^{\delta/2}$ remaining rows. There are $O(SL)$ possible powers, and
+each can trigger deletion at most once. The loss is
+$O(SL P^{\delta/2})=o(P^{\gamma+\delta}/L)$. Let $U$ be the rows left.
+For $\sigma=\delta/4$ the size assertions follow. Randomly colour
+the rows independently and uniformly with $\lceil P^\sigma\rceil$
+colours. The probability that some occurring prime power misses some
+colour is at most
+\[
+ O(SL\lceil P^\sigma\rceil)\exp\bigl(-P^{\delta/2}/\lceil P^\sigma\rceil\bigr)
+ =o(1).
+\]
+A colouring avoiding these events gives the asserted partition, with
+no empty class. Any $|\Gamma(U)|+1$ rows fail Hall's inequality and
+contain a minimal obstruction. Finally remove $U$ from $V$ and repeat
+on the unused rows while at least half remain.
 \end{proof}
 
-The theorem gives the true order $O(P/L)$ for the range $(P/\mathcal T,P]$, a quantitative form of Theorem~\ref{thm:top}.
-Combined with Brun--Titchmarsh below $P^{\theta_0}$, however, it only yields $\M(N)\le C(K)P$ with $C(5/3)\approx8.4$, which
-is worse than the trivial bound $KP$.
+For example the core size is at most $P^{17/120+\eta}$ at $K=5/3$, and
+at most $P^\eta$ throughout $K\le61/40$. A Hall core is a set of indices
+of small cardinality. Its span can be large, so the short-interval
+criterion of \cite[Section~5]{BadoCC} does not exclude it merely
+from this cardinality bound.
 
-\subsection{An exceptional-set bound}
+\section{Logarithmic mass at a prescribed height}\label{sec:analytic}
 
-By the arithmetic large sieve \cite{MV73}, a bad family forbids, for each prime $p\in(P,2P]$, the $|I|$ distinct classes
-$\ell\bmod p$. Hence at most $(7.22+o(1))PL^2$ integers $N\le P^2$ carry a bad family. This is a statement about the size of
-an exceptional set: since every admissible sieve range exceeds $P$, the bound never falls below $1$, and it excludes no
-individual $N$.
-
-\section{An average Brun--Titchmarsh inequality for a large residue}\label{sec:hpp}
-
-This section proves an upper bound for $\sum_{q\sim Q}\log q\cdot n_N(q)$ that is uniform in $N$ and remains of bounded
-quality for moduli $q$ arbitrarily close to $P$. The large size of $N$ is used in an essential way: it makes the zero
-frequency of a completed Kloosterman sum oscillate. Throughout, $e(x)=e^{2\pi ix}$, $n=N/2$, $L=\log P$, and $\bar a$ denotes
-an inverse of $a$ for a modulus that is clear from the context.
-
-\begin{theorem}\label{thm:hpp}
-Fix $\frac53\le K_0<2$, a compact interval $\mathcal I\subset(\frac12,1)$ and $\eta>0$, and for $t\in\mathcal I$ put
+For this section take $P$ real and large, and put
 \[
-\lambda(t)=\frac{5-K_0-2t}{6}-\eta .
+ \Sigma_{\rm large}(N,P)=\sum_{\sqrt P<q\le P}(\log q)n_N(q),
+ \qquad W_1(N,P)=\frac1P\sum_{q>P}(\log q)n_N(q).
 \]
-Then, uniformly for $t\in\mathcal I$ and for even $N$ with $P^{5/3}\le N\le P^{K_0}$, writing $Q=P^t$,
+Both sums count prime bases once per row. The suffix in $W_1$
+indicates the exponent of the cutoff $P^1$. It does not refer to
+the number of deficient rows. For $N\ge2P$ a bad family at prime
+rank $P$ is equivalent to $W_1=0$ together with $n_N(P)=0$.
+In particular, removing the single modulus $P$ from the witness
+count does matter for an existence assertion.
+
+\begin{lemma}\label{lem:smallmass}
+Uniformly for $P<N\le P^{A}$, where $A\ge2$ is fixed,
 \[
-\sum_{\substack{Q<q\le2Q\\ q\ \mathrm{prime}}}\log q\cdot n_N(q)\le\Bigl(\frac{2}{\lambda(t)}+o(1)\Bigr)\frac{P\log2}{L}\qquad(P\to\infty).
+          \sum_{q\le\sqrt P}(\log q)n_N(q)
+             =\frac P2+O_A\left(\frac{P\log L}{L}\right).
 \]
+\end{lemma}
+\begin{proof}
+Apply Bombieri--Vinogradov \cite[Ch.~28]{Davenport} with the
+maximum over reduced classes up to $Y=\sqrt P/L^B$, where $B$ is
+large and fixed. The weighted errors total $O(P/L^2)$. The omitted
+index $2$ costs at most $O(\log N)$ in the count. Primes dividing
+$N$ contribute at most $\log N$ directly and their removal from the
+main term costs
+$O((P/L)\sum_{q\mid N}\log q/(q-1))=O_A(P\log L/L)$,
+by splitting at $L$. For the other primes use
+$\sum_{q\le Y}(\log q)/(q-1)=\log Y+O(1)$ and the prime number
+theorem. Between $Y$ and $\sqrt P$, Brun--Titchmarsh gives
+$n_N(q)\ll P/(qL)$ for $q\nmid N$. This costs
+$O(P\log L/L)$ by partial summation.
+\end{proof}
+
+\begin{theorem}[Uniform mass identity]\label{thm:mass}
+Put
+\[
+ W_1^*(N,P)=\frac1P\sum_{i\in I}\sum_{q>P}v_q(M_i)\log q .
+\]
+For every fixed $A\ge2$, uniformly over $P<N\le P^A$,
+\begin{equation}\label{eq:mass}
+  \frac{\Sigma_{\rm large}(N,P)}P+W_1^*(N,P)
+       =K-\frac12+O_A\left(\frac{\log L}{L}\right).
+\end{equation}
+For $N\le P^2$ the two quantities $W_1^*$ and $W_1$ coincide.
 \end{theorem}
+\begin{proof}
+The total logarithm $\sum_{i\in I}\log M_i$ is
+$KP+O_A(P\log L/L)$ by the prime number theorem. Indeed
+$M_i\ge N/L^2$ for $i\le P-P/L^2$ and there are at most
+$P/L^2+1$ further indices. For $K\ge3/2$, by \eqref{eq:active},
+the contribution from $q^a>P$ with $q\le P$ is
+$O_A(P\log L/L)$, since at most one row per base has any such
+power. For $K<3/2$ such a power requires $q\le P^{3/4}$, giving
+an even smaller bound $O(P^{3/4}L)$. For $a\ge2$ and $q^a\le\sqrt P$, Brun--Titchmarsh gives
+a total $O(P/L)$ for $q\nmid N$ by convergence of
+$\sum_{q,a\ge2}(\log q)/\varphi(q^a)$, where here and below the
+first index runs over primes. The bases dividing $N$ contribute
+$O_A(L^2)$. For $\sqrt P<q^a\le P$ use $n_N(q^a)\le 2P/q^a$
+and $(q^a)^{-1}\le P^{-1/8}(q^a)^{-3/4}$. The remaining series
+converges. Lemma~\ref{lem:smallmass} now gives \eqref{eq:mass}.
+\end{proof}
 
-The constant $2/\lambda(t)$ stays bounded as $t\to1$; the Brun--Titchmarsh inequality gives $2/(1-t)$ instead.
+For $N\le P^2$, let $R$ count rows having a prime factor strictly above
+$P$. Each such row has only one such prime factor and
+\[
+                  \frac{RL}{P}\le W_1\le K\frac{RL}{P}.
+\]
+Thus the existence of a fixed positive saving in
+\begin{equation}\label{eq:omega}
+ \Sigma_{\rm large}(N,P)\le (K-\tfrac12-\eta)P,\qquad \eta>0 .
+\end{equation}
+is equivalent, up to the size of the constant, to having a positive
+proportion of rows with a prime divisor above $P$.
+The existence of one successful row is a weaker conclusion. With
+$q=P$ allowed, even a row contributing nothing to $W_1$ can suffice.
+This distinction is used in Section~\ref{sec:obstruction}.
 
-\subsection{Tools}
+\section{A numerical height bound for the multiple-deficit branch}
+\label{sec:compact-height}
+
+We now combine \eqref{eq:compact-top} with estimates on shorter
+ranges of the logarithmic variable. We record the sieve normalization
+for use here and in Section~\ref{sec:local}.
 
 \begin{lemma}[Selberg's upper bound sieve]\label{lem:selberg}
 Let $z\ge2$. There are real numbers $\rho_d$, supported on odd squarefree $d\le z$, with $\rho_1=1$ and $|\rho_d|\le1$, such
@@ -384,313 +830,1592 @@ that
 \end{lemma}
 
 \begin{proof}
-The weights are Selberg's optimal weights for the density $1/d$ on odd squarefree $d$; the identity and the bound
+The weights are Selberg's optimal weights for the density $1/d$ on odd squarefree $d$. The identity and the bound
 $|\rho_d|\le1$ are \cite[Th.~3.2 and (3.1.12)]{HR}. For the lower bound, every odd $m\le z$ factors uniquely as $m=dk$ with
 $d=\mathrm{rad}(m)$ and $k$ composed of primes dividing $d$, and $\mu^2(d)/\varphi(d)=d^{-1}\sum_{\mathrm{rad}(k)\mid d}k^{-1}$
 for odd squarefree $d$. Hence $G(z)\ge\sum_{m\le z,\ m\ \mathrm{odd}}1/m\ge\frac12\log z-1$.
 \end{proof}
 
-\begin{lemma}[Separation of variables]\label{lem:sep}
-Let $\omega$ be a fixed smooth function, equal to $1$ on $[1,2]$ and supported in $[\frac12,4]$. Let $\Phi$ be a Schwartz
-function and $c>0$. Put
+\begin{theorem}\label{thm:compact-height}
+For each fixed $A\ge15$, uniformly over the even integers
+$P^{51/5}\le N\le P^A$, at least
 \[
-\psi_c(x,y,z)=\omega(x)\omega(y)\omega(z)\,\frac{1}{yz}\,\Phi\Bigl(\frac{cx}{yz}\Bigr).
+                 \frac{1}{200A}\frac{P}{\log P}
 \]
-Then $\psi_c(x,y,z)=\int_{\mathbb R^3}\gamma_c(u)\,x^{iu_1}y^{iu_2}z^{iu_3}\,du$ for $x,y,z>0$, with $\int|\gamma_c|\ll_{\Phi,\omega}1$
-uniformly in $c>0$.
-\end{lemma}
-
-\begin{proof}
-Put $G(a,b,s)=\psi_c(e^a,e^b,e^s)$, a smooth function supported in $[-1,2]^3$. Each derivative of $\Phi(ce^{a-b-s})$ of total
-order $j$ is a combination of the terms $(ce^{a-b-s})^i\Phi^{(i)}(ce^{a-b-s})$ with $i\le j$, and $|v^i\Phi^{(i)}(v)|\ll_i1$.
-Hence every partial derivative of $G$ of order $\le4$ is $O(1)$ uniformly in $c$. Fourier inversion
-$G(a,b,s)=\int\widehat G(u)e^{i(u_1a+u_2b+u_3s)}du/(2\pi)^3$ and $|\widehat G(u)|\ll(1+|u|)^{-4}$ give the claim with
-$\gamma_c=\widehat G/(2\pi)^3$.
-\end{proof}
-
-\begin{lemma}[Completion]\label{lem:completion}
-Let $w$ be a fixed smooth function supported in $[\frac12,3]$. Let $m,Q\ge1$, $A\in\mathbb Z$, $B\in\mathbb R$ with
-$V:=|B|/Q\ge P^{\eta_0}$ for some fixed $\eta_0>0$. Then
-\[
-S:=\sum_{(q,m)=1}w(q/Q)\,e\Bigl(\frac{A\bar q}{m}+\frac Bq\Bigr)\ll\tau(m)^2\sqrt{mV}+O_{\eta_0}(P^{-100}).
-\]
-\end{lemma}
-
-\begin{proof}
-Splitting $q$ into classes modulo $m$ and applying Poisson summation gives
-$S=m^{-1}\sum_{j\in\mathbb Z}\widehat f(j/m)\,S(A,j;m)$, where $f(x)=w(x/Q)e(B/x)$, $S(a,b;c)$ is the Kloosterman sum and
-\[
-\widehat f(j/m)=Q\int w(u)\,e\Bigl(\frac{B}{Qu}-\frac{Qju}{m}\Bigr)du .
-\]
-The phase $\phi_j(u)$ has $\phi_j'(u)=-B/(Qu^2)-Qj/m$, $|\phi_j''(u)|\asymp V$, and $\phi_j^{(i)}\ll_iV$ on $[\frac12,3]$.
-
-\emph{Zero frequency.} For $j=0$, $|\phi_0'|\ge V/9$. Integrating by parts $k$ times \cite[Lemma~8.1]{BKY} gives
-$\widehat f(0)\ll_kQV^{-k}$. Since $|S(A,0;m)|\le m$ and $V\ge P^{\eta_0}$, this term is $O(P^{-100})$.
-
-\emph{Large frequencies.} If $|Qj/m|\ge16V$, then $|\phi_j'|\ge|Qj|/(2m)\ge8V$ and the same lemma gives
-$\widehat f(j/m)\ll_kQ(|Qj|/m)^{-k}$, whose sum over these $j$ is $O(P^{-100})$.
-
-\emph{Remaining frequencies.} For $1\le|j|\le J:=16mV/Q$, the second-derivative test \cite[Lemma~4.5]{Titchmarsh}, with partial
-summation for $w$, gives $\widehat f(j/m)\ll QV^{-1/2}$. Weil's bound in Estermann's form for an arbitrary modulus
-\cite[Cor.~11.12]{IK} gives $|S(A,j;m)|\le\tau(m)(A,j,m)^{1/2}m^{1/2}$. Finally,
-\[
-\sum_{1\le j\le J}(A,j,m)^{1/2}\le\sum_{e\mid(A,m)}e^{1/2}\,\#\{j\le J:\ e\mid j\}\le J\sum_{e\mid m}e^{-1/2}\le J\tau(m),
-\]
-using $\sqrt x\le\sum_{e\mid x}\sqrt e$. Altogether, these frequencies contribute at most
-$m^{-1}\cdot QV^{-1/2}\cdot\tau(m)m^{1/2}\cdot2J\tau(m)=32\,\tau(m)^2\sqrt{mV}$.
-\end{proof}
-
-\subsection{Proof of Theorem~\ref{thm:hpp}}
-
-Fix $t\in\mathcal I$, $\lambda=\lambda(t)$, a small $\xi>0$ to be chosen in terms of $\eta$, and $\delta>0$. Put $D=P^\lambda$
-and $z=D^{1/2}$. Since $\lambda<\frac12<t$, we have $z<Q$.
-
-\emph{Step 1: reduction.} The primes $q\mid N$ in $(Q,2Q]$ satisfy $n_N(q)\le1$ and contribute at most $\log N$. Every prime
-$\ell\le z$ is counted for at most the primes $q$ dividing $N-\ell$, so these $\ell$ contribute at most
-$\sum_{\ell\le z}\log N\le z\log N$. Let $W\ge0$ be smooth, $W\ge1$ on $[0,1]$, supported in $[-\delta,1+\delta]$, with
-$\widehat W(0)\le1+3\delta$. A prime $\ell\in(z,P]$ is odd and coprime to every odd $d\le z$, so
-$(\sum_{d\mid\ell}\rho_d)^2=1$. Hence, for prime $q\in(Q,2Q]$ with $q\nmid N$,
-\[
-\#\{\ell\in I,\ \ell>z,\ q\mid N-\ell\}\le\sum_{d_1,d_2}\rho_{d_1}\rho_{d_2}A_{[d_1,d_2],q},\qquad
-A_{d,q}=\sum_{\substack{\ell\ \mathrm{odd},\ d\mid\ell\\ \ell\equiv N\ (q)}}W(\ell/P).
-\]
-Put $\alpha_d=\sum_{[d_1,d_2]=d}\rho_{d_1}\rho_{d_2}$. It is supported on odd squarefree $d\le D$, with
-$|\alpha_d|\le3^{\omega(d)}$, and $(d,q)=1$ because every prime factor of $d$ is at most $z<q$.
-
-\emph{Step 2: Poisson in $\ell$.} The conditions $\ell\equiv1\ (2)$, $\ell\equiv0\ (d)$, $\ell\equiv N\ (q)$ define one class $c$
-modulo $2dq$. By the Chinese remainder theorem $c/(2dq)\equiv\frac12+n\bar d/q\pmod1$, with $\bar d$ the inverse of $d$ modulo
-$q$. Poisson summation gives
-\[
-A_{d,q}=\frac{P}{2dq}\sum_{h\in\mathbb Z}(-1)^h\,\widehat W\Bigl(\frac{hP}{2dq}\Bigr)\,e\Bigl(\frac{hn\bar d}{q}\Bigr).
-\]
-By Lemma~\ref{lem:selberg}, the terms $h=0$ contribute
-$\sum_q\log q\cdot P\widehat W(0)/(2qG(z))\le(2(1+3\delta)/\lambda)(1+O(1/L))P\sum_{Q<q\le2Q}\log q/q$, which is
-$(2(1+3\delta)/\lambda+o(1))P\log2/L$ by Mertens' theorem. It remains to show that
-\[
-\mathcal R=\sum_{\substack{Q<q\le2Q\\ q\nmid N}}\log q\sum_{d\le D}\alpha_d\,\frac{P}{2dq}\sum_{h\ne0}(-1)^h\widehat W\Bigl(\frac{hP}{2dq}\Bigr)e\Bigl(\frac{hn\bar d}{q}\Bigr)\ll P^{1-\eta'}
-\]
-for some $\eta'>0$; then $\delta\to0$ concludes.
-
-\emph{Step 3: blocks and separation.} Split $d$ into dyadic ranges $d\sim E$ with $E\le D$, and $h$ by sign and into dyadic
-ranges $|h|\sim H'$. Since $\widehat W$ is a Schwartz function, the ranges with $H'>H:=4EQP^{\xi-1}$ contribute
-$O(P^{-100})$, so every range with $EQ\le P^{1-\xi}/4$ is negligible. On a remaining range, write $h=\pm H'x$, $d=Ey$,
-$q=Qz'$ with $x,y,z'\in[1,2]$. Then
-$\frac{P}{2dq}\widehat W(\frac{hP}{2dq})=\frac{P}{2EQ}\psi_c(x,y,z')$ in the notation of Lemma~\ref{lem:sep}, with
-$\Phi=\widehat W$ (or its reflection) and $c=H'P/(2EQ)$. By Lemma~\ref{lem:sep}, the range contributes at most
-\[
-\frac{P}{2EQ}\int|\gamma_c(u)|\,|T_u|\,du\ll\frac{P}{EQ}\sup_u|T_u|,\qquad
-T_u=\sum_{q\sim Q}\beta_q\sum_{d\sim E}a_d\sum_{h\sim H'}\nu_h\,e\Bigl(\frac{hn\bar d}{q}\Bigr),
-\]
-with $\beta_q=\log q\,(q/Q)^{iu_3}\mathbf 1_{q\ \mathrm{prime},\,q\nmid N}$, $a_d=\alpha_d(d/E)^{iu_2}$ and
-$\nu_h=(-1)^h(|h|/H')^{iu_1}$. These coefficients satisfy $|\beta_q|\le2L$, $|a_d|\le3^{\omega(d)}=P^{o(1)}$ and $|\nu_h|=1$.
-
-\emph{Step 4: Cauchy--Schwarz and reciprocity.} For every integer $q$ put
-$X_q=\sum_{d\sim E,\,(d,q)=1}a_d\sum_h\nu_he(hn\bar d/q)$. For primes $q$ this is the inner sum of $T_u$. With a smooth
-$w\ge0$, equal to $1$ on $[1,2]$ and supported in $[\frac12,3]$,
-\[
-|T_u|^2\le\Bigl(\sum_q|\beta_q|^2\Bigr)\sum_{q\in\mathbb Z}w(q/Q)|X_q|^2\ll QL^2\sum_{d_1,d_2,h_1,h_2}|a_{d_1}a_{d_2}|\,|S(d_1,d_2,h_1,h_2)|,
-\]
-where $S=\sum_{(q,d_1d_2)=1}w(q/Q)e(n(h_1\bar d_1-h_2\bar d_2)/q)$. Write $g=(d_1,d_2)$, $d_1=gu$, $d_2=gv$, $m=guv$ and
-$k=h_1v-h_2u$. Then $(q,d_1d_2)=1$ if and only if $(q,m)=1$, and $h_1\bar d_1-h_2\bar d_2\equiv k\bar m\pmod q$. Additive
-reciprocity $\bar m/q+\bar q/m\equiv1/(mq)\pmod1$ gives
-\[
-S=\sum_{(q,m)=1}w(q/Q)\,e\Bigl(-\frac{nk\bar q}{m}+\frac{B}{q}\Bigr),\qquad B=\frac{nk}{m}.
-\]
-
-\emph{Step 5: the diagonal $k=0$.} Here $|S|\le4Q$. Since $(u,v)=1$, $k=0$ forces $h_1=us$, $h_2=vs$ with
-$0<|s|\le2H/\max(u,v)$. As $u,v\in(E/g,2E/g]$, the number of such tuples is at most
-$\sum_{g\le2E}(2E/g)^2\cdot4Hg/E\ll EH\log P$. The diagonal therefore contributes $\ll QEH\log P$.
-
-\emph{Step 6: $k\ne0$.} Here $1\le|k|\le8HE/g$ and $E^2/g<m\le4E^2/g$, so
-\[
-\frac{n}{4E^2Q}\le V:=\frac{|B|}{Q}=\frac{n|k|}{mQ}\le\frac{8nH}{EQ}\le32\,nP^{\xi-1}.
-\]
-Since $E\le D$, $V\ge P^{K-2\lambda-t}/8$. Now $2\lambda+t<(5-K_0+t)/3\le13/9<5/3\le K$, so $V\ge P^{\eta_0}$ with
-$\eta_0=\frac29$. Lemma~\ref{lem:completion} gives
-$|S|\ll\tau(m)^2\sqrt{mV}\ll P^{o(1)}E\,(N/P)^{1/2}P^{\xi/2}$. There are at most $16E^2H^2$ tuples, so these terms
-contribute $\ll P^{o(1)+\xi}E^3H^2(N/P)^{1/2}$.
-
-\emph{Step 7: conclusion.} Combining Steps~5 and~6 with $H\le4EQP^{\xi-1}$, each range contributes
-\[
-\ll\frac{P}{EQ}\,Q^{1/2}L\,P^{o(1)}\bigl(QEH+E^3H^2P^{\xi}(N/P)^{1/2}\bigr)^{1/2}
-\ll P^{o(1)+O(\xi)}\Bigl(P^{\frac12}Q^{\frac12}+Q^{\frac12}E^{\frac32}(N/P)^{\frac14}\Bigr).
-\]
-With $Q=P^t$, $E\le P^\lambda$ and $N\le P^{K_0}$, the exponents are $\frac{1+t}2<1$ and
-$\frac t2+\frac{3\lambda}2+\frac{K_0-1}4=1-\frac{3\eta}{2}$. Choosing $\xi$ small in terms of $\eta$ and $\mathcal I$, and summing over
-the $O(L^2)$ ranges, gives $\mathcal R\ll P^{1-\eta'}$ uniformly in $t\in\mathcal I$ and $N$. Together with the terms
-$z\log N=P^{\lambda/2+o(1)}$ and $\log N$ from Step~1, this proves the theorem. \qed
-
-\begin{remark}
-The large residue is essential. For $K=1$, the condition $2\lambda+t<K$ under which the zero frequency is negligible would
-be weaker than the trivial level $1-t$, so Theorem~\ref{thm:hpp} gives nothing for the classical problem of shifted primes.
-\end{remark}
-
-\subsection{Consequences}
-
-\begin{corollary}[Smoothness exponent]\label{cor:exponent}
-For $\frac32<K<2$ put $C_K(t)=2/\max\bigl(1-t,\frac{5-K-2t}6\bigr)$ and let $\theta_*(K)$ be the solution of
-$\frac12+\int_{1/2}^{\theta}C_K(t)\,dt=K$. For every $\theta<\theta_*(K)$ and $P$ large, no even $N$ with
-$\log N/\log P=K$ has all its rows $N-\ell$, $\ell\in I$, free of prime factors above $P^\theta$. Numerically,
-$\theta_*(5/3)=0.7242\ldots$
-\end{corollary}
-
-\begin{proof}
-If all rows are $P^\theta$-smooth, Lemma~\ref{lem:L1} and the argument of Theorem~\ref{thm:anomaly} give
-$\sum\Lambda(d)n_N(d)\ge(K-o(1))P$, over the prime powers $d\le P$ of primes $\le P^\theta$. Bombieri--Vinogradov bounds the
-moduli up to $\sqrt P$ by $(\frac12+o(1))P$. The Montgomery--Vaughan form of the Brun--Titchmarsh inequality \cite{MV73} and
-Theorem~\ref{thm:hpp}, summed over dyadic ranges, bound the primes in $(\sqrt P,P^\theta]$ by $P\int_{1/2}^\theta C_K+o(P)$.
-Proper prime powers contribute $o(P)$.
-\end{proof}
-
-For $K=1$ the same argument with $C(t)=2/(1-t)$ is Motohashi's bound $1-\frac12e^{-1/4}$ for the largest prime factor of
-shifted primes. Theorem~\ref{thm:hpp} makes the profile $C_K$ integrable up to $t=1$:
-$\int_{1/2}^1C_{5/3}=3.2437\ldots$, against the budget $K-\frac12=\frac76$ that a pointwise exclusion of the band at
-$K=5/3$ would require. The remaining factor of about $2.8$ is the quantitative form of the obstruction of
-Section~\ref{sec:obstruction}.
-
-\begin{theorem}[Exceptional heights]\label{thm:LSplus}
-Let $\frac12<\theta<1$ and $F_\theta(N)=\sum_{\sqrt P<q\le P^\theta}\log q\,(n_N(q)-|I|/q)$, the sum being over primes.
-For every interval $J$ of length $Y$, $\sum_{N\in J}|F_\theta(N)|^2\ll(Y+P^{2\theta})PL^2$. Consequently, for
-$\frac53\le K_0<2$ there is an exponent $\beta<\frac12$ with the following property: for $X$ large, at most $X^{\beta}$ even
-integers $N\in[X,2X]$ carry a bad family $(P,N)$ with $\frac53\le\log N/\log P\le K_0$.
+indices $\ell\in I$ have a prime divisor $q>P$ of $N-\ell$, once $P$
+is sufficiently large in terms of $A$.
 \end{theorem}
 
 \begin{proof}
-With $A(\alpha)=\sum_{\ell\in I}e(-\ell\alpha)$ one has $n_N(q)=q^{-1}\sum_{a\bmod q}A(a/q)e(aN/q)$, and the term $a=0$ is
-$|I|/q$. The arithmetic large sieve on each dyadic range $q\sim Q\ge\sqrt P$ gives
-$\sum_{q\sim Q}\sum_{a\ne0}|A(a/q)|^2\le(P+4Q^2)|I|$, hence $\sum_{q,a}|\log q\,A(a/q)/q|^2\ll PL^2$. The frequencies $a/q$
-are $P^{-2\theta}$-spaced, and the dual large sieve in $N\in J$ \cite{MV73} gives the first claim.
+Write $e(x)=\exp(2\pi i x)$ and $L=\log P$.
+Consider a dyadic block $Q<q\le2Q$ with $Q=P^t$,
+where $t$ stays in a compact subinterval of $(0.85,1)$.
+For an integer $j\ge3$ set
+\[
+ p_j=\frac{2}{(j-1)^2(j+2)},\qquad
+ a_j=p_j+\frac{3j-2}{j(j-1)(j+2)},\qquad
+ d_j(t,K)=\frac{a_j(3t-2)-p_j(K-1)}{2(1+a_j)}.
+\]
+We claim that whenever $0<d<\min(0.01,d_j(t,K))$ with
+$d$ and $d_j(t,K)-d$ bounded away from zero,
+\begin{equation}\label{eq:compact-block}
+ \sum_{Q<q\le2Q}\log q\,n_N(q)
+   \le\left(\frac{2}{1-t+d}+o(1)\right)\frac{P\log2}{L}.
+\end{equation}
+Here and below the orders $j$ used for a fixed $A$ form a finite set.
 
-For the second, cover the ranks by the points $x$ of the grid $(1+\rho)^j$, with $x\le P<(1+\rho)x$. A bad family at rank $P$
-gives a family at level $x$ whose rows are $(1+\rho)x$-smooth. Moduli in $(x,(1+\rho)x]$ divide at most one row each and cost
-at most $(\rho+o(1))x$. Bombieri--Vinogradov handles the moduli up to $\sqrt x$, and Theorem~\ref{thm:hpp} together with
-Theorem~\ref{thm:switch} on a short top range handles the moduli in $(x^\theta,x]$. Outside the set where
-$|F_\theta|\ge\eta x$, this contradicts Theorem~\ref{thm:anomaly} as soon as
-$\theta+\int_\theta^1C_{K}(t)\,dt<K$ (with $\rho,\eta$ small). By the first claim, the exceptional set at level $x$ has at most
-$(X/x+x^{2\theta-1})X^{o(1)}$ elements, and there are $O(\log X)$ grid points. Taking $\theta=\theta_{\min}(K)$, the minimal value
-allowed by this condition, gives the exponent $\max(1-1/K,(2\theta_{\min}(K)-1)/K)$. Numerically it equals $0.4925\ldots$ at $K=5/3$,
-stays below $0.4975$ on $[\frac53,1.99]$, and is below $\frac12$ for every $K<2$.
+Put $D=P^{1-t+d}$ and $z=\sqrt D$. We apply the Selberg upper sieve
+\cite[Th.~3.2]{HR} to the odd indices, with density $1/m$ on odd
+squarefree moduli. In detail, take real weights $\rho_s$ supported
+on odd squarefree $s\le z$, with $\rho_1=1$, $|\rho_s|\le1$ and
+\[
+ \sum_{m\le D}\frac{\alpha_m}{m}=\frac1{G(z)},\quad
+ \alpha_m=\sum_{[s_1,s_2]=m}\rho_{s_1}\rho_{s_2},\qquad
+ G(z)=\sum_{s\le z,\ 2\nmid s}\frac{\mu^2(s)}{\varphi(s)}
+       \ge\tfrac12\log z-O(1).
+\]
+The last bound follows by grouping odd integers up to $z$ according to
+their radicals. In particular $|\alpha_m|\le3^{\omega(m)}=P^{o(1)}$.
+Indices $\ell\le z$ cost at most $z\log N$.
+Majorize the remaining indices using $(\sum_{s\mid\ell}\rho_s)^2$
+and a fixed smooth compactly supported $W\ge0$ with $W\ge1$ on $[0,1]$
+and $\widehat W(0)\le1+\sigma$, where $\sigma>0$ is arbitrary.
+Since $D<Q$, the conditions $m\mid\ell$, $\ell$ odd,
+$\ell\equiv N\pmod q$ specify one class modulo $2mq$.
+Writing $n=N/2$, Poisson summation gives its weighted count as
+\[
+ \frac{P}{2mq}\sum_{h\in\mathbb Z}(-1)^h
+ \widehat W\left(\frac{hP}{2mq}\right)e\left(\frac{hn\bar m}{q}\right).
+\]
+Here $\bar m$ denotes the inverse modulo $q$, and the Fourier transform
+uses the sign $-$. The zero frequency contributes at most
+$(2(1+\sigma)/(1-t+d)+o(1))P\log2/L$ by the prime number theorem.
+
+For $m\asymp E$ with $E\le D$ truncate the other frequencies at
+$0<|h|\le H=8EQP^{\xi-1}$ for small fixed $\xi>0$.
+Rapid decay of $\widehat W$ makes the discarded sum $O(P^{-10})$.
+After Cauchy--Schwarz in $q$, extend the sum of squares to all integers
+$Q<q\le2Q$, keeping $(m,q)=1$ in the inner sum.
+For a pair of terms put
+\[
+ m_1=gu,\quad m_2=gv,\quad g=(m_1,m_2),\quad
+ M=guv,\qquad k=h_1v-h_2u .
+\]
+The absolute contribution of this $E$ to the remainder is at most
+\[
+ \frac{P^{1+o(1)}}{E\sqrt Q}
+ \left(\sum_{m_1,m_2,h_1,h_2}
+    \sup_{J\subseteq(Q,2Q]}
+    \left|\sum_{q\in J,\ (q,M)=1}
+             e\left(\frac{nk\overline M}{q}\right)\right|\right)^{1/2},
+\]
+where $J$ ranges over intervals. Indeed the two factors
+$(Q/q)\widehat W(h_iP/(2m_iq))$ have bounded supremum and total
+variation uniformly in the parameters, so partial summation suffices.
+When $k=0$ we have $(h_1,h_2)=s(u,v)$, giving
+$O(\sum_{g\ll E}(E/g)^2 Hg/E)=O(EHL)$ tuples.
+Their contribution is $\ll P^{1+o(1)}\sqrt{H/E}$, a power saving
+for $\xi$ sufficiently small.
+
+For $k\ne0$, additive reciprocity and the substitution $q=Mx+\rho$
+on each reduced class give the phase
+\[
+ -\frac{nk\bar\rho}{M}+
+ \frac{nk/M^2}{x+\rho/M}.
+\]
+The constant is interpreted as zero when $M=1$. Its variable part has
+length parameter $Z=Q/M\gg P^{3t-2-2d}$ and height
+\[
+ T=\frac{n|k|}{MQ},\qquad
+ P^{K-t-2(1-t+d)}\ll T\ll P^{K-1+\xi},
+\]
+since $M\asymp E^2/g$ and $|k|\ll HE/g$.
+In particular $T\ge Z$. Up to one endpoint per class, $x\in(Z,2Z]$.
+For each derivative order $r\ge3$ the magnitude of the derivative
+is between $(r!/3^{r+1})TZ^{-r}$ and $r!TZ^{-r}$.
+Heath-Brown's estimate \cite[Th.~3, (5)--(6)]{HB} thus bounds each
+class sum by $O_{j,\eps}(Z^{1-a_j+\eps}T^{p_j})$.
+Summing the classes gives a bound
+\[
+ \ll_{j,\eps} QP^{-G+\eps+p_j\xi},\qquad
+ G=a_j(3t-2-2d)-p_j(K-1).
+\]
+The discarded endpoints are absorbed because $a_j<1$.
+There are $O(E^2H^2)$ tuples. Their total contribution to the
+remainder is $\ll P^{1+d-G/2+O(\xi+\eps)+o(1)}$.
+As $G-2d=2(1+a_j)(d_j(t,K)-d)>0$, choose $\xi,\eps$ sufficiently
+small, sum over the $O(L)$ blocks and then let $\sigma$ decrease to zero.
+This proves \eqref{eq:compact-block}.
+
+To sum the estimates, put $S=\sum_{q\le P}\log q\,n_N(q)$ over primes.
+The primes dividing $N$ cost at most $\log N$.
+Up to $\sqrt P/L^B$, with $B$ sufficiently large,
+Bombieri--Vinogradov \cite[Ch.~28]{Davenport} and Mertens' theorem give
+an upper bound $(1/2+o(1))P$. Above this cutoff and away from $t=1$
+the Brun--Titchmarsh inequality \cite{MV73} gives the integrated
+coefficient $2/(1-t)$, by partial summation. On intervals where
+\eqref{eq:compact-block} applies we can instead integrate $2/(1-t+d)$.
+Indeed the mesh in $t$ is $\log 2/L$. For varying $K$ we may pass to a
+subsequence $K\to\kappa$, trim the finitely many transition points
+by a fixed $\tau$, use \eqref{eq:compact-top} at the upper end, and use
+Brun--Titchmarsh on the other trimmed pieces. On the remaining compact
+intervals one can approach $d_j(t,\kappa)$ from below by subtracting a
+small fixed constant. Take the limit in $P$ first, then let that constant
+and finally $\tau$ tend to zero.
+
+For $51/5\le K\le15$ use $j=11$ and put
+\[
+ m=\frac{3a_{11}}{2(1+a_{11})},\qquad
+ b=\frac{a_{11}-p_{11}(K-1)}{2(1+a_{11})}.
+\]
+Then $d_{11}(t,K)=b-m(1-t)$, $0<b<0.005$ and
+$0<b/m<0.131$. Combining the estimates at $t=1-b/m$ gives
+\[
+ \frac{S}{P}\le C(K)+o(1),\qquad
+ C(K)=\frac12+2\log\frac1{2b}
+              +\frac{2m}{1-m}\log\frac1m .
+\]
+Indeed the last integral is $2\int_0^{b/m}dx/(b+(1-m)x)$.
+The function $C(K)-K$ is convex. Here $p_{11}=1/650$,
+$a_{11}=83/3575$, and $C(51/5)<10.192$, $C(15)<13.57$.
+These bounds can be checked using
+$\log y\le2\sum_{i=0}^{19}v^{2i+1}/(2i+1)+2v^{41}/(41(1-v^2))$
+for $1\le y\le2$, $v=(y-1)/(y+1)$, after extracting powers of two.
+
+For $15\le K\le A$ take $j=\lceil2K\rceil$ and $t\ge0.95$.
+Using $a_j=(3j-3+2/j)/(j^3-3j+2)$ and $j\ge30$ gives
+\[
+ a_j(3t-2)-p_j(K-1)
+ \ge\frac{0.85(3j-3)-(j-2)}{j^3}\ge\frac{1.5}{j^2}.
+\]
+Since $a_j<0.01$ and $j\le(2+1/15)K$, this allows $d=0.14/K^2$.
+Thus
+\[
+ \frac{S}{P}\le\frac12+2\log 10
+             +2\log(1+0.05K^2/0.14)+o(1).
+\]
+The displayed main term is less than $13.91$ at $15$ and its derivative
+is less than $4/K$ thereafter. In both ranges $S\le(K-0.007)P$
+for sufficiently large $P$.
+
+By Lemma~\ref{lem:smallmass} and Theorem~\ref{thm:mass} we have
+$S/P+W_1^*=K+o_A(1)$. Thus primes above $P$ contribute at least
+$0.005P$ with multiplicity. Each row contributes at most $AL$.
 \end{proof}
 
-This bound concerns the size of an exceptional set and excludes no individual $N$. Moreover, the conditions on a first
-failure do not remove it: two congruences already make $\gg P^{7/6}/L^2$ integers $N\asymp P^{5/3}$ satisfy every
-rank-chain condition, which is more than the exceptional set.
+Take a fixed $A$ greater than both $15$ and the absolute bound on
+$K$ in Theorem~\ref{thm:allwalls}. Theorem~\ref{thm:compact-height}
+now excludes $K\ge51/5$ in every bad family of sufficiently large
+rank. Together with the deficit estimate in Theorem~\ref{thm:allwalls}
+this completes the proof of Theorem~\ref{thm:overview}.
 
+\section{Uniform bounds for large moduli}\label{sec:hpp}
 
-\section{Conditional exclusions of the band $P^{5/3}\le N\le P^{2-\eps}$}\label{sec:conditional}
+The next argument keeps the dependence on $N$ in the reciprocal
+phase after Cauchy--Schwarz. The zero frequency in the completed
+modulus sum can be estimated on average by an elementary divisor
+bound, even at heights close to $P$.
+We take the Fourier transform with the sign $-$.
 
-\subsection{Under the Elliott--Halberstam conjecture}
+\begin{lemma}[Completion]\label{lem:completion}
+Suppose $m$ is a positive integer, $1\le m,Q\le P^2$, $A$ is an
+integer, $B$ is real and $V_0=\max(1,|B|/Q)$. Fix $\xi>0$.
+For smooth $w$ supported on $[1/2,3]$ with bounded derivatives,
+\[
+ \sum_{(v,m)=1} w(v/Q)e\left(\frac{A\bar v}{m}+\frac Bv\right)
+       \ll_{\xi,w} \frac Qm(A,m)+P^\xi \tau(m)^2\sqrt{mV_0}+P^{-100}.
+\]
+Here $v$ runs through integers and $\bar v$ is its inverse modulo
+$m$, with the inverse phase omitted at $m=1$.
+\end{lemma}
+\begin{proof}
+Poisson summation on the reduced classes gives
+\[
+ \frac Qm\sum_{j\in\mathbb Z} S(A,j;m)
+        \int w(x)e\left(\frac{B}{Qx}-\frac{Qjx}{m}\right)\,dx ,
+\]
+where $S$ is the classical Kloosterman sum. At $j=0$ the
+Ramanujan sum has absolute value at most $(A,m)$ and the integral
+is bounded. For $|Qj/m|>16P^\xi V_0$ the phase derivative has
+magnitude at least $|Qj/m|/2$. All higher derivatives are
+$O_k(|Qj/m|)$ on the support. Repeated integration by parts
+\cite[Lemma~8.1]{BKY} gives $O_{k,w}(|Qj/m|^{-k})$ for the integral.
+Using the trivial bound on $S$ and summing these tails costs
+$O_{k,w}(m(P^\xi V_0)^{1-k})$, which suffices for large $k$.
+For $0<|j|\le J=16mP^\xi V_0/Q$ the integral is $O_w(V_0^{-1/2})$
+by the trivial estimate or the second derivative test. Apply the Weil bound
+$|S(A,j;m)|\le\tau(m)\sqrt{m(A,j,m)}$ \cite[Ch.~11]{IK} and
+\[
+ \sum_{1\le j\le J}(A,j,m)^{1/2}
+    \le\sum_{d\mid m}\sqrt d\lfloor J/d\rfloor\le J\tau(m).
+\]
+This proves the estimate uniformly for bounded smooth families.
+We will also use the sharper version when $V=|B|/Q\ge P^\alpha$
+for fixed $\alpha>0$. In that case the integral at zero is
+$O_j(V^{-j})$ for each fixed $j$, by integration by parts.
+Using the cutoff $16mV/Q$ in the tail gives the bound
+$\ll_{\alpha,w}\tau(m)^2\sqrt{mV}+P^{-100}$ for the whole sum.
+\end{proof}
 
-\begin{hypothesis}\label{hyp:EH}
-($\mathrm{EH}(\theta)$, Elliott--Halberstam \cite{EH70} at level $\theta$.) For every $A>0$,
-$\sum_{d\le x^\theta}\max_{(a,d)=1}|\pi(x;d,a)-\pi(x)/\varphi(d)|\ll_{A,\theta}x/\log^Ax$.
-\end{hypothesis}
+\begin{theorem}\label{thm:hpp}
+Let $1\le K\le2$ and $Q=P^t$, with $t$ in a compact subinterval
+of $(1/2,1)$. Uniformly in $N$ and $t$,
+\[
+ \sum_{Q<q\le2Q}(\log q)n_N(q)
+ \le \left(\frac{12}{5-K-2t}+o(1)\right)\frac{P\log 2}{L}.
+\]
+\end{theorem}
+\begin{proof}
+Use the same Selberg square, Poisson formula and Cauchy--Schwarz
+argument as in Section~\ref{sec:compact-height}, now with
+$D=P^\lambda$, $\lambda=(5-K-2t)/6-\eta$, where $\eta>0$ is
+sufficiently small and fixed. Here $0<\lambda<1/2<t$.
+The contribution at frequency zero is at most
+$(2(1+\sigma)/\lambda+o(1))P\log 2/L$.
 
-\begin{corollary}\label{cor:EH}
-Let $J\subset[5/3,2-\eps]$, $\theta<1$ and $\eta>0$ satisfy
-$\theta+8\bigl[\frac1{1+\theta-K}-\frac1{2-K}\bigr]\le K-3\eta$ for all $K\in J$. If $\mathrm{EH}(\theta)$ holds, then for $P$
-large no bad family has $\log N/\log P\in J$. In particular $\mathrm{EH}(1-\eps^2/13)$ excludes the whole band
-$5/3\le K\le2-\eps$, and at $K=5/3$ the level $\theta>0.99087$ suffices.
+On a block $m_i\asymp E\le D$ use $H=8EQP^{\xi-1}$ as before.
+In the Cauchy square extend the sum on the modulus to all integers
+with a smooth nonnegative weight supported in $[Q/2,3Q]$ and at
+least one on $[Q,2Q]$. Keep the Fourier weights inside this sum.
+After extracting $P/(EQ)$ from each term they and their derivatives
+in the scaled modulus are bounded uniformly, since
+$s^j\widehat W^{(j)}(s)$ is bounded for every fixed $j$.
+For $m_1=gu,m_2=gv,M=guv,k=h_1v-h_2u$ the diagonal $k=0$
+costs $\ll P^{1+o(1)}\sqrt{H/E}$ in the original remainder.
+Off the diagonal, write $n=N/2$. Reciprocity gives
+$A=-nk$ and $B=nk/M$. Since $|k|\ll HE/g$ and $M\asymp E^2/g$,
+\[
+   V_0=\max\left(1,\frac{n|k|}{MQ}\right)\ll NP^{\xi-1}.
+\]
+The nonzero frequencies of Lemma~\ref{lem:completion} thus cost
+$\ll P^{O(\xi)+o(1)} E\sqrt{N/P}$ per tuple, and there are
+$O(E^2 H^2)$ tuples.
+
+It remains to sum the bound $Q(nk,M)/M$ for the zero frequency.
+Split $g\asymp G$ dyadically. Coprimality of $u,v$ gives
+\[
+      (nk,M)\le(nk,g)(nh_1,u)(nh_2,v).
+\]
+For fixed $u,v,h_1,h_2$, the nonzero integer $k=h_1v-h_2u$
+is independent of $g$. Hence
+\[
+   \sum_{g\asymp G}(nk,g)\ll G\tau(|nk|)\ll GP^{o(1)}
+\]
+by expanding over common divisors. The same argument applied
+separately to $(nh_1,u)$ and $(nh_2,v)$ costs
+$\ll (E/G)^2P^{o(1)}$ for the two sums over $u,v\asymp E/G$,
+since $h_1,h_2$ are nonzero and all inputs have polynomial size.
+Here one may drop coprimality after using the displayed inequality.
+As $M\asymp E^2/G$, the sum over all tuples, including the
+$O(L)$ blocks in $G$, is $\ll QH^2P^{o(1)}$.
+
+After taking the square root, the prefactor is
+$\ll P^{1+o(1)}/(E\sqrt Q)$. Together with the diagonal, the
+bound for the original remainder is therefore
+\[
+ \ll P^{o(1)+O(\xi)}
+     \left(\sqrt{PQ}+Q+\sqrt Q E^{3/2}(N/P)^{1/4}\right).
+\]
+The exponents are at most $(1+t)/2$, $t$ and $1-3\eta/2$. Choose
+$\xi$ small and sum the $O(L)$ blocks. Let $\sigma,\eta$ tend to
+zero after taking the limit in $P$.
+\end{proof}
+
+\begin{corollary}[Integrated bound]\label{cor:profile}
+For $1\le K\le2$ put
+\[
+ C_K(t)=\min\left\{\frac{2}{1-t},\frac{12}{5-K-2t}\right\}
+            \quad(1/2\le t\le1),
+\]
+taking the continuous value at $1$. Uniformly for
+$1/2\le s\le t\le1$,
+\[
+   \frac1P\sum_{P^s<q\le P^t}(\log q)n_N(q)
+         \le \int_s^t C_K(u)\,du+o(1).
+\]
+The same upper bound with an additional nonnegative continuous
+weight on $\log q/L$ holds with that weight inside the integral.
 \end{corollary}
+\begin{proof}
+Away from the endpoints sum Theorem~\ref{thm:hpp} and
+Brun--Titchmarsh by taking the smaller bound on each dyadic
+interval. The mesh is $(\log2)/L$. The last partial interval costs
+$O(P/L)$ on each fixed compact subinterval. At $1/2$ use
+Brun--Titchmarsh. At $1$, an interval $1-\rho<u\le1$ for
+sufficiently small fixed $\rho>0$ costs $O(\rho)+o(1)$ after
+normalization. For $K\ge3/2$ sum Lemma~\ref{lem:terminal} on
+$O(1+\rho L)$ blocks, and for $K<3/2$ use
+Lemma~\ref{lem:lowbases} with $\delta=\rho$ and fixed $\eta=1/8$.
+Shrink the two omitted intervals. The weighted assertion follows by
+upper step approximations. Uniformity holds also for an
+equicontinuous bounded family of weights.
+\end{proof}
+
+In particular, for $3/4\le\theta\le1$ the contribution from
+$P^\theta<q\le P$ is at most
+\begin{equation}\label{eq:top}
+ \left(6\log\left(1+\frac{2(1-\theta)}{3-K}\right)+o(1)\right)P.
+\end{equation}
+As a pointwise consequence, define $\theta_*(K)$ by
+$1/2+\int_{1/2}^{\theta_*} C_K(t)\,dt=K$. The solution is unique
+since the integrand is positive and at least four. For
+$1/2\le\theta\le\theta_*(K)-\xi$, $\xi>0$ fixed, at least
+$(\xi+o(1))P/L$ rows have a prime factor above $P^\theta$.
+Indeed the mass left over after Corollary~\ref{cor:profile} and
+Theorem~\ref{thm:mass} is at least $(4\xi-o(1))P$, and any row
+contributes at most $2L$. At $K=5/3$ the transition between the
+two profiles is at $2/3$, giving $\theta_*=0.72423\ldots$.
+
+\section{A uniform theorem for indices with at most two prime factors}
+\label{sec:two}
+
+The prime index in the definition of a row is crucial. In this
+section we also allow a product of two distinct primes. Write
+$P^-(i)$ and $P^+(i)$ for the least and greatest prime divisors of
+$i>1$, and $\Omega(i)$ for the number of prime factors counted with
+multiplicity. Set $M=P/L$ and
+\[
+ \mathcal I=\{1<i\le P:\ \mu^2(i)=1,\ (i,N)=1,\
+              P^-(i)>P^{1/10},\ \Omega(i)\le2\}.
+\]
+For $j=1,2$ let $A_j$ count $i\in\mathcal I$ such that $\Omega(i)=j$
+and $P^+(N-i)>P$.
+
+\begin{theorem}\label{thm:two}
+Uniformly for even $P^{5/3}\le N\le P^2$ and all sufficiently large $P$,
+\[
+ \boxed{A_1+A_2>0.30\,M.}
+\]
+The bound $A_1+A_2>0.083\,M$ holds throughout $P^{3/2}\le N\le P^2$.
+All the corresponding primes above $P$ are distinct. In a bad
+family one would therefore have $A_2>0.30\,M$.
+\end{theorem}
+
+We first prove a sieve estimate which also improves the tail bound
+for prime indices. The proof uses the freedom to split the level
+in Iwaniec's linear sieve \cite[Theorem~1]{Iwaniec}.
+
+\subsection{A bilinear remainder}
+
+\begin{lemma}\label{lem:bil}
+For $3/2\le K\le2$, $1/2\le t<1$ and $Q=P^t$ put
+\[
+ d=d(K,t)=\max\{1-t,(6-K-3t)/6\},\qquad
+ C(s)=2+2\int_3^{\max(3,s)}\frac{\log(v-2)}{v-1}\,dv .
+\]
+Uniformly with $t$ bounded away from one,
+\begin{equation}\label{eq:rough}
+ \sum_{Q<q\le2Q}(\log q)
+ \#\{1<i\le P:P^-(i)>P^{1/10},\ q\mid N-i\}
+ \le \left(\frac{C(10d)}{d}+o(1)\right)M\log 2 .
+\end{equation}
+For prime indices $i\in I$ the coefficient may be replaced by $2/d$.
+\end{lemma}
+\begin{proof}
+Here $1/6\le d\le1/2$. Fix a small loss $\eta>0$, take the level
+$P^{d-\eta}$, and sieve by odd primes up to $P^z$ with
+$z=\min(1/10,(d-\eta)/3)$. For the prime assertion use
+$z=(d-\eta)/3$ throughout. Indices at most $P^z$ in the prime
+assertion cost $O(P^z\log N)$ in total.
+
+Take a smooth nonnegative unimodal weight $W$ with compact support,
+majorizing the indicator of $[0,1]$, with integral at most $1+\sigma$.
+For each $q$ start with the odd integers $i\equiv N\bmod q$ weighted
+by $W(i/P)$. The main term for odd $a\mid i$ made up of sieve
+primes is $X_q/a$ with $X_q=P\int W/(2q)$, since $q>P^z$.
+The sieve density on prime powers is their reciprocal.
+The dimension-one product condition follows from Mertens' theorem,
+and the sum of the densities of proper powers of primes $\ge y$
+is $O(1/y)$. One can apply the theorem to the level sets of $W$
+and integrate, since its coefficients are independent of the sequence.
+A translation by a common multiple of all the sieve moduli makes the
+integers positive if necessary.
+
+With $s=(d-\eta)/z\in[3,5]$, the upper linear sieve function satisfies
+$s e^{-\gamma_{\rm E}}F(s)=C(s)$, where $\gamma_{\rm E}$ is Euler's
+constant. This follows by integrating its delay equation using
+$u e^{-\gamma_{\rm E}} f(u)=2\log(u-1)$ for $2\le u\le4$.
+The product over odd primes is asymptotic to $2e^{-\gamma_{\rm E}}/(zL)$.
+Hence, on letting the sieve tolerance go to zero after $P\to\infty$,
+the main term per modulus is at most
+\[
+             (1+\sigma)\frac{C(s)}{d-\eta}\frac{P}{qL}.
+\]
+Use $\sum_{Q<q\le2Q}(\log q)/q=\log2+o(1)$. If
+$d\le1-t+\eta/2$, the trivial errors are
+$O(P^{1-\eta/2+o(1)})$ after summing, and suffice.
+
+Otherwise $d=(6-K-3t)/6$. Split the level into
+$S_*=P^{1-t-\eta}$ and $R_*=P^{d-\eta}/S_*$. Both exceed one
+for small enough $\eta$. By \cite[(7)--(9)]{Iwaniec} it suffices to
+bound a fixed number, depending only on the sieve tolerance, of sums
+of remainders with coefficients $a_r b_s$ bounded by one,
+$r\le R_*$, $s\le S_*$, and $rs$ a squarefree product of odd sieve
+primes. These coefficients may be kept fixed as $q$ varies.
+Here $s$ now denotes an integer. Use dyadic blocks $r\asymp R$,
+$s\asymp S$. In the Poisson formula of
+Section~\ref{sec:compact-height} take the divisor $rs$, remove the
+zero frequency and truncate at
+$0<|h|\le H=10RSQP^{\xi-1}$ for small $\xi>0$.
+Rapid decay makes the tail negligible.
+
+Apply Cauchy--Schwarz over $(q,s)$, retaining inside the square
+the restrictions on $r$ for that $s$. Extend the $q$ sum to integers
+with the same smooth majorant as in Theorem~\ref{thm:hpp}, and keep
+$(q,rs)=1$ in each term. After extraction of $P/(RSQ)$ the
+remaining weights have uniformly bounded smooth norms in $q/Q$.
+Write $r_1=gu,r_2=gv,(u,v)=1$ and $k=h_1v-h_2u$. With
+$m_0=guvs$ the phase is $nk\overline{m_0}/q$, $n=N/2$.
+The squared prefactor, including Cauchy--Schwarz, is at most
+$P^{2+o(1)}/(R^2SQ)$. As before the diagonal has
+$O(SRH\log(2R))$ tuples, giving
+$O(P^{o(1)}\sqrt{PQS}P^{\xi/2})$ in the original sum.
+
+For $k\ne0$ we have
+\[
+ V=\frac{n|k|}{m_0Q}\gg P^{K-t-2d+2\eta}
+     =P^{(4K-6)/3+2\eta}.
+\]
+Reciprocity and Lemma~\ref{lem:completion} give a bound
+$P^{o(1)}\sqrt{NHR/Q}$ for each modulus sum, since $|k|\ll HR$.
+There are $O(SR^2H^2)$ tuples. Thus the square of the off-diagonal
+bound divided by $P^2$ is at most
+\[
+ P^{o(1)}\frac{H^2}Q\sqrt{\frac{NHR}Q}
+ \ll P^{3(d-\eta)+t+(K-5)/2-(1-t-\eta)/2+5\xi/2+o(1)}
+ =P^{-5\eta/2+5\xi/2+o(1)}.
+\]
+For the inequality use monotonicity in $R,S$ and substitute
+$R_*,S_*$. Take $\xi<\eta/2$. The diagonal also saves a power
+because $QS\le P^{1-\eta}$. Sum over the blocks and let
+$\eta,\sigma$ decrease to zero. This proves both bounds.
+\end{proof}
+
+\subsection{The mass retained at the square root}
+
+\begin{lemma}\label{lem:two-small}
+For $3/2\le K\le2$ put $m_0=1+\log 9$. Then uniformly
+\[
+ |\mathcal I|=(m_0+o(1))M,\qquad
+ \sum_{i\in\mathcal I}\sum_{\substack{q\le\sqrt P\\q\mid N-i}}\log q
+                      =(m_0/2+o(1))P.
+\]
+The total logarithmic contribution of higher powers is $o(P)$.
+\end{lemma}
+\begin{proof}
+The prime indices give $(1+o(1))M$. For $i=pr$ with $p<r$
+sum $\pi(P/p)$ over $P^{1/10}<p\le\sqrt P$.
+Removing $r\le p$ costs $O(\pi(\sqrt P)^2)$. Partial summation
+gives the multiplier $\int_{1/10}^{1/2} dx/(x(1-x))=\log9$.
+The coprimality restriction deletes $O(P^{0.9})$ integers and costs
+$o(P)$ in every logarithmic sum, since each index costs at most $2L$.
+
+Fix $0<\delta<0.01$. First restrict to
+$P^\delta<q\le P^{1/2-\delta}$, $q\nmid N$. Bombieri--Vinogradov
+gives the assertion with reference density $1/q$ on the prime indices.
+On the semiprimes consider rectangles $p\asymp Y,r\asymp Z$
+with $Y,Z\gg P^{1/10}$ and $YZ\ll P$. For prime moduli $q\asymp Q$
+the error from nonprincipal characters, before the logarithmic
+weight, is
+\[
+ \ll Q^{-1}\sqrt{(Q^2+Y)(Q^2+Z)YZ}.
+\]
+This follows by orthogonality and Cauchy--Schwarz followed by the
+multiplicative large sieve \cite[Ch.~7]{IK} on each variable.
+The resulting bound is
+$O(Q\sqrt{YZ}+\sqrt{YZ(Y+Z)}+YZ/Q)$, a power saving.
+For the principal character, changing $1/(q-1)$ to $1/q$ and
+restoring pairs with $q\mid pr$ costs $o(P)$ even with the weight,
+by $q>P^\delta$ and $\sum_{q\mid pr}\log q\le L$.
+
+Subdivide dyadic intervals into cells of relative width at most
+$\epsilon$ and keep whole rectangles below $pr=P$ and $p<r$.
+Cells meeting $p=r$ cost $O(P/L^2)$ pairs and those meeting
+$pr=P$ cost $O(\epsilon M)+o_\epsilon(M)$ pairs by the prime
+number theorem and the bounded sum of $1/p$. Each pair carries at
+most $2L$ in actual or reference mass. There are $O_\epsilon(L^3)$
+blocks including the modulus. Let $\epsilon$ decrease to zero.
+
+For $q\le\sqrt P$ the number of rough indices in one class is
+$O(P/(qL))$ by Selberg's sieve, excluding primes below $P^{0.04}$
+other than $q$. The level $P^{0.15}$ suffices, since each divisor
+error is $O(1)$ and omitting one local factor costs at most two.
+Thus the two missing end intervals cost $O(\delta P)+o(P)$ by
+Mertens' theorem. The primes dividing $N$ contribute nothing after
+the coprimality restriction and have reference mass $o(P)$ as in
+Lemma~\ref{lem:smallmass}. Let $\delta\downarrow0$.
+
+For powers $q^j\le P^{0.1}$, $j\ge2$, the same elementary sieve
+gives $O(P/(q^jL))$ indices, yielding $O(P/L)$ in mass.
+For $q\le P^{0.05}$ keep the first power exceeding $P^{0.1}$.
+It affects at most $O(P^{0.05}(1+P^{0.9}))$ indices in total.
+For $P^{0.05}<q\le P^{2/3}$ counting multiples of $q^2$ costs
+$O(P^{0.95}+P^{2/3})$ indices. For larger bases write
+$N-i=bq^2$, $b\le P^{2/3}$. At fixed $b$, spacing gives
+$O(1+P^{1/3}/b)$ choices. In all these exceptional sets charge
+at most $2L$ per index.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+In Lemma~\ref{lem:terminal} the sieve on $vi$ also bounds the count
+for indices with $P^-(i)>P^{1/10}$, since its cutoff is smaller.
+Hence the contribution from $q>P^{1-\tau}$ up to $P$, divided by
+$P$, is $O(\tau)+o(1)$ for small fixed $\tau$. Sum \eqref{eq:rough}
+on the other dyadic blocks, then let $\tau\downarrow0$. Subtract
+this bound and Lemma~\ref{lem:two-small} from the total mass
+$(Km_0+o(1))P$ on $\mathcal I$. This gives
+\[
+ K\frac{A_1+A_2}{M}\ \ge\
+ \frac1P\sum_{i\in\mathcal I}\sum_{\substack{q>P\\q\mid N-i}}\log q
+ \ \ge\ (K-1/2)m_0-B(K)-o(1),
+\]
+where
+\[
+ B(K)=\int_{1/2}^1\frac{C(10d(K,t))}{d(K,t)}\,dt .
+\]
+Here each counted index contributes at most $KL$. Put
+$a=(3-K)/3$ and $b=(3-K)/6$. Changing variables gives
+\[
+ B(K)=\int_{10a}^5 C(s)\frac{ds}s+2\int_{10b}^{10a}C(s)\frac{ds}s,
+ \qquad B'(K)=\frac{2C(10b)-C(10a)}{3-K}\le2.
+\]
+Consequently $(K-1/2)m_0-B(K)-0.30K$ is increasing.
+At $K=5/3$ we have $m_0>3.1972$ and $B(5/3)<3.229630$,
+so the difference is greater than $0.00043$.
+The same comparison with $0.083$ in place of $0.30$ starts at
+$K=3/2$, where $B(3/2)=2\int_{5/2}^5 C(s)\,ds/s<3.071656$.
+Each enclosure uses upper rectangles of width $1/90000$
+with $C$ at the right endpoint and $1/s$ at the left. Within $C$
+bound the logarithm by left rectangles for $1/x$ and use the left
+endpoint for $1/(v-1)$. The integer arithmetic is given in
+\path{scripts/semiprime_indices_20261219.py} and \path{scripts/check_williamson_paper.py} in \cite{Repo}.
+Finally a prime above $P$ cannot divide the difference of distinct
+indices. This proves the assertion about distinct primes.
+\end{proof}
+
+\begin{corollary}\label{cor:bil-tail}
+For $3/2\le K\le2$ and $3/4\le \theta\le1$ we have
+\begin{equation}\label{eq:tailF}
+ \frac1P\sum_{P^\theta<q\le P}(\log q)n_N(q)
+ \le 4\log\left(1+\frac{3(1-\theta)}{3-K}\right)+o(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Integrate $12/(6-K-3t)$ using the prime assertion in
+Lemma~\ref{lem:bil} and \eqref{eq:compact-top} as in
+Corollary~\ref{cor:profile}. The argument for the prime assertion
+also holds for $2<K\le2+2\log2/L$. Indeed the level still stays
+above $0.16$ and the off-diagonal estimate retains its fixed margin.
+\end{proof}
+
+\section{Counting exceptional heights uniformly in the rank}\label{sec:exceptions}
+
+Use one real cutoff $P$ for all prime ranks $R\in[P,2P]$. Define
+\[
+ \mathcal E(P)=\{N:\ N\text{ is even and }(R,N)\text{ is bad for some prime }
+                          R\in[P,2P]\}.
+\]
+Let $\mathcal E_{a,b}(P)$ impose also $R^a\le N\le R^b$ at the
+same rank. The next result counts distinct heights. Replacing
+$P$ by a real variable $x$ gives the notation of the abstract.
+
+\begin{theorem}\label{thm:exceptions}
+For every fixed $A>0$ and every fixed $\nu>0$ there is a
+$\sigma_\nu>0$ such that
+\begin{align*}
+ |\mathcal E(P)|&\ll_A P/L^A,\\
+ \#\{N\in\mathcal E(P): N\ge P^{1+\nu}\}
+       &\ll_\nu P^{1-\sigma_\nu},\\
+ |\mathcal E_{3/2,2}(P)|&\ll P^{0.846},\qquad
+ |\mathcal E_{5/3,2}(P)|\ll P^{0.8144}.
+\end{align*}
+In particular the number of even $N\in[X,2X]$ with a bad rank
+$R$ in the band $R^{5/3}\le N\le R^2$ is $O(X^{0.48864})$.
+\end{theorem}
+
+\subsection{Coincidences of residue classes}
+
+\begin{lemma}\label{lem:collisions}
+Let $\mathcal A$ be a set of $H$ distinct integers in an interval
+of length $Y\ge2$. For $\sqrt P\le B\le P$ put
+\[
+ V_B(N)=\frac1P\sum_{\sqrt P<q\le B}(\log q)
+                   |n_N(q)-m/q| .
+\]
+Then
+\[
+ \sum_{N\in\mathcal A}V_B(N)
+        \ll B\sqrt{H/P}+H\sqrt{B\log Y/P}.
+\]
+\end{lemma}
+\begin{proof}
+On a dyadic interval $Q<q\le2Q$, truncated to the indicated range,
+put $R_q(r)=\#\{i\in I:i\equiv r\bmod q\}-m/q$, and let
+$H_q(r)$ count elements of $\mathcal A$ in that class.
+Orthogonality and the additive large sieve \cite{MV73} give
+\[
+ \sum_q(\log q)\sum_{r\bmod q}|R_q(r)|^2
+ =\sum_q\frac{\log q}q\sum_{h=1}^{q-1}
+             \left|\sum_{i\in I}e(hi/q)\right|^2
+ \ll \frac LQ(P+4Q^2)m\ll PQ ,
+\]
+since the reduced fractions are $1/(4Q^2)$-separated and
+$Q\ge\sqrt P/2$. On the other hand
+\[
+ \sum_q(\log q)\sum_{r\bmod q}H_q(r)^2
+ \le H\sum_q\log q+
+     \sum_{\substack{N,N'\in\mathcal A\\N\ne N'}}\log|N-N'|
+ \ll HQ+H^2\log Y .
+\]
+Indeed all primes of coincidence divide the same nonzero difference.
+Apply Cauchy--Schwarz to $\sum_q(\log q)\sum_r H_q(r)|R_q(r)|$
+and sum the resulting geometric series over $Q$.
+\end{proof}
+
+\subsection{The smallest heights}
+
+\begin{lemma}\label{lem:log-goldbach}
+For fixed $A,C>0$, all but $O_{A,C}(P/L^A)$ even integers
+$P<N\le PL^C$ have a representation $N=i+q$ by odd primes with
+$P/4<i\le P/2$. Each such representation excludes badness at every
+prime rank $R\in[P,2P]$ with $R<N$.
+\end{lemma}
 
 \begin{proof}
-$\mathrm{EH}(\theta)$, used one-sidedly for the single class $N\bmod d$, gives
-$\sum_{d\le P^\theta}\Lambda(d)n_N(d)\le(\theta+\eta)P$. Theorem~\ref{thm:switch} with $\theta_0=\theta$ bounds the moduli above
-$P^\theta$, and prime powers contribute $o(P)$. Hence $\M(N)\le(K-2\eta+o(1))P$ for every even $N$ in the band, which
-contradicts Theorem~\ref{thm:anomaly}.
+Let $X=PL^C$, $B=4(A+C+10)$, $Q=L^B$, and $e(t)=\exp(2\pi it)$.
+For $J=(P/4,P/2]$ and $J'=(0,X]$ write
+\[
+ S_J(\alpha)=\sum_{n\in J}\Lambda(n)e(n\alpha),\qquad
+ V_J(\beta)=\int_J e(t\beta)\,dt,
+\]
+and similarly for $J'$. The major arcs on $\mathbb R/\mathbb Z$ are
+$|\alpha-a/d|\le Q/X$ for reduced fractions with $d\le Q$.
+They are disjoint for large $P$. On their complement $\mathfrak m$,
+Dirichlet approximation gives a reduced fraction with
+$Q<d\le X/Q$ and $|\alpha-a/d|\le d^{-2}$.
+Vaughan's estimate \cite{Davenport} yields
+\[
+ |S_{J'}(\alpha)|\ll
+ (Xd^{-1/2}+X^{4/5}+(Xd)^{1/2})L^4\ll XL^4 Q^{-1/2}.
+\]
+If $E_N$ is the integral of $S_J S_{J'}e(-N\alpha)$ over
+$\mathfrak m$, Bessel's inequality and Parseval give
+\[
+ \sum_{N\in\mathbb Z}|E_N|^2
+ \ll X^2 L^8 Q^{-1}\sum_{n\in J}\Lambda(n)^2
+ \ll X^2P L^9/Q .
+\]
+
+On a major arc, with $\beta=\alpha-a/d$, Siegel--Walfisz
+\cite{Davenport} and partial summation give for either interval
+\[
+ S_J(\alpha)=\frac{\mu(d)}{\varphi(d)}V_J(\beta)
+                 +O_{B,H}(XL^{-H})
+\]
+for any fixed $H$. Indeed the losses $d(1+X|\beta|)$ are at most
+$O(Q^2)$, the reduced classes give the Ramanujan sum $\mu(d)$,
+and prime powers of primes dividing $d$ cost $O(L^2)$.
+The major arcs have total length $O(Q^3/X)$, so taking
+$H>3B+C+2$ gives total error $o(P)$. Put
+$c_d(N)=\sum_{a\bmod d}^{*}e(-aN/d)$.
+Extending the integral of $V_J V_{J'}e(-N\beta)$ to the real line
+has total cost
+\[
+ \ll \frac XQ\sum_{d\le Q}\frac1{\varphi(d)}
+ \ll X(\log Q)/Q=o(P)
+\]
+after summing over the arcs, since $|V_J|,|V_{J'}|\ll|\beta|^{-1}$.
+The extended integral is $P/4$ by Fourier inversion, because
+$N-J\subset J'$ for each $P<N\le X$. Thus the full coefficient is
+\[
+ \frac P4\sum_{d\le Q}\frac{\mu^2(d)c_d(N)}{\varphi(d)^2}
+       +E_N+o(P).
+\]
+
+For squarefree $d$, $|c_d(N)|\le(d,N)$, and
+$\sum_{1\le N\le X}(d,N)\le X\sum_{a\mid d}\varphi(a)/a\le X\tau(d)$.
+Hence the absolute tail has sum over $1\le N\le X$ at most
+$X\sum_{d>Q}\tau(d)/\varphi(d)^2\ll XQ^{-1/2}$.
+For even $N$ the full singular series is
+\[
+ 2C_2\prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2}
+ \ge 2C_2,\qquad C_2=\prod_{p>2}(1-(p-1)^{-2})>0 .
+\]
+Discard heights with absolute tail above $C_2/2$ or $|E_N|>C_2P/8$.
+Their number is
+$O(XQ^{-1/2}+X^2 L^9/(PQ))=O_{A,C}(P/L^A)$.
+For every remaining even height the full coefficient is $\gg P$.
+Terms involving proper prime powers cost $O(\sqrt X L^3)=o(P)$.
+Both summands exceed $2$ for large $P$, and $i\le P/2\le R$ gives
+a prime complement at each stated rank.
 \end{proof}
 
-The Riemann hypothesis for Dirichlet $L$-functions gives only level $1/2$, which Bombieri--Vinogradov already provides.
+\subsection{Proof of Theorem~\ref{thm:exceptions}}
 
-\subsection{Under a level of distribution for smooth numbers}
+By Theorem~\ref{thm:overview} all the heights to be counted lie
+below $P^{11}$ for large $P$. If $N\in\mathcal E(P)$ then every
+row with index in $I(P)$ has all its prime factors below $2P$,
+regardless of the particular rank $R$.
+We claim that, for $PL\le N\le P^{11}$ among these heights and
+$\sqrt P<B<P$,
+\begin{equation}\label{eq:master}
+ K\le\frac{\log B}{L}+V_B(N)
+       +\frac1P\sum_{B<q\le2P}(\log q)n_N(q)
+       +O\left(\frac{1+\log L}{L}\right).
+\end{equation}
+Indeed the first powers through $\sqrt P$ are covered by
+Lemma~\ref{lem:smallmass}. From $\sqrt P$ to $B$ the contribution
+of the reference count $m/q$ follows by Mertens' theorem.
+The total cost of further
+powers with base $q\le P$ was bounded in Theorem~\ref{thm:mass}.
+Any prime in $(P,2P]$ occurs on at most one row. For $K\ge3/2$
+its higher powers, summed over these bases, cost $O(P/L)$ by
+Lemma~\ref{lem:terminal}, since each such base costs $O(L)$.
+For $K<3/2$ none of these powers occurs.
+This proves \eqref{eq:master}.
 
-Let $S=\{n\in[N-P,N]:\ P^+(n)<P\}$ and $T(P,N)=\#\{\ell\in I:\ N-\ell\in S\}$. A bad family is the case $T(P,N)=|I|$. Younis
-\cite{Younis} proved that for $17/30<\theta\le1$ the density of $y$-smooth integers in $[x,x+x^\theta]$ is asymptotic to
-their density in $[1,x]$, for $y\ge\exp((\log x)^{2/3+\eps})$. Covering $[N-P,N]$ by intervals of length $N^{\theta_0}$ with
-$17/30<\theta_0<1/K$, one obtains
+For $B=P^{1-\delta}$ with $\delta>0$ sufficiently small,
+Lemmas~\ref{lem:lowbases} and~\ref{lem:terminal} bound the
+last prime sum, after division by $P$, by
+$C(\delta+(1+\log L)/L)$ with an absolute $C$. For the first
+lemma use $\eta=1/8$ when $K\le3/2$. For the second sum over
+$O(1+\delta L)$ blocks, with $K\le11$. These bounds apply also
+when $\delta$ tends to zero.
+
+Take $D>A+6$ fixed and $B=P/L^D$. If $N\ge PL^{C_1}$ with
+$C_1$ sufficiently large in terms of $D$, then
+\eqref{eq:master} gives $V_B(N)\ge(\log L)/L$. For this set the
+second term of Lemma~\ref{lem:collisions} with $Y=P^{11}$ is
+$o(H(\log L)/L)$ and can be absorbed. Thus
 \[
-|S|=(\rho(K)+o(1))P\qquad\text{for every fixed }K\in(1,30/17),
+ H\ll \frac{B^2}P\left(\frac L{\log L}\right)^2\ll_A P/L^A.
 \]
-where $\rho$ is Dickman's function. The same argument at height $N/d$ shows that the multiples of a divisor $d=P^\beta$ of
-$N$ have density $\rho(K-\beta)/(d\rho(K))$ in $S$ when $\beta<(30-17K)/13$, so the local densities differ from $1/d$. This
-motivates the model densities $g_N(d)=\frac{c(\beta_{d_1})}{d_1}\prod_{p\mid d_2}\frac{1-c(\beta_p)/p}{p-1}$, where
-$d=d_1d_2$ with $d_1\mid N$ and $(d_2,N)=1$, $\beta_m=\log m/\log P$ and $c(\beta)=\rho(K-\beta)/\rho(K)$.
+Apply Lemma~\ref{lem:log-goldbach} with $C=C_1$ for the remaining
+heights. For the second conclusion choose a sufficiently small
+fixed $\delta$ in terms of $\nu$. Then $K\ge1+\nu$ gives
+$V_B(N)\ge\nu/2$, and the same argument gives $H\ll_\nu P^{1-2\delta}$.
 
-\begin{hypothesis}\label{hyp:Sm}
-($\mathrm{Sm}'_\lambda$) Uniformly in even $N$ with $\log N/\log P\to K$,
-$\sum_{d<P^\lambda}\mu^2(d)\tau_3(d)\,\bigl|\#\{n\in S:n\equiv N\ (d)\}-|S|g_N(d)\bigr|=o(|S|/\log P)$.
-\end{hypothesis}
+For the two numerical exponents use $B=P^\theta$ and put
+\[
+ G_\theta(K)=K-\theta-4\log\left(1+\frac{3(1-\theta)}{3-K}\right).
+\]
+By \eqref{eq:tailF}, \eqref{eq:master} and the bound on $(P,2P]$,
+we have $V_B(N)\ge G_\theta(K)-o(1)$. Here $K$ may be as large
+as $2+2\log2/L$. Corollary~\ref{cor:bil-tail} includes this extension. For $K\ge3/2$ on this range,
+\[
+ G_{0.923}(K)>0.004,\qquad
+ G_{0.9072}(K)>0.0009\quad\text{if }K\ge5/3 .
+\]
+Indeed $G_\theta$ is concave. At the endpoints $3/2,2$ for the
+first bound and $5/3,2$ for the second, use
+$\log(1+x)\le x-x^2/2+x^3/3-x^4/4+x^5/5$.
+The margins persist for $K=2+o(1)$.
+Lemma~\ref{lem:collisions} gives $H\ll P^{2\theta-1}$.
+Finally $\sqrt X\le R\le(2X)^{3/5}$ in the last assertion.
+Summation over dyadic ranks gives
+$O(X^{(3/5)\cdot0.8144})$, with no extra logarithm.
+\hfill$\square$
 
-\begin{proposition}\label{prop:Sm}
-Let $K\in[5/3,30/17)$ and $0<\lambda\le1$ be fixed. Under $\mathrm{Sm}'_\lambda$,
-$T(P,N)\le\bigl(2\rho(K)/\lambda+o(1)\bigr)|I|$. Consequently $\mathrm{Sm}'_\lambda$ with $\lambda>2\rho(K)$ excludes bad families
-with $\log N/\log P\to K$ for $P$ large.
+\subsection{A conditional uniform estimate}\label{sec:conditional}
+
+We use the following form of the Elliott--Halberstam conjecture
+\cite{EH70} at level $\theta$,
+\[
+ \sum_{d\le P^\theta}\max_{(a,d)=1}
+       \left|\pi(P;d,a)-\frac{\pi(P)}{\varphi(d)}\right|
+                   \ll_{A,\theta}P/L^A\qquad(A>0).
+\]
+\begin{corollary}\label{cor:EH}
+Assume this estimate at $\theta=0.9072$. Uniformly for every even
+$P^{5/3}\le N\le P^2$ and sufficiently large $P$,
+\[
+      \boxed{\Sigma_{\rm large}(N,P)
+                        \le (K-\tfrac12-0.0008)P.}
+\]
+The corresponding assertion with saving $0.003$ holds on
+$P^{3/2}\le N\le P^2$ under the estimate at $\theta=0.923$.
+\end{corollary}
+\begin{proof}
+For primes in $(\sqrt P,P^\theta]$ the hypothesis gives
+$V_{P^\theta}(N)=o(1)$ uniformly. Replacing $\varphi(q)$ by $q$
+in the reference term costs $o(1)$ after normalization. Primes
+dividing $N$ cost $o(1)$ as well since there are at most four
+in this range, with at most one index each. The bound for
+$\Sigma_{\rm large}/P$ is therefore
+$K-1/2-G_\theta(K)+o(1)$ by \eqref{eq:tailF}. Apply the margins
+just proved. Only the upper error for the selected prime classes
+is needed for this last inequality.
+\end{proof}
+
+\begin{corollary}\label{cor:uncond-fixed}
+For each sufficiently large real cutoff $P$, the number of even heights in
+$[P^{5/3},P^2]$ violating the boxed inequality of
+Corollary~\ref{cor:EH} is unconditionally $O(P^{0.8144})$.
+\end{corollary}
+\begin{proof}
+Without any assumption on the rows, Mertens' theorem and
+\eqref{eq:tailF} give
+$\Sigma_{\rm large}/P\le K-1/2-G_\theta(K)+V_{P^\theta}(N)+o(1)$.
+With $\theta=0.9072$ a violation forces
+$V_{P^\theta}(N)>0.00005$ for large $P$. Apply
+Lemma~\ref{lem:collisions} with $Y=P^2$.
+\end{proof}
+
+\section{Keeping the preceding residue fixed}\label{sec:fix}
+
+At a preceding prime $p$ the condition $N=bp+j$ restricts the
+height to a progression. At $K=5/3$ a progression with fixed $j$
+contains only $O(P^{2/3})$ heights on a dyadic scale. Thus even the
+power bound in Theorem~\ref{thm:exceptions} could lose all of them.
+We give a separate estimate in which $j$ is prescribed.
+
+\begin{theorem}\label{thm:fix}
+Let $P$ be prime, $p$ its preceding prime and $1\le j\le p$ odd.
+Let $B\asymp P^{2/3}$ and $D\asymp P^\gamma$, $D\le B$,
+with $\gamma=1/2$ or $2/3$. Take the uniform average over odd
+integers $b\in[B,B+D)$ and put $N=bp+j$. Let $H_j(b)$ count
+prime indices $3\le i\le p$ distinct from $j$ with $P^+(N-i)>P$.
+Writing $\kappa=5/3$ and $v=(\kappa+\gamma+1/2)/2$, we have
+uniformly in $j$
+\[
+ \mathbb E_b\frac{H_j(b)}M\ge\log v-o(1),\qquad
+ \mathbb E_b W_1(N,P)\ge v-1-o(1).
+\]
+The proportions with $W_1>0.0004$ exceed $0.287$ and $0.348$,
+respectively, for sufficiently large $P$.
+\end{theorem}
+\begin{proof}
+Fix small $\eta>0$ and consider primes
+$P^{1+\eta}<q\le P^{v-\eta}$. Partition this range into $O(L)$
+intervals with endpoint ratio between $2$ and $4$. Split each
+into $J=\lceil BL^2/D\rceil$ equal pieces $(Q,Q+R]$ and take the
+odd integers $k$ in
+\[
+            \frac{(B+1)p}{Q}< k\le\frac{(B+D-1)p}{Q+R}.
+\]
+The interval has length $(Dp/Q)(1+O(L^{-2}+D^{-1}))$.
+If $qk\equiv j-i\bmod p$ with $i$ among the allowed prime
+indices, $b=(qk+i-j)/p$ is odd and belongs to $[B,B+D)$.
+Distinct triples give distinct $(b,i)$, since two prime factors
+above $P$ cannot both divide $bp+j-i<P^2$.
+
+For one group of $J$ pieces let $Q_*=P^u$ be its left endpoint,
+$R_*=Q_*/J$ and $T_*=Dp/Q_*$. The lengths are comparable to
+$R_*$ and $T_*$ respectively. For each piece $a$ write
+$F_{a,\chi},G_{a,\chi},H_\chi$ for the sums of $\chi(q),\chi(k)$
+and $\overline{\chi(j-i)}$ over the indicated sets. By orthogonality
+the count is $(p-1)^{-1}\sum_{\chi\bmod p} F_{a,\chi}G_{a,\chi}H_\chi$.
+Every $k$ is positive and $o(p)$. The principal term is the product
+of the three cardinalities divided by $p-1$.
+
+For each nonprincipal character, Shao's theorem
+\cite[Theorem~1.1]{Shao} gives for fixed $r\ge2$ with
+$\gamma+1-u\ge1/(2r)$ and every $\xi>0$
+\[
+ \sum_a|G_{a,\chi}|^{2r}
+       \ll_{r,\xi}P^{1/2+1/(2r)+\xi}T_*^{2r-2}.
+\]
+Indeed subtract the even integers by halving both endpoints.
+In both applications the starting points are spaced by
+$\asymp Bp/(Q_*J)\asymp T_*/L^2$, also after rounding.
+Separate them in increasing order into $O(L^2)$ subsequences
+by position modulo $\lceil C L^2\rceil$. For large enough $C$ the
+spacing in each exceeds a common length cap $\asymp T_*$ which
+dominates both $p^{1/(2r)}$ and all lengths. The modulus is prime
+and the characters are primitive. Absorb the logarithms into $P^\xi$.
+
+Write $\langle\cdot\rangle$ for the nonprincipal sum divided by
+$p-1$. Counting equal residues gives
+\[
+ \left\langle\sum_a|F_{a,\chi}|^2\right\rangle
+  \ll JR_*(1+R_*/p),\qquad \langle|H_\chi|^2\rangle\le p.
+\]
+Use H\"older on $\sum_a|G_{a,\chi}|^2$ and Cauchy--Schwarz on
+$(a,\chi)$. The sum of the absolute errors in the group is
+\[
+ \ll JR_*T_*\sqrt{1+p/R_*}
+   \left(\frac{P^{1/2+1/(2r)+\xi}}{JT_*^2}\right)^{1/(2r)}.
+\]
+The exponent beyond $JR_*T_*=Dp$, apart from $\xi/(2r)+o(1)$, is
+\[
+ \frac{(\kappa-\gamma-u)_+}{2}
+     +\frac{2u-\kappa-\gamma-1/2+1/(2r)}{2r}.
+\]
+If $u\ge\kappa-\gamma$, choose $1/(2r)<\min(\eta,\gamma+1-v)$.
+Otherwise $\gamma=1/2$ and $u<7/6$, so $r=2$ is allowed and the
+exponent is $(\kappa-3\gamma-1/4)/4<0$. Choose $\xi$ small.
+The summed error is $o(DM)$ even when weighted by $\log Q/L$.
+
+Each prime in a piece has $(1+o(1))Dp/(2q)$ admissible odd
+cofactors before imposing the congruence. The number of indices
+is $\sim M$ by the prime number theorem. Summing the principal terms
+and dividing by $(D/2+O(1))M$ gives the lower bounds
+$\log((v-\eta)/(1+\eta))-o(1)$ and $v-1-2\eta-o(1)$ by Mertens'
+theorem, the second using the lower weight $\log Q/L$.
+Let $\eta\downarrow0$. Finally
+$H_j(b)/M\le\min(1+o(1),W_1)$. The required proportion is at least
+$(\log v-0.0004)/0.9996-o(1)$ with $v=4/3,17/12$ respectively.
+\end{proof}
+
+\section{A covering inequality for pairs of prime divisors}\label{sec:pair}
+
+In Theorem~\ref{thm:two} the two prime factors belonged to the
+index. We now return to prime indices. The pair in this section
+consists of divisors of the \emph{complement}. Let $5/3\le K\le2$,
+$a=2671/2000$, $t_q=\log q/L$, and set
+\begin{align*}
+ w_K(u)&=(1-a(K-u))_+,\\
+ c_K(u,v)&=\max\{1/3,1-a(K-u-v)-w_K(u)-w_K(v)\},\\
+ D_K&=\{(u,v):1/2<u<v<1,\ u+v\le K\},\\
+ J_c(K)&=\iint_{D_K}c_K(u,v)\frac{du\,dv}{uv},\\
+ T(N,P)&=\sum_{\substack{\sqrt P<q<r<P\\q,r\in\PP,\ qr\le N}}
+      c_K(t_q,t_r)\sum_{\substack{\ell\le P\\\ell\in\PP}}
+                      \mathbf1_{qr\mid N-\ell}.
+\end{align*}
+Let $R$ count prime indices in $I$ for which $P^+(N-i)>P$.
+On the support of $w_K$ we may use the prime part of
+Lemma~\ref{lem:bil}, with $C_F(K,u)=12/(6-K-3u)$.
+
+\begin{theorem}\label{thm:pair}
+Uniformly on this closed band, with $M=P/L$, one has
+\begin{align}
+ R/M&\ge1-S(K)-T(N,P)/M-o(1),\label{eq:charge}\\
+ S(K)&=\frac a2+\int_{1/2}^1 w_K(u)C_F(K,u)\frac{du}u,\nonumber\\
+ S(K)+2.27J_c(K)&<0.997842.\label{eq:budget}
+\end{align}
+Consequently the additional estimate
+\begin{equation}\label{eq:pair-open}
+             T(N,P)\le(2.27+o(1))J_c(K)M
+\end{equation}
+would imply $R\ge(0.002158-o(1))M$. A version of
+\eqref{eq:pair-open} restricted to bad families would suffice
+to exclude them on this band.
+\end{theorem}
+\begin{proof}
+Discard the at most one row divisible by $P$ if $P$ is prime.
+Also discard rows divisible by $q^2$ for $\sqrt P<q\le P$.
+Each such square divides at most one row. By \eqref{eq:active}
+there are $o(M)$ such bases, uniformly even at $K=2$.
+
+On a remaining row outside $R$ charge each small factor
+$q\le\sqrt P$ with multiplicity at rate $at_q$. Charge single
+larger factors by $w_K$ and their unordered pairs by $c_K$.
+The total size of the factors is $K-O(P/(NL))$. With zero or one
+large factor the small and single charges give at least $1-o(1)$.
+With two factors this follows from the second argument of the
+maximum defining $c_K$. With three, the three floors suffice.
+Four are impossible since $N-i<P^2$. Sum over all rows by
+nonnegativity, also allowing $\ell=2$ in the pair term.
+Lemma~\ref{lem:smallmass} and the power estimates in
+Theorem~\ref{thm:mass} give the small-factor charge $(a/2+o(1))M$.
+Sum Lemma~\ref{lem:bil} on dyadic intervals with weight $w_K(u)/u$,
+using \eqref{eq:compact-top} at the endpoint as in
+Corollary~\ref{cor:profile}. This proves \eqref{eq:charge}.
+
+To prove the uniform numerical bound put $b=K-1/a$, $d=2/(3a)$ and
+\[
+ g(s)=\begin{cases}
+       \log(2s-1)/s,&1\le s\le3/2,\\
+       -\log(s-1)/s,&3/2\le s\le2.
+       \end{cases}
+\]
+This is the density of $s=u+v$ for $du\,dv/(uv)$ on the ordered
+half-square, by integration from $\max(1/2,s-1)$ to $s/2$.
+Since $K>2/a$, at most one variable exceeds $b$. When one does,
+the second argument of the maximum reduces to $a$ times the
+other variable and exceeds $1/3$. For $\kappa=2.27$ it follows that
+\begin{align*}
+ V(K)&=\tfrac13\int_1^{K-d}g(s)\,ds+
+            \int_{K-d}^K(1-a(K-s))g(s)\,ds,\\
+ S(K)+\kappa J_c(K)&=a/2+\kappa V(K)+I(K),\\
+ I(K)&=\int_b^1\frac{w_K(u)}u
+        \left(C_F(K,u)-\kappa\log(2(K-u))\right)\,du,
+\end{align*}
+where the last integral is zero for $b\ge1$. On its active range
+$C_F\ge7$, $\partial_K C_F\le9$, $w_K<0.11$ and
+$\kappa\log(2(K-u))<1$. The boundary term vanishes, so
+$I'(K)\le-7(1+1/a-K)_+$. Direct differentiation gives
+\begin{align*}
+ V'(K)&=g(K)-a\int_{K-d}^K g(s)\,ds,\\
+ V''(K)&=-\frac1{K(K-1)}-(a+1/K)g(K)+a g(K-d).
+\end{align*}
+As $0\le g\le2\log(2)/3<0.47$, we have $V''<0$ up to $1.8$
+and $V''<0.13$ thereafter. The rational bounds used here are
+\[
+ V'(5/3)<0.001,\quad V'(1.7)<-0.03,\quad
+ S(5/3)<0.70704657,\quad J_c(5/3)<0.1281034.
+\]
+On $[5/3,1.7]$ the derivative of the cost is at most
+$0.001\kappa-7(1+1/a-1.7)<0$. On $[1.7,1.8]$ both terms are
+nonpositive with $V'<0$. Thereafter $V'<-0.03+0.2(0.13)<0$.
+Thus the left endpoint gives the maximum.
+
+For reproducibility, \path{scripts/original_kernel_20261219.py}
+in \cite{Repo} uses the composite midpoint rule with $2048$ equal
+subintervals per smooth piece, splitting at $3/2$ and $K-d$.
+For $1\le x\le2$ take the odd series in $y=(x-1)/(x+1)$ through
+$2y^{19}/19$ with remainder at most $2y^{21}/(21(1-y^2))$.
+The bounds $|g'|\le3, |g''|\le10$ follow on each branch.
+For the three integrands in $V$, the single charge and the subtracted
+correction, second derivative bounds of $20,200,20$ suffice at
+$K=5/3$. Indeed $C_F$ and its first two derivatives there are
+bounded by $9,21,92$ and those of $w_K(u)/u$ by $0.2,2,4$ on the
+active range. Add the midpoint error and $10^{-10}$ times the
+length of each piece for the series and rounding. This yields the
+stated enclosures and proves \eqref{eq:budget}.
+\end{proof}
+
+The support condition $qr>P$ makes the inner count in $T$ at most
+one. The number of possible moduli still prevents this observation
+from proving \eqref{eq:pair-open}.
+
+\section{Local densities and the upper cutoff}\label{sec:local}
+
+We test two distribution estimates that arise when the variable
+divisor is exchanged with the cofactor. The first concerns a
+specific prime cutoff in \cite[Section~19]{BadoCC}. The second
+concerns sieving the shifts of smooth integers.
+
+\subsection{The local term depends on the upper prime cutoff}
+\label{sec:cutoff-correction}
+
+Let $L=\log P$, $P^{3/2}\le N\le P^{5/3}$, $0<\eta<1/3$
+and $Y_0=P^{2/3+\eta}$. For either prime range
+$\mathcal Q=(Y_0,\infty)$ or $\mathcal Q=(Y_0,P]$ define
+\[
+ W_k=\sum_{\substack{q\in\mathcal Q\ \mathrm{prime}\\
+                       N-P<qk<N}}\log q,\quad
+ W=\sum_{k\ge1}W_k,\quad
+ V(d)=\sum_{\substack{k\ge1\\(k,d)=1}}W_k,\quad
+ R(d)=\sum_{p\mid d,\ p\ \mathrm{prime}}\frac{\log p}{p-1}.
+\]
+All positive integers $k$ are allowed, with no parity restriction.
+The following distinction matters even if the summation in $d$
+is restricted by $(d,N)=1$.
+
+\begin{proposition}\label{prop:cutoff-correction}
+Let $\delta_{\mathcal Q}=1$ in the unbounded prime range and
+$\delta_{\mathcal Q}=0$ when the upper cutoff is $P$. Uniformly for
+$1\le D\le P$ and every fixed $A>0$,
+\[
+ \sum_{D<d\le2D}
+ \left|\frac{V(d)}{\varphi(d)}-\frac Wd
+                 -\delta_{\mathcal Q}\frac Pd R(d)\right|
+       \ll_{A,\eta}\frac P{L^A}.
+\]
+In particular the assertion with just $W/d$ as the main term fails
+in the unbounded prime range for $D=P^{0.566-\varepsilon}$,
+$0<\varepsilon<0.566$, even on restricting to $(d,N)=1$.
 \end{proposition}
 
 \begin{proof}
-Put $z=L/(\log L)^6$ and $W=\prod_{p\mid N,\,p\le z}p$, so that $W=P^{o(1)}$, and $D=(P^\lambda/2W)^{1/2}$. Let $\xi_d$ be optimal
-Selberg weights for the multiplicative density $g$ on squarefree $d\le D$ coprime to $N$. A prime row $\ell>\max(D,z)$
-satisfies $\sum_{d\mid\ell}\xi_d=1$ and is coprime to $W$. Writing $\mathbf 1_{(N-n,W)=1}=\sum_{a\mid(W,N-n)}\mu(a)$, we get
-$T\le\sum_{a\mid W}\mu(a)\sum_{d,e}\xi_d\xi_eA_{a[d,e]}+O(D)$, where $A_m$ counts $n\in S$ with $n\equiv N\pmod m$.
+Write $W(a)=\sum_{a\mid k}W_k$. Since
+$k<N/Y_0\le P^{1-\eta}$ and $W_k\ll(P/k+1)L$, one has
+$W(a)\ll PL^2/a$ for all $a$. We show that, for $a\le P^{1/100}$
+and some $c=c(\eta)>0$,
+\begin{equation}\label{eq:small-a-correction}
+ W(a)=\frac{W}{a}-\delta_{\mathcal Q}\frac P a\log a+O_\eta(P^{1-c}).
+\end{equation}
 
-Since $a\mid N$ and $([d,e],N)=1$, the model density factors exactly as $g_N(a[d,e])=c(\beta_a)a^{-1}g([d,e])$. All moduli
-are squarefree and below $P^\lambda$, and the decomposition $a=(m,N)$ is unique, so the remainder is $o(|S|/\log P)$ by
-$\mathrm{Sm}'_\lambda$. The main term is $|S|H_W/G_N(D)$ with $H_W=\sum_{a\mid W}\mu(a)c(\beta_a)/a$.
+\emph{Unbounded range.}
+Writing $k=am$ and $x=qm$ gives the exact identity
+\[
+ W(a)=\sum_{(N-P)/a<x<N/a}\quad
+          \sum_{\substack{q\mid x\\q>Y_0,\ q\ \mathrm{prime}}}\log q.
+\]
+Expand $\log x$ over prime powers. To recover the inner sum,
+subtract first powers $q\le Y_0$ and all proper prime powers
+$q^j\le N$, $j\ge2$. For each subtracted power $r$ the number
+of multiples is $P/(ar)+O(1)$. The sum of the resulting weighted
+errors is $O((Y_0+\sqrt N)L^2)$. Also
+\[
+ \sum_{(N-P)/a<x<N/a}\log x
+   =\frac Pa\log(N/a)+O(L+P^2/(aN)).
+\]
+All subtracted main terms are independent of $a$ apart from the
+factor $1/a$. Comparison with $a=1$ proves
+\eqref{eq:small-a-correction} in this case.
 
-Since $\beta_a\ll(\log L)^{-6}$ for $a\mid W$, one gets $H_W=\prod_{p\mid W}(1-\frac1p)(1+O((\log L)^{-4}))$. Writing the
-density of the Selberg denominator as a Dirichlet convolution with $1/n$ gives $G_N(D)=(1+o(1))V_N\log D$, where
-$V_N=\prod_{p\mid N}(1-\frac1p)$. The primes of $N$ above $z$ have $\sum1/p=o(1)$, so $H_W=(1+o(1))V_N$. Hence
-$T\le(1+o(1))|S|/\log D=(2\rho(K)/\lambda+o(1))P/L$.
+\emph{Upper cutoff $P$.}
+We prove
+\begin{equation}\label{eq:small-a-trunc}
+ W(a)=\frac Pa\sum_{\substack{Y_0<q\le P\\q\ \mathrm{prime}}}
+             \frac{\log q}q+O(P^{0.995}).
+\end{equation}
+Counting the multiples of $aq$ in $(N-P,N)$ directly incurs total
+error $O(P^{0.99}L)$ for $q\le P^{0.99}$. On any interval
+$I\subset (Q/2,Q]$, $P^{0.99}\le Q\le P$, take
+$A_*=N$ or $N-P$, $1\le h\le P^{0.01}$,
+$B=hA_*/a$ and $F=B/Q$. Thus $P^{0.49}\ll F\le P^{0.69}$.
+We claim
+\begin{equation}\label{eq:ld-vaughan}
+ \sum_{\substack{q\in I\\q\ \mathrm{prime}}}
+                 (\log q)e(B/q)\ll P^{0.95},\qquad e(t)=\exp(2\pi i t).
+\end{equation}
+
+Replace the prime weight by $\Lambda$ at a cost
+$O(\sqrt P L^2)$. Use Vaughan's identity with
+$U=\lfloor Q^{1/6}\rfloor$, writing subscripts for restrictions
+of the arithmetic functions and $*$ for Dirichlet convolution,
+\[
+ \Lambda=\Lambda_{\le U}+\mu_{\le U}*\log
+     -\mu_{\le U}*\Lambda_{\le U}*1
+     +\Lambda_{>U}*(\mu_{>U}*1).
+\]
+The first term vanishes. In the next two terms the outer factor
+$m\le U^2$ has coefficient $P^{o(1)}$ and the phase in the inner
+variable $r$ is $B/(mr)$. Its second derivative has size
+$\asymp F/(Q/m)^2$. The second derivative estimate, with partial
+summation for a logarithmic weight, gives a total
+$\ll P^{o(1)}(Q^{1/3}\sqrt F+Q/\sqrt F)$.
+
+In each dyadic box of the last term, label the longer variable
+$m\asymp M_0$ and the shorter $r\asymp R_0$, where
+$M_0R_0\asymp Q$, $M_0\gg Q^{1/2}$ and $R_0\gg Q^{1/6}$.
+Both coefficients are $P^{o(1)}$. Apply Cauchy--Schwarz in $m$
+and expand the inner square. The diagonal costs
+$O(P^{o(1)}Q^2/R_0)$ in the squared bound. At difference
+$s=|r_1-r_2|>0$ the phase in $m$ is
+$B(1/r_1-1/r_2)/m$ on the intersection of the two product
+intervals. Its second derivative has size
+$\asymp Fs/(R_0M_0^2)$. The inner sum is therefore
+\[
+ \ll\sqrt{Fs/R_0}+M_0\sqrt{R_0/(Fs)}.
+\]
+Summing over $s$ with $O(R_0)$ pairs per difference, the squared
+box is bounded by
+\[
+ P^{o(1)}Q^2
+ \left(\frac1{R_0}+\frac{\sqrt F}{M_0}+\frac1{\sqrt F}\right).
+\]
+The parenthesis is $O(P^{-0.15})$. This proves \eqref{eq:ld-vaughan}
+after summing the boxes.
+
+Apply the Erd\H{o}s--Tur\'an inequality with nonnegative weights
+$\log q$ and cutoff $\lfloor P^{0.01}\rfloor$ to the fractional parts
+$\{A_*/(aq)\}$. The discrepancy on each interval $I$ is
+$O(P^{0.99}L+P^{0.95}L)$ by \eqref{eq:ld-vaughan}. Integrating
+this discrepancy bounds the centered fractional-part sum by the
+same quantity. The open upper endpoint in the multiples count
+costs at most $\sum_{q\mid N}\log q\le\log N$. Summing the dyadic
+intervals gives \eqref{eq:small-a-trunc}, and comparing with $a=1$
+gives \eqref{eq:small-a-correction}.
+
+\emph{Recombination.}
+M\"obius inversion gives $V(d)=\sum_{a\mid d}\mu(a)W(a)$.
+The elementary identities
+\[
+ \sum_{a\mid d}\frac{\mu(a)}a=\frac{\varphi(d)}d,\qquad
+ \sum_{a\mid d}\frac{\mu(a)\log a}a
+                    =-\frac{\varphi(d)}d R(d)
+\]
+follow from the finite Euler product and its derivative in the second
+case. Since $\sum_{D<d\le2D,\ a\mid d}1/\varphi(d)\ll L/a$,
+the summed error from $a\le P^{0.01}$ is
+$O_\eta(P^{1-c}L^2)$. For larger $a\le2D$, the bound for $W(a)$
+and $W\ll PL^2$ give an error
+$\ll PL^3\sum_{a>P^{0.01}}a^{-2}\ll P^{0.99}L^3$. These bounds
+prove the proposition.
+
+Finally take any sufficiently large prime $P$ and choose $N$
+a power of two in $[P^{3/2},P^{5/3}]$. Every odd multiple of
+three is coprime to $N$ and satisfies $R(d)\ge(\log3)/2$.
+Their sum of reciprocals on $(D,2D]$ tends to $(\log2)/6$
+as $D\to\infty$. For the unbounded range the reverse triangle
+inequality now gives
+\[
+ \sum_{\substack{D<d\le2D\\(d,N)=1}}
+ \left|\frac{V(d)}{\varphi(d)}-\frac Wd\right|
+ \ \ge\left(\frac{\log2\log3}{12}-o(1)\right)P .
+\]
 \end{proof}
 
-The separation of the small primes dividing $N$ in this proof replaces an earlier, incorrect argument by a maximum over
-divisors of $N$. The required level $2\rho(K)$ lies in $(0.864,0.978]$ on $[5/3,30/17)$. Proposition~\ref{prop:Sm} establishes
-an implication; it does not establish $\mathrm{Sm}'_\lambda$ for any $\lambda>0$.
+\subsection{Smooth numbers and the choice of local densities}
 
-\section{The obstruction}\label{sec:obstruction}
+Write $P^+(n)$ for the largest prime divisor of $n>1$. Here $P$ is a prime rank. Put
+\[
+ S_N=\{n\in[N-P,N]:P^+(n)<P\},\qquad
+ T_{\rm sm}(P,N)=\#\{\ell\in I:N-\ell\in S_N\}.
+\]
+In our band a family is bad precisely when $T_{\rm sm}(P,N)=|I|$. Throughout this
+subsection let $K=\log N/L$ range in a compact subinterval of
+$[5/3,30/17)$. Write $\rho(u)=1-\log u$ for Dickman's function on $[1,2]$.
 
-In the band $P^{5/3}\le N\le P^{2-\eps}$, every route above leads to the same missing statement: an upper bound, uniform in
-$N$, for the number of primes $\ell\le P$ such that $N-\ell$ has all its prime factors below $P$. The bound must beat the
-trivial count $|I|$ by a fixed proportion. Equivalently, by Theorem~\ref{thm:anomaly} and Lemma~\ref{lem:T}, one needs
-$\Sigma_{\rm large}(N)\le(K-\frac12-\eta)P$; by Theorem~\ref{thm:switch} it suffices to obtain this saving on the moduli
-$q\in(\sqrt P,P^\theta]$ for some $\theta<1$.
+\paragraph{A consistency test.}
+Let $A_d=\#\{n\in S_N:n\equiv N\bmod d\}$. For squarefree $d$ put
+$a=(d,N)$, $b=d/a$, $\beta_m=\log m/L$ and
+$c(t)=\rho(K-t)/\rho(K)$, extending $\rho$ by $1$ on $[0,1]$.
+A candidate for the density of this class is
+\[
+ g_N(d)=\frac{c(\beta_a)}a
+          \prod_{q\mid b}\frac{1-c(\beta_q)/q}{q-1}.
+\]
+Its treatment of the primes dividing $N$ is incompatible with a small
+total absolute remainder.
 
-The difficulty is not one of parity: the required bounds are upper bounds within a factor between $2.19$ and $2.35$ of
-their expected size. It is a question of distribution beyond the square-root barrier, in a setting where the residue $N$
-exceeds the modulus and the relevant products lie in the short interval $[N-P,N]$ of length $N^{1/K}$. Several
-reformulations were examined and lead back to the same estimate. Splitting $n_N(q)$ by Chebotarev's theorem in
-cyclotomic fields reproduces primes in progressions. Bounds of Deligne type for the individual exponential sums would not
-suffice either: even square-root cancellation in every individual sum gives an integrated sieve constant
-$4\log\frac32\approx1.62$, larger than $K-\frac12$ throughout the band. Cancellation over the moduli is necessary on this
-route. Finally, a localized version of the full Buchstab correction of \cite{BadoFB} fails because the extracted-prime
-estimates require dyadic product ranges. These are observations about the methods examined, not proofs that no
-method can succeed.
+\begin{proposition}\label{prop:density-test}
+Fix $5/3\le K_*<30/17$ and $X=P^{K_*}$. For every fixed $0<\lambda\le1$,
+\[
+ \sum_{\substack{X\le N\le2X\\N\ {\rm even}}}
+ \sum_{d<P^\lambda}\mu^2(d)\bigl|A_d-|S_N|g_N(d)\bigr|
+ \gg_{\lambda,K_*} XP/L .
+\]
+Thus even the unweighted absolute remainder cannot be $o(P/L)$ uniformly.
+\end{proposition}
 
-The numerical behaviour is far from the threshold. For $P=3001$ and random even $N$ near $P^{5/3}$, the proportion
-$T(P,N)/|I|$ is about $0.39$, against the value $1$ that a bad family would require
-(\lean{scripts/smooth\_rows\_numerics.py}). No bad family exists at any rank $5\le P\le271$ by direct computation.
+\begin{proof}
+Take $0<\alpha<\min(\lambda,1/4)$ and restrict to squarefree
+$d=15m\le P^\alpha$ with $(m,30)=1$. Define $g_N^*(d)$ by replacing
+$c(\beta_a)$ with $\prod_{q\mid a}c(\beta_q)$. On $[0,\alpha]$ the function
+$f=\log c$ satisfies $f(0)=0$ and
+$f''(t)=-\log(K-t)/((K-t)^2\rho(K-t)^2)\le-c_0<0$ uniformly.
+Thus $f(s)+f(t)-f(s+t)\ge c_0st$ for $s,t\ge0$ with $s+t\le\alpha$.
+In particular $g_N^*\ge g_N$ and, when $15\mid N$, the two primes $3,5$ give
+\[
+ g_N^*(d)-g_N(d)\gg 1/(dL^2).
+\]
+Indeed $dg_N^*(d)\gg1$ since its factors for $q\mid a$ are at least $1$
+and the others are $1-O(\beta_q/(q-1))$, with $\sum_{q\mid d}\beta_q\le\alpha$.
 
-\begin{table}[h]
-\centering
-\begin{tabular}{@{}ll@{}}
-\toprule
-Statement & Status\\
-\midrule
-Theorem~\ref{thm:reduction} (Goldbach $\Leftarrow$ both walls at $74$) & proved in Lean\\
-Theorems~\ref{thm:height}, \ref{thm:smallranks}, \ref{thm:pairs}, Proposition~\ref{prop:certificates} & proved in Lean\\
-Lemma~\ref{lem:L1}, Theorem~\ref{thm:anomaly}, Lemma~\ref{lem:T} & written proofs\\
-Proposition~\ref{prop:recip}, Theorems~\ref{thm:top} and~\ref{thm:switch} & written proofs, audited\\
-Corollary~\ref{cor:EH}, Proposition~\ref{prop:Sm} & conditional\\
-$\mathrm{WallI}(74)$, $\mathrm{WallII}(74)$ & open\\
-\bottomrule
-\end{tabular}
-\caption{Status of the results.}
-\end{table}
+On a block of $d$ successive even heights, freeze $K$ at the initial height
+$N_0$ while retaining the actual divisibility conditions on $N$. The frozen
+$g_N^*(d)$ sums to $1$ by the Chinese remainder theorem, since each local
+factor has mean $1/q$ and $d$ is odd. Unfreezing changes this sum by
+$O(d/(XL))$ since $\partial_K\log g_N^*(d)\ll\sum_{q\mid d}\beta_q$.
+Also $|S_N|=|S_{N_0}|+O(d)$. Freezing the interval defining $S_N$ changes
+$A_d$ by $O(1)$ per height, and the frozen counts sum to $|S_{N_0}|$.
+Consequently
+\[
+ \sum_{\substack{X\le N\le2X\\ N\ {\rm even}}}
+       (A_d-|S_N|g_N^*(d))=O(X+P),
+\]
+including the last partial block. At least $(1-\log K_*+o(1))X$ integers
+in $[X,2X-P]$ have largest prime factor below $P$, by summing $X/q+1$
+over primes $P\le q\le2X$. Each belongs to $S_N$ for $\gg P$ multiples
+of $30$ in the dyadic interval. The discrepancy for $g_N$ summed over
+even heights is therefore $\gg XP/(dL^2)$, which absorbs $O(X+P)$.
+The allowed $d$ satisfy $\sum 1/d\gg_\alpha L$ by the positive density of
+squarefree integers coprime to $30$ and partial summation.
+\end{proof}
 
-\section*{Acknowledgements}
-Parts of the formal development and of the analysis were carried out with the assistance of an AI system (Claude,
-Anthropic). All formal statements were checked by the Lean kernel; the written proofs were audited but have not been
-independently refereed.
+\paragraph{A comparison preserving the greatest common divisor.}
+For squarefree $d$, define
+\[
+ h_n(d)=\frac{\mathbf1_{(n,d)=(N,d)}}{\varphi(d/(N,d))},
+ \qquad B_d=\sum_{n\in S_N}h_n(d).
+\]
+This compares the class of $N$ with the mean over all classes having
+the same greatest common divisor with $d$. For fixed $n,N$, $h_n$ is
+multiplicative on squarefree integers.
+
+\begin{hypothesis}\label{hyp:Sm}
+For a fixed $0<\lambda<1$, uniformly in the indicated range,
+\[
+ \sum_{d<P^\lambda}\mu^2(d)\tau_3(d)\,|A_d-B_d|=o(P/L),
+ \qquad \tau_3(d)=\sum_{uvw=d}1.
+\]
+\end{hypothesis}
+
+\begin{proposition}\label{prop:Sm}
+Under Hypothesis~\ref{hyp:Sm},
+\[
+ T_{\rm sm}(P,N)\le (2\rho(K)/\lambda+o(1))|I|.
+\]
+In particular, bad families are excluded when $\lambda-2\rho(K)$
+is bounded below by a positive constant.
+\end{proposition}
+
+\begin{proof}
+Put $w=L^8$, $W=\prod_{q\le w}q$, $r=2\lceil\log L\rceil$,
+$R=w^r$ and $D=(P^\lambda/(2R))^{1/2}$.
+Let $\xi_d$ be the Selberg weights of Lemma~\ref{lem:selberg} restricted
+to squarefree $d\le D$ coprime to $NW$, with denominator
+$G=\sum_{d\le D,\,(d,NW)=1}\mu^2(d)/\varphi(d)$.
+The same Selberg identity holds with this restricted set of primes.
+Bonferroni's upper bound on the primes dividing $W$, multiplied by
+$(\sum_{d\mid N-n}\xi_d)^2$, gives
+\[
+ T_{\rm sm}(P,N)\le O(D)+
+ \sum_{\substack{a\mid W\\\omega(a)\le r}}\mu(a)
+          \sum_{d,e}\xi_d\xi_e A_{a[d,e]} .
+\]
+All moduli are below $P^\lambda$ and their factors from $W$ determine
+$a$ uniquely, so the absolute coefficient of a modulus $m$ is at most
+$\tau_3(m)$. Hypothesis~\ref{hyp:Sm} permits replacement of $A$ by $B$.
+The resulting double sum is
+\[
+ \sum_{n\in S_N} U_n V_n,\qquad
+ U_n=\sum_{\substack{a\mid W\\\omega(a)\le r}}\mu(a)h_n(a),
+ \qquad V_n=\sum_{d,e}\xi_d\xi_e h_n([d,e]).
+\]
+Here $U_n\ge0$ by Bonferroni applied to independent events with probabilities
+$h_n(q)$ for $q\le w$.
+
+For $m=[d,e]$ one has $h_n(m)=\mathbf1_{(n,m)=1}/\varphi(m)$. Since
+$m/\varphi(m)=1+O(L/w)$ and $\sum_{q\mid n,\,q>w}1/q\ll L/w$,
+the Selberg identity gives uniformly
+\[
+ V_n=G^{-1}+O(L^4/w).
+\]
+Indeed $\sum_{m\le P}\tau_3(m)/m\ll L^3$, and restricting to $q\mid m$
+costs a factor at most $3/q$ in this bound.
+
+For $c\le R$, Theorem~1.1 of Younis~\cite{Younis}, applied with
+$x=(N-P)/c$, $h=P/c$ and $y=P-1$, gives
+\[
+ \#\{n\in S_N:c\mid n\}
+   =\frac Pc\left(\rho(K)+O\left(\frac{(\log L)^2}{L}\right)\right).
+\]
+Indeed $R=\exp(O((\log L)^2))$, so $h\ge x^\theta$ for some fixed
+$\theta>17/30$. Since $P<x<P^2$, counting the single possible prime
+factor at least $P$ by Mertens' theorem gives the stated long-interval
+density, and an endpoint contributes at most one integer.
+For $a\mid W$ with $\omega(a)\le r$ write $a=a_1a_2$, $a_1=(a,N)$.
+Expand
+\[
+ h_n(a)=\frac1{\varphi(a_2)}\sum_{c\mid a_2}\mu(c)\mathbf1_{a_1 c\mid n}.
+\]
+The main term for $\sum_{n\in S_N} h_n(a)$ is $P\rho(K)/a$.
+The sum of the absolute error factors is bounded by
+\[
+ \sum_{a\mid W}\frac1{a_1\varphi(a_2)}
+                    \sum_{c\mid a_2}\frac1c
+ \le\prod_{q\le w}\left(1+\frac{1+1/q}{q-1}\right)\ll\log w .
+\]
+The tail $\sum_{a\mid W,\,\omega(a)>r}1/a$ is at most
+$\sum_{j>r}(\sum_{q\le w}1/q)^j/j!=o(1/\log w)$. Thus, with
+$V(W)=\prod_{q\mid W}(1-1/q)\asymp1/\log w$,
+\[
+ \sum_{n\in S_N}U_n=(\rho(K)+o(1))P V(W).
+\]
+Finally $G\ge\sum_{m\le D,\,(m,NW)=1}1/m\ge V(NW)\log D$.
+The first inequality groups integers by their radicals, and the second
+splits each integer in the harmonic sum into its part supported on primes
+dividing $NW$ and the remaining part. Since $V(NW)\sim V(W)$ and
+$\log D\sim\lambda L/2$, the assertion follows.
+\end{proof}
+
+The same proof only needs the signed sum with $A_{a[d,e]}-B_{a[d,e]}$
+in the Bonferroni--Selberg bound to be at most $o(P/L)$. Neither this
+one-sided estimate nor Hypothesis~\ref{hyp:Sm} is established here.
+
+\section{The second moment at short frequencies}
+\label{sec:packets}
+We return to the quadratic estimate in \cite[Section~19]{BadoCC}.
+For smooth compactly supported $w$ and $\chi$ with $\chi$ supported
+in $(1,2)$ consider the sum
+\[
+ Z_d(\omega)=\sum_{\substack{Q<q\le2Q\\q\nmid dN}}\omega_q
+  \sum_{j\in\mathbb Z}\chi(j/J)\frac Dd\frac Qq
+     \widehat w\left(-\frac{jP}{dq}\right)
+                   e\left(\frac{jN\bar d}q\right).
+\]
+The variable $q$ runs over primes. We take
+$D=P^{0.566-\varepsilon}$ with $0<\varepsilon<0.066$ and
+$P^{2/3+\eta}\le Q\le P$ unless stated otherwise.
+Cauchy--Schwarz gives
+\[
+ \frac{P}{QD}\sum_{D<d\le2D}|Z_d|
+ \le \frac{(1+o(1))P}{Q\sqrt D}
+                \left(\sum_{D<d\le2D}|Z_d|^2\right)^{1/2}.
+\]
+A power saving on the scale $DQ^2$ thus suffices for this block.
+
+\subsection{A direct bound for short frequency blocks}
+\label{sec-frequency-windows}
+
+Let $\theta=\log_P D$, $\alpha=\log_P J$ and $\beta=\log_P Q$.
+We take primes $Q<q\le2Q$ with $q\nmid N$, integers $D<d\le2D$,
+and $1\le J\ll QD(\log P)^{C_0}/P$. In the sum defining $Z_d$,
+insert a smooth weight $\chi(j/J)$ supported in $(1,2)$ and allow
+$|\omega_q|\le \log q$. We write $Z_d(\omega)$ for this packet and
+$e(x)=\exp(2\pi i x)$. Constants may depend on the fixed smooth
+functions $\chi,w$.
+
+\begin{proposition}\label{prop-short-packet}
+Throughout $3/2\le v=\log_P N\le5/3$ one has
+\begin{align}
+ \frac1{DQ}\sum_{d\asymp D}|Z_d(\omega)|
+ &\ll P^{o(1)}\left(
+ \sqrt{J/D}+J\sqrt{D/Q}\left(1+\frac{NJ}{DQ}\right)^{1/4}
+      +J\sqrt{Q/N}\right).\label{eq-short-packet}
+\end{align}
+In particular $\sum_d|Z_d(\omega)|^2\ll DQ^2P^{-c}$ for some $c>0$
+when the inequalities
+\[
+ 5\alpha<3\beta-\theta-v,\qquad
+ 2\alpha<\beta-\theta,\qquad 2\alpha<v-\beta
+\]
+hold with fixed positive margins, for $1/2<\theta=0.566-\varepsilon$
+and $2/3+\eta\le\beta\le1$. At $Q\asymp P$ this includes
+$1\le J\le P^{0.15}$ throughout the band.
+\end{proposition}
+
+\begin{proof}
+Choose $|u_d|\le1$ to realize the absolute values in
+$\sum_d u_d Z_d(\omega)$. Apply Cauchy--Schwarz in $q$ and extend the
+sum of squares to all positive integers $q$, with a smooth nonnegative
+majorant on $[Q,2Q]$ supported on $[Q/2,3Q]$. Keep the conditions
+$(d_i,q)=1$. Write $d_1=ga$, $d_2=gb$, $(a,b)=1$,
+$m=gab$, $k=j_1 b-j_2a$. Additive reciprocity gives
+\[
+ \left(\sum_d|Z_d(\omega)|\right)^2
+ \ll Q(\log P)^2\sum_{d_1,d_2,j_1,j_2}|S|,\qquad
+ S=\sum_{(q,m)=1}W(q/Q)
+         e\left(-\frac{Nk\bar q}{m}+\frac{Nk}{mq}\right).
+\]
+Here $W$ may depend on the tuple, with all its smooth norms uniformly
+bounded. This follows from rapid decay of every derivative of
+$\widehat w$. For $k=0$ there are $O(DJ\log P)$ tuples, since
+$(j_1,j_2)=s(a,b)$ and $|s|\ll Jg/D$. The trivial estimate $|S|\ll Q$
+gives the first term in \eqref{eq-short-packet}.
+
+For $k\ne0$ put $V=N|k|/(mQ)$. Poisson summation in the reduced classes
+modulo $m$ gives
+\[
+ S=\frac{Q}{m}\sum_{l\in\mathbb Z}S(-Nk,l;m)
+ \int W(x)e\left(\frac{Nk}{mQx}-\frac{lQx}{m}\right)\,dx ,
+\]
+with $S(A,B;m)$ the classical Kloosterman sum. For $l=0$ the
+Ramanujan sum has modulus at most $(Nk,m)\le |k|(N,m)$ and one
+integration by parts bounds the integral by $O(1/V)$. The resulting
+bound is $O(Q^2(N,m)/N)$. Summing uses
+\[
+ \sum_{d_1,d_2}(N,[d_1,d_2])
+ \le\left(\sum_{d\asymp D}(N,d)\right)^2
+ \ll D^2\tau(N)^2 .
+\]
+This accounts for the third term of \eqref{eq-short-packet}.
+
+For $0<|l|\le16m(1+V)/Q$, the second derivative test or the trivial
+bound gives $O((1+V)^{-1/2})$ for the integral. Apply the Weil bound
+\cite[Ch.~11]{IK} and use
+$\sum_{1\le l\le X}(l,m)^{1/2}\le X\tau(m)$.
+Beyond this cutoff two integrations by parts
+give $O((|l|Q/m)^{-2})$. Summing dyadically, the total for $l\ne0$ is
+$\ll \tau(m)^2\sqrt{m(1+V)}$.
+Since $m\ll D^2$ and $V\ll NJ/(DQ)$, summing over $O(D^2J^2)$ tuples
+gives the middle term of \eqref{eq-short-packet}.
+
+To pass to the second moment, Poisson summation in $j$ gives exactly
+\[
+ Z_d(\omega)=\frac{JD}{d}\int w(t)
+ \sum_{q}\omega_q\frac Qq
+ \sum_{r\in\mathbb Z}
+ \widehat\chi\left(\frac Jq\left(r-\frac{Pt}{d}\right)\right)
+ \mathbf1_{q\mid N+dr}\,dt.
+\]
+The sum on $q$ retains its original support. To bound $Z_d$ in absolute
+value use the uncentered formula. Outside $|r|\le (Q/J)P^{\delta}$
+rapid decay makes the error negligible for each small fixed
+$\delta>0$, since $P/d\ll(Q/J)(\log P)^{C_0}$. For $N+dr\ne0$ in this interval its
+absolute value is polynomial in $P$, so it has $O(1)$ prime factors
+in the block. These terms cost $\ll QP^{o(1)}$ for each $d$.
+If $d\mid N$, the single value $r=-N/d$ costs at most
+$O(JQ\log P/(1+NJ/(DQ)))$ by decay of the transform, since
+$|Pt|\ll P=o(N)$. There are $P^{o(1)}$ such $d$, and their total
+second moment is $\ll Q^2 P^{o(1)}(1+(DQ/N)^2)$.
+Here $(DQ/N)^2/D\le P^{\theta-1}$.
+For all other $d$, multiply \eqref{eq-short-packet} by $DQ$
+and the supremum bound $QP^{o(1)}$.
+Combining the bounds proves the assertion.
+\end{proof}
+
+\subsection{An obstruction to arbitrary coefficients on the terminal blocks}
+
+\begin{proposition}\label{prop-packet-obstruction}
+Let $1/2<\theta<2/3$, $D=P^\theta$, $Q=P/2$, $J=D/2$. There
+exist fixed smooth $w,\chi$ and, for every sufficiently large $P$, an even
+$N$ in $[P^{3/2},2P^{3/2}]$ and coefficients
+$\omega_q\in\{0,\log q\}$ supported on primes $Q<q\le2Q$ not
+dividing $N$, such that
+\[
+ \sum_{D<d\le2D}|Z_d(\omega)|^2
+       \gg \frac{DQ^2}{\log P}.
+\]
+This rules out uniform power saving for arbitrary subsets of primes.
+It leaves the full prime weight open.
+\end{proposition}
+
+\begin{proof}
+Take nonnegative smooth functions $w,\chi$ of integral one,
+supported respectively in $(0,1/100)$ and $(1,2)$. Denote the
+coefficient of $\omega_q$ in $Z_d(\omega)$ by $X_{d,q}$.
+If $N\equiv dr\pmod q$ with $1\le r\le P/(100D)$, then
+$\Re X_{d,q}\gg J$. In fact $jP/(dq)\le2$ and
+$jr/q\le1/50$, so the combined phase divided by $2\pi$ in the
+integral for each summand is between $0$ and $1/25$.
+
+Restrict $d$ to primes in $(D,2D]$. All these products $dr$ are
+positive and below $P/2$, and they are distinct since a product
+divisible by two distinct such primes exceeds $D^2>P$.
+By the prime number theorem they give $\gg P/\log P$ distinct
+nonzero classes modulo each prime $q\in(Q,2Q]$. For each $q$ the
+proportion of even $N$ in the indicated interval occupying these
+classes is $\gg1/\log P$, since the interval contains
+$\gg P^{1/2}$ complete periods of the step-two progression modulo $q$.
+Consequently some even $N$ has $\gg P/(\log P)^2$ such primes $q$.
+
+For independent random signs $u_d$ on the selected primes $d$, put
+$Y_q=\sum_d u_d X_{d,q}$. For each such $q$ we have
+$\mathbb E |Y_q|\gg J$, by averaging first over a single sign
+whose coefficient has modulus $\gg J$ and using the triangle inequality.
+Some choice of signs thus gives
+$\sum_q (\log q)|Y_q|\gg JP/\log P$ on this set.
+Choose the quadrant of the complex plane containing the largest share
+of this sum, and retain exactly the primes in that quadrant with
+weight $\log q$. Projecting onto its bisector gives
+$|\sum_d u_d Z_d(\omega)|\gg JP/\log P$. By Cauchy--Schwarz over $O(D/\log P)$ prime indices $d$,
+$\sum_d|Z_d(\omega)|^2\gg J^2P^2/(D\log P)$, as required.
+\end{proof}
+
+\section{The remaining pointwise problem}\label{sec:obstruction}
+
+For a single bad family, Theorem~\ref{thm:overview} bounds $K$
+and forces almost every row to be deficient. In the range
+$P^{5/3}\le N\le P^2$, Theorem~\ref{thm:two} gives at least
+$0.30\,P/L$ semiprime indices with a large prime divisor of the
+complement if the prime indices all fail. Such a population is
+compatible with the available $(\log 9+o(1))P/L$ semiprimes.
+One way to finish this range would be the one-sided bound
+\[
+  \frac1P\sum_{\sqrt P<q\le P^{0.9072}}(\log q)
+       \left(n_N(q)-\frac mq\right)\le0.0008
+\]
+at candidate heights. Indeed the margin in
+Section~\ref{sec:conditional} exceeds $0.0009$ before the error
+terms. The alternative \eqref{eq:pair-open} would also suffice.
+Neither assertion follows from the estimate for the number of
+exceptions. The unrestricted smooth-number model and the arbitrary
+coefficient variant in Section~\ref{sec:packets} each fail a necessary
+test.
+
+The low end admits a direct check of the strength of the problem.
+For consecutive primes $p<P$ take $N=3p+3$. The row $i=3$
+has divisor $p$ and supplies a witness at every odd prime rank
+through $p$. At rank $P$ every composite $N-i$ is odd and has all
+prime factors at most $(N-i)/3\le p$. Also $N-P>1$.
+Consequently $(P,3p+3)$ is bad precisely when $3p+3$ has no
+representation as the sum of odd primes with one summand at most
+$P$. Even on this sequence, a count of exceptional heights does
+not give success at every rank.
+
+Thus the proof at large ranks excludes the single-deficit case
+and bounds the height in the multiple-deficit case. The interval
+between the finite computation and the unspecified large-rank
+threshold remains to be covered, as do individual exceptional
+heights. The two propositions at threshold $74$ and the binary
+Goldbach conjecture remain unresolved here.
+
+\section*{Verification and acknowledgements}
+The Lean results quoted in Section~\ref{sec:formal} concern the
+finite ranks and the formal implications. The analytic arguments
+are written proofs. The script
+\path{scripts/check_williamson_paper.py} checks the numerical
+inequalities and runs the rational integration checks used here.
+Finite tests do not certify asymptotic estimates.
+The development used Claude (Anthropic) and ChatGPT (OpenAI) for
+parts of the analysis, drafting, computation and proof checking.
 
 \begin{thebibliography}{99}
 
@@ -698,8 +2423,19 @@ independently refereed.
 I.~O.~Bado, \emph{A Closure Chain Toward Williamson's Conjecture}, preprint, 2026,
 \url{https://doi.org/10.13140/RG.2.2.34840.97281}.
 
-\bibitem{BadoFB}
-I.~O.~Bado, \emph{A Full Buchstab Correction for Restricted Goldbach Representations}, preprint, September 2026.
+\bibitem{Repo}
+I.~O.~Bado, \emph{Goldbachproof}, Lean sources, analytic notes
+and computational certificates,
+\url{https://github.com/paulbado/Goldbachproof}.
+The earlier source and numerical programs are archived at
+\href{https://github.com/paulbado/Goldbachproof/tree/b5cd99d379d39393f0c4b0e6b79e021559332aaf}{revision \texttt{b5cd99d}}.
+
+\bibitem{BKY}
+V.~Blomer, R.~Khan and M.~Young, Distribution of mass of holomorphic cusp forms, \emph{Duke Math. J.}~162 (2013),
+2609--2644.
+
+\bibitem{BMS}
+Y.~Bugeaud, M.~Mignotte and S.~Siksek, Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers, \emph{Ann. of Math.} (2) \textbf{163} (2006), 969--1018.
 
 \bibitem{Davenport}
 H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Mathematics~74, Springer, New York, 2000.
@@ -707,39 +2443,46 @@ H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Ma
 \bibitem{EH70}
 P.~D.~T.~A.~Elliott and H.~Halberstam, A conjecture in prime number theory, \emph{Symposia Mathematica}~4 (1970), 59--72.
 
-\bibitem{GK}
-S.~W.~Graham and G.~Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, London Mathematical Society Lecture
-Note Series~126, Cambridge University Press, 1991.
+\bibitem{HB}
+D.~R.~Heath-Brown, A new $k$-th derivative estimate for exponential
+sums via Vinogradov's mean value, \url{https://arxiv.org/abs/1601.04493}.
 
-\bibitem{HR}
-H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Society Monographs~4, Academic Press, London,
-1974.
-
-\bibitem{BKY}
-V.~Blomer, R.~Khan and M.~Young, Distribution of mass of holomorphic cusp forms, \emph{Duke Math. J.}~162 (2013),
-2609--2644.
+\bibitem{Iwaniec}
+H.~Iwaniec, A new form of the error term in the linear sieve,
+\emph{Acta Arith.}~37 (1980), 307--320.
 
 \bibitem{IK}
 H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications~53, American Mathematical Society,
 Providence, RI, 2004.
 
-\bibitem{MV73}
-H.~L.~Montgomery and R.~C.~Vaughan, The large sieve, \emph{Mathematika}~20 (1973), 119--134.
+\bibitem{MRSTT}
+K.~Matom\"aki, M.~Radziwi{\l}{\l}, X.~Shao, T.~Tao and J.~Ter\"av\"ainen, Singmaster's conjecture in the interior of Pascal's triangle, \url{https://arxiv.org/abs/2106.03335}, Lemma~4.1.
 
-\bibitem{RS62}
-J.~B.~Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.}~6
-(1962), 64--94.
+\bibitem{HR}
+H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Society Monographs~4, Academic Press, London,
+1974.
 
-\bibitem{Titchmarsh}
-E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D.~R.~Heath-Brown, Oxford University
-Press, 1986.
+\bibitem{Shao}
+X.~Shao, Character sums over unions of intervals,
+\url{https://arxiv.org/abs/1302.0348}.
+
+\bibitem{Stadlmann}
+J.~Stadlmann, On primes in arithmetic progressions and bounded gaps
+between many primes, \emph{Adv. Math.} (2025), article 110190,
+\href{https://doi.org/10.1016/j.aim.2025.110190}{doi:10.1016/j.aim.2025.110190}.
 
 \bibitem{Vaaler}
 J.~D.~Vaaler, Some extremal functions in Fourier analysis, \emph{Bull. Amer. Math. Soc.}~12 (1985), 183--216.
+
+\bibitem{MV73}
+H.~L.~Montgomery and R.~C.~Vaughan, The large sieve, \emph{Mathematika}~20 (1973), 119--134.
+
+\bibitem{Williamson}
+R.~Williamson, An elementary conjecture which implies the Goldbach
+conjecture, \url{https://arxiv.org/abs/1802.02428}.
 
 \bibitem{Younis}
 K.~Younis, Asymptotics for smooth numbers in short intervals, preprint, 2024, \url{https://arxiv.org/abs/2409.05761}.
 
 \end{thebibliography}
-
 \end{document}
