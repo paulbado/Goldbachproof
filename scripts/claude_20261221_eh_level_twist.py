@@ -101,6 +101,16 @@ def h(v):
     return rho(v - 1.0) / v
 
 
+def A(v):
+    """e^{-gamma} F(v) = omega(v) + h(v)."""
+    return omega(v) + h(v)
+
+
+def Bf_(v):
+    """e^{-gamma} f(v) = omega(v) - h(v)."""
+    return omega(v) - h(v)
+
+
 def integrate(f, a, b, n=200000):
     xs = np.linspace(a, b, n + 1)
     return float(np.trapezoid(np.array([f(t) for t in xs]), xs))
@@ -336,6 +346,36 @@ for kappa, epsv in ((0.5, 0.01), (0.3, 0.02), (0.7, 0.05)):
           and Z < 2 * M ** kappa                          # h range nonempty
           and Y < 2 * M ** (1 - kappa + epsv))            # ell range nonempty
     check(f"Vaughan ranges consistent at (kappa,eps)=({kappa},{epsv})", ok)
+
+
+# ------------------------- 4c. Linear-sieve plateau and extension B (audit section 7.6)
+
+print("\n== 4c. sF(s) = 2 e^gamma on (0,3], and extension B ==")
+
+dev3 = max(abs(s_ * A(s_) - 2) for s_ in np.arange(1.001, 3.0, 0.001))
+check("s e^-gamma F(s) = 2 on [1,3] (not just [1,2]), up to solver bias",
+      dev3 < 5e-5, f"max dev {dev3:.2e}")
+check("s e^-gamma F(s) > 2 for s > 3 (since (sF)' = f(s-1) >= 0)",
+      5 * A(5) > 2.5 and 3.5 * A(3.5) > 2.05,
+      f"s=3.5 -> {3.5*A(3.5):.6f}, s=5 -> {5*A(5):.6f}")
+# => pi(P) V_N(z) F(s) = 2 pi(P) S(N)/log D is z-free for ALL s <= 3, and worse for s > 3,
+#    so 2/theta is unimprovable by any choice of s in this upper-sieve argument.
+
+# extension B: mu W^- <= -W^- + (1+mu) R_a, with equality on rough integers
+okB = all((mu_n * 1) == (-1 + (1 + mu_n) * 1) for mu_n in (1, -1, 0))
+okB &= all(mu_n * w_ <= -w_ + 1e-12 for w_ in (0.0, -0.3, -2.0) for mu_n in (1, -1, 0))
+check("pointwise mu W^- <= -W^- + (1+mu) R_a (equality on rough integers)", okB)
+
+f3 = 2 * EGAMMA * LOG2 / 3
+check("f(3) = 2 e^gamma log2 / 3 = 0.8230302166", abs(f3 - 0.8230302166) < 1e-9,
+      f"{f3:.10f}")
+check("f(3) < 1, so the illustration is a proportion, not the asymptotic", f3 < 1)
+_ts = np.linspace(0.25, 0.30, 20001)
+I_minus = float(np.trapezoid([Bf_(min((1 - t) / (1 / 60), 39.9)) / t for t in _ts], _ts))
+check("I_-(1/60) = e^-gamma J to within solver bias",
+      abs(I_minus / (LOG65 / EGAMMA) - 1) < 5e-5,
+      f"{I_minus:.9f} vs {LOG65/EGAMMA:.9f}")
+print(f"      lambda_0 >= e^-g f(3) J / I_-(1/60) = {(2*LOG2/3)*LOG65/I_minus:.9f}")
 
 
 # ------------------------- 4b. ChatGPT's fixed-level upper bound G/B_N <= 2/theta

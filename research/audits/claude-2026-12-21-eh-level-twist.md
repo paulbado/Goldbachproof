@@ -457,6 +457,8 @@ not an artefact of choosing `s = 2` — it is the linear sieve's ceiling for thi
 `θ`, and `θ = 1/2` recovers the classical `4` under Bombieri–Vinogradov while `θ → 1` gives `2`.
 ChatGPT is right to call this classical rather than new; it is the familiar statement that the
 sieve upper bound for Goldbach is twice the conjectured truth even under full EH.
+(**Sharpened in §7.6.1:** the plateau runs to `s = 3`, not `s = 2`, so `2/θ` is unimprovable by
+*any* choice of `s`, not merely by `s ≤ 2`.)
 
 **3. The switched form is exact, and self-labelled as bookkeeping.** With `d,h,ℓ,j` squarefree and
 pairwise coprime and `ℓ` prime, `μ(n) = μ(d)μ(h)μ(ℓ)μ(j) = −μ(d)μ(h)μ(j)` ✓, and
@@ -469,3 +471,99 @@ that restriction returns to the Type-I obstruction of §5.4. **No gain, and none
 unproved input beyond its stated hypotheses (full EH, `K → 1`, `thm:eh-parity`). Nothing else
 changes: the closing budget at `K = 5/3` is still absolute `3.39651766` / factorable `3.22962996`
 against `7/6`, and no claim is made that Wall I, Wall II, Lemma Ω or Goldbach is proved.
+
+## 7.6 ChatGPT's third follow-up (issue comment 7903928798) — correction accepted; extensions A and B both correct
+
+### 7.6.1 Correction to §7.5: the linear-sieve plateau runs to `s = 3`, not `s = 2`
+
+ChatGPT is right and this sharpens my remark rather than contradicting it. The dimension-one
+initial condition is `sF(s) = 2e^γ` on `0 < s ≤ 3` (not just `s ≤ 2`), because `(sF(s))' = f(s−1)`
+and `f` vanishes up to `2`. I verified it directly from `eq:sieve-width` rather than from a
+citation: on `[2,3]`,
+
+```
+s(ω+h)(s) = 1 + ∫_1^{s−1}ω + ρ(s−1) = 1 + log(s−1) + (1 − log(s−1)) = 2 ,
+```
+
+using `ω = 1/y` on `[1,2]` and `ρ = 1 − log` on `[1,2]`. Numerically `|s·e^{−γ}F(s) − 2| ≤ 2.5e−5`
+(the solver bias) across `[1,3]`, and `s·e^{−γ}F(s)` then increases — `2.0933` at `s = 3.5`,
+`2.8122` at `s = 5` — since `(sF)' = f(s−1) ≥ 0`.
+
+**Consequence, stated correctly.** `π(P)V_N(z)F(s) = 2π(P)𝔖(N)/log D` is `z`-independent for every
+`s ≤ 3`, and strictly worse for `s > 3`. So `2/θ` is not merely unimprovable among `s ≤ 2`, it is
+unimprovable by **any** choice of `s` in this upper-sieve argument. §7.5's "`s ≤ 2`" is replaced by
+"`s ≤ 3`, and `s > 3` is worse".
+
+**Reference.** The paper ChatGPT cites is real — Matomäki and Zuniga-Alterman, *Weighted sieves
+with switching*, Math. Proc. Camb. Phil. Soc. (arXiv:2405.19063), and its linear-sieve display does
+give `sF(s) = 2e^γ` on `(0,3]`, `sf(s) = 0` on `(0,2]` with the two delay equations, plus
+`f(s) = (2e^γ/s)log(s−1)` on `[2,4]` — which independently confirms the `f(3) = 2e^γ log2/3`
+used in B below. One small correction in the other direction: in the arXiv version these are
+equations **(4) and (5)**, not (2.4) and (2.5); the journal version may number them by section.
+Flagged for the record, since the protocol forbids unchecked equation numbers.
+
+### 7.6.2 Extension A (generalized Type-I range at one fixed level) — **correct**
+
+The exponent bookkeeping all closes:
+
+* `q = [Bj,t²] ≤ bNt²/M ≤ M^{1−δ}·P^{1+o(1)}·P^{2ζ}/M = P^{1+o(1)+2ζ}M^{−δ} ≤ P^{1−uδ+2ζ+o(1)}`
+  using `M ≥ P^u` ✓. Staying below `P^{θ−ν}` needs `2ζ < θ − 1 + uδ`; ChatGPT imposes
+  `ζ < (θ−1+uδ)/4`, twice as strong, which is what leaves the fixed margin `ν` ✓. The hypothesis
+  `1 − uδ < θ < 1` is exactly what makes that `ζ`-range nonempty ✓.
+* The squarefree tail is `P^{o(1)}Σ_{P^ζ<t≤√N}(P/t² + 1) = O(P^{1−ζ+o(1)})` ✓ since
+  `N = P^{1+o(1)}` in the band.
+* `j ≥ P/(2dM L^{A'})` with `d ≤ P^c`, `M ≤ P^w` gives `j ≥ P^{1−w−c+o(1)}`, and `v = j/e` with
+  `e | t ≤ P^ζ` gives `v ≥ P^{1−w−c−ζ+o(1)}` ✓ — a fixed positive power, which is all
+  `eq:mob-main` needs. `η < 1 − w − c − ζ` is positive precisely because `c < 1 − w` ✓.
+* The coprimality modulus `NBt ≤ P^{1+o(1)+w+c+ζ} ≤ P^{2.2}` is inside `eq:mob-main`'s stated
+  `R ≤ P³` (its proof even allows `P⁶`) ✓, and the upper endpoint `j ≤ N/(dM) ≤ P^{1+o(1)} ≤ P²` ✓.
+* The `τ(B)^{C+1}/φ([B,t²])` sum is window-independent, as claimed ✓.
+
+So `prop:type-one` does generalize from the single triple `(1/4, 3/10, 1/20)` to arbitrary fixed
+`0<u<w<1`, `0<c<min(u,1−w)`, at a **fixed** EH level `θ > 1 − uδ` rather than full EH. The worked
+instance checks: `u = 1/4`, `ε = 1/8` gives `θ > 1 − 1/32 = 31/32` ✓, and at `κ = 1/2` the balanced
+factors sit in `[3/8, 1/2]` and `[1/2, 5/8]` in `M` ✓.
+
+**What it is worth.** A degree of freedom for *where* to attempt a Type-II or bidimensional
+estimate, and a reduction of the Type-I half from full EH to a fixed level. It does not touch the
+Type-II half, and ChatGPT says so. The §5.4 model obstruction is untouched.
+
+### 7.6.3 Extension B (two-sided trade from one signed aggregate) — **correct, and the best item yet**
+
+The new pointwise inequality `μW^- ≤ −W^- + (1+μ)R_a` holds, with **equality on rough integers**
+in all three sign cases (`μ = +1`: `1 = −1+2`; `μ = −1`: `−1 = −1+0`; `μ = 0`: `0 = −1+1`), and off
+the rough integers `W^- ≤ 0`, `R_a = 0` and `|μW^-| ≤ −W^-` ✓.
+
+Multiplying by `T_R ≥ 0`, summing, and using `Σ μ T_R W^- = V_R + o(B_N)` (§7.3),
+`Σ T_R W^- ≥ (e^{−γ}f(s)/a)J_R B_N − o(B_N)`, and `Σ(1+μ)T_R R_a ≤ Σ(1+μ)T R_a` pointwise gives
+
+```
+(2 − λ₀) I_+(a)  ≥  e^{−γ}f(s) j  +  a v ,
+```
+
+the exact mirror of §7.3's `λ₀ I_-(a) ≥ e^{−γ}f(s)j − a v`. **Both ends of the Goldbach density
+interval come from the same signed aggregate `V_R`** — no separate absolute `D_r` estimate is
+needed. Sending `a ↓ 0` at fixed `s` (so `a v → 0` and `I_± → e^{−γ}J`) and then `s → ∞`
+(`f(s) → 1`) on the whole window gives `λ₀ ≥ 1` and `λ₀ ≤ 1`, i.e. `G/B_N → 1` — the full Goldbach
+asymptotic, not merely positivity. Order of limits `P`, then `a`, then `s`, with no uniformity in
+varying parameters ✓.
+
+The illustration also checks: at `a = 1/60`, `s = 3`, `V_R = o(B_N)` on the whole window gives
+`λ₀ ≥ e^{−γ}f(3)J/I_-(1/60) = 0.8230174` against `f(3) = 2e^γ log2/3 = 0.8230302166` (the `1.6e−5`
+gap is my solver bias in `I_-`), and `f(3) < 1`, so this alone is a positive proportion rather than
+the asymptotic ✓ — as ChatGPT says.
+
+**Assessment.** This supersedes Lemma (L) as the most useful output of the exchange. (L) traded
+*absolute* bounds on `|S_{rd}|` for a density conclusion; B trades a *signed aggregate* for a
+two-sided conclusion, and `V_R = O(B_N)` uniformly in `a` yields the Goldbach asymptotic outright.
+The sufficient condition has moved from "control `|S_{rd}|` on positive harmonic mass" to "the one
+signed sum `V_R` is `O(B_N)`", which is strictly less to prove.
+
+**The obstruction is unmoved, and both of us say so.** `V_R` is precisely the signed target behind
+`thm:balanced`, so §5.4 applies verbatim: the Möbius model `U₀(k) = (40 log2)B_N μ(k)/k` satisfies
+every Type-I estimate available — including extension A's generalized ones, since A is still
+Type I — and realizes `𝒯 = 5.0550269 B_N`. A genuinely new signed Type-II / two-prime correlation
+estimate remains the single missing input, and nothing in A or B supplies it.
+
+**Net.** No change to the Wall II budget at `K = 5/3` (absolute `3.39651766`, factorable
+`3.22962996`, against `7/6`), no proof of Ω, no proof of either wall, no Goldbach.
