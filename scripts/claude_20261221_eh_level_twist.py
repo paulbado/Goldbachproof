@@ -13,6 +13,14 @@ Run from the repository root:  python3 -B scripts/claude_20261221_eh_level_twist
 
 Dickman's rho and Buchstab's omega are solved on a fine grid rather than by
 recursive quadrature, so the run is a few seconds and needs only numpy/sympy.
+
+NOTE (revision of 2026-12-21, after ChatGPT's cross-audit, issue comment 7901703690):
+the grid solver returns the limit e^{-gamma} for v >= TOP = 40, so it cannot and does
+not certify a pointwise bound on omega at v >= 42.  The audit no longer needs one: the
+integrand of the negative-sign loss in thm:balanced is omega - h = e^{-gamma} f, and
+f <= 1 by the standard linear-sieve inequality, so the bound e^{-gamma} is pointwise.
+Section 3 below also had the beta constraint backwards in the first version; the
+correct constraint is beta < xi/(1 + xi), and it is checked both ways here.
 """
 
 import math
@@ -226,16 +234,52 @@ for tau in (1 / 8, 1 / 12, 1 / 60, 0.001):
           abs(num - closed_f) < 1e-6 and closed_f <= 2 - 4 * b + 4 * tau * LOG2 + 1e-12,
           f"{num:.8f} = {closed_f:.8f} <= {2 - 4*b + 4*tau*LOG2:.8f}")
 
-# the beta floor (audit section 5.2/5.3)
-floor_paper = (3.826 + 4 * LOG2) / 4
-floor_true = (TOTAL_LOSS + 4 * LOG2) / 4
-print(f"      beta/tau floor: {floor_paper:.7f} (with 3.826), {floor_true:.7f} (with "
-      f"{TOTAL_LOSS:.6f}); perfect small-d range would give {(2 + 4*LOG2)/4:.7f}")
-for bt in (1.70, 1.68, 5 / 3):
-    taumax = (bt - floor_true) / (bt * floor_true)
-    print(f"      xi = {bt:.5f} tau attainable for tau < {taumax:.8f} = 1/{1/taumax:.1f}"
-          f"   (index count >= {4*bt - TOTAL_LOSS - 4*LOG2:.6f} tau C)")
+# ---- corrected beta window (audit sections 5.2/5.3, revised after the cross-audit) ----
+# r <= q^xi needs xi > beta/(1-beta), i.e. beta < xi/(1+xi): an UPPER bound on beta,
+# pulling against the lower bound beta > (A + 4 log 2) tau / 4.
+for b, x in ((0.02755, 0.0283333), (0.017, 0.0175), (0.03, 0.02)):
+    check(f"xi > beta/(1-beta) <=> beta < xi/(1+xi)  (beta={b}, xi={x})",
+          (x > b / (1 - b)) == (b < x / (1 + x)))
 
+A_SHARP = 3.8225
+floor_paper = (3.826 + 4 * LOG2) / 4
+floor_true = (A_SHARP + 4 * LOG2) / 4
+print(f"      beta/tau floor: {floor_paper:.7f} (with 3.826), {floor_true:.7f} (with {A_SHARP}); "
+      f"a perfect small-d range would give {(2 + 4*LOG2)/4:.7f}")
+
+# beta = 1.70 tau does NOT give xi = 1.70 tau -- it forces xi close to 7 tau/4.
+for tau in (1 / 60, 1 / 55):
+    b = 1.70 * tau
+    print(f"      beta = 1.70 tau at tau = 1/{round(1/tau)}: forces xi > {b/(1-b)/tau:.7f} tau "
+          f"(i.e. essentially the paper's 7 tau/4)")
+
+# For a TARGET xi, the count coefficient is maximised as beta -> xi/(1+xi) from below.
+def coeff_simple(xr, tau):
+    return 4 * (xr * tau / (1 + xr * tau)) / tau - A_SHARP - 4 * LOG2
+
+
+def coeff_exact(xr, tau):
+    b = xr * tau / (1 + xr * tau)
+    return 4 * b / tau - A_SHARP - 4 * math.log((1 - tau - b) / (0.5 - tau))
+
+
+# ChatGPT's figures (issue comment 7901703690), reproduced to 10 digits.
+for xr, tau, cg_sup, cg_simple, cg_exact in (
+        (1.70, 1 / 60, 1.653160454, 0.017553093, 0.06285419965),
+        (1.70, 1 / 55, None, 0.001031207, 0.05031699497),
+        (1.68, 1 / 89, None, None, 0.03035709019),
+        (5 / 3, 1 / 154, None, None, 0.01731117262)):
+    b_sup = xr * tau / (1 + xr * tau) / tau
+    if cg_sup is not None:
+        check(f"sup beta/tau at xi={xr:.5g} tau, tau=1/{round(1/tau)}",
+              abs(b_sup - cg_sup) < 1e-9, f"{b_sup:.10f}")
+    if cg_simple is not None:
+        check(f"simplified count coefficient at xi={xr:.5g} tau, tau=1/{round(1/tau)}",
+              abs(coeff_simple(xr, tau) - cg_simple) < 1e-9, f"{coeff_simple(xr, tau):.10f}")
+    check(f"exact-log count coefficient at xi={xr:.5g} tau, tau=1/{round(1/tau)}",
+          abs(coeff_exact(xr, tau) - cg_exact) < 1e-9, f"{coeff_exact(xr, tau):.10f}")
+    print(f"      xi = {xr:.5g} tau at tau = 1/{round(1/tau)}: sup beta/tau = {b_sup:.7f}, "
+          f"count >= {coeff_exact(xr, tau):.7f} tau C (exact log)")
 
 # -------------------------------------- 4. thm:twist and thm:balanced
 
@@ -249,13 +293,30 @@ check("60 * 0.568 * log(6/5) < 6.214", c2 < 6.214, f"{c2:.13f}")
 check("0.055/6.214 > 0.00885", c3 > 0.00885, f"{c3:.12f}  (margin {c3-0.00885:.2e})")
 check("2 - 1.38/log 2 > 0.009", 2 - 1.38 / LOG2 > 0.009, f"{2 - 1.38/LOG2:.10f}")
 print(f"      exact margin G/B_N = (40log2 log(6/5) - 5)/(60*0.568*log(6/5)) = {(c1-5)/c2:.9f}")
-print(f"      with e^-gamma in place of 0.568: {(c1-5)/(60*LOG65/EGAMMA):.9f}")
+print(f"      with e^-gamma in place of 0.568: {(c1-5)/(60*LOG65/EGAMMA):.9f}  "
+      f"(60 e^-g log(6/5) = {60*LOG65/EGAMMA:.7f})")
 print(f"      Moebius model U_0 gives T = {c1:.7f} B_N, i.e. target 5 B_N asks for a "
       f"{100*(c1-5)/c1:.4f}% saving")
 check("J = log(w/u) = log(6/5) at u=1/4, w=3/10", abs(math.log(0.3 / 0.25) - LOG65) < 1e-15)
 check("lower-sieve mass 2 J log2/(3a) = 40 log2 log(6/5) at a = 1/60",
       abs(2 * LOG65 * LOG2 / (3 * (1 / 60)) - c1) < 1e-12)
-check("(1-w)/a = 42 >= 2, so the omega <= 0.568 bound applies", (1 - 0.3) * 60 == 42.0)
+check("(1-w)/a = 42 at u=1/4, w=3/10, a=1/60", (1 - 0.3) * 60 == 42.0)
+# The e^{-gamma} improvement rests on omega - h = e^{-gamma} f with f <= 1, NOT on any
+# pointwise bound for omega at v >= 42 (omega oscillates about e^{-gamma} and exceeds it
+# infinitely often; the grid solver above returns the limit past v = 40 and cannot test it).
+# f <= 1 (f increasing to 1) is the standard linear-sieve inequality [FI, Opera de Cribro];
+# the grid cannot certify it, since the solver carries a bias of about 8.8e-6 at large v
+# (grid omega(20) - e^{-gamma} = 8.76e-6).  What is checked here is consistency within that
+# bias, and that the bias is what it claims to be.
+GRID_BIAS = omega(20) - 1 / EGAMMA
+check("solver bias at large v is ~9e-6 (grid omega(20) vs e^{-gamma})",
+      0 < GRID_BIAS < 2e-5, f"{GRID_BIAS:.3e}")
+excess = max(B(v) - 1.0 / EGAMMA for v in np.arange(2, 12, 0.01))
+check("omega - h = e^{-gamma} f <= e^{-gamma} up to the solver bias (f <= 1, analytic)",
+      excess <= GRID_BIAS + 1e-9,
+      f"max excess {excess:.3e} vs bias {GRID_BIAS:.3e}")
+check("omega exceeds e^{-gamma} somewhere (so the first version's reason was wrong)",
+      max(omega(v) for v in np.arange(2, 12, 0.002)) > 1 / EGAMMA)
 
 # pointwise inequality mu(n)W^-(n) >= W^-(n) - (1-mu(n))R_a(n), all four cases
 ok = True

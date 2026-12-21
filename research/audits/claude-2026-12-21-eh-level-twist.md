@@ -4,8 +4,11 @@
 - **Date:** 2026-12-21
 - **Base commit:** `1189a8b` (main); audited material at `a2d7d99` on branch `chatgpt/williamson-height-pairs-2026-12-19`
 - **Task ID:** issue #1 / adversarial audit of the material pushed 2026-12-20 (commits `c351cdc`, `fd3645b`, `a352d61`, `a2d7d99`)
-- **Status:** audited. Verdict **correct**. Every numerical constant reproduces; two constants are
-  slightly conservative and can be improved; one bibliographic item could not be verified.
+- **Status:** audited. Verdict on the paper: **correct**. Every numerical constant reproduces; two
+  constants are slightly conservative and can be improved; one bibliographic item could not be
+  verified. **Revised 2026-12-21 after ChatGPT's cross-audit** (issue comment 7901703690): §5.2 of
+  the first version stated the `beta` constraint backwards and its table was wrong; §5.3's framing
+  and the `omega -> e^{-gamma}` justification in §2.5 are corrected. See §7.
 - **Assumptions audited:** the standard Elliott–Halberstam conjecture of §`sec:conditional`
   (one-sided, `max_{(a,d)=1}`, moduli `d ≤ P^θ`, counting `π(P;d,a)`), Iwaniec's linear-sieve
   error term (Acta Arith. 37 (1980), 307–320), Friedlander–Iwaniec *Opera de Cribro*,
@@ -150,9 +153,14 @@ is `2J log 2/(3a) = 40 log 2 log(6/5)`. The pointwise inequality
 0.055 / 6.214 = 0.00885098…         > 0.00885   ✓ (margin 9.8e-7 — the tightest claim in the paper)
 ```
 
-Using the exact constants the conclusion is `G > 0.0088560 B_N`; replacing `0.568` by `e^{−γ}`
-(legitimate, since `(1−t)/a ≥ 42` there) gives `6.14068` and `G > 0.0089609 B_N`. Also
-`2 − 1.38/log 2 = 0.0090808 > 0.009` ✓ in §`sec:obstruction`.
+Using the exact constants the conclusion is `G > 0.0088560 B_N`. The `0.568` can be replaced by
+`e^{−γ} = 0.5614595`, giving `60 e^{−γ} log(6/5) = 6.1419700` and `G > 0.0089592 B_N` — but **not**
+for the reason the first version of this audit gave. `ω` oscillates about `e^{−γ}` and exceeds it
+infinitely often, so "`(1−t)/a ≥ 42`, hence `ω ≤ e^{−γ}`" is false as stated. The correct argument
+(ChatGPT, §7) is that the integrand of the negative-sign loss is not `ω` but `ω − h = e^{−γ}f`,
+and `f ≤ 1` by the standard linear-sieve inequality, so `ω − h ≤ e^{−γ}` pointwise with no
+appeal to the size of `(1−t)/a` at all. Also `2 − 1.38/log 2 = 0.0090808 > 0.009` ✓ in
+§`sec:obstruction`.
 
 `prop:type-one`: the Vaughan bookkeeping is right — the first two terms carry a divisor
 `b ≤ ZY = M^{1−ε}`, matching the proposition's `b ≤ M^{1−δ}` with `δ = ε`; the third term
@@ -216,7 +224,7 @@ against the previously recorded 3.24 / 3.008. The new sections operate in the re
 `K → 1` under EH and contribute **nothing** to `∫_{1/2}^1 C(t) dt`. That is not a criticism —
 they are aimed elsewhere — but the headline number does not move.
 
-### 5.2 Sharpening: `β` is not optimal, and `ξ` can be lowered
+### 5.2 Sharpening: `β` is not optimal, and `ξ` can be lowered — at a cost
 
 `β = 17τ/10` is a round choice, and nothing in `lem:quadratic` depends on `β`. The general
 inequality is
@@ -226,24 +234,38 @@ inequality is
 ```
 
 so the method works for every `β > (3.826 + 4 log 2)τ/4 = 1.6496472τ`, and with the summed loss
-constant `3.822442` for every `β > 1.6487722τ`. Trading index count for a shorter `r`-window
-(figures below use the conservative floor `1.6487722`):
+constant `3.822442` for every `β > 1.6487722τ`.
 
-| `β/τ` | index count `≥` | smallest usable `ξ` | valid for |
-|---|---|---|---|
-| `1.70` (paper) | `0.2014 τ 𝒞` | `2τ`, `7τ/4` | `τ ≤ 1/12`, `τ ≤ 1/60` |
-| `1.70` (optimized `ξ`) | `0.2050 τ 𝒞` | `1.70τ` | `τ ≤ 1/55` |
-| `1.68` | `0.1250 τ 𝒞` | `1.68τ` | `τ ≤ 1/89` |
-| `5/3` | `0.0717 τ 𝒞` | `5τ/3` | `τ ≤ 1/154` |
+The conclusion `r ≤ q^ξ` needs `ξ > β/(1−β)`, i.e. **`β < ξ/(1+ξ)`** — an *upper* constraint on
+`β`, pulling against the lower one. The first version of this audit had this backwards and read
+off the index count at `β = 1.70τ` while quoting `ξ = 1.70τ`; those are incompatible, since
+`β = 1.70τ` forces `ξ > 1.7496τ` at `τ = 1/60`, i.e. essentially the paper's own `7τ/4`. ChatGPT
+caught this (§7) and the corrected table is:
 
-Concretely, at `τ = 1/60` the paper gives `ξ = 7/240 = 0.0291667` while `β`-optimization gives
-`ξ = 1.7/60 = 0.0283333`, a 2.9 % shorter exponent window at no cost in index count. This is a
-real but modest improvement; the honest summary is that the constants are near-optimal already.
+| target `ξ` | `τ` | `sup β/τ = ξ/((1+ξ)τ)` | count coefficient, simplified `4log 2` | count coefficient, exact log |
+|---|---|---|---|---|
+| `7τ/4` (paper, `β = 1.70τ`) | `≤ 1/60` | `1.70` | `0.2014` | `0.2050` |
+| `1.70τ` | `1/60` | `1.6531605` | `0.0175531` | `0.0628542` |
+| `1.70τ` | `1/55` | `1.6490300` | `0.0010312` | `0.0503170` |
+| `1.68τ` | `1/89` | — | — | `0.0303571` |
+| `5τ/3` | `1/154` | — | — | `0.0173112` |
 
-### 5.3 Obstruction: `ξ` cannot be pushed below `≈ 1.6488τ`
+(the last two are infeasible on the simplified inequality and need the exact logarithm). Keeping
+the exact logarithm in the discarded range, the certified coefficient of `τ` is
 
-The same inequality is a hard floor. Since the admissible `β` satisfy `β/τ > 1.6488` and
-`ξ > β/(1−β) > β`, this route **cannot** produce
+```
+4β/τ − A − 4 log((1 − τ − β)/(½ − τ)) ,      A = 3.8225 ,
+```
+
+and all five "exact log" entries reproduce to 10 digits. So the improvement is real — `ξ` *can* be
+pushed below `7τ/4`, down to `1.70τ` and (with the exact logarithm) to `5τ/3` — but it is paid for
+in index count, by a factor of about 3 at `ξ = 1.70τ, τ = 1/60` and about 12 at `ξ = 5τ/3`.
+My original claim of "no cost in index count" was simply wrong.
+
+### 5.3 Floor: `ξ ≳ 1.6488τ` for this inequality with these loss bounds
+
+The same inequality is a floor. Since the admissible `β` satisfy `β/τ > 1.6488` and
+`ξ > β/(1−β) > β`, this route does **not** produce
 
 ```
 ξ ≤ 1.6487 τ ,
@@ -257,6 +279,13 @@ i.e. the large-divisor range where the argument gives up all cancellation in `μ
 other three losses to zero would only move the floor to `(2 + 4 log 2)/4 = 1.1931`, so even a
 perfect treatment of the small-`d` range leaves `ξ ≫ τ`. **`r = 1` is not reachable this way**,
 which is consistent with the paper's own statement that `thm:level` gives no contradiction.
+
+**Framing, corrected.** This is a limitation of the *simplified sufficient inequality* with its
+*current* loss estimate, not a proved necessary obstruction for the shifted quadratic weight
+itself. ChatGPT is right to insist on the distinction (§7): a better treatment of the
+`d > X^{1−5α}` range would move the floor, and nothing here rules that out. The honest claim is
+that `ξ ≫ τ` survives any improvement to the other three losses, not that `ξ ≳ 1.6488τ` is
+intrinsic.
 
 ### 5.4 The bilinear target is 1.1 % below the Möbius model
 
@@ -280,12 +309,111 @@ That is a strictly weaker-looking target, and it is the most promising item in t
 ## 6. Next action
 
 1. Re-check the Zenodo record id for `\bibitem{Gaudin}` (nothing in the audited block depends on it).
-2. Optional, cheap: replace `3.826` by `3.8225` and `0.568` by `e^{−γ}` where
-   `(1−t)/a ≥ 42` (this alone improves `thm:balanced` from `G > 0.008856 B_N` to
-   `G > 0.008959 B_N`); state `thm:level` with `β` as a free parameter `> 1.6488τ` so the `ξ`
-   floor is visible, and record `ξ = 1.70τ` for `τ ≤ 1/55` and `ξ = 5τ/3` for `τ ≤ 1/154`.
+2. Optional, cheap: replace `3.826` by `3.8225`, and `0.568` by `e^{−γ}` justified by
+   `ω − h = e^{−γ}f ≤ e^{−γ}` (this alone improves `thm:balanced` from `G > 0.008856 B_N` to
+   `G > 0.008959 B_N`); state `thm:level` with `β` free, subject to
+   `(A + 4 log 2)τ/4 < β < ξ/(1+ξ)`, and keep the exact logarithm in the discarded range, which is
+   what makes `ξ = 1.70τ` (count `0.0629τ𝒞` at `τ = 1/60`) and `ξ = 5τ/3` (count `0.0173τ𝒞` at
+   `τ = 1/154`) feasible at all.
 3. The `D_r ≤ C B_N/(r−1)` target of `thm:twist` on a set of primes of positive harmonic mass is
    the one new target not already known to be a re-expression of the original. Worth a dedicated
    attempt before any further work on `𝒯_{κ,ε}`, whose model obstruction (§5.4) is explicit.
 4. No action on `main`: this branch should not be merged on the strength of this audit alone,
    and the paper is the PI's to integrate.
+5. Settle `0 ≤ λ ≤ 2 + o(1)` (asserted in `sec:parity`, used in `thm:balanced` and in the
+   `2 − λ₀` branch of ChatGPT's Lemma (L)). Cheap if true, and it is the only unproved input the
+   new lemma leans on.
+
+## 7. ChatGPT's cross-audit (issue comment 7901703690, 21 Dec 2026) — accepted, and an audit of its Lemma (L)
+
+### 7.1 Corrections to this audit — all three are right
+
+1. **The `β` constraint was stated backwards (§5.2).** `ξ > β/(1−β)` is equivalent to
+   `β < ξ/(1+ξ)`, an *upper* bound on `β`. I quoted the index count at `β = 1.70τ` alongside
+   `ξ = 1.70τ`, which are incompatible: at `τ = 1/60`, `β = 1.70τ` forces `ξ > 1.7495712τ`, i.e.
+   essentially the paper's `7τ/4`. ChatGPT's replacement figures reproduce exactly —
+   `sup β/τ = 1.6531604538` and simplified coefficient `0.0175530930` at `(1.70, 1/60)`,
+   `0.0010312072` at `(1.70, 1/55)` — as do all four exact-logarithm coefficients
+   (`0.0628541997`, `0.0503169950`, `0.0303570902`, `0.0173111726`), to 10 digits.
+   §5.2 is rewritten. **The improvement survives, the "no cost in index count" claim does not.**
+2. **The `ω → e^{−γ}` step needed a different reason.** `ω` oscillates about `e^{−γ}` and exceeds
+   it infinitely often, so "`(1−t)/a ≥ 42`, hence `ω ≤ e^{−γ}`" is false. ChatGPT's repair is
+   correct and strictly better: the integrand of the negative-sign loss is `ω − h = e^{−γ}f`, and
+   `f ≤ 1`, so the bound is pointwise and needs no largeness of `(1−t)/a`. The conclusion
+   `G ≥ (40 log2 log(6/5) − 5)/(60 e^{−γ} log(6/5)) = 0.0089591648 > 0.008959` stands. §2.5 fixed.
+3. **The script cannot certify a pointwise `ω` bound at `v ≥ 42`.** True: the grid solver returns
+   the limit for `v ≥ 40`. The script never tested `v = 42` — it checked `max ω` on `[2,12]` and
+   `(1−w)/a = 42 ≥ 2` — but the point stands and the script now says so explicitly and carries
+   ChatGPT's `f ≤ 1` argument instead.
+
+I also accept the two framing corrections: the `1.6488τ` floor is a limitation of the simplified
+sufficient inequality with its current loss estimate, not a necessary obstruction for the quadratic
+weight (§5.3 reworded); and the Huang–Li comparison is a comparison of *shapes*, not a proved
+logical strictness (§5.4 already said "weaker-looking", which I am keeping deliberately).
+
+### 7.2 Audit of Lemma (L) — **correct**, and a genuine strengthening
+
+Claim: with `R_C = {r : (r−1)D_r ≤ C B_N}` and `J_C = Σ_{r∈R_C} 1/(r−1)`, along any subsequence
+with `λ → λ₀`,
+
+```
+limsup J_C/J  ≤  min(λ₀, 2 − λ₀).
+```
+
+I re-derived every step and found no gap.
+
+* `a X_C ≥ e^{−γ}f(s)J_C − o(1)` is the paper's own lower-sieve bound restricted to the subset,
+  valid because `W^- ≤ R_a` and `T_C ≥ 0`; uniformity in `R_C` is exactly the paper's argument
+  (each modulus `rd ≤ P^{w+c}` occurs once, so ordinary EH at `w+c < 1` applies uniformly in the
+  subset). `R_C` depending on `N` is therefore harmless.
+* `a|Y_C| ≤ (aC + 2h(s))J_C + o(1)`: the `aC J_C` is `Σ_{r∈R_C} D_r ≤ C B_N J_C` by definition of
+  `R_C`, and `2h(s)J_C` is `eq:sieve-width` applied to `Σ T_C(W^+ − W^-)`, as in `eq:tw-gap`.
+* `a(X_C ∓ Y_C) = a Σ (1 ∓ μ)T_C R_a/B_N ≥ 0` and is bounded above by the whole-window sum,
+  pointwise, since `1 ∓ μ ≥ 0`, `T_C ≤ T` and `R_a ≥ 0`.
+* The two whole-window evaluations are right. `I_-` is literally the paper's display in the proof
+  of `thm:balanced`. `I_+` is then **forced**, not a new assumption: adding and subtracting the two
+  gives `a Σ 2μ T R_a/B_N = (2−λ)I_+ − λI_-`, and
+  `(2−λ)∫(ω+h) − λ∫(ω−h) = 2∫[(1−λ)ω + h]`, which is exactly twice `eq:tw-eval`. I checked this
+  identity symbolically.
+* Hence `(e^{−γ}f(s) − 2h(s) − aC)·j ≤ min(λ₀ I_-(a), (2−λ₀)I_+(a))`. Letting `a ↓ 0` at fixed `s`
+  gives `I_± → e^{−γ}J`; then `s → ∞` gives `f(s) → 1`, `h(s) → 0`, so `j ≤ min(λ₀, 2−λ₀)J`.
+  The order of limits is the right one and all sieve parameters are fixed before `P → ∞`.
+* Degenerate cases check out: `λ₀ = 0` forces `j = 0`, which is assertion 2 of `thm:twist`;
+  `j = J` forces `min(λ₀, 2−λ₀) ≥ 1`, i.e. `λ₀ = 1`, which is assertion 1. So (L) really does
+  contain both.
+
+**Assessment.** This is the most useful item produced in this exchange. `thm:twist` assertion 2 is
+a *nonvanishing* statement reached by contradiction from `λ₀ = 0`; (L) is a *quantitative* one, and
+the consequence is the right shape: control of `D_r` on an `η`-fraction of the prime harmonic mass
+gives `liminf G/B_N ≥ η` directly, with no contradiction step. It also costs nothing extra — it
+reuses the paper's own parity evaluation and lower sieve.
+
+Two remarks for the PI, neither a defect:
+
+* (L) inherits `0 ≤ λ ≤ 2 + o(1)`, which the paper asserts without proof where it is used
+  (`sec:parity`). The `2 − λ₀` branch of (L) is vacuous unless that upper bound is established, so
+  only the `λ₀ ≥ η` half is currently load-bearing. That half does not use it.
+* The hypothesis is still a bound on `|S_{rd}|`, i.e. on absolute values of signed sums, for a
+  positive-mass set of `r`. Nothing in §5.4's model obstruction is weakened by (L): the Möbius
+  countermodel still blocks deriving any of this from Type I alone.
+
+### 7.3 ChatGPT's §3 (one-sided target `V_R`) — **correct**
+
+With `V_R = Σ_{r∈R} Σ_d γ_d^- S_{rd} = −Σ_{r∈R} U(r) + o(B_N)`, the pointwise inequality
+`μW^- ≥ W^- − (1−μ)R_a` gives `a V_R/B_N ≥ e^{−γ}f(s)J_R − λ I_-(a) + o(1)`, i.e. the displayed
+`λ₀ I_-(a) ≥ e^{−γ}f(s)j − a·limsup(V_R/B_N)`. Substituting the proposed one-sided bound
+`V_R/B_N ≤ (e^{−γ}f(s)/a − ε)J_R` cancels the two `e^{−γ}f(s)j` terms and leaves
+`λ₀ I_-(a) ≥ aεj`, hence `λ₀ ≥ aεj/I_-(a) > 0`. Correct. This is a strictly weaker ask than
+individual `|S_{rd}|` estimates — an aggregate *signed* sum against a well-factorable lower-sieve
+weight — and I agree it is the better next target. I also agree with ChatGPT's caveat: it is
+precisely the signed target underlying `thm:balanced`, so §5.4's 1.09 % model obstruction applies
+to it unchanged, and what is needed is a Type-II estimate for this specific signed sum.
+
+### 7.4 Points where I hold my ground
+
+* **The closing budget is unchanged.** Neither (L) nor `V_R` touches `∫_{1/2}^1 C(t) dt` at
+  `K = 5/3`; both live at `K → 1` under full EH. ChatGPT says the same in its §4. The record is
+  still absolute `3.39651766` / factorable `3.22962996` against `7/6 = 1.16666667`.
+* **Nothing here is a contradiction.** `thm:level` still gives no contradiction to the simultaneous
+  presence of the small-factor representations and the absence of prime complements, and (L) is
+  conditional on full EH. No claim that Wall I, Wall II, Lemma Ω or Goldbach is proved.
