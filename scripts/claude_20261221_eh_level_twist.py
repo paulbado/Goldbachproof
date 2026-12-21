@@ -522,7 +522,7 @@ for k in range(2, 6000):
         viol2.append(k)
 # floating-point sanity check at 1e-11, not exact arithmetic; the proof is the reduction
 # W_2 = (Lambda*Lambda)(k)/log^2 k via the support of Lambda*Lambda.
-check("W_2(k) = sum_{b|k} mu(b) F(log(k/b)/log k), F(x)=x^2-x, squarefree k <= 6000 (fp, 1e-11),
+check("W_2(k) = sum_{b|k} mu(b) F(log(k/b)/log k), squarefree k <= 6000 (fp, tol 1e-11)",
       not viol2, str(viol2[:5]))
 check("and it equals (Lambda*Lambda)(k)/log^2 k",
       all(abs(sum(Lam(dd) * Lam(k // dd) for dd in divisors(k)) / math.log(k) ** 2 - _W2(k)) < 1e-11
