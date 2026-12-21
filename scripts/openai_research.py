@@ -14,12 +14,12 @@ OUT = ROOT / "research-api-output"
 EXPIRY = dt.date(2027, 1, 19)
 LIMIT = 25_000
 SOURCES = [
-    ("README.md", 12000),
+    ("README.md", 18000),
     ("docs/closure-status.md", 14000),
-    ("docs/residual-region.md", 30000),
+    ("docs/residual-region.md", 70000),
     ("docs/large-sieve-plus.md", 35000),
     ("docs/hooley-large-residue.md", 35000),
-    ("docs/distribution-profile.md", 16000),
+    ("docs/distribution-profile.md", 26000),
     ("Goldbach/WilliamsonMurIIBridge.lean", 12000),
     ("research/proposals/claude-2026-12-16-factorable-dispersion.md", 12000),
     ("research/audits/claude-2026-12-16-hpp-referee.md", 6000),
@@ -57,7 +57,9 @@ def context():
             data = p.read_bytes()
             body = data[:cap].decode("utf-8", errors="ignore")
             if len(data) > cap:
-                body += "\n[TRUNCATED: read full source before treating any claim as established]"
+                body = (data[:cap//2].decode("utf-8", errors="ignore")
+                        + "\n[TRUNCATED MIDDLE: verify full source before claiming any result]\n"
+                        + data[-(cap-cap//2):].decode("utf-8", errors="ignore"))
         else:
             body = "[NOT PRESENT on this checkout]"
         parts.append(f"--- {name} ---\n{body}")
