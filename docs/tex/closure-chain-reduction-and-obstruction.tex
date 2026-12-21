@@ -3663,6 +3663,130 @@ exceeds $5.055 B_N$ by the same Vaughan identity. This
 example concerns only the divisor estimates. It does not model
 all the properties of $U$.
 
+\subsection{A fixed-height comparison with two semiprimes}
+\label{sec:fixed-height-test}
+
+We give a further sufficient condition for even $P<N\le4P$.
+Write $I_0=[P/3,P/2]$ and let $G_0$ count the primes $i\in I_0$
+such that $N-i$ is prime. Thus $G_0$ restricts the earlier count
+$G$. Retain $B_N=\mathfrak S(N)P/L^2$. For $0<a\le1/200$ and
+$h=1,2$, let $\mathcal K_h$ consist of the products
+$k=p_1\cdots p_h$ of primes $P^a<p_1<\cdots<p_h\le P^{2a}$.
+Define
+\[
+ U_h(a)=\#\{(r,s,k,j):N=rs+kj,\quad rs\in I_0,\quad
+       P^{1/3}\le r<s,\quad k\in\mathcal K_h,\quad r,s,j\in\PP\}.
+\]
+In particular $U_1$ counts a sum of two semiprimes and $U_2$ counts
+a semiprime plus a product of three primes. In both cases $j$ is the
+largest prime factor of $kj$.
+
+\begin{proposition}\label{prop:fixed-height-test}
+Assume full EH. For $a=1/200$ and $P$ sufficiently large,
+uniformly over even $P<N\le4P$, one has
+\[
+ \begin{aligned}
+ U_2(a)\le32U_1(a)&\quad\Longrightarrow\quad G_0>0.00005285\,B_N,\\
+ U_2(a)\le31U_1(a)&\quad\Longrightarrow\quad G_0>0.00013184\,B_N.
+ \end{aligned}
+\]
+In particular $G_0=0$ forces $U_2(a)>32.70\,U_1(a)$.
+\end{proposition}
+
+\begin{proof}
+Use $m_0=3G_0/B_N$, $c_1=1-m_0$, $c_2=m_0$ and, on
+$(a,2a]^h$, put
+\[
+ w=1-\sum_{\ell=1}^h u_\ell,\qquad
+ d\nu_h=\frac{du_1\cdots du_h}{h!\,u_1\cdots u_h},\qquad
+ J_h^*=\int\frac{d\nu_h}{w},\qquad
+ K_h^*=\int\frac{\log(3w-1)}{w^2}\,d\nu_h.
+\]
+Let $J(k)=[(N-P/2)/k,(N-P/3)/k]$. Write $R(k)$ for the number
+of primes $j\in J(k)$ with $N-kj$ prime. The interval version of
+Theorem~\ref{thm:eh-parity} gives
+\begin{equation}\label{eq:fixed-height-prime}
+ \frac3{B_N}\sum_{k\in\mathcal K_h}R(k)=c_hJ_h^*+o_a(1).
+\end{equation}
+Here are the normalization details. Restrict the original prime
+variable in that proof to $I_0$, replace $B_N$ in the comparison by
+$B_N/6$ and retain $P/L$ for the integer model. The progression
+estimates follow by subtracting the two endpoint estimates under EH,
+and the prime count is now $(1+o(1))P/(6L)$. All discarded prime
+powers and divisor errors remain negligible with this fixed factor.
+The reflected integers are between $P/2$ and $4P$, so the same
+logarithmic replacement and simplex recurrence apply. The new
+parameter in \eqref{eq:parity} is $6G_0/B_N=2m_0$.
+Take $h+1$ factors, with the first $h$ logarithms in the box above.
+Divide the weight by the product of all $h+1$ relative logarithms
+and by $h!$. The last coordinate is bounded away from zero and
+may be restricted to $[1/2,2]$, and the box boundary is null.
+This proves \eqref{eq:fixed-height-prime}.
+
+For $(k,N)=1$, let $S(k)$ count primes $j\in J(k)$ for which
+$N-kj$ has no prime divisor below $z=P^{1/3}$. Set $X=P/k$,
+$w_k=\log X/L$, and take sieve level $X^{1-\tau}$ with $\tau>0$
+fixed and small. For $p<z$ the local density is $1/(p-1)$ when
+$p\nmid Nk$ and zero otherwise. Full EH at a slightly higher
+fixed level bounds the sum of the progression errors by
+$o_\tau(X/L^2)$, since both endpoints are comparable to $X$.
+Mertens' theorem and $\mathfrak S(Nk)/\mathfrak S(N)=1+o_a(1)$ give
+\[
+ \#(J(k)\cap\PP)
+ \prod_{\substack{p<z\\p\nmid Nk}}\left(1-\frac1{p-1}\right)
+ =(1+o_a(1))\frac{\mathrm e^{-\gamma} B_N}{2kw_k}.
+\]
+For $\sigma=3(1-\tau)w_k$ we have $2<\sigma<3$. The linear
+sieve \cite{FI,Iwaniec} bounds the ratio of $S(k)$ to the left
+side between $2\mathrm e^\gamma\log(\sigma-1)/\sigma$ and
+$2\mathrm e^\gamma/\sigma$, up to $o_{a,\tau}(1)$.
+
+The sifted values are prime or have precisely two prime factors
+with multiplicity, since $z^3=P$. Prime squares contribute
+$O(P^{1/2+4a})$ in total. If $(k,N)>1$, a common small prime
+would divide $N-kj$ and hence neither $R(k)$ nor $U_h$ receives
+a contribution. These $k$ have reciprocal sum $O_a(L/P^a)$.
+Sum the bounds by Mertens' theorem, subtract
+\eqref{eq:fixed-height-prime} and let $\tau$ tend to zero after
+$P$ tends to infinity. We obtain
+\[
+ K_h^*-c_hJ_h^*-o_a(1)
+ \le\frac{3U_h(a)}{B_N}
+ \le\int\frac{d\nu_h}{w^2}-c_h J_h^*+o_a(1).
+\]
+In particular $3U_1/B_N\le D_0+m_0J_1^*+o_a(1)$, where
+\[
+ D_0=\frac a{(1-a)(1-2a)},\qquad
+ J_1^*=\log\frac{2(1-a)}{1-2a}.
+\]
+For fixed $c\ge0$, the inequality $U_2\le cU_1$ therefore implies
+\[
+ \frac{G_0}{B_N}\ge
+ \frac{K_2^*-cD_0}{3(J_2^*+cJ_1^*)}-o_a(1).
+\]
+At $a=1/200$ one has
+$0.16600992853<K_2^*<0.16600992855$,
+$0.24374401240<J_2^*<0.24374401242$ and
+$32.70561<K_2^*/D_0<32.70562$. To verify these bounds,
+expand $(1-s)^{-1}$, $(1-s)^{-2}$ and $-\log(1-3s/2)$
+through degree $16$ before multiplying, where $s=u_1+u_2$.
+With $b=1/50$ and $b'=3/100$ the three tails are bounded by
+$b^{17}/(1-b)$, $18b^{17}/(1-b)^2$ and
+$(b')^{17}/(17(1-b'))$, respectively. For the moments use
+$\int s^n\,d\nu_2=\frac12\sum_{j=0}^n\binom nj M_jM_{n-j}$,
+where $M_0=\log2$ and $M_j=((2a)^j-a^j)/j$ for $j>0$.
+The strict margins give the stated implications.
+\end{proof}
+
+The proof does not supply the premise $U_2\le32U_1$. In particular,
+an estimate away from an exceptional set leaves this question open
+at $N=3p+3$ for prescribed consecutive primes $p<P$.
+The accompanying research note \path{Goldbach_hauteur_fixe.tex},
+pp.~3--13, proposes the stronger necessary condition
+$U_1(a)/B_N\ll a^2\log(1/a)+o_a(1)$ when $G_0=0$,
+for sufficiently small fixed $a$. That argument awaits independent
+review and is not used in Proposition~\ref{prop:fixed-height-test}.
+
 \section{The remaining pointwise problem}\label{sec:obstruction}
 
 For a single bad family, Theorem~\ref{thm:overview} bounds $K$
@@ -3760,6 +3884,9 @@ inequalities including the margins in Theorems~\ref{thm:level} and~\ref{thm:bala
 runs the rational integration checks, tests the cofactor signs and
 Vaughan identity through $512$, and verifies the finite Hall
 configurations by subset enumeration.
+The script \path{scripts/verifier_hauteur_fixe.py} encloses the
+integrals of Proposition~\ref{prop:fixed-height-test} using rational
+arithmetic and checks four representations at a single height.
 Finite tests do not certify asymptotic estimates.
 
 \clearpage
