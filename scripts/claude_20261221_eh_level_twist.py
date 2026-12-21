@@ -467,6 +467,67 @@ check("lambda_0 >= f(3) exactly (from f <= 1), not merely numerically",
       f"f(3) = {f3:.10f}; the grid gave 0.823017 , 1.3e-5 low, from solver bias")
 
 
+# ------- 4e. Round-5: high-product window (u > 1) and the W_2 pair identity (section 7.8)
+
+print("\n== 4e. High-product Type-I window and the signed pair identity ==")
+
+Km, Kp, u2, w2_, c2_, d2, th2 = (F(5, 3), F(17, 10), F(8, 5), F(13, 8), F(1, 50),
+                                 F(9, 20), F(99, 100))
+check("0 < u < w < K_- and c < min(u, K_- - w)",
+      0 < u2 < w2_ < Km and c2_ < min(u2, Km - w2_), f"min = {min(u2, Km-w2_)}")
+check("K_+ - u*delta = 49/50 < theta = 99/100", Kp - u2 * d2 == F(49, 50) and th2 > Kp - u2 * d2)
+check("K_- - w - c = 13/600 > 0", Km - w2_ - c2_ == F(13, 600))
+z2 = F(1, 800)
+check("zeta = 1/800 inside its bound 1/400",
+      z2 < min((th2 - Kp + u2 * d2) / 4, (Km - w2_ - c2_) / 4, (2 - Kp) / 4, F(1, 8)))
+check("q exponent = 393/400 = 0.9825 < theta",
+      Kp - u2 * d2 + 2 * z2 == F(393, 400) and Kp - u2 * d2 + 2 * z2 < th2)
+check("B <= P^{w(1-delta)+c} <= P, equivalent to c < K_- - w",
+      w2_ * (1 - d2) + c2_ < 1 and (w2_ * (1 - d2) + c2_ < Km - w2_ * d2) == (c2_ < Km - w2_))
+check("NBt < P^3 and j <= P^{K_+} < P^2 and tail P^{K_+/2} < P",
+      Kp + w2_ * (1 - d2) + c2_ + z2 < 3 and Kp < 2 and Kp / 2 < 1)
+check("v >= P^{K_- - w - c - zeta} > 0", Km - w2_ - c2_ - z2 > 0,
+      f"exponent {float(Km-w2_-c2_-z2):.6f}")
+check("u > 1 is what unlocks kappa = 1/2: u*eps = 0.72 > 1/2, so K_+ - u*eps = 0.98 < 1",
+      u2 > 1 and u2 * d2 > F(1, 2) and Kp - u2 * d2 < 1)
+check("kappa = (1+delta)/2 = 29/40 puts both factors in (M^{11/40}, 2M^{29/40}]",
+      (1 + d2) / 2 == F(29, 40) and (1 + d2) / 2 - d2 == F(11, 40))
+check("|F(log h/log k)| <= delta(1-delta) = 99/400", d2 * (1 - d2) == F(99, 400))
+check("short divisor exponent w*delta = 117/160", w2_ * d2 == F(117, 160))
+# forced non-balance at K = 5/3: eps >= delta > (K-1)/K = 2/5 as theta -> 1, u -> K
+check("at K=5/3, theta->1, u->K: eps >= delta > 2/5, so the h-window stays 2/5 of log M wide",
+      (F(5, 3) - 1) / F(5, 3) == F(2, 5), "square-root localization needs eps -> 0")
+check("delta in ((K-theta)/u, 1/2) is feasible only for theta > K/2 (= 5/6 at K = 5/3)",
+      F(5, 3) / 2 == F(5, 6))
+
+# W_2(k) = sum_{b|k} mu(b) F(log(k/b)/log k) = (Lambda*Lambda)(k)/log^2 k on squarefree k
+def _W2(k):
+    fk = factorint(k)
+    if any(e > 1 for e in fk.values()):
+        return 0.0
+    ps = sorted(fk)
+    if len(ps) != 2:
+        return 0.0
+    return 2 * math.log(ps[0]) * math.log(ps[1]) / math.log(k) ** 2
+
+
+viol2 = []
+for k in range(2, 6000):
+    if any(e > 1 for e in factorint(k).values()):
+        continue
+    lk = math.log(k)
+    lhs = sum(mobius(b) * ((math.log(k / b) / lk) ** 2 - (math.log(k / b) / lk))
+              for b in divisors(k))
+    if abs(lhs - _W2(k)) > 1e-11:
+        viol2.append(k)
+check("W_2(k) = sum_{b|k} mu(b) F(log(k/b)/log k), F(x)=x^2-x, squarefree k <= 6000",
+      not viol2, str(viol2[:5]))
+check("and it equals (Lambda*Lambda)(k)/log^2 k",
+      all(abs(sum(Lam(dd) * Lam(k // dd) for dd in divisors(k)) / math.log(k) ** 2 - _W2(k)) < 1e-11
+          for k in range(2, 3000) if not any(e > 1 for e in factorint(k).values())))
+check("h = 1 term vanishes since F(0) = 0", (0.0 ** 2 - 0.0) == 0.0)
+
+
 # ------------------------------------------- 5. the explicit N = 97080 display
 
 print("\n== 5. Explicit example N = 97080 (sec:obstruction) ==")

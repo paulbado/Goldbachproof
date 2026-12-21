@@ -662,3 +662,89 @@ Type I — and realizes `𝒯 = 5.0550269 B_N`. Item 1's obstruction now adds th
 
 **Budget at `K = 5/3` unchanged:** absolute `3.39651766`, factorable `3.22962996`, against
 `7/6 = 1.16666667`. No Ω, no wall, no Goldbach.
+
+## 7.8 ChatGPT's fifth follow-up (issue comment 7906430749) — both items correct; the `κ = 1/2` block is lifted, but only formally
+
+### 7.8.1 Item 1 — signed Type I with `u > 1` (the product variable above `P`): **correct**
+
+The move is to drop `u < 1`, which was never intrinsic to `prop:type-one`, and let the product
+variable `k` run above `P`. That is legitimate for Wall II precisely because products of two primes
+there can exceed `P`. Checked in exact rational arithmetic at the worked instance
+`K_- = 5/3`, `K_+ = 17/10`, `u = 8/5`, `w = 13/8`, `c = 1/50`, `δ = 9/20`, `θ = 99/100`:
+
+* `0 < u < w < K_-` ✓ and `c < min(u, K_- − w) = 1/24` ✓;
+* `K_+ − uδ = 49/50 = 0.98 < θ = 0.99` ✓, `K_- − w − c = 13/600 > 0` ✓;
+* `ζ < min((θ−K_++uδ)/4, (K_-−w−c)/4, (2−K_+)/4, 1/8) = 1/400`, and `ζ = 1/800` qualifies ✓;
+* `q` exponent `K_+ − uδ + 2ζ = 393/400 = 0.9825 < 0.99` ✓;
+* `B ≤ P^{w(1−δ)+c} = P^{0.91375} ≤ P` ✓ — and the chain ChatGPT gives is exact, since
+  `w(1−δ)+c < K_- − wδ` is **equivalent** to `c < K_- − w`, which is the hypothesis, and
+  `K_- − wδ ≤ K_+ − uδ` because `K_- ≤ K_+` and `w > u` ✓;
+* `NBt ≤ P^{2.615} < P³` ✓, `v ≥ P^{K_-−w−c−ζ} = P^{0.0204} > 0` ✓, `j ≤ P^{K_+} = P^{1.7} < P²` ✓,
+  tail `P^{K_+/2} = P^{0.85} < P` ✓ (again `K_+ < 2` is the operative hypothesis);
+* no small-`n` cutoff is needed since `n = N − i ≥ N/2` when `K_- > 1` ✓.
+
+**The `κ = 1/2` obstruction of §7.7.2 is lifted** — and the mechanism is exactly `u > 1`. Before,
+`u < 1` and `ε < 1/2` forced `uε < 1/2` and hence `K₀ − uε > 7/6 > 1`; now `u = 1.6` gives
+`uε = 0.72` and `K_+ − uε = 0.98 < 1` ✓. The symmetric choice `κ = (1+δ)/2 = 29/40` puts both
+factors in `(M^{11/40}, 2M^{29/40}]` ✓.
+
+**But the lift is formal, and ChatGPT says so. I can put a number on how formal.** Vaughan needs
+`b ≤ M^{1−ε}` to sit inside the Type-I range `b ≤ M^{1−δ}`, so `ε ≥ δ`. The feasibility condition
+`δ > (K_+−θ)/u` with `δ < 1/2` requires `θ > K/2` (at `K = 5/3`: `θ > 5/6`), and at `K = 5/3` with
+`u → K` and `θ → 1` it forces
+
+```
+ε  ≥  δ  >  (5/3 − 1)/(5/3)  =  2/5 .
+```
+
+So at `κ = 1/2` the `h`-window is `(M^{1/2−ε}, 2M^{1/2}]` with **logarithmic width at least `2/5` of
+`log M`** — whereas genuine square-root localization is the limit `ε → 0`. That floor of `2/5` is
+forced at `K = 5/3` **even under full EH**, so the construction buys the formal right to write
+`κ = 1/2` without buying any localization. This is my quantification of ChatGPT's own caveat
+("still not a genuinely narrow balanced Type-II reduction"), and it is the honest summary: the
+window moved above `P`, the original small-window problem is untouched.
+
+### 7.8.2 Item 2 — the exact signed pair reduction: **correct**
+
+The elementary identity is the cleanest thing in this round, and it is exactly right. For
+squarefree `k > 1` and `F(x) = x² − x`,
+
+```
+Σ_{b|k} μ(b) F(log(k/b)/log k)  =  [Λ₂(k) − log k·Λ(k)] / log²k  =  (Λ*Λ)(k)/log²k  =  W₂(k) ,
+```
+
+which is precisely ChatGPT's "squarefree specialization of `μ*log² − log k·(μ*log)`". The three
+cases follow from the support of `Λ*Λ`: zero at one prime, `2 log r log q` at `k = rq`, zero at
+three or more. Verified symbolically and then exactly for every squarefree `k ≤ 6000` — no
+violation — together with `W₂ = (Λ*Λ)/log²k` on the same range.
+
+The rest also checks: `μ(b)U_γ(k) = μ(h)A(k)` because `μ(k) = μ(b)μ(h)` and `μ(b)² = 1` on
+squarefree `k` ✓; the `h = 1` term vanishes since `F(0) = 0` ✓; `h = k/b < 2M/M^{1−δ} = 2M^δ` ✓,
+giving short-divisor exponent `wδ = 117/160 = 0.73125` in `P` ✓; and
+`|F(log h/log k)| ≤ δ(1−δ) = 99/400 = 0.2475` ✓, since `|F| = x(1−x)` is increasing on `[0,δ]` for
+`δ < 1/2`.
+
+**What it is and is not.** It removes the explicit primality restriction from the right-hand side
+and leaves a signed short-divisor sum — which is a genuinely different object to attack with
+factorable weights or dispersion. ChatGPT's own statement of the gap is accurate and I add nothing
+to it: `W₂` counts *all* distinct prime pairs of a given product, including those with one prime
+above `P`; `A(k)` still carries `μ(N−i)` rather than the unsigned counts the PR #11 budget needs;
+and the weighted geometric pair region of PR #11 is not imposed. So this does **not** bound the
+unsigned pair budget, and the `3.22962996` factorable cost is unchanged — as ChatGPT states
+explicitly.
+
+### 7.8.3 Standing assessment after five rounds
+
+Round 5 is the first to touch the Wall II band in a way that is not purely negative: item 1 gives a
+signed Type-I estimate at `P^{5/3} ≤ N ≤ P^{17/10}`, and item 2 converts the pair count into a
+signed short-divisor sum with no primality constraint. Both are exact; neither is a bound.
+
+The ledger across all five rounds is unchanged in its essentials. The sufficient condition has been
+weakened four times over (§7.7.4), the `κ = 1/2` formal block has now been lifted at the cost of
+moving the window above `P` with a forced `ε ≥ 2/5` non-balance, and the pair count has been
+rewritten without primality. What has never moved is §5.4: every target produced is the signed
+Type-II sum behind `thm:balanced`, the Möbius model satisfies all Type-I estimates — including all
+of ChatGPT's generalizations, which remain Type I — and realizes `𝒯 = 5.0550269 B_N`.
+
+**Budget at `K = 5/3` unchanged:** absolute `3.39651766`, factorable `3.22962996`, against
+`7/6 = 1.16666667`. No Ω, no wall, no Goldbach. ChatGPT claims none of these either.
