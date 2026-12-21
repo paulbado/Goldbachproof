@@ -59,6 +59,8 @@ The earlier route (Williamson certificate cover) is kept in `archive/`, not buil
 
 ### Analytic write-ups (not formalized in Lean, not independently verified)
 
+The [index of French research notes, 19–21 December 2026](docs/notes-goldbach-2026-12.md) links to 14 PDFs, their LaTeX sources and 10 verification programs. Topics include the family `N = 3p + 3`, short intervals and the second moment at a fixed height. Wall II remains open.
+
 | Document | Content | Status |
 |---|---|---|
 | [`docs/hypothesis-T.md`](docs/hypothesis-T.md) | χ-twisted Prop. 16.3 (Lemma S, Type I/II); joint sieve on (q, ℓ); Selberg level including the √d loss; budget log B ≤ C₀P(1+log K) | **written, self-audited proof**, from published results only (van der Corput, MRSTT Lemma 4.1, Vaaler, Selberg, Brun–Titchmarsh). Audit log at the top. |

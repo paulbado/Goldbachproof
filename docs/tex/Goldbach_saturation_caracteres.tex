@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=26mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{teal}{HTML}{006660}
+\definecolor{light}{HTML}{ECF5F3}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Saturation et caractères quadratiques},pdfsubject={Note de recherche pour Idriss Olivier Bado}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}WILLIAMSON\quad / \quad MUR II}
+\fancyhead[R]{\small\sffamily\color{ink}Relecture\quad 21 décembre 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Dossier de recherche d'Idriss Olivier Bado}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage\enspace / \enspace \pageref{lastpage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\medskip}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{teal}\large #1\par}\nobreak}
+\newcommand{\keybox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\Primes}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wt}{\widehat}
+\newcommand{\Ss}{\mathfrak S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\KKp}{\mathcal K_1}
+\newcommand{\KKs}{\mathcal K_2}
+\newcommand{\E}{\mathcal E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\lambda_{\rm L}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\rr}{\mathcal R}
+\begin{document}
+\titleline{Saturation du second moment et zéros réels}
+\textbf{Question.} Peut-on démontrer une marge fixe sous le seuil de Williamson
+pour toutes les hauteurs \(N=3p+3\), avec \(p\) premier ? Cette note propose
+une réponse partielle à partir du critère de second moment du dossier
+d'Idriss Olivier Bado [1, 2]. Les arguments sont soumis à relecture.
+
+\keybox{\textbf{Conséquence proposée sous Elliott--Halberstam (EH).}
+S'il existe \(\kappa>0\) tel que, pour tout premier \(p\) assez grand,
+\[
+             \CC_{3p+3}\le c_*-\kappa,\qquad c_*=3{,}283930\ldots,
+\]
+alors il existe \(c>0\) tel que, pour tout caractère quadratique primitif
+non principal \(\chi\) de conducteur \(d\), \textbf{impair ou de conducteur pair},
+\[
+             L(\beta,\chi)\ne0\quad\text{pour tout réel}\quad
+             1-c/\log d<\beta<1.
+\]
+La condition sur le caractère signifie \(\chi(-1)=-1\) ou \(2\mid d\).}
+
+\topic{Les deux limites à distinguer}
+Prenons \(X=N\) pair. Sur une suite \(X\to\infty\), supposons qu'il existe
+des caractères quadratiques primitifs non principaux \(\chi\), de parité
+quelconque et de conducteur \(d\), et des zéros réels \(0<\beta<1\) satisfaisant
+\[
+ d=X^{o(1)},\qquad (1-\beta)\log X\longrightarrow0,\qquad d\mid 2N .
+ \tag{1}
+\]
+Posons \(\sigma=\chi(-1)\) si \(d\mid N\), et \(\sigma=-\chi(-1)\) sinon.
+Sous EH, la démonstration proposée donne le tableau suivant. La quantité
+\(\lambda\) mesure le nombre de représentations dans \(J=(N/4,N/3]\),
+divisé par le terme de référence de Hardy--Littlewood.
+
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}clll@{}}
+\toprule
+\(\sigma\) & \(\lambda\) & \(\CC_N\) & Effet sur le critère\\
+\midrule
+\(+1\) & \(2+o(1)\) & \(4-c_*+o(1)\) & marge fixe, rang réussi pour \(3p+3\)\\
+\(-1\) & \(o(1)\) & \(c_*+o(1)\) & saturation asymptotique\\
+\bottomrule
+\end{tabular}\end{center}
+
+\topic{Ce que le résultat laisse ouvert}
+L'existence d'une suite vérifiant (1) n'est pas établie. Dans la seconde
+ligne, le nombre de représentations peut encore être positif et même
+tendre vers l'infini. Le Mur II ne demande qu'un témoin. Aucune
+réciproque reliant la saturation à l'existence d'un zéro n'est prouvée.
+La page 9 compare le résultat à celui de Matomäki et Merikoski [3].
+
+\newpage
+\titleline{La quantité mesurée à hauteur fixée}
+Écrivons \(L=\log X,\ U=|J|=X/12\) et
+\[
+ S=2\prod_{r>2}\left(1-\frac1{(r-1)^2}\right)
+       \prod_{\substack{r\mid N\\r>2}}\frac{r-1}{r-2},
+ \qquad B=\frac{SU}{L^2}.
+\]
+Les produits en \(r\) portent sur les nombres premiers. On a \(S\gg1\).
+Pour chaque entier \(k\ge1\), posons
+\[
+ \QQ(k)=\{q\in\PP:i_q=N-kq\in J\cap\PP\},\quad w_q=\log i_q\log q,
+ \quad D(k)=\frac{k}{SU}\sum_{q\in\QQ(k)}w_q,\quad
+ \lambda=\frac{\#\QQ(1)}B .
+\]
+Alors \(D(1)=(1+O(1/L))\lambda\). Pour \(N=3p+3\), tout premier \(i\in J\)
+est \(\le p\) pour \(p\) grand. Si \(N-i\) est premier, il dépasse \(2p\),
+donc le premier \(P\) suivant \(p\), par le postulat de Bertrand. L'indice
+\(i\) est premier avec \(N\). Il fournit le témoin requis au rang \(P\).
+
+\topic{Les deux familles de coefficients}
+Avec \(P^-\) le plus petit facteur premier et \(\Omega\) le nombre de facteurs
+premiers comptés avec multiplicité, écrivons
+\[
+ \KK=\{X^{7/10}<k\le X^{4/5}:P^-(k)>X^{1/3},\ (k,N)=1\},
+ \quad \KK^{[j]}=\{k\in\KK:\Omega(k)=j\}.
+\]
+Notons \(W_X=\sum_{k\in\KK}1/k\). Seuls \(j=1,2\) interviennent. Par Mertens, leurs masses en \(1/k\) tendent
+respectivement vers
+\[
+ A=\log(8/7),\qquad E=\int_{7/10}^{4/5}\frac{\log(3t-1)}t\dd t,
+ \qquad W=A+E,\quad c_*=\frac{4A}{W}.
+\]
+En effet, pour deux facteurs premiers de produit \(X^t\), l'intégrale
+intérieure vaut \(\frac12\int_{1/3}^{t-1/3}\dd u/(u(t-u))=\log(3t-1)/t\).
+Les carrés et les coefficients non premiers avec \(N\) ont masse \(o(1)\).
+
+\topic{Le second moment et le résultat plus précis}
+Le rapport des couples ordonnés distincts étudié dans [2] est
+\[
+ \CC_N=\frac{\displaystyle\sum_{k\in\KK}k
+         \sum_{\substack{q,q'\in\QQ(k)\\q\ne q'}}w_qw_{q'}}
+                 {W_X(SU)^2}
+     =\frac1{W_X}\sum_{k\in\KK}\frac{D(k)^2}k+o(1).
+ \tag{2}
+\]
+La diagonale coûte \(O(X^{-1/5}L^4)\) puisque \(\#\QQ(k)\le U/k+1\).
+Sous EH et (1), nous allons montrer pour \(\KK^+=\{1\}\cup\KK\) que
+\[
+ \boxed{\displaystyle\sum_{k\in\KK^+}
+  \frac{\big|D(k)-1-\sigma(-1)^{\Omega(k)}\big|^2}k=o(1).}\tag{3}
+\]
+Cela comprend \(k=1\) avec \(\Omega(1)=0\). Pour \(k>1\) il s'agit d'une
+convergence en moyenne harmonique sur les coefficients.
+\newpage
+\titleline{Un crible pour les premiers de signe positif}
+\textbf{But.} Pour une constante \(0<\alpha<1/10\) fixée, comptons les
+\(i\in J\cap\PP\) pour lesquels tous les facteurs premiers de \(N-i\)
+dépassent ou égalent \(X^\alpha\). Sous (1), sans EH, nous montrerons que
+\[
+ \#\{i\text{ ainsi choisis}:\exists\,r\in\PP,\ 
+              r\mid i(N-i),\ \chi(r)=1\}=o_\alpha(B). \tag{4}
+\]
+Il faut ici une économie à l'échelle de \(X/L^2\), et non du seul
+nombre de premiers dans \(J\).
+
+\topic{La quantité qui contrôle l'erreur}
+Fixons \(Z=X^{\alpha/100}\). Pour éviter la confusion avec \(L=\log X\),
+notons \(L_\chi(s)=L(s,\chi)\). Alors
+\[
+ \Delta_Z=L_\chi(1)\prod_{r<Z}\left(1-\frac{\chi(r)}r\right)
+       \ll_\alpha(1-\beta)L=o_\alpha(1). \tag{5}
+\]
+En effet, pour \(a=(1-\chi(-1))/2\) la fonction complétée
+\(\Xi_\chi(s)=(d/\pi)^{(s+a)/2}\Gamma((s+a)/2)L_\chi(s)\)
+est entière d'ordre un et vérifie l'équation fonctionnelle usuelle.
+Pour \(t>1\), la factorisation de Hadamard donne
+\[
+ \frac{\Xi_\chi'}{\Xi_\chi}(t)=\sum_\rho\Re\frac1{t-\rho}
+       \ge\frac1{t-\beta}.
+\]
+Pour voir l'annulation de la constante, centrer le produit en \(1/2\)
+et grouper les zéros sous \(\rho\mapsto1-\rho\), en isolant un éventuel
+zéro central. L'équation fonctionnelle annule le terme linéaire dans
+l'exponentielle. Les parties réelles sont positives et sommables.
+En intégrant de \(1\) à \(1+1/L\), on obtient
+\[
+ \frac{L_\chi(1)}{L_\chi(1+1/L)}
+ \ll d^{1/(2L)}\frac{1-\beta}{1+1/L-\beta}
+ \ll(1-\beta)L .
+\]
+Enfin \(L_\chi(1+1/L)\prod_{r<Z}(1-\chi(r)/r)\ll_\alpha1\).
+Le logarithme du produit a pour valeur absolue au plus
+\[
+ O\left(1+\frac1L\sum_{r<Z}\frac{\log r}r+
+                     \sum_{r\ge Z}r^{-1-1/L}\right)=O_\alpha(1)
+\]
+par la borne de Chebyshev et sommation partielle. Ceci établit (5).
+
+\topic{Un poids positif}
+Posons \(F(n)=\sum_{a\mid n}\chi(a)\). Par multiplicativité, \(F(n)\ge0\)
+et \(F(r)=2\) pour tout premier de signe positif. Si \((b,v)=(v,d)=1\),
+\[
+ \sum_{\substack{n\le T\\n\equiv b\bmod v}} F(n)
+ =\frac{T}{v}L_\chi(1)\prod_{r\mid v}(1-\chi(r)/r)
+       +O\big(d\,\tau(v)\sqrt T\big). \tag{6}
+\]
+Ici \(\tau\) désigne le nombre de diviseurs. Dans \(n=am\), sommer
+d'abord sur \(m\) pour \(a\le\sqrt T\). Le prolongement de la série en
+\(a\) coûte \(O(d\tau(v)\sqrt T)\) par inclusion-exclusion sur \((a,v)=1\).
+Pour \(a>\sqrt T\), sommer \(\chi(a)\) en progression à \(m\) fixé
+coûte \(O(d)\) par périodicité, et \(m\le\sqrt T\).
+
+\newpage
+\titleline{Le coût d'un facteur de signe positif}
+Soit \(h\le X^{1-\alpha}\) sans facteur premier \(<Z\), avec \(h=1\)
+admis. Écrivons \(T=X/h\). Nous majorons la somme de \(F(n)\) pour
+\(1\le n\le T,\ N-hn>0\), avec \(n(N-hn)\) sans facteur premier \(<Z\).
+Pour \(r<Z\), on a \(r\nmid h\). Si \(r\mid N\), les deux classes interdites
+coïncident. Sinon, \(r\nmid d\) par (1), puisque \(\operatorname{rad}(d)\mid N\).
+
+\topic{Densités et reste}
+Pour un module sans carré, partageons ses facteurs entre \(u\mid n\)
+et \(v\mid N-hn\), avec \((u,v)=(v,N)=1\), en affectant à \(u\) les
+premiers divisant \(N\). Pour \(n=um\), l'identité multiplicative
+\[
+ F(um)=\sum_{s\mid(u,m)}\mu(s)\chi(s) F(u/s)F(m/s)
+\]
+se vérifie sur les puissances de premiers. Appliquer (6) à \(m/s\)
+dans la classe réduite \(N(hus)^{-1}\bmod v\). Après division du terme
+principal par \(TL_\chi(1)\), les densités locales obtenues sont
+\[
+ g_0(r)=\frac{1+\chi(r)}r-\frac{\chi(r)}{r^2}
+  \quad(r\mid u),\qquad
+ g_1(r)=\frac{1-\chi(r)/r}r\quad(r\mid v).
+\]
+Pour \(r\nmid N\), les deux classes sont disjointes. La densité exclue
+\(g=g_0+\ind_{r\nmid N}g_1\) vérifie
+\[
+ 1-g(r)=\left(1-\frac1r\right)\left(1-\frac{\chi(r)}r\right)
+  \begin{cases}1,&r\mid N,\\ 1-1/(r-1),&r\nmid N.\end{cases}
+\]
+L'erreur cumulée pour un module \(w=uv\), toutes affectations comprises,
+est \(O(d\tau(w)^4\sqrt T)\). Au niveau \(R=X^{\alpha/10}\) la somme des
+erreurs vaut \(\ll d\sqrt T\,R^{1+o(1)}\ll T X^{-\alpha/4}\), car
+\(T\ge X^\alpha\) et \(d=X^{o(1)}\). Une extrémité exclue coûte au plus
+\(X^{o(1)}\) par module.
+
+\topic{Sommation sur \(h\)}
+Le lemme fondamental du crible [4], de dimension au plus trois
+(\(g(r)\le3/r\), \(g(r)<1\), \(R=Z^{10}\)), donne par Mertens
+\[
+ \sum_{\substack{n\le T,\ N-hn>0\\P^-(n(N-hn))\ge Z}} F(n)
+ \ll_\alpha \frac{S T}{L^2}\Delta_Z+T X^{-\alpha/4}. \tag{7}
+\]
+On convient que \(P^-(1)=+\infty\). Si \(\chi(i)=1\), prendre \(h=1,n=i\).
+Si \(r\mid N-i\) a signe positif, prendre \(n=r,\ h=(N-i)/r\).
+Ces choix vérifient toutes les restrictions de (7). La somme des \(1/h\)
+admissibles est \(O_\alpha(1)\) par le produit d'Euler sur \([Z,X]\).
+La somme de (7) et (5) prouvent (4).
+\newpage
+\titleline{Le seul transfert nécessaire sous EH}
+Nous donnons la preuve du cas sans préfixe du calcul de [1, \S15.2] et
+[2, p.~5--6]. Nous n'utilisons ni la loi de parité générale ni la formule
+de variance de [2]. Dans cette page et la suivante, (1) est inutile.
+
+Pour \(k\in\KK^+\), écrivons \(Y=X/k,\ l=\log Y,\ B_k=SU/(kLl)\) et
+\[
+ \mathcal B_k=\{(N-i)/k:i\in J\cap\PP,\ i\equiv N\bmod k,\ i\nmid N\}.
+\]
+Les éléments de \(\mathcal B_k\) sont dans \([2Y/3,3Y/4)\).
+Fixons \(0<\eps<1/100\), posons \(z=Y^\eps,\ \delta=\eps^{3/4}\).
+La seconde fonction de von Mangoldt est
+\(\Lambda_2(n)=\sum_{b\mid n}\mu(b)\log^2(n/b)\). Sous EH nous affirmons
+\[
+ H_k=\frac1{B_k l^2}\sum_{\substack{n\in\mathcal B_k\\P^-(n)\ge z}}\Lambda_2(n),
+ \qquad
+ \sum_{k\in\KK^+}\frac{|H_k-2|}k\ll\eps^{1/4}+o_\eps(1). \tag{8}
+\]
+Ici et dans la suite, la limite en \(X\) précède celle en \(\eps\).
+
+\topic{Comparaison avec les entiers}
+Pour \(P^-(b)\ge z\), soient \(u_b,v_b\) les nombres de multiples de
+\(b\) sans facteur premier \(<z\) dans \(\mathcal B_k\) et dans \([1,Y]\),
+divisés respectivement par \(B_k\) et \(Y/l\). Toutes ces quantités
+dépendent de \(k\). Une prime sur une somme en \(b\) impose \(P^-(b)\ge z\).
+Le lemme fondamental [4] au niveau \(Y^{\delta/2}\) donne
+\[
+ \sum_{k\in\KK^+}\frac1k
+    \sum_{b\le Y^{1-\delta}}'|u_b-v_b|
+ \ll \eps^{-2}\exp(-c\delta/\eps)+o_\eps(1), \tag{9}
+\]
+\[
+ \sum_{k\in\KK^+}\frac1k
+    \sum_{b\le Y^\delta}'(u_b+v_b)
+ \ll \delta/\eps^2+o_\eps(1). \tag{10}
+\]
+En effet, pour \((b,N)=1\), les deux termes principaux avant l'erreur
+relative du crible sont
+\[
+ \frac{\Li(X/3)-\Li(X/4)}{B_k\varphi(kb)}
+  \prod_{\substack{r<z\\r\nmid N}}\left(1-\frac1{r-1}\right)
+ \quad\text{et}\quad
+ \frac{l}{b}\prod_{r<z}(1-1/r).
+\]
+Tous deux valent \((\mathrm e^{-\gamma}+o_\eps(1))/(b\eps)\) par Mertens.
+Les facteurs premiers de \(k>1\) sont \(>Y\), \(b/\varphi(b)=1+o_\eps(1)\)
+et les premiers \(r\mid N\) avec \(r\ge z\) ont une somme de réciproques
+\(O(L/z)\). Si \((b,N)>1\), \(u_b=0\) et ces \(b\) ont masse négligeable.
+Utiliser ici \(\sum_{b\le Y^\rho}'1/b\ll\rho/\eps\) pour
+\(\eps\le\rho\le1\), par le produit de Mertens. L'erreur relative du
+crible est \(O(\exp(-c\delta/\eps))\).
+
+\newpage
+\titleline{Contrôle des restes et de la troncature}
+Notons \(\Delta_J(v)\) l'écart maximal en classe réduite modulo \(v\)
+pour le compte des premiers de \(J\), par rapport à
+\((\Li(X/3)-\Li(X/4))/\varphi(v)\). Nous utilisons la forme d'EH
+\[
+ \sum_{v\le X^\theta}\Delta_J(v)\ll_{\theta,C} X L^{-C}
+ \qquad (0<\theta<1,\ C>0\text{ fixés}).
+\]
+Dans (9), le module est \(v=kbe\), où \(e\le Y^{\delta/2}\) a ses facteurs
+premiers \(<z\), avec \((v,N)=1\). Ainsi
+\(v\le kY^{1-\delta/2}\le X^{1-\delta/10}\). Si \(k>1\), la partie de
+\(v\) formée des premiers \(>X^{1/3}\) détermine \(k\) car \(be<Y\le X^{3/10}\).
+Le cas \(k=1\) donne au plus une possibilité de plus. Une fois \(k\)
+connu, \(z\) est connu et le partage entre \(b\) et \(e\) est unique.
+Le poids \(1/(kB_k)\ll L^2/X\) permet donc de sommer par EH toutes les
+erreurs. Retirer les \(i\mid N\) coûte au plus \(O(L)\) par module.
+Dans le modèle entier, le coût des arrondis pour chaque \(k\), après
+normalisation, est \(O(lY^{-\delta/2})\). Cela justifie (9) et (10).
+
+\topic{Passage à \(\Lambda_2\)}
+Développons \(\Lambda_2(n)/l^2\) sur les deux ensembles criblés.
+Pour \(b\le Y^{1-\delta}\), on peut remplacer
+\(\log^2(n/b)/l^2\) par \((1-\log b/l)^2\) avec une erreur totale
+\(o_\eps(1)\) en moyenne harmonique. Sur \(\mathcal B_k\) l'erreur
+par terme est \(O(1/l)\). Sur le modèle entier, ôter d'abord
+\(n<Y/l^6\) à coût \(O(l^{-4})\) par la somme de \(\tau(n)\), puis
+l'erreur par terme est \(O((\log l)/l)\). La somme normalisée des
+multiplicités dans la partie tronquée est \(O_\eps(1)\) en moyenne,
+par la preuve de (9). La comparaison résulte alors de (9).
+
+Pour \(b>Y^{1-\delta}\), on a \(n/b\le Y^\delta\) et le poids est au
+plus \(\delta^2\). En sommant sur le diviseur complémentaire, (10)
+majore la queue par \(O(\delta^3/\eps^2)+o_\eps(1)=O(\eps^{1/4})+o_\eps(1)\).
+
+\topic{Calcul dans le modèle}
+L'identité \(\Lambda_2=\Lambda\log+\Lambda*\Lambda\) montre que les
+premiers donnent \(1+o(1)\) par le théorème des nombres premiers.
+Les produits de deux premiers distincts donnent, avec ordre,
+\[
+ \frac1{Yl}\sum_{z\le r\le Y/z}\log r
+            \sum_{z\le s\le Y/r}\log s
+ =\frac1l\sum_{z\le r\le Y/z}\frac{\log r}r+o_\eps(1)
+ =1-2\eps+o_\eps(1).
+\]
+Ici \(r,s\) sont premiers. La borne inférieure \(z\) dans la somme
+intérieure coûte \(O(1/l)\). Les carrés et les autres termes non libres
+de carrés sont négligeables par \(O(Y/z)\) multiples et un poids
+normalisé borné. La somme vaut donc \(2-2\eps+o_\eps(1)\), ce qui
+achève la preuve de (8).
+\newpage
+\titleline{Le signe détermine le second moment}
+Pour \(d\mid N\), on a \(\chi(N-i)=\chi(-1)\chi(i)\). Si \(d\mid 2N\) et
+\(d\nmid N\), alors \(4\mid d\) car un caractère primitif ne peut avoir
+un conducteur congru à \(2\bmod4\). On a \(N\equiv d/2\bmod d\).
+La réduction des unités de \(d\) vers celles de \(d/2\) a pour noyau
+\(\{1,1+d/2\}\). Par primitivité, \(\chi(1+d/2)=-1\).
+Pour \(i\) inversible, donc impair dans ce cas, \(N-i\equiv-i(1+d/2)\bmod d\).
+Ainsi, dans les deux cas,
+\[
+                      \chi(N-i)=\sigma\chi(i). \tag{11}
+\]
+
+\topic{Sélection des termes}
+À \(\eps\) fixé, les facteurs premiers de \(ikn\) dans (8) sont
+\(\ge X^{\eps/5}\), donc supérieurs à \(d\) pour \(X\) assez grand.
+Appliquons (4) avec \(\alpha=\eps/5\). À \(o_\eps(B)\) indices \(i\)
+près, tous ces facteurs ont signe \(-1\). Dans ce cas (11) impose
+\[
+             (-1)^{\Omega(k)+\Omega(n)}=-\sigma.
+\]
+Si \((-1)^{\Omega(k)}=\sigma\), les termes \(n\) premiers sont permis et
+les produits de deux premiers sont exclus. Si \((-1)^{\Omega(k)}=-\sigma\),
+les \(n\) premiers sont exclus. Le cas \(k=1\), \(\sigma=-1\), donne
+donc déjà \(\lambda=o(1)\) par (4), sans EH.
+
+Pour chaque \(i\), il y a au plus un \(k>1\) concerné car \(n\le X^{3/10}\)
+et tous les facteurs de \(k\) dépassent \(X^{1/3}\). À cela s'ajoute \(k=1\).
+Le poids \(1/(kB_k)\le1/B\) et \(0\le\Lambda_2(n)\le\log^2 n\)
+rendent donc l'erreur totale \(o_\eps(1)\). Les \(n\) divisibles par un carré
+de premier \(\ge z\) coûtent \(O(Y/z)\) par \(k\) avant normalisation,
+soit \(o_\eps(1)\) en moyenne. La contribution des \(n\) premiers à \(H_k\)
+vaut \((1+O(1/L))D(k)\), puisque \(\log n=l+O(1)\), \(\log i=L+O(1)\).
+Aucun \(i\mid N\) ne fournit un tel terme pour \(X\) grand.
+
+\topic{Conclusion en moyenne harmonique}
+On a \(D(k)\ll1\) uniformément. En effet, cribler les deux formes \(q\)
+et \(N-kq\) pour \(q\) dans l'intervalle de longueur \(U/k\), avec
+\(Z_0=X^{1/200}\) et niveau \(Z_0^{10}\), donne
+\(\#\QQ(k)\ll SU/(kL^2)\) par [4]. Aucun premier \(<Z_0\) ne divise
+\(k\), les densités exclues sont \(1/r\) pour \(r\mid N\), \(2/r\)
+sinon, et les restes cumulés sont \(O(X^{1/20+o(1)})\).
+Ainsi (8) donne sur les \(k\) permis une erreur moyenne en valeur absolue
+par rapport à \(2\) de taille \(O(\eps^{1/4})+o_\eps(1)\). Sur les autres,
+(4) donne \(o_\eps(1)\) par rapport à \(0\). Faire tendre \(\eps\) vers
+zéro, puis utiliser la borne uniforme, prouve (3). Par (2), la limite est
+\(4E/W\) si \(\sigma=1\) et \(4A/W\) si \(\sigma=-1\).
+
+\newpage
+\titleline{Imposer le signe sur la famille \(3p+3\)}
+\textbf{Démonstration de la conséquence de la page 1.}
+Supposons qu'aucun \(c>0\) ne convienne. Il existe alors une suite de
+caractères primitifs quadratiques non principaux de conducteurs
+\(d\to\infty\), impairs ou de conducteur pair, avec des zéros réels
+\(\beta\) tels que \(\omega=(1-\beta)\log d\to0\). Les conducteurs bornés
+sont exclus par la non-annulation en \(1\).
+
+Prenons \(b=\lceil\omega^{-1/2}\rceil\) et \(M=d^b\). Ainsi \(b\to\infty\)
+et \(b\omega\to0\). Choisissons la classe de \(p\) modulo \(M\) selon le
+tableau suivant.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Hypothèse & Représentant de \(p\) & \(3p+3\bmod d\) & \(\sigma\)\\
+\midrule
+\(\chi(-1)=-1\) & \(M-1\) & \(0\) & \(-1\)\\
+\(\chi(-1)=1,\ 2\mid d\) & \(M-1-d/2\) & \(d/2\) & \(-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+La seconde classe est impaire car \(4\mid d\), et vaut \(-1\) modulo
+tout diviseur premier impair de \(M\). Les deux sont donc réduites.
+Le théorème de Linnik [5] fournit dans la classe choisie un premier
+\[
+ M/2\le p\ll M^{C_0}
+\]
+pour une constante absolue \(C_0\). La borne inférieure vient du
+représentant positif choisi, pour \(d\) assez grand. Par conséquent,
+avec \(X=N=3p+3\),
+\[
+  \frac{\log d}{\log X}\ll\frac1b\longrightarrow0,\qquad
+  (1-\beta)\log X\ll b\omega\longrightarrow0.
+\]
+La condition (1) est réalisée, avec signe négatif. Sous EH, (3) entraîne
+\(\CC_{3p+3}=c_*+o(1)\), contradiction avec la marge fixe annoncée.
+Nous n'obtenons pas de valeur numérique de \(c\).
+
+\topic{Pourquoi cet argument ne tranche pas le Mur II}
+Le choix \(p\equiv-1\bmod M\) donne au contraire le signe positif si
+\(\chi\) est pair. Quand \(d\) est impair, \(d\mid2N\) impose \(d\mid N\)
+et le changement de signe est impossible dans ce raisonnement.
+
+\keybox{La cible uniforme \(\CC_{3p+3}\le3+o(1)\) impliquerait en
+particulier, sous EH, la région sans zéro de la page 1. Une preuve
+d'existence d'un seul témoin pourrait laisser \(\lambda\to0\) et
+\(\CC_N\to c_*\). La recherche d'une marge fixe impose donc une
+exigence supplémentaire qu'il est utile de distinguer du but initial.}
+
+\topic{Contrôles finis}
+Le script joint \texttt{signes\_quadratiques.py} contrôle les signes
+sur les 184 discriminants fondamentaux \(1<|D|\le300\), avec
+\(\chi(n)=(D/n)\) au sens de Kronecker. Il teste aussi les densités de
+la page 9 et l'identité de convolution de la page 4. Il ne recherche
+aucun zéro et ne vérifie aucune limite asymptotique.
+\newpage
+\titleline{Quelles classes donnent déjà un témoin ?}
+\textbf{Complément tiré de Matomäki et Merikoski [3].}
+Ici EH et la condition \(d\mid2N\) sont inutiles. Supposons
+\[
+ d=2^a d',\quad d'\text{ impair},\quad
+ \beta=1-\frac1{\eta\log d},\quad \eta\to\infty,\quad
+ V=\frac{\log N}{\log d}\ge10,\quad \frac{V\log^6\eta}{\eta}\to0 .
+\]
+Comme précédemment, \(\beta\) est un zéro réel d'un caractère quadratique
+primitif de conducteur \(d\). Posons \(f=\varphi(2^a)\) et définissons
+\[
+ M_N=1+\chi(-1)\,b_f(N)\!
+    \prod_{\substack{r\mid d'\\r\nmid N}}\frac{-1}{r-2},\qquad
+ b_f(N)=
+ \begin{cases}(-1)^{N/f},& f\mid N,\\0,& f\nmid N.\end{cases}
+\]
+Le théorème 1.4 de [3] donne ce facteur pour le compte pondéré global.
+Sa preuve permet d'en déduire pour notre fenêtre \(\lambda=M_N+o(1)\).
+
+\topic{Justification de la localisation}
+La preuve de [3, version arXiv, p.~6 et \S7] traite la somme de
+\(\Lambda(n)\Lambda(N-n)\) sur les intervalles \((Y,2Y]\) pour
+\(N^{1-\nu/3}\le Y\le N/4\), avec \(\nu>0\) petit fixé. Après retrait
+du lissage, le terme principal est \(YSM_N\) avec erreur
+\(o(SY)\) uniforme dans le régime ci-dessus, car \(N/\varphi(N)\ll S\).
+Pour \(T=N/3\) puis \(N/4\), sommer sur \(Y=T/2^j\), \(j\ge1\), tant
+que \(Y\ge N^{1-\nu/3}\). Les erreurs se somment géométriquement.
+La queue est \(O(N^{1-\nu/3}L^2)\). Soustraire les deux sommes et retirer
+les puissances propres, de coût \(O(\sqrt N L^3)\), donne l'assertion.
+
+\topic{Spécialisation à \(N=3p+3\)}
+Comme \(3\mid N\), tout facteur du produit non vide concerne \(r\ge5\).
+Dans ce cas \(M_N\ge2/3\). Si le produit est vide, \(d'\mid N\) car
+\(d'\) est sans carré. Alors \(M_N=1\) si \(f\nmid N\), et \(M_N=1+\sigma\)
+sinon. Dans ce régime de zéros uniquement, tout \(3p+3\) assez grand
+donne donc un témoin dans \(J\), sauf éventuellement dans les deux
+classes du tableau de la page 8, considérées modulo \(d\) pour \(N\).
+
+\textbf{Une seule progression pour \(p\).} Posons \(m=d/(d,3)\). Pour un
+caractère donné, les échecs possibles vérifient \(p\equiv-1\bmod m\)
+si \(\chi\) est impair, ou \(p\equiv m/2-1\bmod m\) si \(\chi\) et \(d\)
+sont pairs. Pour \(\chi\) pair et \(d\) impair, il n'en reste aucun.
+En effet, diviser la congruence sur \(3(p+1)\) par \((d,3)\) donne
+ces classes car \(3/(d,3)\) est impair et inversible modulo \(m\).
+Sur un bloc \(T<p\le2T\) couvert par les hypothèses ci-dessus avec le
+même caractère, \(d\ll T^{1/10}\). Les classes sont réduites, donc
+Brun--Titchmarsh majore le nombre d'échecs par
+\(O(T/(\varphi(m)\log T))\).
+
+\topic{Références}
+{\footnotesize
+[1] I.~O.~Bado, \href{https://github.com/paulbado/Goldbachproof/blob/137e8f6f06ab5eeba720a703875a150d9490ae3c/docs/tex/closure-chain-reduction-and-obstruction.pdf}{\emph{Prime factors of reflected primes and the two walls in Williamson's approach to Goldbach}}, version de relecture, \S15.2.\par
+[2] \emph{Le seuil du second moment à hauteur fixée}, dossier de recherche d'Idriss Olivier Bado,
+21 décembre 2026, p.~1--6. Les résultats des deux notes sont proposés pour relecture.\par
+[3] K.~Matomäki et J.~Merikoski, \href{https://doi.org/10.1093/imrn/rnad069}{\emph{Siegel Zeros, Twin Primes, Goldbach's Conjecture, and Primes in Short Intervals}}, IMRN 2023, 20337--20384. \href{https://arxiv.org/pdf/2112.11412}{Version arXiv}, th.~1.4.\par
+[4] T.~Tao, \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{\emph{Some sieve theory}}, 2015, lemme 17 et corollaire 19.\par
+[5] Yu.~V.~Linnik, \emph{On the least prime in an arithmetic progression}, I et II, Rec. Math. [Mat. Sbornik] 15 (1944), 139--178 et 347--368.\par}
+
+\label{lastpage}
+\end{document}
+

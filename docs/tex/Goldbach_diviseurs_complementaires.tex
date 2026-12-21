@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\definecolor{navy}{HTML}{162F4B}
+\definecolor{sea}{HTML}{006A63}
+\definecolor{muted}{HTML}{476079}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Goldbach et les diviseurs complementaires}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}THÉORIE DES NOMBRES \quad / \quad GOLDBACH BINAIRE}
+\fancyhead[R]{\small\sffamily\color{sea}NOTE DE RECHERCHE}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Diviseurs complémentaires et fonction de Möbius \quad $\cdot$ \quad 19 décembre 2026}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{{\color{navy}\sffamily\bfseries\LARGE #1\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SN}{\mathfrak S(N)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\M}{H_N}
+\newcommand{\err}{\mathcal E_N}
+\newcommand{\la}{\lambda}
+\newcommand{\smin}{P^{-}}
+\newcommand{\fzero}{f_0}
+\newcommand{\Fzero}{F_0}
+\newcommand{\labelled}[1]{\textbf{\color{navy}#1}\enspace}
+\raggedbottom
+\begin{document}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\llog}{\log\log}
+\newcommand{\G}{G_*(N)}
+\newcommand{\vd}{x_d}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\hr}{\mathcal H}
+\newcommand{\df}{\delta}
+\newcommand{\NN}{\mathcal N}
+\ttl{Goldbach par diviseurs complémentaires}
+\labelled{Objet.} Dans le critère précédent, on cherchait à contrôler deux familles de sommes de Möbius, sur les premiers et sur les produits de trois premiers. L'identité ci-dessous permet de conserver seulement la première. Elle laisse ouverte la question décisive d'une majoration pour chaque entier pair.
+
+Soit $N$ pair, $L=\log N$. Les lettres $p,\ell$ désignent des nombres premiers. Posons
+\[
+  \SN=2\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)
+    \prod_{\substack{\ell\mid N\\\ell>2}}\frac{\ell-1}{\ell-2},
+  \quad H_N=\SN\frac N{L^2},\qquad
+  \G=\sum_{\substack{p\le N-2\\N-p\ \mathrm{premier}}}\frac{\log(N-p)}L .
+\]
+Ainsi $\G>0$ équivaut à l'existence d'une décomposition de Goldbach. L'unique famille de sommes dont il sera question est
+\[
+ R_N(d)=\sum_{\substack{p\le N-2\\p\equiv N\bmod d}}\mu(N-p).
+\]
+Fixons une fonction croissante au sens large $\chi\in C^\infty(\mathbb R)$, nulle sur $]-\infty,1]$ et égale à $1$ sur $[2,\infty[$. Par exemple, prendre $\chi(v)=b(v-1)/(b(v-1)+b(2-v))$, avec $b(t)=e^{-1/t}$ pour $t>0$ et $0$ sinon. Pour $L^{-1/2}\le\delta\le 1/100$, écrivons
+\[
+ \Psi(x)=\chi((1/2-x)/\delta),\qquad
+ \Phi(x)=(1/2-x)\Psi(x),\quad x_d=\frac{\log d}{L},\quad
+ D=N^{1/2-\delta}.
+\]
+\hd{Proposition pour un entier pair fixé}
+Pour $\rho=3/2-\sqrt2>0$, uniformément dans cette plage de $\delta$, on a
+\[
+ \boxed{\quad \G=H_N-\BB_\delta(N)+O_\chi(H_N\delta^\rho),\qquad
+ \BB_\delta(N)=\sum_{\substack{d<D\\(d,N)=1}}\mu(d)\Phi(x_d)R_N(d).\quad} \tag{1}
+\]
+En particulier, pour $\delta=L^{-1/2}$, tout contre-exemple assez grand devrait satisfaire
+\[
+ \frac{\BB_\delta(N)}{H_N}=1+O_\chi(L^{-\rho/2}),\qquad
+ \sum_{\substack{d<\sqrt N e^{-\sqrt L}\\(d,N)=1}}\mu^2(d)|R_N(d)|\ge (2-o(1))H_N .
+\]
+La seconde inégalité utilise $0\le\Phi(x_d)\le 1/2$. Une borne $\BB_\delta(N)\le(1-\eta)H_N$ avec $\eta>0$ fixé suffirait pour les grands pairs. On pourrait aussi choisir un $\delta$ fixe assez petit en fonction de $\eta$. La constante implicite n'est pas évaluée.
+
+\hd{Provenance et limite}
+La projection sur les entiers sans facteur carré rejoint Huang et Li [1]. Pour la bande centrale, on adapte le crible et l'estimation de Plancherel de Wakid [2]. La preuve est détaillée ici car le poids signé est $\mu(N-p)$, tandis que la forme complémentaire de [2] porte sur $\mu((N-p)/d)$. Cette note de travail ne revendique aucune priorité. Le déficit uniforme nécessaire dans (1) demeure à démontrer.
+
+\newpage
+\ttl{Ce qui se compense dans le crible de Chen}
+\hd{Pourquoi changer de méthode}
+Revenons aux deux sommes de la note précédente. Le calcul suivant isole la compensation exacte des produits triples, sans passer par une asymptotique. Écrivons $P$ pour l'indicatrice des premiers, $\lambda(n)=(-1)^{\Omega(n)}$ pour la fonction de Liouville et
+\[
+ (f*g)(N)=\sum_{m=2}^{N-2} f(m)g(N-m).
+\]
+Les facteurs sont comptés avec multiplicité dans $\Omega$. Soient $z=N^{9/100}$, $y=N^{1/3}$ et $Z=N^{1/5}$. Définissons trois fonctions à support composé.
+\begin{align*}
+ T(n)&=\ind_{\{n=qrs,\ z\le q<y\le r\le s,\ q,r,s\ \mathrm{premiers}\}},\\
+ Y(n)&=\ind_{\{\Omega(n)=2,\ P^-(n)\ge y\}},\\
+ V(n)&=\ind_{\{\Omega(n)=2,\ P^-(n)\ge z\}}
+     \left(1-\tfrac12\sum_{\ell<y}\nu_\ell(n)\right).
+\end{align*}
+Ici $P^-(n)$ est le plus petit facteur premier et $\nu_\ell$ l'exposant de $\ell$. Prenons les poids modifiés $A'=P+V+T/2$, $B'=P+Y$. Pour alléger l'écriture, les convolutions qui suivent sont évaluées en $N$.
+
+\hd{Une identité sans terme résiduel}
+Notons $G=P*P$ et $C_N=P*V-\tfrac12 T*Y$. L'égalité $P*T=T*P$ donne exactement
+\begin{align*}
+ W'&=P*A'-\tfrac12 T*B'=G+C_N,\\
+ E'&=P*(\lambda A')-\tfrac12 T*(\lambda B')=-G+C_N.
+\end{align*}
+Les termes contenant $P*T$ s'annulent dans chacune des lignes. Les deux comptages restants dans $C_N$ portent sur une somme d'un premier et d'un semi-premier pondéré, puis sur une somme d'un produit triple et d'un semi-premier. Aucun ne compte directement une représentation par deux premiers.
+
+\hd{Comparaison avec le budget précédent}
+Le poids initial était $A(n)=\ind_{P^-(n)\ge z}(1-\tfrac12\sum_{z\le\ell<y,\ \ell\mid n}1)$. Pour $n<N$ sans facteur carré, $A'\ge A$. En effet, avec au plus un facteur $<y$, un entier composé retenu a au plus trois facteurs puisque $y^3=N$. Avec deux facteurs $<y$ ou davantage, $A\le0$. Les exceptions parmi les entiers ayant un facteur carré et $P^-(n)\ge z$ coûtent $O(N/z)$. Par ailleurs, $B'\le\ind_{P^-\ge Z}$ sauf pour les premiers $<Z$. Ainsi le budget non signé de la note précédente donne encore $W'\ge (0{,}3676+o(1))H_N$.
+
+L'identité $W'-E'=2G$ explique la limite de cette modification. La commutation enlève entièrement les triples associés à un premier, mais le terme $C_N$ reste identique dans les deux lignes. Les pages suivantes utilisent les diviseurs complémentaires pour aborder le problème par la seule famille $R_N(d)$.
+
+\newpage
+\ttl{Le repliement des diviseurs}
+\hd{1. L'identité exacte}
+Pour $2\le n<N$, posons $t=\log(n/N)/L$ et $\DD_F(n)=\sum_{d\mid n}\mu(d)F(x_d)$. La fonction
+\[
+ g_t(x)=\tfrac12+t-x-\Phi(x)-t\Psi(x)+\Phi(1+t-x)
+\]
+est choisie pour séparer la partie centrale. L'identité suivante est exacte pour chaque $n$,
+\[
+ \ind_{n\ {\rm premier}}\frac{\log n}{L}=
+ \mu^2(n)\DD_{\Phi+t\Psi}(n)-\mu(n)\DD_{\Phi}(n)
+       +\mu^2(n)\DD_{g_t}(n). \tag{2}
+\]
+Si $n$ a un facteur carré, les deux membres s'annulent. Sinon, $\mu(n/d)=\mu(n)\mu(d)$ et $x_{n/d}=1+t-x_d$. Le changement de diviseur $d\mapsto n/d$ annule les deux occurrences de $\Phi$ qui restent après développement. On obtient
+\[
+ \sum_{d\mid n}\mu(d)(1/2+t-x_d)
+ =-\frac1L\sum_{d\mid n}\mu(d)\log d
+ =\frac{\Lambda(n)}L .
+\]
+On a utilisé $\sum_{d\mid n}\mu(d)=0$ pour $n>1$. Sur les entiers sans facteur carré, la dernière expression a exactement le support voulu.
+
+\labelled{Exemple.} Si $n=qr$ avec deux premiers distincts, le terme $(\mu^2(n)-\mu(n))\DD_\Phi(n)$ vaut zéro, quelle que soit la taille relative de $q$ et $r$. Les deux autres termes de (2) se compensent alors. Les produits de trois premiers sont eux aussi traités par (2), sans qu'il faille les prendre comme une seconde famille de départ.
+
+\hd{2. Réduction à deux estimations non signées}
+Sommons (2) pour $n=N-p$, $p\le N-2$. Dans la somme avec $\mu(n)$, le changement d'ordre est exact puisque $\Phi$ s'annule pour $x\ge1/2-\delta$. Le retrait des modules $(d,N)>1$ ne concerne que les lignes $p\mid N$ et coûte $N^{o(1)}$ par la borne usuelle de la fonction nombre de diviseurs $\tau$. Il reste à prouver
+\begin{align}
+ \sum_{p\le N-2}\mu^2(n)\DD_{\Phi+t\Psi}(n)&=H_N+O(H_N/L), \tag{3}\\
+ \sum_{p\le N-2}\mu^2(n)\left|\DD_{g_t}(n)\right|&\ll_\chi H_N\delta^\rho . \tag{4}
+\end{align}
+Dans (3) et (4), on peut retirer $p\le N^{1/100}$ et $n<N^{1-\delta}$. Les fonctions évaluées sur les diviseurs sont bornées, et le coût est
+\[
+ O\left(N^{1/100+o(1)}+N^{1-\delta} L\right)\ll_A N L^{-A}
+\]
+pour tout $A>0$, par $\sum_{m\le X}\tau(m)\ll X\log(2X)$. Pour les lignes conservées, $-\delta\le t\le0$. Les lettres $A,B$ dans les erreurs désigneront des constantes fixes assez grandes, indépendantes de $N$ et de $\delta$.
+
+\labelled{Point de contrôle.} Le repliement seul ne donne pas de gain sur la parité. Il déplace cette information dans $\BB_\delta$. L'estimation de (4) permettra d'arrêter les modules strictement avant $\sqrt N$ sans payer une erreur du même ordre que le terme principal lorsque $\delta$ tend vers zéro.
+
+\newpage
+\ttl{Le terme principal après projection}
+\hd{3. Le crible des facteurs carrés}
+Pour calculer (3), on développe $\mu^2(n)=\sum_{b^2\mid n}\mu(b)$ en s'arrêtant à $B=L^{20}$. La queue coûte
+\[
+ \ll \sum_{b>B}\sum_{m\le N/b^2}\tau(b^2m)
+ \ll NL\sum_{b>B}\tau(b^2)/b^2\ll N L^{-10}.
+\]
+On utilise ici $\tau(b^2)\ll b^{1/4}$. On peut prendre $(bd,N)=1$, en écartant les lignes $p\mid N$ à coût $N^{o(1)}$. Pour $b,d$ sans carré, écrivons $d=je$ avec $j\mid b$ et $(e,bN)=1$. Le module de la progression sur $p$ est $[b^2,d]=b^2e$. Il est au plus $B^2 D$, inférieur à $\sqrt N/L^C$ pour tout $C$ fixé et $N$ assez grand. Chaque module est répété au plus $\sum_{b\le B}\tau(b)$ fois.
+
+Le théorème de Bombieri--Vinogradov sous sa forme maximale, suivi d'une sommation partielle pour le facteur monotone $t$, remplace la somme sur les premiers par l'intégrale logarithmique divisée par $\varphi(b^2)\varphi(e)$. L'erreur totale est $O(NL^{-8})$ en choisissant l'exposant de ce théorème assez grand. En effet, les poids $\Phi(x_d)$ et $\Psi(x_d)$ sont bornés et indépendants de $p$, et $t$ est de variation au plus $1$. Les restrictions aux extrémités retirent une longueur $O(N^{1/100}+N^{1-\delta})$.
+
+\hd{4. L'annulation des termes $b>1$}
+Pour $F=\Phi,\Psi$, introduisons
+\[
+ M_F(b,j)=\sum_{(e,bN)=1}\frac{\mu(e)}{\varphi(e)}
+       F\left(\frac{\log(je)}L\right).
+\]
+Le lemme 1 de [1], dû à Goldston et Yıldırım, donne uniformément pour $N^{0.4}\le R\le N^{0.6}$ et $b\le B$
+\[
+ \sum_{\substack{e\le R\\(e,bN)=1}}\frac{\mu(e)}{\varphi(e)}
+ \begin{cases}
+  1\\ \log(R/e)
+ \end{cases}
+ =
+ \begin{cases}
+  O_A(L^{-A})\\ \mathfrak S(bN)+O_A(L^{-A}).
+ \end{cases}
+\]
+Prendre $R=N^{1/2-2\delta}/j$. En dessous de $R$, $\Psi=1$ et $\Phi=2\delta+L^{-1}\log(R/e)$. Au-delà, une sommation partielle avec la première estimation suffit, car les variations des poids sont bornées. Ainsi
+\[
+ M_\Psi(b,j)=O_A(L^{-A}),\qquad
+ M_\Phi(b,j)=\mathfrak S(bN)/L+O_A(L^{-A}).
+\]
+Le terme principal de $\sum_{b\le B,(b,N)=1}\frac{\mu(b)}{\varphi(b^2)}
+\sum_{j\mid b}\mu(j)M_\Phi(b,j)$ ne conserve que $b=1$, car $\sum_{j\mid b}\mu(j)=0$ pour $b>1$. Il vaut $\SN/L$. L'intégrale restante est $N/L+O(N/L^2)$, ce qui établit (3).
+
+\newpage
+\ttl{La bande proche de la racine carrée}
+\hd{5. Séparer les petits facteurs}
+Pour $|t|\le\delta$, $g_t$ est supportée dans $[1/2-2\delta,1/2+3\delta]$. En écrivant $x=1/2+\delta u$ et $t=\delta s$, on obtient $g_t(x)=\delta h_s(u)$ avec une famille lisse à support commun, de dérivées uniformément bornées pour $|s|\le1$.
+
+Sur les lignes restantes de (4), $n$ est sans facteur carré. Si $p\mid N$, on écarte la ligne à coût négligeable. Sinon $(n,N)=1$. Former $r$ avec les facteurs premiers de $n$ au plus $N^{1/100}$ pris en ordre croissant et s'arrêter dès que $r>N^{1/10}$. En l'absence de dépassement, prendre tous ces facteurs et poser $w=1/100$. S'il y a dépassement, prendre $w=2^{-j}/100$, $j\ge1$, tel que le dernier facteur de $r$ soit dans $]N^w,N^{2w}]$. Dans les deux cas
+\[
+ r\le N^{0.11},\qquad \ell\mid r\ \Longrightarrow\ \ell\le N^{2w},\qquad
+ \ell\mid n/r\ \Longrightarrow\ \ell>N^w.
+\]
+Dans le second cas, $0.1L<\log r\le\sum_{\ell\le N^{2w}}\log\ell\ll N^{2w}$, d'où $wL\ge(\log L)/2-O(1)$.
+
+Notons $G_{r,t}(x)=\sum_{j\mid r}\mu(j)g_t(x+x_j)$. Par coprimalité,
+\[
+ |\DD_{g_t}(n)|\le\sum_{u\mid n/r}|G_{r,t}(x_u)|.
+\]
+Avec $n=ruv$, le support impose $u\ge N^{0.37}$ et $V=N/(ru)\ge N^{0.36}$. Pour $r,u$ fixés, cribler $v\le V$ par les deux formes $v$ et $N-ruv$ jusqu'à $N^w$. Le premier $p=N-ruv$ dépasse ce seuil. Le crible supérieur de Brun [3, th. 2.4] donne
+\[
+ \#v\ll \frac{\SN\,N}{\varphi(r)\varphi(u)(wL)^2}.
+\]
+En effet, on retire deux classes par premier sauf aux premiers divisant $Nru$, où on en retire une. Mertens donne le produit annoncé, les facteurs de $ru$ coûtant $\ll ru/\varphi(ru)$. Les erreurs de comptage sont $\ll\sum_{d\le N^w}2^{\omega(d)}\ll N^w L$, absorbées par la marge sur $V$.
+
+\hd{6. Passer à des normes intégrales}
+Pour $u$ sans facteur premier $\le N^w$, $u/\varphi(u)\ll1$ uniformément. Mertens traite les facteurs $\le L$ grâce à $wL\gg\log L$, et il y a $O(L)$ facteurs $>L$. Sur chaque tranche $k\le\log u<k+1$ rencontrant le support, le crible en dimension un donne $\sum_u1/\varphi(u)\ll1/(wL)$. Pour $F$ lisse, la somme des suprema sur les tranches de longueur $1/L$ en $x_u$ est au plus $L\|F\|_1+\|F'\|_1$.
+
+En posant $Q(F)=\|F\|_1+L^{-1}\|F'\|_1$, la contribution à (4) d'une classe $w$, divisée par $H_N$, est donc majorée à une constante près par
+\[
+ \frac{1}{w^3}\sum_r\frac1{\varphi(r)}
+ \left[Q(G_{r,0})+\int_{-\delta}^{\delta} Q(\partial_tG_{r,t})\,dt\right]. \tag{5}
+\]
+Ici le supremum en $t$ a été pris point par point par le théorème fondamental de l'analyse, avant la sommation sur $u$.
+
+\newpage
+\ttl{L'économie obtenue par Plancherel}
+\hd{7. Une estimation par bande de fréquences}
+Le support de $G_{r,t}$ pour $r\le N^{0.11}$ a une longueur bornée. On peut donc majorer chaque norme $L^1$ de (5) par une constante fois la norme $L^2$. Pour $i,j\in\{0,1\}$ et le noyau $f=L^{-i}\partial_x^i\partial_t^j g_t$, la transformée de Fourier, avec phase $e^{-i\xi x}$, vérifie sur $T\le|\xi|<2T$ ($T=2,4,\ldots$) ou $|\xi|<2$ ($T=1$)
+\[
+ |\widehat f(\xi)|\ll_{A,\chi}
+ \delta^{2-j}(T/L)^i(1+\delta T)^{-A}.
+\]
+La somme des translatées apporte le multiplicateur $\prod_{\ell\mid r}(1-\exp(i\xi x_\ell))$. Pour les classes avec dépassement, extraire $e^{-0.1/w}$ en majorant $1$ par $e^{-0.1/w}r^{1/(wL)}$. Pour la classe ordinaire on utilise $1\le r^{1/(wL)}$.
+
+Écrivons $a_r=r^{1/(wL)}/\varphi(r)$ et choisissons le poids multiplicatif $\beta_\ell=\min(Tx_\ell,\sqrt2)$, $\beta_r=\prod_{\ell\mid r}\beta_\ell$. L'inégalité de Cauchy avec les poids $a_r\beta_r$, puis Plancherel sur la bande $I_T$, majorent la somme des normes $L^2$ sur cette bande, pondérées par $a_r$, par
+\[
+ \ll \|\widehat f\|_{L^2(I_T)}
+ \sup_{\xi\in I_T}\left[
+ \prod_{\ell\le N^{2w}}(1+a_\ell\beta_\ell)
+ \prod_{\ell\le N^{2w}}\left(1+a_\ell
+      \frac{|1-\exp(i\xi x_\ell)|^2}{\beta_\ell}\right)\right]^{1/2} .
+\]
+On a étendu les sommes positives à tous les $r$ sans facteur carré formés avec ces premiers, après le passage de $L^1$ à $L^2$.
+
+\hd{8. Les deux produits eulériens}
+Dans le logarithme des produits, remplacer $a_\ell$ par $1/\ell$ coûte $O(1)$. En effet, les deux coefficients sont bornés et $\sum_{\ell\le N^{2w}}\log\ell/(wL\ell)\ll1$. Les $\ell\le N^{1/T}$ coûtent $O(1)$ puisque les deux coefficients sont $\ll Tx_\ell$. La transition $1<Tx_\ell<\sqrt2$ coûte aussi $O(1)$ par Mertens.
+
+Pour $T\le L$, sur le reste, $\sum 1/\ell\le\log T+O(1)$ et $\sum\cos(\xi x_\ell)/\ell=O(1)$. En effet, pour $T\ge2$ le théorème des nombres premiers à reste $O(X/\log^3 X)$ permet de remplacer cette dernière somme par l'intégrale contre $du/(u\log u)$ avec erreur bornée, car $|\xi|/L\le2$. La substitution $s=|\xi|\log u/L$ donne une intégrale de $\cos s/s$ à partir de $s\ge1$. Le cas $T=1$ est immédiat. Le logarithme des produits avec la racine est donc au plus
+\[
+ \tfrac12(\sqrt2+2/\sqrt2)\log T+O(1)=\sqrt2\log T+O(1).
+\]
+Pour $T>L$, la borne $|1-\exp(i\xi x_\ell)|\le2$ et Mertens donnent le majorant $O(T^3)$ pour la racine des produits, puisque $(\sqrt2+4/\sqrt2)/2<3$.
+
+\newpage
+\ttl{Conséquence ponctuelle et contrôle en moyenne}
+\hd{9. Fin de l'estimation centrale}
+La longueur de la bande est $O(T)$. L'intégration en $t$ de (5) restitue un facteur $O(\delta)$ lorsque $j=1$. Par l'inégalité triangulaire pour les normes $L^2$ des bandes, il reste donc à sommer, avant le facteur associé à $w$,
+\[
+ \ll \delta^2\sum_{T\le L}T^{1/2+\sqrt2}(1+\delta T)^{-12}
+  +\delta^2\sum_{T>L}T^{7/2}(T/L)(1+\delta T)^{-12}.
+\]
+Les deux sommes sont dyadiques. La première, avec le facteur $\delta^2$, vaut $O(\delta^\rho)$ en coupant à $T=1/\delta$. La seconde est $O(\delta^{-10}L^{-17/2})=O(L^{-7/2})$ puisque $\delta\ge L^{-1/2}$. Enfin la classe $w=1/100$ donne un facteur constant et $\sum_{j\ge1}w_j^{-3}e^{-0.1/w_j}<\infty$ pour $w_j=2^{-j}/100$. Cela prouve (4), puis (1).
+
+\hd{10. Ce que l'on contrôle pour presque tous les entiers}
+Pour tout $A>0$, posons $D_X=X\exp(-\sqrt{\log X})$. On a
+\[
+ \sum_{X\le N\le2X}\left(\sum_{d\le D_X}|R_N(d)|\right)^2
+ \ll_A X^3(\log X)^{-A}. \tag{6}
+\]
+En effet, prenons pour $f$ l'indicatrice des premiers $\le 2X$ et $b_d(n)=\mu(n)\ind_{2\le n\le2X}\ind_{d\mid n}$. Alors $R_N(d)=(f*b_d)(N)$ pour la convolution additive. Si $d$ n'est pas sans carré, $b_d=0$. Sinon, avec $Y=2X/d$,
+\[
+ \mu(dm)=\mu(d)\mu(m)\ind_{(m,d)=1},\qquad
+ \mu(m)\ind_{(m,d)=1}=\sum_{\substack{k\mid m\\\operatorname{rad}(k)\mid d}}\mu(m/k).
+\]
+Pour $k\le\sqrt Y$, la borne uniforme de Davenport [4] pour la somme de Möbius en phase linéaire jusqu'à $Y/k$ donne $\ll_C(Y/k)(\log Y)^{-C}$. Au-delà, utiliser $\sum_{k>\sqrt Y,\ \operatorname{rad}(k)\mid d}1/k\le Y^{-1/4}P(d)$ avec $P(d)=\prod_{\ell\mid d}(1-\ell^{-1/2})^{-1}$. Le retrait de $n=1$ coûte au plus $1$. Ainsi
+\[
+ \|\widehat b_d\|_\infty\ll_C YP(d)(\log Y)^{-C}.
+\]
+Par développement du produit, $\sum_{d\le X} P(d)/d\ll \log(2X)$, car $\prod_\ell(1+1/(\ell(\sqrt\ell-1)))$ converge. Parseval donne $\|f*b_d\|_2\le\|f\|_2\|\widehat b_d\|_\infty$. La somme en $d$ par Minkowski, avec $\|f\|_2\le\sqrt{2X}$ et $\log Y\ge\sqrt{\log X}$, prouve (6).
+
+Pour $\delta=L^{-1/2}$, le niveau de (1) est inférieur à $D_X$ lorsque $X\le N\le 2X$ et $X$ est grand. Par (6), la condition nécessaire de la page 1 ne peut donc être vérifiée que par $O_A(X/\log^A X)$ entiers sur cet intervalle. Cela n'exclut pas une exception isolée.
+
+\newpage
+\ttl{Ce qu'il reste à majorer}
+\hd{11. Une condition qui ne demande qu'un seul sens}
+Le niveau $D=\sqrt N\exp(-\sqrt{\log N})$ correspond à $\delta=L^{-1/2}$. En séparant les signes de $\mu(d)$ dans (1), la quantité qui manque est
+\[
+ \BB_\delta(N)
+ =\sum_{\substack{d<D,\ (d,N)=1\\\mu(d)=1}}\Phi(x_d)R_N(d)
+ -\sum_{\substack{d<D,\ (d,N)=1\\\mu(d)=-1}}\Phi(x_d)R_N(d).
+\]
+La majoration $\BB_\delta(N)\le(1-\eta)H_N$ pour un $\eta>0$ fixe donnerait même $\G\ge(\eta-o(1))H_N$. Elle est donc plus exigeante que la seule existence d'une représentation. L'identité (1) montre en retour que pour ce choix de $\delta$, cette majoration avec une marge fixe équivaut, à une modification de la marge près, à une minoration uniforme du bon ordre de grandeur pour $\G$.
+
+Une autre condition suffisante consiste à obtenir pour un $\delta_0>0$ fixé, assez petit pour absorber la constante de (1),
+\[
+ \sum_{\substack{d<N^{1/2-\delta_0}\\(d,N)=1}}\mu^2(d)|R_N(d)|=o(H_N).
+\]
+Une telle estimation ne serait requise que pour les complémentaires des premiers. L'exposant $0{,}48$ associé aux deux familles dans la note précédente ne découle pas de ce calcul pour la famille unique.
+
+\hd{12. Ce que teste le programme}
+Le programme \texttt{verifier\_repliement.py} utilise des logarithmes à haute précision et vérifie l'identité (2) avant et après sommation. Il compare les deux expressions de $\BB_\delta(N)$, par diviseurs et par progressions. Il contrôle aussi l'identité de convolution de Möbius utilisée dans (6). Ces tests portent sur les égalités finies. Aucune valeur numérique de la constante implicite de (1) n'en est déduite.
+
+\hd{Références}
+{\small
+[1] J.-J. Huang et H. Li, \href{https://arxiv.org/abs/2005.03811}{\textit{On the connection between the Goldbach conjecture and the Elliott--Halberstam conjecture}}. Pour les deux sommes de Goldston et Yıldırım, voir le lemme 1 de la \href{https://huixil.wordpress.com/wp-content/uploads/2019/10/on-a-variant-of-the-elliott-halberstam-conjecture-and-the-goldbach-conjecture.pdf}{version de travail}.
+
+[2] M. Wakid, \href{https://hexagonmath.org/2612.04274v1}{\textit{Central Möbius Divisor Sums and the Square-Root Transition in Goldbach's Problem}}, prépublication, décembre 2026, théorèmes 1.1 et 1.2, corollaire 1.3. L'exposant $3/2-\sqrt2$ vient de cette méthode. Les pages 5 à 7 détaillent l'adaptation utilisée ici.
+
+[3] K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf}{\textit{Sieve Methods}}, 2023, théorèmes 2.4 et 3.4.
+
+[4] T. Tao, \href{https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/}{\textit{254A, Notes 8. The Hardy--Littlewood circle method and Vinogradov's theorem}}, 2015, théorème 8 (Davenport).
+}
+\end{document}

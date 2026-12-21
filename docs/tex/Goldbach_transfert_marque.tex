@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={Goldbach et les coefficients voisins},pdfauthor={Note de travail pour Idriss Olivier Bado}]{hyperref}
+\definecolor{deep}{HTML}{123B48}
+\definecolor{accent}{HTML}{087465}
+\newcommand{\Prime}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathrm e}
+\newcommand{\head}[2]{\par\noindent{\color{accent}\sffamily\bfseries\small #1}\par
+  \vspace{4pt}{\LARGE\sffamily\bfseries\color{deep}#2\par}\vspace{7pt}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\sffamily\bfseries\color{deep}#1}\par\smallskip}
+\newcommand{\emphkey}[1]{\textcolor{deep}{\textbf{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{deep}GOLDBACH \enspace/\enspace NOTE DE TRAVAIL}
+\rhead{\small\sffamily\color{accent}20 DÉCEMBRE 2026}
+\lfoot{\small\sffamily\color{deep}Recherche pour Idriss Olivier Bado \enspace\textbullet\enspace À relire}
+\rfoot{\small\sffamily\color{deep}\thepage}
+\linespread{1.04}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\head{01 \enspace / \enspace RÉSULTAT PROPOSÉ}{Goldbach et les coefficients voisins}
+Que devrait-on observer si une hauteur paire échappait à Goldbach sous
+Elliott--Halberstam (EH) ? On compare les solutions en nombres premiers
+de $N=i+kj$ pour deux coefficients entiers $k,k'$ très proches.
+Une estimation de type II du dépôt \texttt{openai/math} permet de relier
+ces coefficients par les petits facteurs de $k-1$ et de $k'-1$.
+
+\topic{Les deux comptages}
+On suppose $N$ pair, $P<N$, $P\to\infty$ et $\log N/\log P\to1$.
+On pose $L=\log P$ et
+\[
+ G=\#\{3\le i\le P:i,N-i\in\Prime\},\qquad
+ R(k)=\#\{(i,j)\in\Prime^2:P/3\le i\le P/2,\ i+kj=N\}.
+\]
+On utilise la normalisation du manuscrit de Bado [1],
+\[
+ \Sg(N)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+              \prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2},
+ \qquad B_N=\frac{\Sg(N)P}{L^2},\qquad v(k)=\frac{kR(k)}{B_N}.
+\]
+Les produits sont sur les nombres premiers. Une boîte est définie par
+deux puissances de deux $M,Y$ vérifiant
+\[
+ P^{0.12}\le M\le P^{0.14},\qquad P^{0.16}\le Y\le P^{0.18}.
+\]
+Écrivons $X=MY$. Dans chaque boîte $m\in[M,1.01M)$ et
+$n\in[Y,1.01Y)$. Il y a $\asymp L^2$ boîtes.
+
+\topic{Proposition conditionnelle}
+Admettons EH à tout niveau fixe inférieur à un, la formule du
+\textsection\,15.3 de [1] et l'estimation marquée [2] précisée page 2.
+Fixons $D>0$. Si $G=o(B_N)$ le long d'une suite, alors, pour
+toutes les boîtes sauf $o(L^2)$, il existe $\gg X/L^2$ entiers
+distincts $k=mn$ avec $m,n$ premiers, chacun associé à au moins un
+$k'=m'n'$ de la même boîte. Ici $n'$ est premier et $m'$ est composé,
+sans facteur premier $\le W=\exp((\log X)^{0.24})$. Pour une constante
+fixe $\eta>0$, on a simultanément
+\begin{equation}\label{gap}
+ v(k)\le\eta/2,\quad v(k')\ge\eta,\quad
+ 0<|k'-k|\le 3X/L^D,\quad
+ \gcd(k-1,k'-1)\ge X\exp(-C(\log X)^{0.2}).
+\end{equation}
+Les $k'$ peuvent se répéter. Le résultat porte sur les $k$ distincts.
+
+\emphkey{Ce qui manque.} Il faudrait exclure ces écarts à chaque hauteur
+candidate. Pour Goldbach asymptotique, on peut prendre $P=N-1$.
+Le choix $N=3p+3$ avec $P$ le premier suivant $p$ est aussi couvert.
+Les pages 5 et 6 excluent cette abondance d'écarts pour presque
+tout $N\in(P,4P]$ à $P$ fixé. Elles laissent ouverte la question
+d'une hauteur exceptionnelle isolée.
+
+\topic{Test ponctuel à viser}
+Soit $E_{\B}$ le nombre de $k$ de la boîte $\B$ admettant un
+partenaire comme en \eqref{gap}. Il suffirait de prouver, pour un
+seul $D>0$ et pour tout $\eta>0$ suffisamment petit et tout $C$ fixé,
+\[
+                        \sum_{\B} E_{\B}/X=o(1).
+\]
+En effet, un échec imposerait une somme minorée par une constante
+positive. Ce test est une condition suffisante encore ouverte.
+\newpage
+\head{02 \enspace / \enspace TRANSFERT}{Ce que permet le théorème marqué}
+\topic{La variable sur laquelle placer les marques}
+Le résultat de [2, \textsection\,3] compare un nombre premier à un entier
+sans petit diviseur. Pour l'appliquer, on marque $mn-1$ avec $k=mn$.
+Marquer directement le nombre premier $i$ rendrait le poids nul.
+Le décalage de la forme marquée reste donc exactement $-1$.
+
+Posons $l=\log X$, $W=\exp(l^{0.24})$ et
+\[
+ V=\prod_{p\le W}(1-1/p),\qquad
+ \rho(m)=\frac{\1_{\forall p\mid m,\ p>W}}{V\log m}.
+\]
+Fixons $s=1/2$ et $A>2D+5$, puis un nombre $K$ de groupes
+assez grand pour l'économie $L^{-A}$ de [2].
+Choisissons $0.1<a_1<\cdots<a_K<0.2$ fixes. Le groupe $g$ comprend
+les premiers $p$ avec $l^{a_g}\le\log p\le2l^{a_g}$. Ces groupes sont
+disjoints pour $X$ assez grand. Si $V_g=\sum_{p\in g}1/p$ et
+$\omega_g(h)=\#\{p\in g:p\mid h\}$, écrivons
+\[
+ c(h)=h\prod_g\prod_{p\in g}p^{-\nu_p(h)},\qquad
+ \W(h)=\prod_g \frac{\omega_g(h)s^{\omega_g(h)-1}}{V_g}.
+\]
+On a $V_g=\log2+o(1)$ et $0\le\W\ll_K1$. Le nombre $c(h)$ est
+la partie de $h$ qui reste après retrait de toutes les puissances des
+premiers des groupes.
+
+\topic{Deux mesures sur une boîte}
+Pour $k=mn$, introduisons les masses
+\[
+ u(m,n)=\W(k-1)\1_{m\in\Prime}\1_{n\in\Prime},\qquad
+ w(m,n)=\W(k-1)\rho(m)\1_{n\in\Prime}.
+\]
+Toutes deux ont une masse totale $\ll X/L^2$. Pour $w$, le crible
+élémentaire donne $\#\{m:p\mid m\Rightarrow p>W\}\ll MV$ sur la
+boîte. On peut aussi tronquer l'inclusion-exclusion comme page 3.
+Pour un rectangle $I\times J$ intérieur à la boîte et tout ensemble
+$\mathcal C$ de valeurs de $c$, le théorème de [2] donne
+\begin{equation}\label{transfer}
+ \left|\sum_{I\times J}(u-w)\1_{c(mn-1)\in\mathcal C}\right|
+          \ll_{A} X L^{-A}.
+\end{equation}
+En effet, on prend $x=X$, $\delta=1/4$, la fréquence nulle,
+$\beta_n=\1_{n\in J\cap\Prime}$ et $F(h)=\1_{c(h)\in\mathcal C}$.
+Les deux dimensions dépassent $X^{1/4}$ et $F(ph)=F(h)$ pour
+tout premier des groupes. L'exposant choisi suffit pour agréger $O(L^{2D})$ rectangles.
+La borne est uniforme en $\mathcal C,I,J$.
+
+\emphkey{Restriction essentielle.} On ne peut pas prendre
+$F(h)=v(h+1)$ dans [2]. Ce test ne possède pas l'invariance requise.
+On transférera uniquement l'indicatrice des valeurs de $c$ où un
+grand comptage existe.
+
+\topic{Un exemple de la relation arithmétique}
+Supposons pour l'illustration qu'il y ait un seul groupe de premiers
+$\{5,7\}$. Alors $61-1=5\cdot12$ et $85-1=7\cdot12$ ont la même
+partie restante $12$. Une fonction admissible prend la même valeur
+en $60$ et $84$. Cette égalité ne donne aucune identité directe entre
+les nombres de solutions de $i+61j=N$ et de $i+85j=N$.
+Cet exemple illustre uniquement la définition de $c$.
+\newpage
+\head{03 \enspace / \enspace CRIBLE}{Masse des représentations dans le modèle}
+Nous allons prouver, uniformément sur chaque boîte,
+\begin{equation}\label{mass}
+ \sum_{m,n}w(m,n)R(mn)\gg B_N/L^2.
+\end{equation}
+Fixons $n$ premier et prenons les premiers $j$ tels que
+\[
+ \left|1.005Mnj-(N-0.40P)\right|\le0.0005N,\qquad (nj,N)=1.
+\]
+Ils sont $\asymp N/(XL)$ par le théorème des nombres premiers,
+puisque l'intervalle a longueur $\asymp N/X$ et $j\asymp N/X$.
+On exclut aussi dès le départ les $n\mid N$, en nombre borné.
+On restreint $m$ par $|mnj-(N-0.40P)|\le0.0005P$.
+Cet intervalle de longueur $0.001P/(nj)$ est intérieur à
+$[M,1.01M)$, car $N-0.40P\ge0.60N$. Ainsi $i=N-mnj$ est
+dans l'intervalle exigé. Le terme principal pour $i$ premier
+avant criblage est
+\[
+ T_{n,j}=\frac1{\varphi(nj)}
+ \int_{0.3995P}^{0.4005P}\frac{dt}{\log t}\asymp\frac{P}{njL}.
+\]
+
+\topic{Calcul des facteurs locaux}
+Pour chaque premier $p\le W$, la classe interdite à $m$ est
+$N/(nj)\bmod p$ dans le modèle des premiers $i$. Sur les $p-1$
+autres classes, l'exclusion de $m=0\bmod p$ donne le produit
+\[
+ V_N=\prod_{\substack{p\le W\\p\nmid N}}\left(1-\frac1{p-1}\right)
+       =(1+o(1))V\Sg(N).
+\]
+Les premiers $p>W$ divisant $N$ ont une somme de réciproques
+$O(L/W)$. Après cette exclusion, dans un groupe, la probabilité
+locale de $mn=1\bmod p$ vaut
+$t_p=\1_{p\nmid N-j}/(p-1-\1_{p\nmid N})$.
+Exigeons exactement un premier marquant par groupe. Chaque groupe
+apporte le facteur
+\[
+ \prod_{p\in g}(1-t_p)\sum_{p\in g}\frac{t_p}{1-t_p}
+       =\tfrac12\log2+o(1).
+\]
+En effet $\sum_{p\in g,\ p\mid N-j}1/p\ll L\exp(-l^{a_g})$
+et $\sum_{p\in g}t_p^2=o(1)$.
+
+\topic{Justification par EH}
+On choisit un premier par groupe, puis on exclut les autres marques
+et les petits diviseurs de $m$ par les deux troncatures de Bonferroni
+consécutives au voisinage de $L^{1/3}$. La queue du modèle local
+est $\ll_H L^{-H}$ pour tout $H$ fixé par la borne
+$(C\log L)^r/r!$ au rang $r$, les choix initiaux ayant une masse
+bornée. Les modules sont $njd\le P^{0.88+o(1)}$, car
+$d\le W^{L^{1/3}+K+2}$. Chaque module $q$ apparaît au plus
+$\tau(q)^{O_K(1)}$ fois. EH au niveau $0.90$ absorbe ces multiplicités
+par Cauchy--Schwarz et $\sum_{q\le P}\tau(q)^b/\varphi(q)\ll_b L^{O_b(1)}$.
+On applique EH aux deux extrémités fixes en proportion de $P$.
+L'erreur totale est $\ll_H P/L^H$. Les classes non réduites
+ne contiennent ici aucun premier $i$ puisque $i>q$.
+Sur les termes retenus
+$\W\gg_K1$ et $\rho(m)\gg1/(VL)$. Le bilan est
+\[
+ \frac{Y}{L}\frac{N}{XL}\frac{PM}{NL}\frac{V_N}{VL}
+      \asymp\frac{\Sg(N)P}{L^4}=\frac{B_N}{L^2},
+\]
+ce qui donne \eqref{mass}.
+\newpage
+\head{04 \enspace / \enspace PREUVE}{Pourquoi les deux coefficients apparaissent}
+\topic{Un grand comptage du côté du modèle}
+Pour tout $k=mn$ de la boîte sans premier diviseur $\le W$,
+\begin{equation}\label{bounded}
+                        0\le v(k)\ll 1.
+\end{equation}
+Si $(k,N)>1$, un diviseur premier commun devrait être $i$,
+ce qui est impossible puisque $i\ge P/3>k$. Sinon on applique
+le crible majorant de Selberg de dimension deux à $j(N-kj)$
+sur un intervalle de longueur $H=P/(6k)$, en criblant jusqu'à
+$H^{1/10}$. Les deux premiers recherchés dépassent cette limite.
+Il y a une racine modulo $p$ si $p\mid kN$, deux sinon. Le crible
+donne un majorant
+\[
+ \ll \frac{H}{\log^2 H}\Sg(N)
+                    \prod_{p\mid k}\frac{p-1}{p-2}.
+\]
+Le dernier produit vaut $1+o(1)$ puisque tous ses facteurs
+proviennent de premiers $>W$. Cela prouve \eqref{bounded}.
+Par \eqref{mass}, $\sum wv\gg X/L^2$. Comme $\sum w\ll X/L^2$,
+il existe $\eta>0$ fixe tel que $w\{v\ge\eta\}\gg X/L^2$.
+
+\topic{Un petit comptage du côté des nombres premiers}
+Le \textsection\,15.3 de [1] fournit, sous EH,
+$T_{0.11}=D_{0.11}G+o(B_N)$ pour les compléments décomposés
+en trois premiers distincts $>P^{0.11}$. Chaque contribution
+à $uR$ en est une, avec $m<n<j$. Les boîtes sont disjointes sur
+chaque axe, et $\W$ est borné. Par conséquent, si $G=o(B_N)$,
+\[
+  \sum_{\B}\frac{1}{X}\sum_{m,n} u(m,n)v(mn)
+       \ll T_{0.11}/B_N=o(1).
+\]
+Le symbole $\B$ parcourt les boîtes, $X$ dépend de $\B$.
+Ainsi $u\{v>\eta/2\}=o(X/L^2)$ sauf sur $o(L^2)$ boîtes,
+par l'inégalité de Markov avec un seuil tendant assez lentement
+vers zéro.
+
+\topic{Appariement}
+Découpons les deux côtés de la boîte en intervalles de longueur
+au plus $ML^{-D}$ et $YL^{-D}$, soit $O(L^{2D})$ rectangles.
+Dans chacun, choisissons pour $\mathcal C$ les valeurs de $c(k'-1)$
+atteintes par un couple du modèle avec $v(k')\ge\eta$ et $m'$
+composé. Écarter les $m'$ premiers coûte $o(X/L^2)$ puisque
+$\rho(m')=o(1)$. On peut exiger que $k'-1$ ait un nombre borné
+de marques et aucun carré de premier marqué. En effet, la décroissance
+de $\W$ rend la première perte arbitrairement petite devant $X/L^2$,
+et la seconde est $\ll X\sum_{p>\exp(l^{0.1})}p^{-2}$.
+Le produit détermine le couple puisque $n$ est premier et $n>m$.
+
+En sommant \eqref{transfer}, on récupère une masse $\gg X/L^2$
+pour $u$ dans les mêmes classes. Retirons les couples où $v(k)>\eta/2$.
+Les autres donnent autant de $k$ distincts à une constante près.
+Le rectangle impose la proximité. La partie commune $c(k'-1)$
+divise $k-1$ et vaut au moins $X\exp(-Cl^{0.2})$. Cela prouve
+\eqref{gap}.
+\newpage
+\head{05 \enspace / \enspace CONTRÔLE INDÉPENDANT}{Presque toutes les hauteurs}
+\emphkey{Proposition.} Fixons $A>0$ et $P$ assez grand. Indépendamment d'EH et des
+résultats [1] et [2], on peut écarter $O_A(P/L^A)$ hauteurs paires
+$P<N\le4P$ de sorte que, dans chaque boîte, pour tous les
+$k\in[X,1.0201X]$ sans facteur premier $\le W$ sauf $O_A(X/L^A)$,
+\begin{equation}\label{mean}
+       v(k)=\frac{L}{6\log(P/X)}+O_A(1/L).
+\end{equation}
+On peut diminuer $\eta$ page 4 afin que $\eta<1/10$.
+Alors \eqref{mean} exclut les nombreux $k$ à petit comptage
+de \eqref{gap} pour ces hauteurs, en prenant $A>2$.
+
+\topic{Approximation de Fourier}
+Posons $\theta(j)=\1_{j\in\Prime}\log j$, $Y_0=P/k$,
+$J=[Y_0/3,4Y_0]$, $Q=L^b$ et
+\[
+ \Theta_Q(j)=\sum_{q\le Q}\frac{\mu(q)}{\varphi(q)}c_q(j),
+ \qquad c_q(j)=\sum_{\substack{a\bmod q\\(a,q)=1}}\exp(2\pi i a j/q).
+\]
+Pour tout $H>0$ fixé, en choisissant $b$ assez grand, on a
+\[
+ \sup_\alpha\left|\sum_{j\in J}(\theta(j)-\Theta_Q(j))
+                   \exp(2\pi i\alpha j)\right|\ll_H Y_0 L^{-H}.
+\]
+Prenons les arcs $|\alpha-a/q|\le Q/Y_0$ modulo un, pour
+$q\le Q$ et $(a,q)=1$. Ils sont disjoints pour $P$ assez grand.
+Sur chacun, Siegel--Walfisz et sommation partielle donnent pour
+$\theta$ le terme de fréquence $-a/q$ de $\Theta_Q$, avec économie
+logarithmique arbitraire. Les autres fractions sont à distance
+$\gg Q^{-2}$ et coûtent $O(Q^3)$ en tout.
+
+Hors de ces arcs, le théorème d'approximation de Dirichlet fournit
+une fraction réduite de dénominateur $Q<q\le \lceil Y_0/Q\rceil$
+avec erreur $\le 1/q^2$. La borne de Vaughan donne alors
+$\ll(Y_0/\sqrt Q+Y_0^{4/5})L^4$ pour les premiers.
+Pour le modèle, à dénominateur $q\le Q$ fixé, le terme de fréquence
+la plus proche coûte au plus $O(Y_0/Q)$ avant pondération.
+L'espacement $1/q$ et la somme géométrique donnent donc au total
+\[
+ \ll\sum_{q\le Q}\frac{Y_0/Q+q\log(2q)}{\varphi(q)}
+       \ll (Y_0/Q)\log(2Q)+Q\log^2(2Q).
+\]
+On peut ainsi choisir $b$ pour atteindre l'économie annoncée.
+
+Restreignons $\theta(i)$ à $[P/3,P/2]$. L'intervalle $J$ contient
+tous les $j$ possibles pour les hauteurs considérées. Pour chaque
+$k$ fixé, Parseval donne
+\[
+ \sum_{N\in\mathbb Z}
+ \left|\sum_{\substack{i+kj=N\\ i\in[P/3,P/2],\,j\in J}}
+ \theta(i)(\theta(j)-\Theta_Q(j))\right|^2
+      \ll_H PL\,Y_0^2 L^{-2H}.
+\]
+En sommant sur $k$ puis sur les $O(L^2)$ boîtes et en appliquant
+deux fois l'inégalité de Markov, l'erreur est $O(Y_0/L^2)$
+avec les deux ensembles exceptionnels annoncés, pour $H>A+6$.
+En effet, par boîte, le nombre de couples $(N,k)$ dépassant ce
+seuil est $\ll_H PX L^{5-2H}$. Les tailles $X$ peuvent varier,
+d'où l'intérêt de diviser ce compte par $X$ avant de sommer.
+\newpage
+\head{06 \enspace / \enspace TERME PRINCIPAL}{Calcul du modèle et portée du test}
+Les $k$ considérés qui partagent un premier avec $N$ sont
+$\ll XL/W$. Pour les autres, $(k,q)=1$ dès que $q\le Q$.
+Développons
+$c_q(j)=\sum_{d\mid(q,j)}d\mu(q/d)$.
+Pour $d\mid j$ il faut $i\equiv N\bmod kd$. Si $(d,N)>1$,
+il n'y a aucune contribution. Sinon la somme de $\theta(i)$ sur
+l'intervalle vaut $P/(6\varphi(kd))$ au reste de progression près.
+Le théorème de Bombieri--Vinogradov s'applique puisque
+$kd\le1.0201XQ<P^{0.34}$. Pour chaque hauteur, la somme sur $k$
+des valeurs absolues des erreurs, après sommation sur $q,d$,
+est $\ll_H P/L^H$ pour tout $H$ fixé. En effet les poids et
+multiplicités supplémentaires coûtent au plus une puissance de $Q$.
+L'erreur vaut donc $O(Y_0/L^2)$ sauf pour $O_A(X/L^A)$ coefficients.
+
+Le terme principal vaut
+\[
+ \frac{P}{6\varphi(k)}
+ \sum_{q\le Q}\frac{\mu(q)}{\varphi(q)}
+            \sum_{\substack{d\mid q\\(d,N)=1}}\frac{d\mu(q/d)}{\varphi(d)}.
+\]
+Au premier $p$, le terme non constant vaut $-1/(p-1)^2$ pour
+$p\nmid N$ et $1/(p-1)$ pour $p\mid N$. La série complète donne
+donc $\Sg(N)$. En moyenne sur $N\le4P$, la queue absolue est
+\[
+ \ll\sum_{q>Q}\frac{\mu^2(q)\,\tau(q)}{\varphi(q)^2}
+       \ll Q^{-1/2}.
+\]
+En effet, pour $q$ sans carré, il suffit de développer
+$\prod_{p\mid(q,N)}(p-1)=\sum_{d\mid(q,N)}\prod_{p\mid d}(p-2)$
+et de majorer la fréquence de $d\mid N$ par $1/d$.
+Une dernière application de Markov, avec $b$ assez grand, donne
+une queue $O(L^{-2})$ aux hauteurs conservées.
+Enfin $k/\varphi(k)=1+O(L/W)$ et
+$\log i\log j=L\log(P/X)(1+O(1/L))$. La positivité du comptage
+initial permet d'enlever les poids logarithmiques, d'où \eqref{mean}.
+
+\topic{Limite et sources}
+Dans le cas $N=3p+3$ avec $p$ premier, fixons un grand réel $T$
+et prenons $p\in[T,1.2T]$. Le choix commun $P=T$ donne
+$P<N\le4P$ et $G(T,N)\le G(p^+,N)$ où $p^+$ est le premier
+suivant $p$. L'application $p\mapsto3p+3$ est injective. Le contrôle
+moyen de la page 5 laisse donc au plus $O_A(T/(\log T)^A)$
+exceptions pour ce test à seuil commun. Il en suffirait d'une seule
+pour que la moyenne ne tranche pas le cas demandé.
+
+Le test ponctuel de la page 1 demeure ouvert. Même s'il était
+établi, le passage d'un résultat asymptotique à tous les entiers
+pairs demanderait encore de traiter les hauteurs sous le seuil.
+
+{\small
+[1] I.~O.~Bado, \emph{Prime factors of reflected primes and the two walls
+in Williamson's approach to Goldbach}, \href{https://github.com/paulbado/Goldbachproof/blob/a2d7d9949a1ab36981dcb9ea9b1b1a1ac7885fbf/docs/tex/closure-chain-reduction-and-obstruction.tex\#L2870-L2892}{\textcolor{accent}{\textsection\,15.3, version a2d7d99}}. La formule de parité du manuscrit est prise comme hypothèse de travail.
+
+[2] OpenAI, \emph{The Poisson--Dirichlet law for prime predecessors},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026/build/sections/03-determinant.tex\#L1-L58}{\textcolor{accent}{\textsection\,3, version 25d68c0}}. L'estimation marquée est utilisée sous sa forme énoncée. Sa preuve n'est pas auditée ici.
+
+[3] H.~Davenport, \emph{Multiplicative Number Theory}, 3\textsuperscript{e} éd.,
+et J.~Friedlander, H.~Iwaniec, \emph{Opera de Cribro}, pour les
+estimations classiques de sommes sur les premiers et de crible.}
+\end{document}

@@ -1,0 +1,457 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={Goldbach et la propagation des échecs},pdfauthor={Note de travail pour Idriss Olivier Bado}]{hyperref}
+\definecolor{deep}{HTML}{123B48}
+\definecolor{accent}{HTML}{087465}
+\newcommand{\Prime}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathrm e}
+\newcommand{\head}[2]{\par\noindent{\color{accent}\sffamily\bfseries\small #1}\par
+  \vspace{4pt}{\LARGE\sffamily\bfseries\color{deep}#2\par}\vspace{7pt}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\sffamily\bfseries\color{deep}#1}\par\smallskip}
+\newcommand{\emphkey}[1]{\textcolor{deep}{\textbf{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{deep}GOLDBACH \enspace/\enspace PROPAGATION}
+\rhead{\small\sffamily\color{accent}21 DÉCEMBRE 2026}
+\lfoot{\small\sffamily\color{deep}Recherche pour Idriss Olivier Bado \enspace\textbullet\enspace À relire}
+\rfoot{\small\sffamily\color{deep}\thepage}
+\linespread{1.02}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rough}{\mathrm{rug}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\av}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eph}[1]{\exp(2\pi\mathrm i #1)}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ph}{\varphi}
+\newcommand{\liou}{\lambda}
+\newcommand{\mfr}{\mathfrak m}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\V}{\mathcal V}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Min}{\mathfrak m}
+\newcommand{\Maj}{\mathfrak M}
+\newcommand{\Fo}{\mathcal F}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rh}{\varrho}
+\newcommand{\Prm}{\mathcal P}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\db}{\,\mathrm d\beta}
+\newcommand{\da}{\,\mathrm d\alpha}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cond}{\operatorname{cond}}
+
+\newcommand{\I}{\mathcal I}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\Aset}{\mathcal A}
+\newcommand{\lev}{\vartheta}
+\newcommand{\Lu}{\log\log}
+\newcommand{\Pg}{P^{+}}
+\newcommand{\spm}{\mathop{\rm supp}}
+\head{01 \enspace / \enspace NOTE DE RECHERCHE}{Un échec de Goldbach peut-il se propager\\aux hauteurs voisines ?}
+\emphkey{Pour Idriss Olivier Bado \enspace$\cdot$\enspace 21 décembre 2026.}
+
+Au rang premier $P$, une hauteur paire $N>P$ échoue au sens de Williamson si pour tout premier impair $i\le P$, le complément $N-i$ est non premier et tous ses facteurs premiers sont $<P$. Nous étudions la possibilité de reproduire cet échec à d'autres hauteurs. La construction du Mur I et le cadre des deux murs sont dus à Idriss Olivier Bado [1].
+
+\topic{Le cas décisif}
+Soit $p$ le premier précédant $P$. Pour $N=3p+3$, la ligne $i=3$ réussit à tous les rangs premiers impairs jusqu'à $p$, grâce à $N-3=3p$. Tout complément composé au rang $P$ est impair et son plus grand facteur premier vaut au plus $(N-3)/3=p$. L'échec à $P$ équivaut donc à l'absence d'un couple de premiers avec $i\le P$.
+
+\topic{Trois résultats proposés}
+\emphkey{1. Diviseurs communs.} Pour $2P\le N\le4P$, si tous les compléments sont composés, cherchons le plus petit nombre de décalages pairs $0<t\le P$ qui, ensemble, permettent de conserver au moins un facteur premier de chaque $N-i$ dans un $N+t-i$. Sous Elliott--Halberstam complète (EH), ce minimum vaut
+\[
+ \boxed{\qquad P^{1/2+o(1)} .\qquad}
+\]
+Chaque ligne peut pourtant choisir son propre décalage dans la liste. Aux pages 2 à 4, on donne aussi des résultats inconditionnels.
+
+\emphkey{2. Indices restreints.} Il existe un ensemble fixe de premiers de densité relative un pour lequel des échecs isolés apparaissent aux rangs $p_j^+$, même si les hauteurs paires voisines à toute distance polylogarithmique fixée ont de nombreuses représentations. La primalité des compléments reste celle des entiers usuels.
+
+\emphkey{3. Distribution.} Nous identifions la perte de distribution qui rend cette construction possible. Une variante pondérée conserve les estimations de type EH mais modifie les deux sommants.
+
+Chaque variante change une hypothèse du problème. La propagation d'un véritable échec pour l'ensemble de tous les premiers reste ouverte.
+
+\newpage
+\head{02 \enspace / \enspace DÉCALAGE UNIQUE}{Combien de lignes perdent tous leurs diviseurs ?}
+Soient $P$ grand, $2P\le N\le4P$ pair, $L=\log P$, $L_2=\log L$ et $\I=\{i\in\Prime:3\le i\le P\}$. Écrivons $m=|\I|$ et
+\[
+ U_N(D)=\#\{i\in\I:(N-i,D)=1\},\qquad
+ \Sg(N)=2\prod_{r>2}\left(1-\frac1{(r-1)^2}\right)
+   \prod_{\substack{r\mid N\\r>2}}\frac{r-1}{r-2},
+\]
+les produits étant sur les premiers. Pour $D=|t|>0$, les lignes comptées n'ont aucun diviseur premier commun avant et après translation, car $(N-i,N+t-i)=(N-i,t)$.
+
+\topic{Proposition 1}
+Pour toute constante $C>0$ fixée, uniformément en $N$,
+\[
+ \boxed{\quad\min_{\substack{0<|t|\le P^C\\2\mid t}} U_N(|t|)
+  =(e^{-\gamma}+o(1))\frac{\Sg(N)m}{\log\log P}.\quad} \tag{1}
+\]
+Ici $\gamma$ est la constante d'Euler. On n'impose aucune propriété de primalité à $N+t-i$ dans cette identité.
+
+\topic{Preuve}
+Pour $z=cL$ avec $c>0$ fixe, ou $z=LL_2^2$, le lemme fondamental du crible en dimension un et Bombieri--Vinogradov [2,3] donnent
+\[
+ U_N\Big(\prod_{r\le z}r\Big)
+ =(1+o(1))m\,V_N(z),\qquad
+ V_N(z)=\prod_{\substack{2<r\le z\\r\nmid N}}\frac{r-2}{r-1}.
+\]
+En effet, pour $d$ sans carré premier à $2N$, la condition $d\mid N-i$ a densité $1/\ph(d)$. Les premiers divisant $N$ ne coûtent que $O(L)$ indices $i$. Au niveau $P^{1/3}$, les restes cumulés sont $O_A(P/L^A)$ pour tout $A$ fixé et le rapport des logarithmes tend vers l'infini. Par Mertens,
+$V_N(z)=(1+o(1))e^{-\gamma}\Sg(N)/\log z$.
+Le produit omis sur les $r\mid N$, $r>z$, a un logarithme $O(L/(z\log z))$.
+
+Pour la majoration, prendre $t=\prod_{r\le CL/2}r\le P^C$ par le théorème des nombres premiers. Pour la minoration, cribler par tous les $r\le LL_2^2$, puis retirer les lignes touchées par les $r\mid t$ plus grands. Il y en a $O_C(L/L_2)$ de ces facteurs. Jusqu'à $\sqrt P$, Brun--Titchmarsh donne $O(P/(rL)+1)$ lignes par facteur. Au-delà, la borne triviale est $O(\sqrt P+1)$. Au total on perd $o(m/L_2)$, ce qui prouve (1).
+
+
+\newpage
+\head{03 \enspace / \enspace PLUSIEURS DÉCALAGES}{Le seuil de la racine carrée}
+Supposons tous les $N-i$, $i\in\I$, composés, toujours avec $2P\le N\le4P$. Soit $K_N$ le plus petit cardinal d'un ensemble $\mathcal H$ de décalages pairs $0<t\le P$ tels que
+\[
+ \forall i\in\I\quad\exists t\in\mathcal H,\qquad (N-i,N+t-i)>1.
+\]
+On étudie une condition nécessaire à la réutilisation d'un diviseur sur chaque ligne. Il ne faut pas confondre $K_N$ avec le nombre de hauteurs en échec.
+
+\topic{Théorème 2}
+Pour toute suite vérifiant ces hypothèses avec $P\to\infty$, on a inconditionnellement, $P^{1/4-o(1)}\le K_N\ll\sqrt P/\log P$. Sous EH à tout niveau fixe $<1$, on a
+\[
+ \boxed{\qquad K_N=P^{1/2+o(1)}.\qquad} \tag{2}
+\]
+Plus précisément, pour $0<\alpha<\beta<1/2$ et $\beta>1/4$, sous EH toute liste de taille $\le P^\alpha$ laisse sans diviseur conservé au moins
+\[
+ \left(2\log\frac{1-\beta}{\beta}-o(1)\right)\Sg(N)\frac{P}{L^2}
+ \quad\text{lignes}. \tag{3}
+\]
+
+\topic{Preuve}
+Chaque complément composé possède un facteur premier $r\le2\sqrt P$. La liste de tous les $2r$ pour ces premiers suffit et donne la majoration. Pour la minoration, posons $D=\prod_{t\in\mathcal H}t$. On a $\log D\le P^\alpha L$. Parmi les lignes dont tous les facteurs premiers sont $>P^\beta$, les diviseurs de $D$ en touchent au plus
+\[
+ \frac{P^\alpha}{\beta}\left(P^{1-\beta}+1\right)=o(P/L^2).
+\]
+En effet, il faut un premier $r\mid D$ dépassant $P^\beta$ et chaque $r$ impose une classe modulo $r$.
+
+Au niveau $P^\lev$, pour $2\beta<\lev<1$, le crible linéaire inférieur [3] donne au moins $(f(\lev/\beta)-o(1))mV_N(P^\beta)$ lignes sans petit facteur. Les restes sont contrôlés par EH, avec les mêmes densités que page 2. Pour $2<s\le4$, $f(s)=2e^\gamma\log(s-1)/s$. En faisant tendre le niveau fixe $\lev$ vers un après le passage à la limite inférieure, on obtient (3). Si $\alpha<1/4$, on peut choisir $\alpha<\beta<1/4$ et $2\beta<\lev<1/2$ assez proche de $2\beta$. Bombieri--Vinogradov suffit alors à la minoration inconditionnelle. \hfill$\square$
+
+\newpage
+\head{04 \enspace / \enspace LIGNES SANS PETIT FACTEUR}{Deux hauteurs ont peu de ces lignes en commun}
+Pour $\beta\in(0,1/2)$ fixé et $2P\le M\le4P$ pair, posons
+\[
+ \R_\beta(M)=\{i\in\I:\text{tout facteur premier de }M-i
+                                 \text{ dépasse }P^\beta\}.
+\]
+Si $M=N$ est une hauteur en échec et $\beta>1/3$, chacun des compléments ainsi sélectionnés a exactement deux facteurs premiers, avec multiplicité, pour $P$ grand. Les carrés n'en représentent que $O(\sqrt P)$.
+
+\topic{Proposition 3}
+Pour $M\ne N$ dans la plage précédente, on a inconditionnellement
+\[
+ |\R_\beta(M)\cap\R_\beta(N)|\ll_\beta
+          \frac{P(\log\log P)^2}{L^3}. \tag{4}
+\]
+Sous EH, pour chaque $\beta<1/2$, les deux ensembles ont chacun $\gg_\beta P/L^2$ éléments. Leur intersection est donc négligeable devant chacun d'eux, même si les deux hauteurs sont voisines.
+
+\topic{Preuve}
+Appliquons le crible supérieur de dimension trois [2] aux formes $x,N-x,M-x$ sur $1\le x\le P$. On crible jusqu'à $P^\sigma$ avec $\sigma>0$ assez petit et $\sigma<\beta$. Les premiers $x\le P^\sigma$ sont ajoutés au coût $O(P^\sigma)$. Pour un premier $r>3$ ne divisant pas $\Delta=NM(N-M)$, les trois résidus interdits sont distincts. Pour les autres $r>3$, il en reste au moins un. Le coût relatif maximal d'une collision est donc
+\[
+ \prod_{\substack{r\mid\Delta\\r>3}}\frac{1-1/r}{1-3/r}
+ \ll\prod_{r\mid\Delta}(1-1/r)^{-2}\ll(\log\log P)^2 .
+\]
+Les petits premiers peuvent être laissés de côté. Le crible donne (4). La minoration sous EH est celle de la page 3 avec $\lev>2\beta$, que $M$ soit en échec ou non.
+
+\topic{Conséquence pour une tentative de propagation}
+Sous EH, une liste de $o(L/L_2^2)$ hauteurs distinctes de $N$ ne peut retrouver, même en réunissant leurs ensembles $\R_\beta$, qu'une proportion $o(1)$ de $\R_\beta(N)$. Ce calcul porte sur l'identité des indices. Il n'empêche pas une autre hauteur de recréer ses propres lignes à d'autres indices.
+
+
+\newpage
+\head{05 \enspace / \enspace MODÈLE À INDICES RESTREINTS}{Des échecs isolés aux rangs suivants}
+Pour $A\subseteq\Prime$, posons $G_A(M;J)=\#\{i\in A\cap J:M-i\in\Prime\}$. Écrivons $G$ pour $G_{\Prime}$. À chaque rang, limitons les indices impairs à ceux de $A$, en gardant les facteurs premiers usuels des compléments et les rangs premiers usuels.
+
+\topic{Théorème 4 proposé}
+Il existe un ensemble fixe $A\subseteq\Prime$ contenant $3$ et une suite de premiers $p_j\to\infty$ tels que, pour $P_j$ premier suivant $p_j$, $N_j=3p_j+3$ et $I_j=[P_j/3,P_j/2]$, les propriétés suivantes soient simultanées.
+
+\emphkey{Densité.} Les premiers $p_j,P_j$ appartiennent à $A$ et
+\[
+ \#\{i\le X:i\in\Prime\setminus A\}
+       \ll X\log\log(10X)/\log^2(2X).
+\]
+\emphkey{Échec au centre.} À $N_j$, tous les rangs précédents réussissent dans le problème restreint et le rang $P_j$ échoue. On a
+\[
+ G_A(N_j;\mathbb R)=0,\qquad G(N_j;I_j)\gg N_j/\log^2 N_j .
+\]
+\emphkey{Voisinage.} Pour tout $B>0$ fixé, dès que $j$ est assez grand, on a simultanément
+\[
+ \boxed{\quad G_A(N_j+t;I_j)\gg N_j/\log^2 N_j,\qquad
+       0<|t|\le(\log N_j)^B,\quad 2\mid t .\quad} \tag{5}
+\]
+\emphkey{Toutes les autres hauteurs.} Si $M\ge 6$ diffère de tous les $N_j$, alors, uniformément en l'intervalle $J$,
+\[
+ 0\le G(M;J)-G_A(M;J)\ll\frac{M(\log\log(10M))^2}{\log^3(2M)}. \tag{6}
+\]
+
+\topic{Portée logique}
+L'ensemble $A$ garde une proportion tendant vers un des premiers. La ligne $3$ et les indices $p_j,P_j$ sont conservés. Pourtant le problème modifié admet des échecs isolés. La perte en distribution modulo $5$ est calculée page 12. La construction ne contredit aucune conjecture sur les vrais premiers.
+
+\newpage
+\head{06 \enspace / \enspace CHOIX DES CENTRES}{Un intervalle fixe pour les représentations}
+Soient $Y$ grand, $L=\log Y$ dans les pages 6 à 8, $J_Y=[0{,}36Y,0{,}47Y]$. Pour tout $A_0>0$, sauf $O_{A_0}(Y/L^{A_0})$ entiers pairs $M\in[2{,}9Y,3{,}2Y]$, on a
+\[
+ G(M;J_Y)\ge c_0Y/L^2 \tag{7}
+\]
+avec $c_0>0$ absolu. Rappelons la preuve classique pour préciser l'uniformité en $M$.
+
+\topic{Arcs mineurs}
+Soient $w,v$ lisses à valeurs dans $[0,1]$, $w$ supporté dans $(0{,}36,0{,}47)$, $W=\int w>0$ et $v$ supporté dans $(2,3)$, égal à un sur $[2{,}4,2{,}9]$. Notons $e(x)=\exp(2\pi\mathrm i x)$, $S_u(\alpha)=\sum_n\Lambda(n)u(n/Y)e(n\alpha)$ et $V_u(\beta)=\int u(x/Y)e(x\beta)\dx$ pour $u=w,v$. Prenons $Q=L^D$, avec $D>A_0+15$, et les arcs $|\alpha-a/q|\le Q/Y$ modulo un pour $q\le Q$, $(a,q)=1$.
+
+Hors de ces arcs, Dirichlet donne une approximation avec $Q< q\le Y/Q$ et erreur $\le q^{-2}$, à l'arrondi près. On peut prendre $Y$ réel et la borne $1/(q(\lfloor Y/Q\rfloor+1))$ par le principe des tiroirs. La borne de Vaughan [4] et la sommation partielle donnent $|S_w|\ll YL^4/\sqrt Q$. Comme $\int_0^1|S_v|^2\ll YL$, Bessel donne une somme des carrés des coefficients mineurs $\ll Y^3 L^9/Q$.
+
+\topic{Arcs principaux}
+Siegel--Walfisz et la sommation partielle donnent pour chaque $C$ fixé
+$S_u(a/q+\beta)=\mu(q)V_u(\beta)/\ph(q)+O_{C,D}(Y/L^C)$.
+Les puissances des premiers divisant $q$ sont négligeables. Les arcs sont disjoints pour $Y$ grand. En prenant $C>4D+10$, le coefficient principal du produit vaut, à $o(Y)$ près,
+\[
+ \left(\sum_{q\le Q}\frac{\mu^2(q)c_q(M)}{\ph(q)^2}\right)
+ \int_{|\beta|\le Q/Y}V_w(\beta)V_v(\beta)e(-M\beta)\db ,
+\]
+où $c_q(M)$ est la somme de Ramanujan. L'intégrale vaut $YW+o(Y)$ par inversion et décroissance rapide.
+
+
+\newpage
+\head{07 \enspace / \enspace CRIBLE SUPÉRIEUR}{Réserver les rangs et les petits indices}
+Pour $M$ pair et $q$ sans carré, écrivons $q=ab$ avec $a\mid M$ et $(b,M)=1$. Le coefficient de la somme tronquée vaut $\mu(b)/(\ph(a)\ph(b)^2)$. Pour chaque $a\le Q$ admis, le terme $b=1$ est présent. La somme absolue relative de tous les autres est au plus
+\[
+ \prod_{r>2}(1+(r-1)^{-2})-1\le\exp(\pi^2/24)-1<0{,}51.
+\]
+Ainsi la somme est au moins $0{,}49$ grâce à $a=1$. Hors de $O(YL^9/Q)$ valeurs de $M$, la contribution mineure a module au plus $YW/10$. Les puissances premières propres coûtent $O(\sqrt Y L^2)$, et chaque couple premier pèse $O(L^2)$. Cela prouve (7).
+
+\topic{Une borne pour les formes affines}
+Pour $k=2,3$ formes $a_\nu n+b_\nu$ de coefficients directeurs non nuls, bornés en valeur absolue par trois, avec déterminants deux à deux non nuls, le crible de Selberg [2] donne sur un intervalle de longueur $X\ge3$ la borne
+\[
+ \#\{n:a_\nu n+b_\nu\in\Prime\ \text{pour tout }\nu\}
+ \ll \frac{X}{\log^k X}
+ \left(\log\log(10|\Delta|)\right)^{k-1}.
+ \tag{8}
+\]
+Ici $\Delta=\prod_{\nu<\rho}(a_\nu b_\rho-a_\rho b_\nu)$. Pour $r>3$, les $k$ classes interdites sont distinctes sauf si $r\mid\Delta$. La perte locale est au plus $(1-1/r)/(1-k/r)$. Leur produit est $\ll (|\Delta|/\ph(|\Delta|))^{k-1}$ comme page 4. Les valeurs des formes $\le X^\sigma$ ajoutent $O_k(X^\sigma)$ cas pour $\sigma$ petit fixé. Les termes de reste du crible sur les entiers sont uniformes par rapport aux translations, chaque classe ayant une erreur $\le1$.
+
+\topic{Le rang suivant}
+Choisissons $p\in[Y,1{,}01Y]$ premier, $p\equiv1\pmod 5$. Il y a $\gg Y/L$ candidats. Posons $N=3p+3$. Soit $P=p+g$ le premier suivant. Les écarts $g>L^{3/2}$ éliminent $O(Y/L^{3/2})$ candidats par disjonction des intervalles. Pour $2\le g\le L^{3/2}$ pair, écartons les cas où $N-P=2p+3-g$ est premier. Les formes $p,p+g,2p+3-g$ ont pour déterminants $g,3-g,3-3g$, non nuls. En sommant (8), le coût est $O(Y(\log L)^2/L^{3/2})=o(Y/L)$. Enfin, $N-p=2p+3$ est divisible par cinq et composé.
+
+\newpage
+\head{08 \enspace / \enspace CONSTRUCTION}{Choisir une seule suite pour toutes les échelles}
+À l'étape $j\ge1$, posons $K=N_{j-1}$ avec $N_0=10$, et prenons $Y=Y_j$ aussi grand que nécessaire, avec $L=\log Y>K^{20}$. À chaque candidat de la page 7 associons
+\[
+ N=3p+3,\qquad \Del(N)=\{i\in\Prime:N-i\in\Prime\},\qquad
+ D_N(X)=\#(\Del(N)\cap[1,X]).
+\]
+Pour $i=3$, $N-i=3p$ est composé. Pour $i\ne3$ fixé, les deux formes $p,3p+3-i$ ont un déterminant non nul. Posons $B_Y=\exp(L^{1/8})$. L'estimation (8) donne, pour $2\le X\le2B_Y$,
+\[
+ \sum_{p}D_{3p+3}(X)\ll YX(\log L)/L^2 ,
+\]
+la somme étant sur les candidats initiaux. Retirer ceux avec $D_N(K)>0$ coûte donc $O(YK(\log L)/L^2)=o(Y/L)$.
+
+\topic{Uniformité sur les premiers segments}
+Pour chaque $X=2^k\le2B_Y$, écartons les candidats avec $D_N(X)>X/\log^3(2X)$. En sommant les majorations de Markov, la perte totale est
+\[
+ \ll \frac{Y\log L}{L^2}\sum_{1\le k\ll L^{1/8}}(1+k)^3
+ \ll Y(\log L)/L^{3/2}=o(Y/L).
+\]
+Les bornes dyadiques conservées donnent $D_N(X)\ll X/\log^3(2X)$ pour tout $2\le X\le B_Y$, avec constante absolue.
+
+\topic{Un voisinage entier de succès}
+Exigeons (7) pour tous les $M=N+t$ avec $t$ pair et $|t|\le(2L)^j$, y compris $t=0$. À $j$ fixé tous ces $M$ sont dans la plage de (7) si $Y$ est assez grand. Pour chaque $t$, $p\mapsto 3p+3+t$ est injective. Avec $A_0=j+4$, on perd $O_j(Y/L^4)$ candidats. Il reste donc un choix $p_j$ satisfaisant toutes les contraintes, et $J_{Y_j}\subset I_j$.
+
+Définissons alors $N_j=3p_j+3$, $\Del_j=\Del(N_j)$ et
+\[
+ A=\Prime\setminus\bigcup_{j\ge1}\Del_j .
+\]
+Les blocs $\Del_j\subset(N_{j-1},N_j]$ sont disjoints. Les trois indices $3,p_j,P_j$ sont conservés à toutes les étapes.
+
+
+\newpage
+\head{09 \enspace / \enspace PREUVE DU THÉORÈME 4}{La perte aux autres hauteurs}
+Fixons $M\ge 6$ différent de tous les $N_j$. Pour un bloc $\Del_j$, notons $E_j(M)$ le nombre de premiers retirés $i\le M$ tels que $M-i$ soit premier. Le nombre de premiers de ce bloc jusqu'à $M$ est $D_{N_j}(M)$.
+
+Si $M\le B_{Y_j}$, la construction donne
+\[
+ E_j(M)\le D_{N_j}(M)\ll M/\log^3(2M).
+\]
+Si $M>B_{Y_j}$, on a $\log N_j\ll(\log M)^8$. Appliquons (8) d'une part à $i,N_j-i$, d'autre part à $i,N_j-i,M-i$. Pour ces trois formes le produit des déterminants vaut en valeur absolue $|MN_j(N_j-M)|\ne0$. Ainsi
+\[
+ D_{N_j}(M)\ll\frac{M\log\log(10M)}{\log^2(2M)},\qquad
+ E_j(M)\ll\frac{M(\log\log(10M))^2}{\log^3(2M)} .
+\]
+La première borne reste valable à $M=N_j$, car elle ne fait intervenir que deux formes.
+
+\topic{Somme sur les blocs}
+Si $N_{k-1}<M\le N_k$, les blocs futurs n'interviennent pas. Il suffit d'appliquer les bornes aux blocs $k$ et $k-1$ lorsqu'ils existent. Pour $k\ge3$, les blocs antérieurs comptent ensemble au plus $N_{k-2}<(\log M)^{1/20}$ entiers. Cela donne la densité annoncée et (6), car restreindre $i$ à une fenêtre $J$ ne peut augmenter la perte.
+
+\topic{Le rang critique}
+À $N_j$ tous les indices de représentations ont été supprimés. Comme $3$ reste admis et $N_j-3=3p_j$, tous les rangs impairs jusqu'à $p_j$ réussissent. Au rang $P_j$, chaque complément d'un indice impair conservé est composé et ses facteurs sont $\le p_j$. C'est exactement l'échec pour les indices restreints.
+
+À une hauteur voisine de (5), la perte de (6) est $o(N_j/\log^2 N_j)$. Ces hauteurs ne rencontrent aucun autre centre pour $j$ grand. Puisque $\log N_j\le2\log Y_j$ et $j\to\infty$, la borne imposée page 8 donne (5). Même en demandant les deux sommants dans $A$, la perte est au plus doublée par symétrie. \hfill$\square$
+
+\newpage
+\head{10 \enspace / \enspace MODÈLE PONDÉRÉ}{Conserver les estimations de progression}
+Sur les mêmes centres, une seconde construction donne une fonction $w:\Prime\to\{0,1,2\}$. Pour $M>0$, écrivons
+\[
+ G_w(M;J)=\sum_{\substack{i\in J\cap\Prime\\M-i\in\Prime}}w(i)w(M-i).
+\]
+
+\topic{Théorème 5 proposé}
+On peut choisir $w=1$ hors de $\bigcup_j\Del_j$ de sorte que
+\[
+ \boxed{\quad G_w(N_j;\mathbb R)=0,\qquad
+ |G_w(M;J)-G(M;J)|\ll\sqrt{M\log(2M)}
+ \quad(M\notin\{N_j\}).\quad} \tag{9}
+\]
+La seconde borne est uniforme en $J$. Simultanément, pour tout $X\ge2$, intervalle $J\subset[1,X]$, $q\le X$ et $a\bmod q$, on a
+\[
+ \left|\sum_{\substack{i\in J\cap\Prime\\i\equiv a\bmod q}}(w(i)-1)\right|
+ \ll \sqrt{(X/q+1)\log(2X)} . \tag{10}
+\]
+Ainsi, si les premiers satisfont EH, les poids $w$ satisfont les mêmes estimations linéaires de distribution. La restriction sur les deux variables dans (9) est essentielle.
+
+\topic{Construction}
+Les paires $\{u,v\}$ avec $u<v$ premiers et $u+v=N_j$ sont disjointes à l'intérieur d'un bloc et entre blocs. Il n'y a pas de paire diagonale car $N_j/2=3(p_j+1)/2$ est composé. Tirons un signe indépendant équiprobable $\epsilon_{\{u,v\}}$ pour chaque paire. Posons
+\[
+ w(u)=1+\epsilon_{\{u,v\}},\qquad w(v)=1-\epsilon_{\{u,v\}},
+\]
+et $w(i)=1$ en dehors des paires. Chaque paire centrale a un facteur de poids zéro, d'où l'annulation exacte en (9). La masse totale de chaque paire reste deux.
+
+Pour une somme de (10), chaque signe intervient avec coefficient $-1,0$ ou $1$. Au plus $X/q+1$ signes interviennent. La borne exponentielle de Hoeffding [5] donne une probabilité d'échec $\ll X^{-12}$ pour chaque choix en prenant la constante implicite assez grande.
+
+
+\newpage
+\head{11 \enspace / \enspace CONCENTRATION}{Une seule réalisation pour tous les intervalles}
+Si $M$ n'est pas un centre et $u+v=M$ avec $u\ne v$, les variables $w(u),w(v)$ sont indépendantes, de moyenne un. En effet, deux variables distinctes dépendantes auraient pour somme des indices un des $N_j$. Le seul terme diagonal possible entraîne une erreur d'espérance d'au plus un. Ainsi
+\[
+ \left|\mathbb E G_w(M;J)-G(M;J)\right|\le1.
+\]
+
+\topic{Différences bornées}
+À $M$ fixé, un signe porte sur deux premiers, chacun intervenant au plus une fois dans chaque position d'une paire ordonnée. Changer ce signe affecte donc au plus quatre termes, chacun compris entre zéro et quatre. Au plus $M$ signes interviennent. L'inégalité de McDiarmid [5] donne pour $M\le X$ et $u>0$
+\[
+ \Pr\big(|G_w(M;J)-\mathbb E G_w(M;J)|>u\big)
+ \le 2\exp\left(-\frac{2u^2}{256X}\right).
+\]
+Avec $u=C\sqrt{X\log(2X)}$ et $C$ assez grand, la probabilité est $O(X^{-12})$.
+
+Pour $X$ dyadique, il y a $O(X^2)$ intervalles distincts sur les entiers, $O(X^2)$ couples $(q,a)$ et $O(X)$ hauteurs $M\le X$. La somme des probabilités d'échec de (9) et (10), sur ces paramètres puis sur les échelles, est finie. Borel--Cantelli donne une réalisation valable à toutes les grandes échelles. Prendre la première échelle dyadique supérieure et ajuster la constante pour les petites échelles achève la preuve.
+
+\topic{Passage au niveau de distribution}
+Pour tout $\eta>0$ fixé inférieur à un, la somme des majorants de (10) sur $q\le X^{1-\eta}$ est
+\[
+ \ll X^{1-\eta/2}\sqrt{\log(2X)}.
+\]
+Ajouter le facteur $\log i$ coûte au plus un facteur $O(\log X)$ par sommation partielle. Dans les deux conventions, le coût est $o_A(X/\log^A X)$ pour chaque $A$ fixé. La conclusion porte sur les estimations d'EH appliquées aux sommes sur les premiers. Les poids ne vérifient pas pour autant toutes les identités multiplicatives des indicatrices de primalité. \hfill$\square$
+
+\newpage
+\head{12 \enspace / \enspace RIGIDITÉ}{Ce que le crible empêche de retirer}
+Dans le théorème 4, $N_j\equiv1\pmod5$. Un premier retiré $i\in\Del_j$ avec $i\equiv1\pmod5$ doit vérifier $N_j-i=5$. Au plus un tel indice apparaît dans le bloc, alors que $|\Del_j|\gg N_j/\log^2 N_j$. Les blocs antérieurs ont taille totale $\le N_{j-1}$. Le théorème des nombres premiers en progressions au module cinq donne donc, avec $\pi_A$ le comptage de $A$,
+\[
+ \pi_A(N_j;5,1)-\tfrac14\pi_A(N_j)\gg N_j/\log^2 N_j . \tag{11}
+\]
+Même avec une normalisation par sa propre masse, $A$ présente un biais détectable.
+
+\topic{Proposition 6. Un critère pour les vrais compléments}
+Soit $F\subseteq\Prime\cap[3,P]$ un ensemble d'indices retirés. Pour $0<\theta<1$ fixé, posons
+\[
+ \mathcal E_\theta(F)=\sum_{q\le P^\theta}
+ \max_{(a,q)=1}\left|\#\{i\in F:i\equiv a\bmod q\}
+                         -\frac{|F|}{\ph(q)}\right|.
+\]
+Pour $2P\le N\le4P$ pair, le nombre de couples perdus en retirant $F$ du premier sommant est au plus
+\[
+ \boxed{\quad C_\theta\Sg(N)\frac{|F|}{L}+\mathcal E_\theta(F).\quad} \tag{12}
+\]
+En effet, si $N-i$ est premier alors il est $\ge P$ et échappe au criblage par les premiers $r<P^{\theta/3}$ ne divisant pas $2N$. Utilisons les poids supérieurs du crible linéaire [3] au niveau $P^\theta$. Pour tout module $q$ intervenant, $(q,N)=1$ et le reste est contrôlé par la classe $N\bmod q$. Les coefficients ont module au plus un. Le terme principal est $\ll_\theta|F|V_N(P^{\theta/3})$, ce qui donne (12).
+
+En particulier, si $|F|=o(P/L)$ et si l'on efface $\gg\Sg(N)P/L^2$ couples du premier sommant, alors $\mathcal E_\theta(F)\gg\Sg(N)P/L^2$. Si EH est disponible pour les premiers et une estimation analogue normalisée par sa masse pour l'ensemble conservé, la différence des deux estimations interdit une telle perte.
+
+\topic{Pourquoi le biais est inévitable}
+Les deux modèles de la note ne partagent donc pas une même faiblesse. Dans (11), la suppression d'indices est visible dans une classe fixe. Dans (10), des poids de valeur deux compensent les suppressions, et on change aussi le test de primalité du second sommant. La page 14 explicite cette différence.
+
+
+\newpage
+\head{13 \enspace / \enspace VÉRIFICATION FINIE}{Un centre et ses $100\,153$ autres hauteurs}
+Le script \texttt{verifier\_propagation.py} construit un bloc unique. On choisit pour $p$ le plus petit premier de $[100\,001,101\,001]$ congru à $1$ modulo cinq pour lequel $3p+3-P$ est composé, avec $P$ le premier suivant. Il donne
+\[
+ p=100\,151,\quad P=100\,153,\quad N=300\,456,\qquad
+ I=[33\,385,50\,076]\cap\mathbb Z .
+\]
+L'ensemble $\Del(N)$ a $6\,528$ éléments. Il contient tous les indices premiers d'une représentation de $N$ sur la plage entière. Dans l'expérience restreinte, on enlève ces indices du premier sommant. Dans l'expérience pondérée, on donne les poids zéro et deux aux deux éléments de chaque paire selon un tirage de graine $20261221$.
+
+\topic{Résultats dans la fenêtre $I$}
+Pour chaque entier pair $M$ entre $2P$ et $4P$ inclus, on compte exactement les couples à premier sommant dans $I$. Les minima ci-dessous excluent le centre $N$.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lrrr}
+\hline
+Calcul & À $N$ & Minimum ailleurs & Hauteur du minimum\\
+\hline
+Premiers ordinaires & 354 & 133 & $326\,752$\\
+Indices restreints & 0 & 83 & $329\,786$\\
+Deux poids & 0 & 110 & $268\,066$\\
+\hline
+\end{tabular}
+\end{center}
+Le centre est la seule hauteur paire de cet intervalle dont le compteur modifié s'annule, pour chacune des deux variantes. Dans le problème d'origine, les $354$ couples subsistent. L'exemple ne fournit donc aucun contre-exemple à Goldbach.
+
+\topic{Contrôle des diviseurs communs}
+Pour les $9\,602$ lignes premières impaires ordinaires jusqu'à $P$, le minimum exact de $U_N(t)$ sur les $50\,076$ décalages pairs $0<t\le P$ vaut $5\,079$. Il est atteint à $t=39\,270$. Ce calcul utilise $\sum_{d\mid (t,N-i)}\mu(d)=\1_{(t,N-i)=1}$, puis un contrôle direct du minimum obtenu par les PGCD.
+
+\topic{Méthode de calcul}
+Après un crible d'Ératosthène, les indices sont codés en ordre inverse dans un entier binaire. Le masque des compléments est décalé de sorte que ses bits correspondent aux mêmes indices. Le nombre de bits communs donne le nombre de couples. Pour les poids, l'identité $w=\1_{w\ge1}+\1_{w\ge2}$ ramène le calcul à quatre intersections. Des sommes directes vérifient le centre et les hauteurs multiples de $8192$.
+
+Le calcul illustre les mécanismes des théorèmes 4 et 5. Il ne vérifie ni EH ni les seuils de leurs estimations asymptotiques.
+
+\newpage
+\head{14 \enspace / \enspace SYNTHÈSE}{Ce qui manque pour les vrais premiers}
+La borne proposée dans [6] sur le nombre de hauteurs exceptionnelles d'une progression est de l'ordre de $\sqrt H(\log P)^3$ à précision fixée. Elle est compatible avec une seule exception. Les estimations d'énergie additive présentent la même limite pour un singleton, d'énergie un.
+
+La proposition 1 quantifie la perte d'information lorsqu'on décale les lignes en essayant de garder leurs diviseurs. Le théorème 2 montre qu'une liste courte de décalages ne suffit même pas pour conserver un diviseur par ligne en réunissant les décalages. Ce théorème ne compte pas des hauteurs en échec.
+
+\topic{Le point où les deux modèles diffèrent}
+Dans le premier modèle, les compléments sont testés avec les facteurs premiers ordinaires. L'ensemble d'indices a perdu la distribution requise par EH. Dans le deuxième, la distribution linéaire est conservée mais le crible de $N-i$ sur les indices de poids $w(i)$ détecterait
+\[
+ \sum_{\substack{i\in J\cap\Prime\\N-i\in\Prime}} w(i)
+ \quad\text{alors que le compteur annulé est}\quad
+ \sum_{\substack{i\in J\cap\Prime\\N-i\in\Prime}} w(i)w(N-i).
+\]
+Pour $J=\mathbb R$ et $N=N_j$, la première somme est exactement $|\Del_j|$, car les poids de chaque paire s'additionnent à deux. La seconde est nulle. L'écart est donc de l'ordre du signal recherché ou davantage. Ces exemples ne démontrent aucune impossibilité de déduire Goldbach de EH.
+
+\topic{Références}
+{\small
+[1] I.~O.~Bado, \href{https://github.com/paulbado/Goldbachproof/blob/a2d7d9949a1ab36981dcb9ea9b1b1a1ac7885fbf/docs/tex/closure-chain-reduction-and-obstruction.tex}{\textcolor{accent}{\emph{Prime factors of reflected primes and the two walls in Williamson's approach to Goldbach}}}, version a2d7d99, définitions et problème ponctuel.
+
+[2] J.~Friedlander et H.~Iwaniec, \emph{Opera de Cribro}, AMS, 2010. Voir aussi T.~Tao, \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{\textcolor{accent}{\emph{254A, Notes 4, Some sieve theory}}}.
+
+[3] T.~Tao, \href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{\textcolor{accent}{\emph{The linear sieve and Chen's theorem}}}, formules (10)--(11), et notes du même cours sur Bombieri--Vinogradov et Siegel--Walfisz.
+
+[4] \href{https://encyclopediaofmath.org/wiki/Vaughan_identity}{\textcolor{accent}{\emph{Vaughan identity}}}, Encyclopedia of Mathematics, estimation de la somme exponentielle de von Mangoldt.
+
+[5] S.~Boucheron, G.~Lugosi et P.~Massart, \emph{Concentration Inequalities}, Oxford, 2013, inégalités de Hoeffding et des différences bornées.
+
+[6] \emph{Goldbach dans les progressions courtes de pas arbitraire}, note pour Idriss Olivier Bado, 21 décembre 2026, p.~1 à 10.
+
+\medskip
+Note préparée avec une assistance d'IA. Les arguments proposés nécessitent une relecture indépendante et n'ont pas été formalisés dans Lean.}
+\end{document}

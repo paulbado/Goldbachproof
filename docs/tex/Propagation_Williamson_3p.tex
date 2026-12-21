@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=26mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{teal}{HTML}{006660}
+\definecolor{light}{HTML}{ECF5F3}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Propagation des échecs au rang suivant},pdfsubject={Note de vérification pour Idriss Olivier Bado}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}WILLIAMSON\quad / \quad MUR II}
+\fancyhead[R]{\small\sffamily\color{ink}Note de vérification\quad 21 décembre 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Dossier de recherche d'Idriss Olivier Bado}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage\enspace / \enspace 7}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\medskip}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{teal}\large #1\par}\nobreak}
+\newcommand{\keybox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\Primes}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wt}{\widehat}
+\newcommand{\Ss}{\mathfrak S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\titleline{Un échec en \(3p+3\) peut-il se propager ?}
+Soient \(p\) premier impair, \(P\) le premier suivant et \(N=3p+3\).
+Dans le cadre de Williamson étudié par Idriss Olivier Bado [1], un échec
+au rang \(P\) équivaut ici à l'absence de couple de premiers \(i+q=N\)
+avec \(3\le i\le P\). En effet, tout complément composé est impair et son
+plus grand facteur premier est au plus \((N-3)/3=p\).
+
+\topic{Le nombre de hauteurs nécessaire}
+Fixons un grand entier \(X\), \(L=\log X\), \(t=0{,}1169\) et
+\[
+  X\le N,M\le 5X/4,\qquad J=(X/4,X/3],\qquad
+  G(M)=\#\{i\in J\cap\Primes:M-i\in\Primes\}.
+\]
+On prend \(M\) pair. Comme \(X/3\le p+1\), tous les indices premiers de \(J\)
+sont au plus égaux à \(p\). La localisation proposée de [2] donnerait, pour
+\(X\) assez grand,
+\[
+ \#\{M\text{ pair dans le bloc}:G(M)<X/(10\,000L^2)\}<X^t. \tag{1}
+\]
+La page 5 précise cette dépendance. Pour exclure les grands échecs, il suffirait de produire à partir d'un
+échec \(\lceil X^t\rceil\) hauteurs distinctes de ce bloc sous le seuil de (1).
+Si l'on utilise seulement une borne globale \(O(Y^t)\), le coefficient est
+inconnu. Une famille de taille \(\gg Y^{t+\varepsilon}\) suffirait alors,
+ou plus généralement une famille de taille \(\omega(Y^t)\).
+
+\keybox{\textbf{Conclusion.} Aucun argument ci-dessous ne construit ces
+hauteurs pour les vrais premiers. Les propositions 1 et 2 mesurent le coût du transfert de diviseurs.
+La proposition 3 décrit des échecs isolés dans un modèle où les indices
+changent. La dernière estimation explique la perte due à la valeur absolue
+dans une comparaison de Fourier.}
+
+\topic{Transmettre un facteur après avoir changé d'indice}
+Soit \(M\ne N\). On essaie de prouver qu'un complément \(M-i\) est composé
+à l'aide d'un premier \(j\in[3,P]\) et d'un facteur commun avec \(N-j\).
+On autorise une famille \(\ff\) d'applications affines réelles, constantes
+comprises. Une ligne \(i\) est dite \emph{couverte} si
+\[
+  \exists f\in\ff,\qquad j=f(i)\in[3,P]\cap\Primes,\qquad
+                   \gcd(M-i,N-j)>1 .
+\]
+Chaque ligne choisit librement son application et on peut répéter le même
+indice source. L'ensemble \(\ff\) peut dépendre de \(N,M\). Si le centre
+échoue, une ligne couverte ne peut pas avoir \(M-i\) premier, car
+\(0<N-j<2(M-i)\) et l'égalité \(N-j=M-i\) donnerait un témoin au centre.
+
+\topic{Deux nombres à distinguer}
+Une application comme \(j=i-h\) peut être utilisée pour beaucoup de lignes
+d'une seule hauteur \(N+h\). Inversement on peut essayer beaucoup d'applications
+pour le même \(h\). Une minoration du nombre d'applications ne donne donc
+aucune minoration du nombre de hauteurs en échec.
+\newpage
+\titleline{Des composés sans facteur transmis}
+Pour \(M\) pair, écrivons
+\[
+ \Ss(M)=2\prod_{r>2}\left(1-\frac1{(r-1)^2}\right)
+         \prod_{\substack{r\mid M\\r>2}}\frac{r-1}{r-2},
+\]
+les produits portant sur les premiers. On a \(\Ss(M)\ge1\) en minorant le
+premier produit par \(1-\sum_{k\ge1}(2k)^{-2}>1/2\).
+\topic{Proposition 1. Une obstruction sans hypothèse de distribution}
+Pour \(C>0\) fixé, si \(|\ff|\le C X^t\), le nombre de \(i\in J\cap\Primes\)
+non couverts pour lesquels \(M-i\) est \emph{composé} est au moins
+\[
+ \boxed{\displaystyle
+   \left(\frac{\log 3-1}{3}-o(1)\right)
+   \Ss(M)\frac{X}{L^2}.} \tag{2}
+\]
+Le coefficient limite dépasse \(0{,}03287\). Ni \(N\) ni \(M\) ne sont
+supposés en échec. L'exposant \(t\) désigne ici un nombre d'applications
+pour \emph{une} cible. Il ne compte pas les hauteurs de (1).
+
+\topic{Preuve, première étape. Le crible sur les indices premiers}
+Soit \(U_\beta(M)\) le nombre d'indices premiers \(i\in J\) pour lesquels
+aucun premier \(r<X^\beta\) ne divise \(M-i\). Pour \(r\mid 2M\), aucune
+ligne n'est exclue dès que \(X\) est grand, puisque \(i\) est premier
+et \(i>X^\beta\). Pour les autres \(r\), on exclut une classe réduite.
+Par Mertens, uniformément en \(M\),
+\[
+ V_M(X^\beta)=
+ \prod_{\substack{2<r<X^\beta\\r\nmid M}}\left(1-\frac1{r-1}\right)
+ =(1+o(1))\frac{e^{-\gamma}\Ss(M)}{\beta L}.
+\]
+En effet les facteurs correctifs omis pour \(r\mid M,\ r\ge X^\beta\)
+sont en nombre borné en fonction de \(\beta\). Le nombre d'indices est
+\((1+o(1))X/(12L)\). Pour les modules sans carré premiers à \(2M\),
+la densité est \(1/\varphi(d)\). Bombieri--Vinogradov [3] aux deux
+extrémités de \(J\) contrôle la somme des restes au niveau
+\(D=X^{1/2}L^{-B}\), avec \(B\) assez grand.
+
+Le crible linéaire [4], avec \(s=\log D/(\beta L)\), donne les facteurs
+\(f(s)=2e^\gamma\log(s-1)/s\) pour \(2\le s\le4\) et
+\(F(s)=2e^\gamma/s\) pour \(1<s\le3\). À \(\beta=1/8\) on applique
+la borne inférieure, puis à \(\beta=1/5\) la borne supérieure. Ainsi
+\[
+ U_{1/8}(M)\ge\left(\frac{\log 3}{3}-o(1)\right)
+ \frac{\Ss(M)X}{L^2},\qquad
+ G(M)\le U_{1/5}(M)\le\left(\frac13+o(1)\right)\frac{\Ss(M)X}{L^2}.
+\]
+La différence \(U_{1/8}(M)-G(M)\) compte exclusivement des composés.
+Il reste à en retrancher les lignes couvertes.
+\newpage
+\titleline{Combien de réaffectations faut-il ?}
+\topic{Preuve, deuxième étape. Une application affine}
+Posons \(h=M-N\) et \(z=X^\beta\) pour \(0<\beta<1/2\) fixé. Parmi les
+lignes comptées par \(U_\beta(M)\), traitons à part le cas \(j=i-h\), où les
+deux compléments sont égaux. Il faut alors que \(i,i-h\) soient premiers
+et que \(M-i\) n'ait aucun facteur premier inférieur à \(z\). Le crible
+supérieur de dimension trois [5] donne au plus
+\[
+ O_\beta\big(X(\log\log X)^2/L^3\big) \tag{3}
+\]
+lignes au total. En effet les trois racines \(0,h,M\) sont distinctes
+modulo \(r\) sauf si \(r\mid hMN\). Au-delà de 3, ces collisions coûtent
+au plus une constante fois \((|hMN|/\varphi(|hMN|))^2\).
+On crible jusqu'à \(X^\epsilon\) avec \(\epsilon<\beta\) assez petit.
+Les valeurs premières plus petites sont ajoutées au coût \(O(X^\epsilon)\).
+
+Une droite ne rencontrant qu'un point entier admissible coûte une ligne.
+Sinon, à partir de deux points entiers, écrire son équation
+\(B j=A i+C\), avec \(B>0\), \((A,B)=1\),
+\(|A|,B\ll X\) et \(|C|\ll X^2\). Tout premier commun \(r\) vérifie
+\[
+  r\ge z,\qquad r\mid D_f=BN-AM-C.
+\]
+Si \(D_f\ne0\), il y a \(O_\beta(1)\) choix de \(r\). Chacun impose
+\(i\equiv M\bmod r\), soit \(O(X^{1-\beta})\) indices au plus.
+Si \(D_f=0\), on a \(B(N-j)=A(M-i)\), donc \(B\mid M-i\).
+Pour \(B>1\), il faut \(B\ge z\), ce qui donne la même borne. Pour
+\(B=1\), le rapport \((N-j)/(M-i)\) est un entier strictement entre
+zéro et deux. Il vaut un, cas déjà traité en (3). Ainsi le coût total vaut
+\[
+ \ll_\beta X(\log\log X)^2/L^3 + |\ff|X^{1-\beta}. \tag{4}
+\]
+Avec \(\beta=1/8>t\) ce coût est \(o(X/L^2)\), d'où (2).
+
+\topic{Si la hauteur cible est elle-même exceptionnelle}
+Pour \(\theta=1/2\) sans hypothèse, ou \(\theta=1\) sous EH à tout
+niveau fixe \(<1\), le même calcul donne pour
+\(\theta/4\le\beta<\theta/2\) le coefficient inférieur
+\[
+ c_\theta(\beta)=\frac1{6\theta}\log\left(\frac{\theta}{\beta}-1\right)
+ \quad\text{pour } U_\beta(M)\text{ en unités de }\Ss(M)X/L^2 .
+\]
+Sous EH, prendre d'abord un niveau fixe proche de un, puis passer à la
+limite. Pour \(\beta=0{,}2499\) sans hypothèse et \(\beta=0{,}499\) sous EH,
+le coefficient dépasse \(1/4000\). Si \(G(M)<X/(10\,000L^2)\), (4)
+impose donc \(|\ff|\gg X^\beta/L^2\) pour couvrir tous les composés
+à \(o(X/L^2)\) près. Si \(G(M)=0\), tout \(\beta<\theta/2\) convient
+en choisissant, au besoin, un paramètre intermédiaire plus grand.
+
+\topic{Extension aux polynômes de degré borné}
+La borne (4) reste vraie pour des polynômes réels de degré borné fixé.
+Pour un polynôme non affine, les zéros des deux premières dérivées
+découpent le graphe en un nombre borné de morceaux monotones strictement
+convexes ou concaves. Dans le rectangle étudié, les vecteurs entre points
+entiers successifs ont des pentes distinctes sur chaque morceau. Leur
+longueur totale est \(O(X)\) par monotonie. Au plus \(O(R^2)\) ont une
+longueur \(\le R\) et \(O(X/R)\) la dépassent. Avec \(R=X^{1/3}\),
+cela donne \(O(X^{2/3})\) points, absorbés par \(O(X^{1-\beta})\)
+pour \(\beta\le1/3\). Pour \(\beta>1/3\), on peut aussi utiliser
+l'argument d'interpolation de la page suivante.
+\newpage
+\titleline{Le seuil sous Elliott--Halberstam}
+\topic{Proposition 2. Un ordre de grandeur optimal en cas d'échec}
+Supposons EH à tout niveau fixe \(<1\). Pour \(M\ne N\) dans le bloc avec
+\(G(M)=0\), notons \(K(N,M)\) le nombre minimal d'applications affines
+laissant au plus \(X/L^3\) indices premiers de \(J\) non couverts. Alors,
+le long de toute suite de tels cas,
+\[
+                 \boxed{K(N,M)=X^{1/2+o(1)}.} \tag{5}
+\]
+Il s'agit d'un résultat conditionnel sur le coût d'une couverture.
+Il n'est pas affirmé qu'une telle suite existe.
+
+\textbf{Minoration.} Par la page 3, pour tout \(\beta\in(1/4,1/2)\)
+fixé, \(K(N,M)\gg_\beta X^\beta/L^2\). L'exposant inférieur tend vers
+\(1/2\) lorsque \(\beta\) tend vers \(1/2\).
+
+\textbf{Majoration.} Chaque entier composé \(M-i\) a un facteur premier
+impair \(r\le\sqrt{M-i}\le\sqrt X\). Cherchons un premier \(3\le j_r\le X/4\)
+tel que \(j_r\equiv N\bmod r\). Si \(r\mid N\), prendre \(j_r=r\).
+Sinon, soit \(\mathcal D\) l'ensemble des premiers \(r\) pour lesquels
+aucun choix n'existe. Le module \(r\le\sqrt X\) est couvert par EH au
+niveau \(2/3\) sur la plage \([1,X/4]\). Sur chaque module de
+\(\mathcal D\), la classe \(N\) contient au plus le premier \(2\).
+Son écart au terme attendu est donc \(\gg X/(rL)\). Ainsi, pour tout
+\(A>0\) fixé,
+\[
+   \sum_{r\in\mathcal D}\frac1r\ll_A L^{-A}.
+\]
+Les lignes rencontrant ces modules sont au plus
+\(\sum_{r\in\mathcal D}(X/r+1)\ll_A X/L^A+\sqrt X\). Prendre \(A=5\).
+Pour chaque autre \(r\), l'application constante \(i\mapsto j_r\)
+couvre toutes les lignes où \(r\mid M-i\). L'indice \(j_r\) est bien
+au plus égal à \(P\) car \(P>X/4\). Au total \(O(\sqrt X/L)\)
+applications suffisent.
+
+\topic{Pourquoi cela ne propage pas un échec}
+Cette majoration s'applique aux lignes composées d'une cible quelconque.
+Elle n'utilise même pas l'échec de \(N\). Si \(N\) échoue, chaque ligne
+première de la cible reste nécessairement non couverte. En notant \(U\)
+le nombre minimal de lignes non couvertes avec au plus
+\(\pi(\sqrt X)\) applications, on a donc, pour tout \(M\ne N\),
+\[
+                G(M)\le U\le G(M)+O_A(X/L^A).
+\]
+La méthode permet de reconnaître presque tous les composés déjà présents.
+Elle ne fournit pas de majoration indépendante de \(G(M)\).
+
+\topic{Interpolation pour les polynômes}
+Pour un degré au plus \(k\) fixé, si une application couvre plus de \(k\)
+indices distincts, interpoler sur \(k+1\) points entiers donne \(f=F/B\)
+avec \(F\in\mathbb Z[x]\), \(B>0\) et coefficients et dénominateur
+de taille \(X^{O_k(1)}\), par la formule de Lagrange. Un facteur commun
+premier \(r\) divise \(BN-F(M)\). Si cet entier est non nul, l'argument
+de la page 3 s'applique. Sinon \(M-i\mid B(N-j)\). Lorsque
+\((M-i,B)=1\), cela force \(M-i=N-j\). Dans le cas contraire, l'un des
+\(O_{k,\beta}(1)\) premiers \(r\ge X^\beta\) divisant \(B\) divise \(M-i\).
+Ceci prouve (4) pour tout degré fixé et tout \(\beta<1/2\), donc aussi (5).
+\newpage
+\titleline{Ce que les voisins peuvent conserver}
+\topic{Dépendance exacte envers le résultat de Wroński}
+L'énoncé du théorème 8 de [2] autorise un petit premier dépassant \(2M/5\).
+On utilise ici la modification de sa preuve proposée dans la note [6].
+Elle consiste à prendre \(J=(X/4,X/3]\) et \(I=(X/2,X]\).
+Le recouvrement dans les deux orientations vaut \(X/12\) sur tout le bloc.
+En admettant les estimations de [2] avec ces intervalles, l'argument de
+la section 1.2 donne un modèle de moyenne locale au moins
+\((0{,}001260467/12-o(1))X\), car \(S_R(M)\ge1\) pour \(M\) pair.
+Pour une hauteur comptée dans (1), la somme signée est au plus
+\(G(M)\log^2 M < (1/10\,000+o(1))X\). La marge est positive.
+L'estimation de moyenne pour toute famille de taille au moins \(X^t\)
+donne (1). Cette localisation reste à vérifier indépendamment.
+
+\topic{Proposition 3. Un échec isolé avec des indices modifiés}
+Sous (1), pour tout \(X\) assez grand, on peut choisir un premier
+\(p\in[0{,}36X,0{,}39X]\), \(N=3p+3\), et poser
+\[
+ \HH=\lfloor X^{1-t}/L^2\rfloor,\qquad
+ A_N=\{r\in\Primes:3\le r\le X,\ N-r\text{ composé}\}.
+\]
+Le rang \(P\) échoue si les indices sont limités à \(A_N\), et tous les rangs
+impairs précédents réussissent dans ce modèle grâce à \(3\in A_N\).
+Pour tout décalage pair \(0<|h|\le\HH\), on a simultanément
+\[
+ \#\{i\in J\cap A_N:N+h-i\in A_N\}\ge X/(20\,000L^2).
+\]
+Au centre, les vrais premiers donnent pourtant \(G(N)\ge X/(10\,000L^2)\).
+
+\textbf{Preuve.} Chaque hauteur exclue par (1) élimine au plus \(2\HH+1\)
+choix de \(p\) si l'on impose la minoration à toutes les hauteurs \(N+h\),
+centre inclus. La perte est \(O(X/L^2)\) parmi \(\gg X/L\) candidats
+premiers. Toutes les hauteurs sont dans le bloc pour \(X\) assez grand.
+On a \(P\le X\) par Bertrand.
+
+Posons \(M=N+h\), \(q=M-i\). Un couple perdu pour \(h\ne0\)
+impose la primalité des trois formes \(i,M-i,N-i\) ou des trois formes
+\(i,M-i,i-h\), car \(N-q=i-h\). Tous ces compléments sont \(>1\) et
+\(i,q\le X\). Dans chaque cas les trois racines sont distinctes et le
+crible de (3) borne la perte par \(O(X(\log\log X)^2/L^3)\),
+uniformément en \(h\). Cela donne la minoration. L'absence au centre
+est imposée par la définition même de \(A_N\). Ce modèle dépend de \(N\)
+et ne vérifie pas toutes les propriétés des vrais premiers.
+
+\topic{Ce qui reste vrai sans supprimer d'indices}
+Dès que (1) est admise, pour \emph{chaque} centre \(N\) avec
+\(1{,}08X\le N\le1{,}18X\), la borne précédente avec \(A_N\)
+vaut en fait à toutes les autres hauteurs paires du bloc hors de
+l'ensemble exceptionnel de (1). Dans chaque couple ainsi compté,
+\(N-i\) et \(N-q\) sont tous deux composés. Aucun des deux premiers du
+couple voisin ne donne donc directement une représentation au centre.
+\newpage
+\titleline{La perte dans l'argument de Fourier}
+Posons \(e(u)=\exp(2\pi\mathrm i u)\). La différence entre le compteur
+central et une moyenne de compteurs décalés s'écrit comme une intégrale
+signée. Voici deux obstacles à l'emploi de la seule inégalité triangulaire.
+
+\topic{Les sommes qui incluent tous les premiers jusqu'au rang}
+Posons \(F_0=\sum_{3\le i\le P}e(i\alpha)\),
+\(G_0=\sum_{3\le q\le2N}e(q\alpha)\), sur les premiers impairs.
+Pour une probabilité \(\nu\) sur les entiers \(0<|h|\le X\), écrivons
+\(\widehat\nu=\sum_h\nu_h e(h\alpha)\). On a sans hypothèse
+\[
+ \int_0^1 |F_0G_0|\,|1-\widehat\nu|\,d\alpha
+       \ge \pi(P)-1-O(X\log\log X/L^2)\gg X/L .
+\]
+En effet \(|F_0G_0|=|F_0\overline{G_0}|\). L'intégrale sans valeurs
+absolues de \(F_0\overline{G_0}(1-\widehat\nu)\) compte tous les
+indices au centre, puis retranche une moyenne de couples \(i,i+h\)
+premiers. Le crible supérieur à deux formes [5] donne l'erreur indiquée.
+
+\topic{Les deux intervalles disjoints de la page 5}
+Soient \(F,G\) les sommes sur les premiers de \(J,I\) respectivement.
+Admettons le théorème des nombres premiers en classes avec erreur
+\(O(\sqrt X L^2)\) par classe réduite pour \(d\le X^{7/32}\), comme sous
+GRH pour les fonctions \(L\) de Dirichlet [2, C.1]. Pour tous poids complexes
+de \(\sum_{0<|h|\le X}|\nu_h|\le X^t\), sans terme en zéro, et toute
+réunion \(E\) d'au plus \(X^t\) arcs de longueur \(X^{-1/2}\), on obtient
+\[
+      \int_{[0,1]\setminus E}|FG|\,|1-\widehat\nu|\,d\alpha\gg X/L .
+\]
+Prenons \(d=rs\), \(X^{1/8}<r\le X^{3/16}\) premier et
+\(s\le X^{1/32}\) sans carré. Les arcs de rayon \(1/(100X)\) aux
+fractions réduites \(a/d\) sont séparés à l'échelle \(X^{-7/16}\).
+Par sommation partielle en classes, pour \(|v|\le1/(100X)\),
+\[
+ F(a/d+v)=\frac{\mu(d)}{\varphi(d)}\int_J\frac{e(vu)}{\log u}\,du
+          +O(d\sqrt X L^2).
+\]
+Comme \(d^2\le X^{7/16}\), on a \(|F|,|G|\gg X/(\varphi(d)L)\).
+
+Écartons les \(r\) touchés par \(E\), puis ceux avec
+\(\sum_{r\mid h}|\nu_h|>1/4\). On en perd \(O(X^t)\), chaque \(h\)
+ayant au plus huit tels diviseurs premiers. Pour \(r\nmid h\), la moyenne
+de \(e(ha/d)\) sur les classes réduites a pour module au plus \(1/(r-1)\).
+La moyenne de \(|1-\widehat\nu(a/d+v)|\) est donc au moins
+\(1-1/4-X^t/(r-1)>1/2\). En sommant les arcs, il reste
+\(\gg(X/L^2)\sum_d1/\varphi(d)\gg X/L\) par Mertens pour \(r\) et la
+densité des entiers sans carré pour \(s\). La perte de masse en \(1/r\)
+est \(O(X^{t-1/8})\). Ce calcul ne minore pas la différence signée.
+
+\topic{Le rôle de la phase}
+Avec ces deux intervalles, \(G(M)\) de la page 1 est le coefficient de Fourier
+du produit des deux sommes aux fréquences de somme \(M\). La différence
+cherchée fait donc intervenir la phase \(e(-N\alpha)\), avec une réflexion
+éventuelle des \(h\). Supprimer cette phase et passer aux modules donne
+un majorant de taille au moins \(X/L\), alors que le seuil de (1) est
+d'ordre \(X/L^2\). Le calcul laisse ouverte une estimation avec annulation.
+\newpage
+\titleline{Contrôles et portée des conclusions}
+\topic{Un calcul exact sur \(33\,750\) autres hauteurs paires}
+Prenons \(X=270\,000,\ p=100\,151,\ P=100\,153,\ N=300\,456\).
+La fenêtre des indices est \([67\,501,90\,000]\) et les hauteurs vont de
+\(270\,000\) à \(337\,500\) inclus. La définition de \(A_N\) enlève
+\(2\,238\) des \(9\,602\) premiers impairs au plus égaux à \(P\). Les indices
+\(3,p,P\) sont tous conservés dans cet exemple.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Conditions sur \(i,q=M-i\) & Au centre & Minimum ailleurs & Hauteur du minimum\\
+\midrule
+\(i,q\in\Primes\) & 468 & 176 & \(311\,624\)\\
+\(i\in A_N,\ q\in\Primes\) & 0 & 105 & \(315\,086\)\\
+\(i,q\in A_N\) & 0 & 50 & \(287\,366\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le programme \texttt{verifier\_transfert\_3p.py} utilise le crible
+d'Ératosthène, puis des masques de primalité. Il recompte les couples un
+à un au centre, à chaque minimum et sur une grille. Les bornes logarithmiques
+des pages 2 et 3 sont vérifiées par troncature inférieure en nombres
+rationnels de la série de \(2\operatorname{arctanh}((x-1)/(x+1))\).
+Lancer \texttt{python3 verifier\_transfert\_3p.py} sans optimisation.
+
+\topic{Ce qui reste à établir}
+Pour la famille véritable, il manque toujours un argument impliquant,
+à partir de \(G(N)=0\) et de l'échec sur le reste des indices jusqu'à \(P\),
+une borne supérieure sur \(G(M)\) à suffisamment d'autres hauteurs.
+Les pages 2 à 4 comptent des facteurs transmis, la page 5 change
+l'ensemble des indices et la page 6 estime une intégrale en valeur absolue.
+Aucune de ces trois quantités ne donne la propagation recherchée.
+
+\topic{Sources et dépendances}
+{\small
+[1] I.~O.~Bado, \href{https://github.com/paulbado/Goldbachproof/blob/137e8f6f06ab5eeba720a703875a150d9490ae3c/docs/tex/closure-chain-reduction-and-obstruction.pdf}{\emph{Prime factors of reflected primes and the two walls in Williamson's approach to Goldbach}}, version de relecture, sections 2, 3 et 18.\par
+[2] Projet de M.~Wroński, \href{https://hexagonmath.org/2612.05348v1}{Hexagon 2612.05348v1}, §1.2, annexes B, C et K. L'adaptation de la page 5 dépasse les énoncés vérifiés par l'auteur.\par
+[3] T.~Tao, \href{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}{\emph{The large sieve and the Bombieri--Vinogradov theorem}}, 2015.\par
+[4] T.~Tao, \href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{\emph{The linear sieve and Chen's theorem}}, théorème 2 et formules (10)--(11).\par
+[5] J.~Friedlander et H.~Iwaniec, \emph{Opera de Cribro}, AMS, 2010. Voir aussi T.~Tao,
+\href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{\emph{Some sieve theory}}, 2015.\par
+[6] \emph{Le Mur II aux hauteurs \(3p+3\)}, note de vérification du 21 décembre 2026, pp.~2--3.\par}
+\medskip
+{\footnotesize Note d'analyse préparée avec assistance d'IA pour Idriss Olivier Bado.
+Les démonstrations proposées nécessitent une relecture et n'ont pas été formalisées dans Lean.}
+\end{document}

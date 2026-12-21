@@ -1,0 +1,637 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=26mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{teal}{HTML}{006660}
+\definecolor{light}{HTML}{ECF5F3}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Le seuil du second moment à hauteur fixée},pdfsubject={Note de recherche pour Idriss Olivier Bado}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}WILLIAMSON\quad / \quad MUR II}
+\fancyhead[R]{\small\sffamily\color{ink}Note de recherche\quad 21 décembre 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Dossier de recherche d'Idriss Olivier Bado}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage\enspace / \enspace \pageref{lastpage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\medskip}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{teal}\large #1\par}\nobreak}
+\newcommand{\keybox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\Primes}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wt}{\widehat}
+\newcommand{\Ss}{\mathfrak S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\KKp}{\mathcal K_1}
+\newcommand{\KKs}{\mathcal K_2}
+\newcommand{\E}{\mathcal E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LL}{\lambda_{\rm L}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\rr}{\mathcal R}
+\begin{document}
+\titleline{Le seuil du second moment à hauteur fixée}
+\textbf{Problème.} Dans le cadre de Williamson étudié par Idriss Olivier Bado [1],
+peut-on exclure un échec en comptant les couples de solutions de
+\(N=i+kq\) de même coefficient \(k>1\) ? Cette note de recherche prolonge [2].
+Elle présente trois résultats proposés pour relecture.
+
+\keybox{\textbf{Résultat principal.} Sous Elliott--Halberstam (EH) à tout niveau
+fixe inférieur à un, le crible donne directement, à chaque hauteur de la zone
+quasi linéaire,
+\[
+ \mathcal C_N\le c_*+o(1),\qquad 3{,}28393<c_*<3{,}28394.
+\]
+Cette majoration ne requiert pas la formule de parité de [1]. La constante
+est exactement celle que cette formule impose en cas d'échec. La marge
+strictement positive nécessaire pour conclure reste à obtenir.}
+
+\topic{Définitions et portée}
+Considérons une suite \(X\to\infty\) et des entiers pairs \(N\) tels que
+\(X\le N=X^{1+o(1)}\). Avec \(L=\log X\), posons
+\[
+ J=(X/4,X/3],\quad U=X/12,\quad
+ S=2\prod_{r>2}\left(1-\frac1{(r-1)^2}\right)
+       \prod_{\substack{r\mid N\\r>2}}\frac{r-1}{r-2},
+ \quad B=SU/L^2 .
+\]
+Les produits en \(r\) portent sur les premiers. Pour tout entier \(k\ge1\),
+\[
+ \QQ(k)=\{q\in\PP:i_q=N-kq\in J\cap\PP\},\qquad
+ D(k)=\frac{k}{SU}\sum_{\QQ(k)}\log q\log i_q,\qquad
+ \lambda=\frac{\#\QQ(1)}{B}.
+\]
+On a \(D(1)=(1+o(1))\lambda\). Pour la famille \(N=3p+3\), on prend
+\(X=N\). Tout premier de \(J\) est alors au plus égal à \(p\).
+Le rang premier suivant \(P\) réussit dès que \(\lambda>0\).
+Inversement un échec à ce rang impose \(\lambda=0\), car tout complément
+composé d'un premier impair \(i\le P\) a son plus grand facteur
+premier au plus égal à \((N-3)/3=p\).
+
+\topic{Les deux autres résultats}
+Les pages 4 à 6 étudient une famille de fenêtres plus petites. Une
+projection sur des coefficients indépendants divise une erreur de variance
+par le nombre de coefficients. Les pages 7 à 11 construisent un ensemble
+artificiel très proche des premiers pour lequel la constante \(c_*\) est
+atteinte. Cela précise les limites des informations de répartition utilisées.
+Aucun de ces résultats ne prouve la conjecture de Goldbach.
+
+\newpage
+\titleline{Deux cribles dans des directions distinctes}
+Écrivons \(a=7/10,\ b=4/5,\ \xi=1/3\). Soit \(P^-(k)\) le plus petit
+facteur premier de \(k>1\). Pour un entier \(m\ge1\) fixé, posons
+\[
+ \KK_m=\{X^{a/m}<k\le X^{b/m}: P^-(k)>X^{\xi/m},\ (k,N)=1\},
+ \qquad W_m=\sum_{\KK_m}\frac1k .
+\]
+Les éléments sont des premiers ou des produits de deux premiers. Par
+Mertens, leurs masses harmoniques respectives tendent vers
+\[
+ A=\log(8/7),\qquad E=\int_{7/10}^{4/5}\frac{\log(3t-1)}{t}\dd t,\qquad
+ W=A+E,\quad c_*=\frac{4A}W .
+\]
+Pour la seconde masse, sommer \(1/(rs)\) sur les paires ordonnées puis
+diviser par deux donne l'intégrale intérieure
+\(\frac12\int_{\xi}^{t-\xi}\dd u/(u(t-u))=\log(3t-1)/t\),
+après multiplication des exposants par \(m\). Les carrés et les facteurs
+de \(N\) ont une masse \(o_m(1)\).
+
+Notons \(w_q=\log q\log i_q\). Le rapport de [2] est \(\CC_N=\CC^{(1)}_N\),
+où
+\[
+ \CC_N^{(m)}
+ =\frac{\displaystyle\sum_{k\in\KK_m}k
+        \!\!\sum_{\substack{q,q'\in\QQ(k)\\q\ne q'}}w_qw_{q'}}
+            {W_m(SU)^2}
+ =\frac1{W_m}\sum_{k\in\KK_m}\frac{D(k)^2}{k}+o_m(1). \tag{1}
+\]
+La diagonale coûte \(O_m(X^{b/m-1}L^4)\) car
+\(\#\QQ(k)\le U/k+1\). On utilisera aussi \(D(k)\ll L^2\) pour \(k\le X^b\).
+
+\topic{Premier sens, à coefficient fixé}
+Supposons que les premiers aient un niveau de distribution \(\vartheta>4/5\),
+strictement inférieur à un, au sens de [1]. Nous travaillons avec un
+exposant \(\theta\in(4/5,\vartheta)\). Soit \(\Delta(d)\) l'écart maximal
+sur les classes réduites entre la somme de \(\log i\) sur les premiers
+de \(J\) et \(U/\varphi(d)\). Par sommation partielle,
+\(\sum_{d\le X^\theta}\Delta(d)\ll_C X/L^C\) pour tout \(C>0\).
+
+Pour \(k\in\KK_1\) et \(t=\log k/L\), criblons \((N-i)/k\) sur
+\(i\equiv N\bmod k\) au niveau \(R=X^\theta/k\) jusqu'à \(\sqrt R\).
+Tout \(q\) compté est plus grand. Pour \(r<\sqrt R\), \(r\nmid N\), la
+densité est \(1/(r-1)\) puisque \(r\nmid k\). Le crible linéaire [3]
+et \(F(2)=\mathrm e^\gamma\) donnent
+\[
+ D(k)\le f_\theta(t)+o(1)+e_k,\qquad
+ f_\theta(t)=\frac{2(1-t)}{\theta-t},\qquad
+ \sum_{k\in\KK_1}e_k/k\ll_C L^{-C},\quad e_k\ge0. \tag{2}
+\]
+En effet, le produit local vaut \((1+o(1))\mathrm e^{-\gamma}S/\log\sqrt R\).
+On a \(k/\varphi(k)=1+o(1)\) et \(\log q/L=1-t+o(1)\).
+Les restes sont dominés par \((kL/X)\sum_{d\le R}\Delta(kd)\) à une
+constante près. Un module a un nombre borné de diviseurs \(k\) possibles.
+
+\newpage
+\titleline{Inverser les rôles de \(k\) et de \(q\)}
+\topic{Second sens, à premier fixé}
+Pour \(q\) premier, \(q\nmid N\), écrivons \(t_q=1-\log q/L\).
+Les premiers pertinents vérifient \(a-o(1)\le t_q\le b+o(1)\).
+Pour une fonction positive continue \(f\) sur un voisinage de \([a,b]\),
+nous allons montrer
+\[
+ \sum_{k\in\KK_1} f(\log k/L)\frac{D(k)}k
+ \le 2\int_a^b\frac{f(t)}{\theta-1+t}\dd t+o(1). \tag{3}
+\]
+À \(q\) fixé, prenons tous les premiers \(i\in J\) congrus à \(N\bmod q\).
+Majorons les termes en ne conservant sur \(k=(N-i)/q\) que la condition
+d'absence de facteurs premiers \(r\le X^\xi\) avec \(r\nmid qN\).
+Le niveau \(X^\theta/q\) correspond au paramètre
+\(s=(\theta-1+t_q)/\xi\) dans un compact de \((1,3)\). Le facteur du
+crible supérieur est donc \(F(s)=2\mathrm e^\gamma/s\) [3].
+L'omission du premier \(q\) modifie le produit par \(1+O(1/q)\).
+La somme de \(\log i\) ainsi majorée vaut au plus
+\[
+ \frac{(2+o(1))US}{(q-1)L(\theta-1+t_q)}
+ +O\left(\sum_{d\le X^\theta/q}\Delta(qd)\right).
+\]
+Les \(q\mid N\) n'avaient aucune contribution car \(i>q\).
+Dans les deux cribles, la condition de dimension un est uniforme par
+comparaison au produit sur tous les premiers impairs. Le produit de
+Mertens donne la constante annoncée, les facteurs de \(N\) au-dessus
+d'une puissance fixe de \(X\) donnant une correction \(1+o(1)\).
+
+Sur les termes originaux \(\log k/L=t_q+o(1)\) uniformément.
+On multiplie la dernière borne par
+\((f(t_q)+o(1))\log q/(US)\), en prenant une erreur positive qui majore
+le module de continuité de \(f\). Les restes coûtent \(o(1)\) car chaque
+module possède un nombre borné de facteurs \(q\ge X^{1/5-o(1)}\).
+Enfin \(\sum_{X^v<q\le X^w}(\log q)/(q-1)=(w-v)L+o(L)\), d'où (3).
+
+\topic{La borne ponctuelle obtenue}
+Multiplions (2) par \(D(k)/k\) et sommons. La borne (3) pour \(f=1\)
+absorbe l'erreur uniforme, et \(D(k)\ll L^2\) absorbe les \(e_k\).
+En appliquant (3) à \(f_\theta\), il vient
+\[
+ \boxed{\displaystyle
+ \CC_N\le\frac4W\int_a^b
+ \frac{1-t}{(\theta-t)(\theta-1+t)}\dd t+o_\theta(1).} \tag{4}
+\]
+Pour \(\theta=0{,}99\), la constante est inférieure à \(3{,}469\).
+Sous EH complète, prendre d'abord la limite supérieure en \(X\), puis
+\(\theta\uparrow1\). L'intégrale tend vers \(A\).
+Le résultat \( \CC_N\le c_*+o(1)\) est ainsi obtenu à \(N\) fixé,
+sans moyenne sur les hauteurs ni hypothèse de parité supplémentaire.
+
+\topic{Effet du niveau de distribution}
+Pour évaluer (4), décomposer l'intégrande en
+\[
+ \frac{1-\theta}{2\theta-1}\frac1{\theta-t}
+ +\frac{\theta}{2\theta-1}\frac1{\theta-1+t}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Niveau limite & \(0{,}9072\)&\(0{,}95\)&\(0{,}99\)&\(0{,}999\)&\(1\)\\
+\midrule
+Constante arrondie & \(6{,}0233\)&\(4{,}4127\)&\(3{,}4685\)&\(3{,}3017\)&\(3{,}2839\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Les valeurs du tableau sont arrondies. On passe à chaque niveau limite
+par valeurs inférieures, après la limite supérieure en \(X\).
+\newpage
+\titleline{Un gain de variance sur les petites fenêtres}
+\textbf{Proposition.} Sous EH complète, en utilisant la méthode de parité
+de [1, §15.2] étendue aux quotients comme aux pages 5 et 6, pour chaque
+entier \(m\ge1\) fixé on obtient la double estimation proposée
+\[
+ \boxed{\quad
+ F_*(\lambda)-o_m(1)\le\CC_N^{(m)}
+ \le F_*(\lambda)+\frac{\lambda(2-\lambda)}{m}+o_m(1),\qquad
+ F_*(x)=x^2+c_*(1-x).\quad} \tag{5}
+\]
+Le coefficient \(m\) change les fenêtres dans (1).
+Ainsi (5) avec \(m=10\) ne constitue pas une amélioration de (4) pour
+la fenêtre \(m=1\).
+
+\topic{Projection sur des variables indépendantes}
+Tirons \(m\) coefficients indépendants \(k_1,\ldots,k_m\) avec
+\(\Pr(k_j=k)=1/(kW_m)\) sur \(\KK_m\). Posons
+\(K_0=1,\ K_j=k_1\cdots k_j,\ \LL(n)=(-1)^{\Omega(n)}\), où
+\(\Omega\) compte les facteurs premiers avec multiplicité. Considérons
+\[
+ Z_j=\LL(K_j)(D(K_j)-1),\qquad
+ \mathcal F_j=\sigma(k_1,\ldots,k_j).
+\]
+La propriété de transfert établie aux pages suivantes est
+\[
+ \Exp[Z_{j+1}\mid\mathcal F_j]=Z_j+o_{L^2}(1),\qquad
+ \Exp Z_m^2\le1+o(1),\qquad 0\le\lambda\le2+o(1). \tag{6}
+\]
+Ici \(m\) est fixé. Par itération, \(\Exp Z_m=\lambda-1+o(1)\)
+et \(\Exp[Z_m\mid k_1]=Z_1+o_{L^2}(1)\). Comme \(Z_m\) est symétrique,
+les \(m\) projections centrées sur les \(k_j\) ont la même norme.
+Elles sont orthogonales par indépendance. L'inégalité de Bessel donne
+\[
+ m\Var(Z_1)\le\Var(Z_m)+o(1)\le\lambda(2-\lambda)+o(1). \tag{7}
+\]
+De plus, le transfert au premier pas, séparé selon les deux classes de
+facteurs, donne \(\Exp[Z_1\mid\LL(k_1)]=\lambda-1+o(1)\).
+En développant \(D(k_1)^2=(1+\LL(k_1)Z_1)^2\), on obtient
+\[
+ \CC_N^{(m)}
+ =\frac{A(2-\lambda)^2+E\lambda^2}{W}+\Var(Z_1)+o_m(1).
+\]
+La fraction est \(F_*(\lambda)\). Ceci établit (5) à partir de (6).
+
+\topic{Ce que donne le gain}
+Par exemple, si \(\lambda\ge0{,}1\), pour \(m=10\) la borne supérieure
+est au plus \(2{,}984538+o(1)\), par convexité sur \([0{,}1,2]\).
+En revanche, si \(\lambda\to0\), le terme de variance s'annule et les
+deux bornes tendent vers \(c_*\) pour chaque \(m\). Il n'y a aucune
+autorisation de prescrire une croissance de \(m\) avec \(X\).
+
+\newpage
+\titleline{La formule de parité sur les quotients}
+\textbf{Dépendance de la preuve.} Le théorème 15.2 de [1] concerne le
+complément lui-même. Nous détaillons pourquoi sa preuve se transpose
+aux quotients rencontrés dans (6). Fixons \(j\le m\), \(K=K_j\),
+\(Y=X/K\ge X^{1/5}\), \(l=\log Y\), et
+\[
+ \mathcal B_K=\{(N-i)/K:i\in J\cap\PP,\ i\equiv N\bmod K,\ i\nmid N\},
+ \qquad B_K=\frac{SU}{K L l}.
+\]
+On a \(\log n/l=1+o(1)\) uniformément dans \(\mathcal B_K\).
+Retirer les \(i\mid N\) ne change pas le compte des \(n\) premiers
+pour \(X\) grand. En effet, pour \(K>1\), \(K\) dépasse une puissance
+fixe de \(X\), donc \(q=(N-i)/K<i\), et \(i\) ne divise ni \(K\) ni \(q\).
+Pour \(K=1\), l'éventualité \(N=2i\) est exclue par \(i\le X/3\).
+
+\topic{Les restes de progression}
+Pour chaque \(\eta>0\) fixé et tout \(C>0\), en dehors d'un ensemble de
+probabilité \(O_{m,\eta,C,H}(L^{-H})\) pour tout \(H>0\), on a
+\[
+ \sum_{\substack{d\le Y^{1-\eta}\\(d,N)=1}}
+ \left|\#\{n\in\mathcal B_K:d\mid n\}-
+ \frac{\Li(X/3)-\Li(X/4)}{\varphi(Kd)}\right|
+ \le Y L^{-C}. \tag{8}
+\]
+En effet, \(\Pr(K_j=K)\ll_m 1/K\) par multiplicité bornée,
+et le module \(Kd\le X^{1-\eta/5}\) admet \(O_m(1)\) diviseurs possibles
+\(K\), tous composés d'au plus \(2m\) facteurs \(>X^{\xi/m}\).
+Après division par \(Y\), l'espérance du membre de gauche est donc
+\(O_{m,\eta,T}(L^{-T})\) pour chaque \(T\), par EH. Les indices ôtés
+coûtent \(O(LY^{1-\eta})\) avant division. On conclut par Markov.
+Si \((d,N)>1\), le compte est nul par construction. Dans (8), remplacer
+\(1/\varphi(Kd)\) par \(1/(K\varphi(d))\) coûte au plus
+\(O_m(YX^{-\xi/m})\) après sommation, puisque les seuls facteurs
+supplémentaires sont \(r/(r-1)\) pour \(r\mid K,\ r\nmid d\).
+
+\topic{Comparaison après suppression des petits facteurs}
+Sur une suite satisfaisant (8) à tout niveau fixe, posons
+\(z=Y^\epsilon,\ \delta=\epsilon^{3/4}\), pour \(\epsilon>0\) petit fixé.
+Pour chaque entier \(b\) sans facteur premier \(<z\), comptons les
+multiples de \(b\) sans facteur premier \(<z\) dans \(\mathcal B_K\)
+et dans \([1,Y]\), normalisés respectivement par \(B_K\) et \(Y/l\).
+Notons ces quantités \(u_b,v_b\), et incluons \(b=1\).
+Comme dans [1], le lemme fondamental du crible [4] donne
+\[
+ \sum_{b\le Y^{1-\delta}}'|u_b-v_b|
+ \ll\epsilon^{-2}\mathrm e^{-c\delta/\epsilon}+o_\epsilon(1),
+ \qquad \sum_{b\le Y^{2\delta}}'(u_b+v_b)
+ \ll\delta/\epsilon^2+o_\epsilon(1). \tag{9}
+\]
+Les primes sur les sommes imposent l'absence de petits facteurs.
+
+\newpage
+\titleline{Du modèle entier aux produits aléatoires}
+Dans (9), le niveau auxiliaire est \(Y^{\delta/2}\). Le produit du
+diviseur \(b\) par le module de crible détermine sa partie à facteurs
+\(<z\), donc (8) absorbe les erreurs. Les deux termes principaux sont
+\((\mathrm e^{-\gamma}+o_\epsilon(1))/(b\epsilon)\) si \((b,N)=1\).
+Les autres \(b\) ont une masse harmonique \(o_\epsilon(1)\) par
+\(\sum_{r\mid N,\,r\ge z}1/r\ll L/z\). Enfin le produit de Mertens
+donne \(\sum_{b\le Y^\rho}'1/b\ll\rho/\epsilon\) pour \(\rho\ge\epsilon\).
+
+\topic{Rappel du passage au simplexe de [1]}
+Pour \(s\) facteurs premiers distincts ordonnés de produit \(n\in\mathcal B_K\),
+prendre la mesure de poids \(\prod_{a=1}^s t_a/B_K\) sur
+\(t_a=\log r_a/l\). Sur tout compact de l'orthant ouvert, les masses
+sont bornées par (9) et les limites sont portées par \(\sum t_a=1\).
+Les carrés de premiers \(\ge z\) coûtent
+\(O(Y/z+\sqrt{N/K})=o_\epsilon(B_K)\).
+Sur les entiers sans facteur premier \(<z\), pour un préfixe ordonné de produit \(D\) de \(s-1\) facteurs, tester le
+reste par \(\Lambda_2(n/D)/l^2\) où
+\(\Lambda_2(v)=\sum_{d\mid v}\mu(d)\log^2(v/d)\), en gardant les poids
+des exposants du préfixe et une fonction test continue à support compact
+dans \(\sum_{a<s}t_a<1\).
+
+Après développement, les termes \(Dd\le Y^{1-\delta}\) se comparent
+par (9), en remplaçant \(\log(n/(Dd))/l\) par \(1-\log(Dd)/l\).
+Les coefficients sont bornés par la norme du test fois
+\((\log(Dd)/l)^{s-1}\). Pour la queue, \(n/(Dd)\le Y^{2\delta}\)
+et le carré du logarithme normalisé vaut au plus \(4\delta^2\).
+La seconde borne (9) donne donc \(O_s(\delta^3/\epsilon^2)\).
+Sur le modèle entier, le théorème des nombres premiers donne
+\(2w-2\epsilon+o(1)\) pour la densité du préfixe, \(w=1-\sum_{a<s}t_a\),
+par les termes à un et deux facteurs de \(\Lambda_2\). Les détails du
+calcul entier sont ceux du lemme de préfixe de [1, §15.2].
+
+Par positivité du terme à un facteur, puis \(\epsilon\downarrow0\),
+les densités limites \(f_s\) existent le long de sous-suites communes
+et sont entre 0 et 2. En rétablissant les deux termes on obtient
+\[
+ w f_s(\mathbf t,w)+\int_0^w f_{s+1}(\mathbf t,v,w-v)\dd v=2w .
+\]
+Ainsi \((-1)^{s-1}(f_s-1)\) est une martingale bornée sur les espacements
+de points uniformes indépendants. Sa variance à l'étape \(s\) est nulle
+par projection sur \(h\) blocs indépendants de \(s-1\) points comme
+en (7). Chaque nouveau point coupe un intervalle choisi proportionnellement
+à sa longueur, puis le partage uniformément. Par symétrie, la projection
+de la valeur finale sur un bloc quelconque est la valeur produite par
+ce seul bloc. La variance est donc au plus \(1/h\) pour tout \(h\).
+Ainsi \(f_s=1+(-1)^{s-1}(f_1-1)\), où \(f_1\) est la limite de \(D(K)\).
+
+Notons \(\KK_{m,h}\) les éléments de \(\KK_m\) à \(h=1,2\) facteurs.
+Tester sur les \(h\) premiers exposants avec \(1/(h!\prod_{a\le h} t_a)\)
+restreint à la plage correspondante laisse le poids \(\log q/l\).
+Comme \(\log i/L\to1\) uniformément, la formule obtenue s'écrit
+\[
+ \sum_{k\in\KK_{m,h}}\frac{D(Kk)}k=
+  \big(1+(-1)^h(D(K)-1)\big)\sum_{k\in\KK_{m,h}}\frac1k+o(1).
+\]
+Elle s'applique pour \(j<m\), car \(\log k/l\) reste séparé de 1.
+Après multiplication par \((-1)^h\LL(K)\) sur les écarts à 1, puis
+sommation sur \(h\), on retrouve l'espérance de (6).
+Les frontières sont nulles, quitte à extraire une limite
+de \(L/l\). Les facteurs répétés coûtent \(o(1)\). Pour (6), diagonaliser
+(8) sur une liste croissante de \(\eta=1/n,C=n\) avec probabilité totale
+d'exception \(\le L^{-10}\). Sur cet ensemble exceptionnel, \(D\ll L^2\)
+suffit en moyenne quadratique. Sur les bons produits, l'argument par
+sous-suites donne l'uniformité requise.
+\newpage
+\titleline{Un modèle qui atteint le seuil}
+\textbf{But.} Nous allons construire une suite d'entiers \(\A\), dépendant
+du choix d'une suite de hauteurs, qui illustre le risque d'une preuve
+fondée uniquement sur la répartition en classes. Sa construction utilise
+de vrais nombres premiers, mais \(\A\) contient aussi des composés.
+
+\topic{Énoncé proposé}
+Il existe un ensemble \(\A\subset\{2,3,\ldots\}\), que l'on peut faire
+coïncider avec les premiers sur tout segment initial fixé, tel que
+\[
+ \#((\A\triangle\PP)\cap[1,x])
+ \ll \frac{x(\log\log x)^3}{(\log x)^2}. \tag{10}
+\]
+Pour tout \(0<\theta<1/2\) fixé et toute constante \(C>0\), il vérifie
+\[
+ \sum_{d\le x^\theta}\max_{(a,d)=1}\max_{2\le y\le x}
+ \left|\#\{n\le y:n\in\A,\ n\equiv a\bmod d\}
+       -\frac{\Li(y)}{\varphi(d)}\right|\ll_{\theta,C} x(\log x)^{-C}.
+ \tag{11}
+\]
+Ici \(\Li(y)=\int_2^y\dd t/\log t\). Il existe une suite \(X_j=3p_j+3\)
+tendant vers l'infini, pour laquelle \(p_j\) et le premier suivant
+\(P_j\) sont aussi deux éléments consécutifs de \(\A\), et
+\[
+ X_j\notin\A+\A,\qquad
+ \CC_{X_j}(\A)\longrightarrow c_* . \tag{12}
+\]
+Dans le rapport de (1) avec \(m=1\), \(X=N=X_j\), on demande \(i_q,q\in\A\).
+Les facteurs premiers de \(k\) restent définis par l'arithmétique
+ordinaire. Sur les plages de \(k,q\) utilisées, \(\A\) et \(\PP\)
+coïncident. Pour \(i\in J\cap\A\), le complément \(X_j-i\) est même
+composé au sens ordinaire.
+
+\topic{Version conditionnelle de la répartition}
+Si l'on suppose à la fois EH pour les premiers et, pour la fonction
+de Liouville \(\LL\), la borne
+\[
+ \sum_{d\le x^\theta}\max_{(a,d)=1}\max_{y\le x}
+ \left|\sum_{\substack{n\le y\\ n\equiv a\bmod d}}\LL(n)\right|
+ \ll_{\theta,C} x(\log x)^{-C} \tag{13}
+\]
+à tout niveau fixe \(\theta<1\), on peut obtenir (11) à chacun de ces
+niveaux. La condition (13) est ici une hypothèse supplémentaire.
+La version inconditionnelle de (11) repose sur Bombieri--Vinogradov
+pour les premiers et pour la fonction de Möbius [5].
+
+\keybox{Le modèle remplace un petit nombre de premiers par des composés
+sans petit facteur. Il ne reproduit ni la définition multiplicative des
+premiers, ni toutes les hypothèses arithmétiques d'une mauvaise famille.
+Il ne donne aucun contre-exemple à Goldbach.}
+
+\newpage
+\titleline{La modification à une hauteur donnée}
+Prenons \(X=3p+3\) avec \(p\equiv1\bmod5\) premier et \(P-p\ll \log X\).
+Il y a une infinité de choix par le théorème des nombres premiers dans
+la progression \(1\bmod5\) et la somme télescopique des écarts dans un
+intervalle dyadique. Alors \(X-p=2p+3>5\) est divisible par 5.
+
+Fixons un entier \(j\ge 4\). On pourra choisir \(X\) arbitrairement
+grand en fonction de \(j\). Écrivons
+\[
+ H=X/L^j,\qquad z=\exp\!\left(\frac{L}{(\log L)^2}\right),\quad
+ V_0=\prod_{r<z}(1-1/r),\qquad
+ V=\prod_{\substack{r<z\\r\nmid X}}(1-1/(r-1)).
+\]
+Appelons rugueux un entier sans facteur premier \(<z\). Pour
+\(H\le i<X/2\), avec \(n=X-i\), procédons de la manière suivante.
+
+\begin{enumerate}
+\item Si \(n\) n'est pas rugueux, conserver exactement les vrais premiers \(i\).
+\item Si \(n\) est rugueux, remplacer la sélection des premiers \(i\)
+par des choix indépendants. Un entier \(i\) rugueux est retenu avec
+probabilité \((1+\LL(n))/(V_0\log i)\). Un entier \(i\) non rugueux
+est écarté.
+\end{enumerate}
+Ces probabilités sont \(O(1/(\log L)^2)\) par Mertens. Un complément
+premier entraîne une probabilité nulle. Dans \([X/2,X]\), garder les
+vrais premiers sauf \(X/2\), les entiers \(\ge X-H\) et \(X-P\).
+Enfin imposer la présence de \(p,P\) et enlever les éléments entre eux.
+Les deux corrections isolées ne créent pas de somme \(X\), car
+\(X-p\) est composé et \(X-P\) a été écarté. Pour \(i<H\), le miroir
+est dans la partie terminale supprimée, quel que soit le choix antérieur.
+Cela exclut toute somme \(X\). Seul \(p\) des deux premiers imposés
+appartient à \(J\), et il a un miroir réellement composé.
+
+\topic{Le second moment dans ce modèle}
+Pour \(k\in\KK_1\), les \(q\) sont les vrais premiers de \((X-J)/k\),
+et \(kq\) est rugueux. Avant les corrections isolées, l'espérance de
+\(D_{\A}(k)\) est donc
+\[
+ \frac{k(1-\LL(k))}{SU V_0}
+       \sum_{\substack{q\in(X-J)/k,\ q\in\PP\\ X-kq\ \mathrm{rugueux}}}\log q
+      =1-\LL(k)+o(1),\tag{14}
+\]
+uniformément. En effet, avec \(Y=X/k\ge X^{1/5}\),
+Bombieri--Vinogradov en \(q\) et le lemme fondamental au niveau \(Y^{1/4}\)
+donnent \((1+o(1))UV/k\) pour la somme. Les premiers \(r<z\) ne divisent
+pas \(k\). Pour \(r\nmid X\), une seule classe réduite est interdite.
+Enfin \(V/V_0=(1+o(1))S\) par le produit eulérien.
+
+\topic{Un exemple de la sélection}
+À \(p=100\,151\), \(P=100\,153\) et \(X=300\,456\), une expérience
+finie avec \(H=3\,000\) et \(z=7\) donne sur \(J\) exactement
+\(1\,119\) premiers retirés et \(1\,085\) composés ajoutés.
+Les \(537\) vrais couples de la fenêtre disparaissent. Ces paramètres
+d'illustration sont indépendants des choix asymptotiques.
+Le programme \texttt{seuil\_hauteur\_fixe.py} fixe la graine du tirage.
+
+\newpage
+\titleline{Répartition des sélections en classes}
+Soit \(\Theta=1/2\) dans le cas inconditionnel et \(\Theta=1\) sous les
+deux hypothèses de la page 7. Pour chaque \(\theta<\Theta\) fixé,
+comparons la masse des vrais premiers retirés à celle des entiers ajoutés
+en espérance dans \([H,X/2)\). Les écarts ci-dessous, sommés sur les
+modules \(d\le X^\theta\) avec maximum sur les classes réduites et les
+sous-intervalles, coûtent \(O_{j,\theta,C}(X/L^C)\) pour tout \(C>0\).
+
+\topic{La fonction de Liouville}
+Pour \(\theta<1/2\), (13) suit du théorème de Bombieri--Vinogradov pour
+\(\mu\) avec terme principal nul et de
+\(\LL(n)=\sum_{h^2\mid n}\mu(n/h^2)\). Pour \(h\le L^B\), un module premier
+à \(h\) donne une classe réduite pour \(n/h^2\), et les autres ne contribuent
+pas. La queue est \(O(XL^{1-B}+X^{\theta+1/2})\) par comptage trivial.
+La borne s'étend aux classes non réduites à tout niveau \(\theta<\Theta\).
+Pour \(g=(a,d)\), écrire \(n=gv\) et utiliser
+\(\LL(n)=\LL(g)\LL(v)\). Sommer (13) à l'échelle \(X/g\) sur les modules
+\(d/g\le X^\theta/g\le (X/g)^\theta\), puis sur \(g\le X^\theta\).
+La perte est logarithmique, car \(\log(X/g)\ge(1-\theta)L\).
+
+\topic{Facteurs locaux}
+Dans la classe \(i\equiv a\bmod d,\ (a,d)=1\), si un \(r<z\) divisant
+\(d\) divise \(X-a\), les deux masses sont nulles. Sinon, pour un
+sous-intervalle \(I\subset[H,X/2)\), les premiers avec \(X-i\) rugueux
+ont pour terme principal
+\[
+ \frac1{\varphi(d)}\int_I\frac{\dd t}{\log t}
+ \prod_{\substack{r<z\\r\nmid Xd}}\left(1-\frac1{r-1}\right). \tag{15}
+\]
+Pour les ajouts, criblons simultanément \(i,X-i\) avec la mesure
+positive \(1+\LL(X-i)\). Les densités locales des classes interdites
+sont \(\nu_r/r\), où \(\nu_r=1\) si \(r\mid X\), et \(2\) sinon.
+La partie constante se compte par congruences et la partie Liouville
+par (13) étendue à toutes les classes. Après sommation partielle le
+terme principal devient
+\[
+ \frac1{d V_0}\int_I\frac{\dd t}{\log t}
+ \prod_{\substack{r<z\\r\nmid d}}\left(1-\frac{\nu_r}r\right). \tag{16}
+\]
+Le rapport de (16) à (15) vaut exactement
+\(\prod_{r\mid d,\,r\ge z}(1-1/r)=1+O(L/z)\), car pour \(r\nmid X\),
+\(1-2/r=(1-1/r)(1-1/(r-1))\). Les termes principaux sommés sur les
+modules sont \(O(XL)\), ce qui rend l'écart négligeable.
+
+\newpage
+\titleline{Erreurs, concentration et passage à une suite}
+\topic{Justification des restes de (15) et (16)}
+Choisir un niveau auxiliaire \(X^\delta\) avec
+\(0<\delta<\Theta-\theta\). Le lemme fondamental [4], en dimensions
+un et deux, a une erreur relative \(\ll\exp(-c\delta(\log L)^2)\),
+plus petite que toute puissance de \(1/L\). Ses coefficients sont de
+module au plus un. À un diviseur de crible \(b\) premier à \(d\)
+correspondent au plus \(2^{\omega(b)}\) classes modulo \(db\).
+Ainsi le coût arithmétique est majoré, à des puissances de \(L\) près,
+par \(\sum_{u\le X^{\theta+\delta}}\tau(u)^2\Delta_*(u)\), où
+\(\Delta_*\) est l'écart maximal pour les premiers sur les classes
+réduites, pour Liouville sur toutes les classes, ou l'erreur d'arrondi.
+Par Cauchy--Schwarz, cette somme est au plus
+\[
+ \left(\sum_u\Delta_*(u)\right)^{1/2}
+ \left(\sum_u\tau(u)^4\Delta_*(u)\right)^{1/2}.
+\]
+Le premier facteur admet tout gain logarithmique. Le second est
+\(\ll X^{1/2}L^{O(1)}\) par \(\Delta_*(u)\ll XL/u\) et
+\(\tau(u)^4\le\tau_{16}(u)\). Pour les abscisses de la somme de premiers
+comprises entre \(H\) et \(X\), on dispose d'une réserve d'exposant.
+Ces arguments valent pour (14) à l'échelle \(Y\) également.
+
+\topic{Choix déterministe et recollement}
+Par l'inégalité de Hoeffding, avec probabilité tendant vers un, les
+fluctuations de tous les intervalles dans toutes les classes modulo
+\(d\le X^\theta\) sont \(O(L\sqrt{X/d+1})\). Leur somme après maxima est
+\(O(LX^{(1+\theta)/2})\). Pour (14), chaque terme indépendant pèse
+\(O(L^2 k/X)\) et il y en a \(O(X/k)\). Les fluctuations simultanées sont
+donc \(O(L^3 X^{-1/10})\). Les corrections portant sur \(O(L)\) entiers
+coûtent \(O(L^3 X^{-1/5})\) par \(k\). Ainsi \(D_\A(k)\) tend uniformément
+vers 2 sur les premiers, vers 0 sur les produits de deux premiers.
+La diagonale étant négligeable, (1) donne bien (12).
+
+Choisir successivement \(X_j\) assez grand pour que \(X_{j-1}<X_j^{1/j}\),
+\(L_j^j<X_j^{1/j}\), \(L_j=\log X_j\), et pour que l'écart du demi-bloc
+inférieur aux vrais premiers soit \(\le X_j/L_j^{3j}\) dans la somme
+des maxima au niveau \(\theta_j=\Theta-1/j\).
+Pour \(H_j\le x\le X_j L_j^j\), \(x^\theta\le X_j^{\theta_j}\)
+pour chaque \(\theta<\Theta\) fixé et \(j\) assez grand. Les blocs
+antérieurs coûtent \(O(X_{j-1}\log x+x^\theta)\). La bande terminale
+coûte \(O(H_j\log x+x^\theta)\) et intervient seulement pour
+\(x\ge X_j-H_j\). Si \(X_j L_j^j<x<H_{j+1}\), tous les changements
+coûtent \(O(X_j\log x+x^\theta)\). On obtient (11) en ajoutant la
+répartition des vrais premiers. Ces choix laissent intacte toute plage
+\([X_j^u,X_j^v]\) avec \(0<u<v<1\) fixés pour \(j\) grand.
+\newpage
+\titleline{Proximité des premiers et limite de la méthode}
+\topic{Fin de la démonstration de (10)}
+Pour \(H_j\le x\le X_j/2\), les suppressions dans le demi-bloc
+inférieur sont majorées par le nombre des vrais premiers dont le
+complément est rugueux. La formule (15) avec \(d=1\) les borne par
+\[
+ \ll \frac{x\,V}{L_j}+\frac{X_j}{L_j^{3j}}
+ \ll \frac{x(\log L_j)^3}{L_j^2}.
+\]
+En effet \(V\ll S/\log z\) et \(S\ll\log L_j\) par Mertens en séparant
+les facteurs de \(X_j\) à \(L_j\). Par le choix du bloc, les additions
+ont la même borne. On ajoute \(O(X_{j-1}+L_j)\) pour les blocs anciens
+et les choix imposés. Au-delà de \(X_j/2\), la borne est conservée par
+monotonie du majorant et puisque la bande supprimée est de longueur
+\(H_j\). Les majorations du demi-bloc peuvent toutes être imposées lors
+du choix de \(X_j\), à \(j\) fixé. Cela termine la construction.
+
+\topic{Ce qui serait suffisant pour les vrais premiers}
+D'après (5) à \(m=1\), toujours sous les hypothèses de cette estimation,
+\[
+ (c_*-2)\lambda-o(1)\ \le\ c_*-\CC_N
+       \ \le\ c_*\lambda-\lambda^2+o(1).
+\]
+Ainsi une marge fixe sous \(c_*\) équivaut à une minoration
+\(\lambda\gg1\) le long de la même suite. Cette méthode demande donc
+davantage qu'une unique représentation. La cible \(\CC_N\le3+o(1)\)
+impliquerait \(\lambda\ge0{,}0888-o(1)\), par la petite racine de
+\(x^2-c_*x+c_*-3=0\).
+
+\keybox{Le problème restant consiste à distinguer les vrais premiers
+des composés rugueux sur un ensemble très peu dense de lignes.
+Dans le modèle, un entier composé retenu possède un diviseur premier
+au moins égal à \(z\). Toute preuve qui utilise la primalité exacte
+peut exploiter cette différence. La construction ne démontre aucune
+indépendance logique entre EH et Goldbach.}
+
+\topic{Références}
+{\footnotesize
+[1] I.~O.~Bado, \href{https://github.com/paulbado/Goldbachproof/blob/137e8f6f06ab5eeba720a703875a150d9490ae3c/docs/tex/closure-chain-reduction-and-obstruction.pdf}{\emph{Prime factors of reflected primes and the two walls in Williamson's approach to Goldbach}}, version de relecture, §15.2.\par
+[2] \emph{Une condition de dispersion pour le Mur II}, note de recherche du 21 décembre 2026, p.~1--3.\par
+[3] T.~Tao, \href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{\emph{The linear sieve and Chen's theorem}}, 2015, théorème 2 et formules (10)--(11).\par
+[4] T.~Tao, \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{\emph{Some sieve theory}}, 2015, lemme 17 et corollaire 19.\par
+[5] T.~Tao, \href{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}{\emph{The large sieve and the Bombieri--Vinogradov theorem}}, 2015, théorème 17 et exercice 21.\par
+[6] T.~Tao, \href{https://terrytao.wordpress.com/2016/07/17/notes-on-the-bombieri-asymptotic-sieve/}{\emph{Notes on the Bombieri asymptotic sieve}}, 2016.\par}
+\label{lastpage}
+\end{document}

@@ -1,0 +1,540 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={Goldbach dans les progressions courtes},pdfauthor={Note de travail pour Idriss Olivier Bado}]{hyperref}
+\definecolor{deep}{HTML}{123B48}
+\definecolor{accent}{HTML}{087465}
+\newcommand{\Prime}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathrm e}
+\newcommand{\head}[2]{\par\noindent{\color{accent}\sffamily\bfseries\small #1}\par
+  \vspace{4pt}{\LARGE\sffamily\bfseries\color{deep}#2\par}\vspace{7pt}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\sffamily\bfseries\color{deep}#1}\par\smallskip}
+\newcommand{\emphkey}[1]{\textcolor{deep}{\textbf{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{deep}GOLDBACH \enspace/\enspace PROGRESSIONS COURTES}
+\rhead{\small\sffamily\color{accent}21 DÉCEMBRE 2026}
+\lfoot{\small\sffamily\color{deep}Recherche pour Idriss Olivier Bado \enspace\textbullet\enspace À relire}
+\rfoot{\small\sffamily\color{deep}\thepage}
+\linespread{1.015}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rough}{\mathrm{rug}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\av}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eph}[1]{\exp(2\pi\mathrm i #1)}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ph}{\varphi}
+\newcommand{\liou}{\lambda}
+\newcommand{\mfr}{\mathfrak m}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\V}{\mathcal V}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Min}{\mathfrak m}
+\newcommand{\Maj}{\mathfrak M}
+\newcommand{\Fo}{\mathcal F}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rh}{\varrho}
+\newcommand{\Prm}{\mathcal P}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\db}{\,\mathrm d\beta}
+\newcommand{\da}{\,\mathrm d\alpha}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cond}{\operatorname{cond}}
+
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Gr}{\mathrm{GRH}_{\mathrm D}}
+\newcommand{\rad}{\operatorname{rad}}
+\head{01 \enspace / \enspace NOTE DE RECHERCHE}{Goldbach dans les progressions courtes\\de pas arbitraire}
+\emphkey{Pour Idriss Olivier Bado \enspace$\cdot$\enspace 21 décembre 2026.}
+
+À quelle fréquence un entier pair peut-il manquer de représentations lorsque l'on impose une fenêtre au premier sommant ? Nous proposons une estimation uniforme en fonction du \emph{nombre de termes} de la progression. Elle s'applique notamment à $N=3p+3$ avec un rang qui varie avec $p$.
+
+\topic{Théorème 1 proposé}
+On admet $\Gr$, l'hypothèse de Riemann généralisée pour les caractères primitifs de Dirichlet, y compris le caractère de conducteur un. Soient $P$ grand, $L=\log P$ et
+\[
+ N_h=N_0+dh,\qquad 1\le h\le H,\qquad P<N_h\le4P,
+ \qquad d,H\in\mathbb N^*,\quad N_0\in\mathbb Z .
+\]
+Pour $1/3\le a<b\le1/2$ fixés, posons $I=[aP,bP]$ et
+\[
+ G_I(N)=\#\{i\in I\cap\Prime:N-i\in\Prime\},\qquad
+ B_{N,P}=\Sg(N)P/L^2 ,
+\]
+où, pour les entiers pairs,
+\[
+ \Sg(N)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+             \prod_{\substack{p>2\\p\mid N}}\frac{p-1}{p-2}.
+\]
+Pour toute précision $\eps>0$ fixée, on a
+\[
+ \boxed{\quad
+ \#\left\{h:2\mid N_h,\ 
+ \left|\frac{G_I(N_h)}{B_{N_h,P}}-(b-a)\right|>\eps\right\}
+ \ll_{a,b,\eps}\sqrt H\,L^3 .\quad} \tag{1}
+\]
+La constante est indépendante du pas $d$ et de l'origine $N_0$. Pour $H/L^6\to\infty$, le nombre d'exceptions est $o(H)$. Sur une progression entièrement paire, la proportion de succès tend donc vers un.
+
+\topic{Précision variable}
+Avec une erreur $O(1/L)$ sur le rapport, la borne devient $O(\sqrt H\,L^{11/2})$. Pour tout $A>0$ fixé, $H\ge L^{2A+11}$ suffit donc à obtenir $O(H/L^A)$ exceptions. La page 9 permet en particulier de choisir un exposant $\delta$ qui tend vers zéro.
+
+La preuve n'utilise ni Elliott--Halberstam (EH) ni la réduction de Williamson. La page 13 corrige le traitement des zéros réels dans la note précédente. Ces résultats sont proposés pour relecture indépendante.
+
+
+\newpage
+\head{02 \enspace / \enspace MÉTHODE}{La moyenne quadratique à établir}
+Écrivons $e(t)=\exp(2\pi\mathrm i t)$ et $\TT=\mathbb R/\mathbb Z$, avec mesure de masse un. Les lettres $w,v$ désignent des fonctions réelles, lisses, à valeurs dans $[0,1]$. On choisit $w$ à support compact dans $(1/4,3/5)$ et $v$ à support compact dans $(1/5,5)$, égale à un sur $[2/5,4]$. Pour $u=w,v$, posons
+\[
+ S_u(\alpha)=\sum_{n\ge1}\Lambda(n)u(n/P)e(n\alpha),\qquad
+ V_u(\beta)=\int_{\mathbb R}u(x/P)e(x\beta)\dx .
+\]
+Ici $\Lambda$ est la fonction de von Mangoldt. L'identité d'orthogonalité donne
+\[
+ R_w(N)=\int_{\TT} S_w(\alpha)S_v(\alpha)e(-N\alpha)\da
+       =\sum_{1\le n<N}\Lambda(n)\Lambda(N-n)w(n/P)
+\]
+pour $P<N\le4P$. En effet, $v((N-n)/P)=1$ dès que $w(n/P)\ne0$. On écrira $W=\int_\mathbb R w(x)\dx$.
+
+\topic{Proposition 2}
+Sous $\Gr$, pour $H\ge L^6$, on a
+\[
+ \boxed{\quad \sum_{\substack{1\le h\le H\\2\mid N_h}}
+ \left|\frac{R_w(N_h)}P-W\Sg(N_h)\right|^2
+ \ll_{w,v}\sqrt H\,L^3 .\quad} \tag{2}
+\]
+Nous allons construire des approximations $M_w,M_v$ sur des arcs de la variable $\theta=d\alpha$ modulo un. Deux erreurs interviennent. La première vient du remplacement de $S_wS_v$ par $M_wM_v$. La seconde provient de la troncature de la série singulière. Seule cette dernière utilise l'arithmétique de $N_h$.
+
+\topic{Choix de la résolution}
+Prenons $Q=\lfloor c\sqrt H\rfloor$ avec $0<c\le1/100$ fixé. On ajustera $c$ pour le complément de la page 10. Puisque $d(H-1)\le3P$, nous avons pour $H\ge2$
+\[
+ dH\le6P,\qquad dQ^2\le6c^2P,\qquad Q\gg_c L^3\quad(H\ge L^6).
+\]
+Si $H<L^6$, (1) résulte de $H\le\sqrt H L^3$. La suite de la preuve de (2) suppose donc $H\ge L^6$. Les constantes peuvent dépendre des fonctions fixées et de $c$.
+
+\newpage
+\head{03 \enspace / \enspace CARACTÈRES}{Variance sur un intervalle court}
+Notons $S_{u,\chi}$ la somme $S_u$ avec le facteur supplémentaire $\chi(n)$ et $\delta_\chi$ l'indicatrice du caractère principal. Uniformément pour $m\le P$, $\chi\bmod m$ et $4L^2\le T\le P/10$, nous utilisons sous $\Gr$ la borne
+\[
+ \int_{|\beta|\le1/T}|S_{u,\chi}(\beta)-\delta_\chi V_u(\beta)|^2\db
+ \ll_u PL^2/T. \tag{3}
+\]
+Le lemme de Gallagher découle ici de Plancherel en convolant la mesure de la différence par $\1_{[-t,0]}$, $t=T/4$. La transformée de cette indicatrice est de module $\gg t$ pour $|\beta|\le1/T$. Il suffit donc de majorer par $PtL^2$ l'intégrale en $x$ du carré du module de
+\[
+ \sum_{x<n\le x+t}\Lambda(n)\chi(n)u(n/P)
+        -\delta_\chi\int_x^{x+t}u(y/P)\,\dd y.
+\]
+
+\topic{Preuve de (3)}
+Passer au caractère primitif associé coûte $O(L^2)$ par intervalle, en sommant sur les puissances des premiers divisant $m$. Pour $y\asymp P$, la formule explicite classique tronquée à hauteur $P$ pour le caractère primitif $\chi^*$ donne sous $\Gr$
+\[
+ \psi(y,\chi^*)=\delta_\chi y-
+ \sum_{|\gamma|\le P}\frac{y^{1/2+\mathrm i\gamma}}{1/2+\mathrm i\gamma}
+ +O(L^2).
+\]
+Ici $\psi(y,\chi^*)=\sum_{n\le y}\Lambda(n)\chi^*(n)$ et les zéros sont comptés avec multiplicité. Pour préciser l'uniformité, tronquons Perron sur $\Re s=1+1/L$ à une hauteur $T_0\in[P,P+1]$ séparant les deux horizontales des ordonnées des zéros d'au moins $c_1/L$. Ce choix est possible par la borne classique $O(L)$ par intervalle unité [9]. Le reste de Perron est $O(L^2)$, par sommation de $O(L)/(1+|n-y|)$ pour $n\asymp y$ et sommation absolue ailleurs. Décalons à $\Re s=1/L$. La formule locale de la dérivée logarithmique donne $O(L^2)$ sur les horizontales et $O(L)$ sur cette verticale sous $\Gr$, y compris le terme possible en $1/s$. Les intégrales coûtent $O(L^2)$, car $y^{1/L}\ll1$. Ramener $T_0$ à $P$ coûte $O(L/\sqrt P)$. Après sommation partielle, le reste de la formule explicite coûte $O(PL^4)$ en carré intégré, admissible car $t\ge L^2$.
+
+Pour un bloc de zéros $|\gamma|\le A$ ou $A<|\gamma|\le2A$ avec $1\le A\le P$ et $|b_\gamma|\le1$, on a
+\[
+ \int_{y\asymp P}\left|\sum_\gamma b_\gamma y^{-1/2+\mathrm i\gamma}\right|^2
+ \dd y\ll A L^2. \tag{4}
+\]
+Une majorante lisse en $y/P$ donne un noyau $O((1+|\gamma-\gamma'|)^{-2})$. Il y a $O(L)$ zéros par intervalle unité et $O(AL)$ zéros dans le bloc. La sommation sur les paires prouve (4).
+
+
+\newpage
+\head{04 \enspace / \enspace ANALYSE DE FOURIER}{Des zéros aux arcs rationnels}
+La contribution d'un bloc est, au signe près,
+\[
+ \int_x^{x+t}u(y/P)\sum_\gamma y^{-1/2+\mathrm i\gamma}\,\dd y .
+\]
+Pour $|\gamma|\le P/t$, l'inégalité de Minkowski et (4) donnent une norme $L^2(\dd x)$ au plus $O(t\sqrt{P/t}\,L)$. Pour $A<|\gamma|\le2A$, $A\ge P/t$, intégrons par parties avec la primitive
+\[
+ F_A(y)=\sum_\gamma\frac{y^{1/2+\mathrm i\gamma}}{1/2+\mathrm i\gamma}.
+\]
+Sur le support du poids, (4) donne $\|F_A\|_2\ll PL/\sqrt A$. Les deux termes aux extrémités ont cette même borne, et le terme avec la dérivée du poids coûte au plus $O((t/P)PL/\sqrt A)$. La somme dyadique en norme est $O(\sqrt{Pt}\,L)$. Cela prouve (3).
+
+\topic{Les arcs dans la variable $\theta=d\alpha$}
+À chaque fraction réduite $b/q$ modulo un, $q\le Q$, associons
+\[
+ \|\theta-b/q\|_{\TT}\le\frac1{10qQ}.
+\]
+Deux centres distincts sont distants d'au moins $1/(qq')$. Les arcs sont donc disjoints et séparés d'au moins $4/(5Q^2)$. Chaque arc se relève en $d$ arcs en $\alpha$, de centres
+\[
+ \alpha_j=\frac{jq+b}{dq},\quad 0\le j<d,\qquad
+ m=dq,\quad l_j=\frac{m}{(jq+b,m)} .
+\]
+Notons $c_m(k)=\sum_{x\bmod m}^{*}e(kx/m)$ la somme de Ramanujan, l'étoile imposant $(x,m)=1$. Sur le relèvement $j$, pour $|\beta|\le1/(10mQ)$, définissons
+\[
+ M_u(\alpha_j+\beta)=a_jV_u(\beta),\qquad
+ a_j=\frac{c_m(jq+b)}{\ph(m)}=\frac{\mu(l_j)}{\ph(l_j)} .
+\]
+Ailleurs, posons $M_u=0$. Chaque fraction réduite de dénominateur $l$ telle que $l/(l,d)\le Q$ intervient une seule fois, car le dénominateur de son image par multiplication par $d$ est $l/(l,d)$. En particulier $l\le dQ$.
+
+\newpage
+\head{05 \enspace / \enspace UNIFORMITÉ}{Pourquoi le pas disparaît de la borne}
+Pour tout intervalle $J$ de longueur $1/H$ sur le cercle, nous établissons
+\[
+ \boxed{\quad\int_{d\alpha\bmod1\in J}|S_u(\alpha)-M_u(\alpha)|^2\da
+ \ll PL^2/Q .\quad} \tag{5}
+\]
+Au plus un arc de la page 4 rencontre $J$. Prenons son centre $b/q$ s'il existe. À défaut, approchons un point de $J$ par le théorème de Dirichlet avec $q\le Q$. Dans les deux cas tout $J$ est à distance au plus $2/(qQ)$ de $b/q$. Ainsi les relèvements sont contenus dans $|\beta|\le2/(mQ)$ autour des $\alpha_j$.
+
+\topic{Orthogonalité sur le module $m=dq$}
+Restreignons d'abord $S_u$ aux entiers premiers à $m$, ce qui définit $S_u^*$. À $\beta$ fixé, notons $F(x)$ la somme correspondante à la fréquence $\beta$ dans la classe inversible $x$, diminuée de $V_u(\beta)/\ph(m)$. Prolongeons $F$ par zéro aux autres classes. Les $jq+b$ sont distincts modulo $m$. Bessel sur ces fréquences puis Parseval sur le groupe des unités donnent
+\begin{align*}
+ \sum_{j<d}|S_u^*(\alpha_j+\beta)-a_jV_u(\beta)|^2
+ &\le m\sum_{x\bmod m}|F(x)|^2\\
+ &=\frac m{\ph(m)}\sum_{\chi\bmod m}|S_{u,\chi}(\beta)-\delta_\chi V_u(\beta)|^2 .
+\end{align*}
+On intègre avec $T=mQ/2$. Pour $P$ assez grand, $4L^2\le T\le P/10$ par la page 2. La borne (3) donne $O(mPL^2/T)=O(PL^2/Q)$. Le retrait des puissances de premiers divisant $m$ coûte $O(dL^4/(mQ))$ en carré.
+
+\topic{Partie extérieure à l'arc}
+Là où $M_u=0$, il faut encore enlever $a_jV_u$. On a $|V_u(\beta)|\ll1/|\beta|$. Écrivons $l_j=qe$ avec $e\mid d$. Pour un $e$ donné, la condition $d/e\mid jq+b$ sélectionne au plus $e$ indices, puisque $(b,q)=1$. Avec $L_2=\log\log(10P)$,
+\[
+ \sum_{j<d}|a_j|^2\ll\frac{L_2^2}{q^2}\sum_{e\mid d}\frac1e
+ \ll\frac{L_2^3}{q^2}.
+\]
+Nous utilisons ici $\ph(qe)\ge\ph(q)\ph(e)$ et $n/\ph(n)\ll L_2$ pour $n\le 6P$. Puisque $dQ^2\le6c^2P$, il reste un coût
+\[
+ \sum_{j<d}|a_j|^2\int_{|\beta|>1/(10mQ)}|V_u(\beta)|^2\db
+ \ll mQ L_2^3/q^2\ll PL^2/Q .
+\]
+Ceci achève la preuve de (5).
+
+
+\newpage
+\head{06 \enspace / \enspace DUALITÉ}{Contrôle simultané des coefficients}
+Posons $D_u=S_u-M_u$. Les normes globales satisfont
+\[
+ \int_\TT |S_u|^2\ll PL,\qquad
+ \int_\TT |M_u|^2\ll P\sum_{l\le dQ}\frac{\mu^2(l)}{\ph(l)}
+ \ll PL . \tag{6}
+\]
+La première estimation découle de Parseval et de $\sum_{n\le5P}\Lambda(n)\ll P$. La seconde utilise la liste des centres, Plancherel pour $V_u$, puis
+$\prod_{p\le dQ}(1+1/(p-1))\ll\log(2dQ)$.
+
+\topic{Un polynôme sur les indices}
+Soit $B(\theta)=\sum_{h=1}^H z_he(-h\theta)$. Partageons $\TT$ en $H$ intervalles $J$ égaux. La valeur maximale de $|B|^2$ sur $J$ est majorée par sa moyenne sur $J$ augmentée de la variation sur cet intervalle. Il en résulte
+\[
+ \sum_J\sup_J |B|^2
+ \le H\int_\TT |B|^2+2\|B\|_2\|B'\|_2
+ \ll H\sum_h|z_h|^2.
+\]
+D'après (5),
+\[
+ \int_{\TT}|D_u(\alpha)|^2|B(d\alpha)|^2\da
+ \ll\frac{PL^2H}{Q}\sum_h|z_h|^2 . \tag{7}
+\]
+La même preuve s'applique à un polynôme de degré $2H$, avec une constante absolue différente.
+
+\topic{Le premier terme d'erreur}
+Écrivons $R_M(N)=\int_\TT M_w(\alpha)M_v(\alpha)e(-N\alpha)\da$. Pour le produit
+\[
+ S_w S_v-M_wM_v=D_w S_v+M_w D_v ,
+\]
+appliquons Cauchy--Schwarz en associant $B(d\alpha)$ à chaque $D_u$. Les formules (6) et (7) donnent
+\[
+ \left|\sum_h z_h(R_w(N_h)-R_M(N_h))\right|
+ \ll P\left(\frac{H L^3}Q\right)^{1/2}
+          \left(\sum_h |z_h|^2\right)^{1/2}.
+\]
+Le facteur $e(-N_0\alpha)$ est de module un. Par dualité,
+\[
+ \sum_h|R_w(N_h)-R_M(N_h)|^2\ll P^2 H L^3/Q . \tag{8}
+\]
+
+\newpage
+\head{07 \enspace / \enspace SÉRIE SINGULIÈRE}{Contrôler la troncature en moyenne}
+Pour $q_l=l/(l,d)$ et $K_N(q)=\int_{|\beta|\le1/(10dqQ)}
+ V_w(\beta)V_v(\beta)e(-N\beta)\db$, le regroupement des centres donne
+\[
+ R_M(N)=\sum_{q_l\le Q}\frac{\mu^2(l)c_l(N)}{\ph(l)^2}\,K_N(q_l).
+\]
+La somme porte sur $l$. L'intégrale sur toute la droite vaut $PW$ par inversion. Par décroissance rapide, pour $q\le Q$,
+\[
+ |K_N(q)-PW|\ll P(dqQ/P)^2\ll P(q/Q)^2 . \tag{9}
+\]
+Posons $A_l(N)=\mu^2(l)|c_l(N)|/\ph(l)^2$. Par produit eulérien,
+\[
+ \sum_l A_l(N)=\prod_{p\mid N}\left(1+\frac1{p-1}\right)
+ \prod_{p\nmid N}\left(1+\frac1{(p-1)^2}\right)\ll L_2 .
+\]
+Avec les signes, on retrouve $\Sg(N)$ pour $N$ pair. Ainsi
+\[
+ |R_M(N)-PW\Sg(N)|\ll P T(N),\qquad
+ T(N)=\sum_l A_l(N)\min\{1,(q_l/Q)^2\}. \tag{10}
+\]
+
+\topic{Petits diviseurs et grand facteur premier}
+Pour $l$ sans carré, $l=gf$ avec $g\mid\rad(d)$, $(f,d)=1$ et $q_l=f$. Si $f\le Q^2\le H$, la progression parcourt les classes modulo $f$ avec multiplicité au plus $2H/f$. Pour $f$ sans carré, la multiplicativité donne
+\[
+ \frac1H\sum_h|c_f(N_h)|
+ \le \frac2f\sum_{x\bmod f}|c_f(x)|
+ =2\prod_{p\mid f}\frac{2(p-1)}p\le 2\cdot 2^{\omega(f)}. \tag{11}
+\]
+Ici $\omega(f)$ compte les diviseurs premiers distincts. Pour les $f$ contenant un premier $p>Q$, on peut sommer ponctuellement, car
+\[
+ \sum_{p>Q} A_p(N)
+ \le \sum_{p>Q}\frac1{(p-1)^2}
+      +\sum_{\substack{p\mid N\\p>Q}}\frac1{p-1}\ll L/Q.
+\]
+En complétant par les autres facteurs, leur contribution à $T(N)$ est $O(L_2 L/Q)$.
+
+
+\newpage
+\head{08 \enspace / \enspace PREUVE DU THÉORÈME 1}{Le premier diviseur qui dépasse $Q$}
+Pour $f>Q$ dont tous les facteurs premiers sont $\le Q$, multiplions ces facteurs jusqu'à dépasser $Q$ pour la première fois. Le produit $f_0$ vérifie $Q<f_0\le Q^2$ et $(f_0,d)=1$. Pour $f\le Q$, prenons simplement $f_0=f$. La somme sur les facteurs restants de $l$, y compris ceux de $g$, est majorée par $\sum_l A_l(N)\ll L_2$. La formule (11) s'applique donc dans les deux cas et donne
+\[
+ \frac1H\sum_h T(N_h)
+ \ll L_2\left(\frac LQ+
+ \sum_{f\le Q^2}\frac{\mu^2(f)2^{\omega(f)}}{\ph(f)^2}
+                      \min\{1,(f/Q)^2\}\right)
+ \ll \frac{L L_2^3}Q.
+\]
+En effet, $f/\ph(f)\ll L_2$ et $\sum_{f\le x}2^{\omega(f)}\le\sum_{f\le x}\tau(f)\ll x\log(2x)$, où $\tau$ est le nombre de diviseurs. On somme directement jusqu'à $Q$, puis par blocs dyadiques. Comme $T(N)\ll L_2$, il vient
+\[
+ \sum_h T(N_h)^2\ll H L L_2^4/Q\ll H L^3/Q .
+\]
+Les estimations (8) et (10) prouvent (2) puisque $Q\asymp\sqrt H$.
+
+\topic{Retour aux couples de premiers}
+Il suffit de considérer $0<\eps<b-a$. Choisissons deux poids fixes $w_-\le\1_{[a,b]}\le w_+$ du type indiqué page 2 avec $|\int w_\pm-(b-a)|<\eps/4$. La série singulière est minorée par une constante positive sur les pairs. Par (2), sauf $O_{a,b,\eps}(\sqrt H L^3)$ indices de hauteur paire, les deux rapports $R_{w_\pm}(N)/(P\Sg(N))$ s'écartent de $\int w_\pm$ d'au plus $\eps/4$.
+
+Les puissances premières d'exposant $\ge2$ coûtent $O(\sqrt P L^2)$ dans chaque convolution, en comptant les choix possibles de la puissance. Les deux premiers sont de taille comparable à $P$, donc le produit de leurs logarithmes vaut $L^2(1+O(1/L))$. Les deux rapports précédents encadrent alors $G_I(N)/B_{N,P}$ à $O(1/L+L^2/\sqrt P)$ près. Cela donne (1). \hfill$\square$
+
+\topic{Sens de l'uniformité}
+Une fois $P,H$ et $d$ choisis, la borne vaut pour toute origine admissible $N_0$. L'ensemble des exceptions peut dépendre de la progression. Une hauteur déterminée peut donc rester dans l'ensemble exceptionnel de chaque progression qui la contient.
+
+\newpage
+\head{09 \enspace / \enspace THÉORÈME A}{Une vitesse explicite pour $\delta$}
+Conservons $\Gr$. Soit $1/L\le\Delta\le1$, et écrivons $F(N)=G_I(N)/B_{N,P}$. Il existe une constante $C$ telle que
+\[
+ \boxed{\quad \#\{h:2\mid N_h,\ |F(N_h)-(b-a)|>C\Delta\}
+ \ll \sqrt H\,L^3\Delta^{-5/2}.\quad} \tag{1$'$}
+\]
+La fenêtre $[a,b]$ est fixée. Pour $H<L^6$ la borne est triviale.
+
+\topic{Preuve uniforme en $\Delta$}
+Lissons les deux extrémités de la fenêtre sur une largeur proportionnelle à $\Delta$. Une convolution par un noyau lisse positif de masse un, de support $[-c_2\Delta,c_2\Delta]$, après élargissement ou rétrécissement de chaque bord de $c_2\Delta$, convient pour $c_2$ petit fixé. Alors
+\[
+ \|w_\pm'\|_1\ll1,\qquad \|w_\pm'\|_\infty\ll\Delta^{-1},\qquad
+ \int w_\pm=b-a+O(\Delta).
+\]
+Gardons $v$ fixe et choisissons $Q=\lfloor c\sqrt{\Delta H}\rfloor$. On a $Q\gg L^{5/2}$ et $dQ^2\ll\Delta P$. Dans (3) avec $T=mQ/2$, la variation totale bornée suffit pour la sommation partielle. À la page 4, le terme de dérivée est au plus
+\[
+ O\left(\frac{t}{P\Delta}\frac{PL}{\sqrt A}\right)
+ =O(PL/\sqrt A)
+\]
+puisque $t=mQ/8\le dQ^2/8$. Le majorant $|V_w(\beta)|\ll1/|\beta|$ reste uniforme par variation bornée. Dans (9), on utilise $|V_w|\ll P$ et la décroissance rapide de $V_v$ seule. Toutes les autres étapes gardent leurs constantes. Ainsi le membre de gauche de (2) est $\ll HL^3/Q$ pour chacun des deux poids. Au seuil $\Delta$, le nombre d'exceptions est $\ll HL^3/(Q\Delta^2)$, d'où (1$'$) car $L^{-1}\le\Delta$ absorbe le changement de poids logarithmique.
+
+\topic{Application au théorème A}
+Prenons $\Delta=1/L$, $d=1$, $N_0=P$ entier, $[a,b]=[1/3,1/2]$. Si $H\ge L^{2A+11}$, alors $\sqrt H\,L^{11/2}\le H/L^A$. Pour tout $A>0$ fixé, on peut donc choisir
+\[
+ \delta(P)=(2A+12)\frac{\log\log P}{\log P},\qquad
+ H=\lfloor P^{\delta(P)}\rfloor.
+\]
+Hors de $O(H/L^A)$ hauteurs paires, $G_I=(1+O(1/L))B_{N,P}/6$. Pour avoir un choix commun à tout $A$ fixé, on peut aussi prendre $\delta(P)=(\log\log P)^2/\log P$, car $P^{\delta(P)}=L^{\log L}$. Ces vitesses sont obtenues sous $\Gr$ et ne résultent pas d'un échange de quantificateurs dans l'énoncé sous EH.
+
+\newpage
+\head{10 \enspace / \enspace ÉNERGIE ADDITIVE}{Une contrainte sur chaque ensemble d'échecs}
+Fixons un poids $w$ supporté dans $(1/3,1/2)$ avec $W>0$. Il existe $\kappa>0$ absolu tel que, pour tout sous-ensemble $D$ des indices à $N_h$ pair vérifiant $G_{[P/3,P/2]}(N_h)<\kappa P/L^2$, on ait sous $\Gr$
+\[
+ |D|^4\ll L^5\sqrt H\, E(D),\qquad
+ E(D)=\#\{(a,b,c',d')\in D^4:a+b=c'+d'\}. \tag{12}
+\]
+Pour $H<L^6$, Cauchy donne $|D|^4\le2H E(D)$, ce qui suffit.
+
+\topic{Minoration uniforme du modèle tronqué}
+Dans la somme de la page 7, écrivons $l=ij$ sans carré avec $i\mid N$ et $(j,N)=1$. Chaque $i$ admis pour un $j$ l'est aussi pour $j=1$, car $q_i\mid q_l$. Le coefficient pour $j=1$ vaut $1/\ph(i)$. La somme absolue des autres coefficients pour ce $i$, divisée par celui-ci, est au plus
+\[
+ \prod_{p>2}(1+(p-1)^{-2})-1
+ \le \exp(\pi^2/24)-1<0{,}51 ,
+\]
+puisque $N$ est pair. Le premier majorant de (9) est $\ll c^4P$ pour $q\le Q$. Fixons $c$ assez petit pour que l'erreur soit $\le PW/10$. En sommant sur $i$, dont $i=1$, on obtient $R_M(N)\ge PW(0{,}9-1{,}1\cdot0{,}51)>PW/4$. Pour $\kappa=W/16$ et $P$ grand, chaque $h\in D$ vérifie $R_w(N_h)\le PW/8$.
+
+\topic{Quatrième moment}
+Pour $B(\theta)=\sum_{h\in D}e(-h\theta)$, appliquons (7) à $B^2$, dont la somme des carrés des coefficients est $E(D)$. En interpolant avec (6), on trouve
+\[
+ \int_\TT |D_u(\alpha)|^2|B(d\alpha)|^2\da
+ \ll (PL)^{1/2}\big(PL^2H E(D)/Q\big)^{1/2}.
+\]
+En sommant $R_M-R_w$ sur $D$ puis en appliquant la même inégalité de Cauchy qu'à la page 6, il vient
+$P|D|\ll(PL)^{3/4}(PL^2H E(D)/Q)^{1/4}$.
+En élevant à la puissance quatre, on obtient (12). \hfill$\square$
+
+
+\newpage
+\head{11 \enspace / \enspace WILLIAMSON}{La hauteur $3p+3$ au rang suivant}
+Soit $p$ premier et $p^+$ le premier qui le suit. On étudie la hauteur $N=3p+3$ au rang $P'=p^+$ dans la construction de Bado [1]. Le rang change avec la hauteur. Posons $I'=[P'/3,P'/2]$.
+
+\topic{Corollaire 3}
+Sous $\Gr$, dans toute progression de $H$ entiers $p_h=p_0+sh$ de pas entier $s\ge1$ contenue dans $[X,2X]$, sauf pour au plus $O(\sqrt H(\log X)^3)$ indices $h$ avec $p=p_h$ premier, on a
+\[
+ \boxed{\qquad G_{I'}(3p+3)>\frac{0{,}499}{3}\,B_{3p+3,P'}.\qquad} \tag{13}
+\]
+La borne compte les exceptions de façon absolue. Pour conclure que la proportion des exceptions parmi les premiers tend vers zéro, il suffit que le nombre de premiers de la progression, divisé par $\sqrt H(\log X)^3$, tende vers l'infini.
+
+\topic{Preuve}
+Partitionnons $[X,2X]$ en un nombre borné d'intervalles de rapport au plus $1{,}0001$. Pour chacun, d'extrémité gauche $Y$, le théorème des nombres premiers assure, pour $X$ assez grand,
+\[
+ Y\le P'\le1{,}0002Y,\qquad
+ I_Y=[1{,}0002Y/3,Y/2]\subset I',\qquad Y<3p+3\le4Y .
+\]
+Les entiers $3p_h+3$ du bloc forment une progression de pas $3s$. Appliquons (1) à l'échelle $Y$, avec $\eps=10^{-4}$, avant de nous restreindre aux $p_h$ premiers. Les hauteurs qui nous intéressent sont paires. Hors des exceptions,
+\[
+ \frac{3G_{I'}(3p+3)}{B_{3p+3,P'}}
+ \ge\frac{3(1/2-1{,}0002/3-10^{-4})}{1{,}0002}
+ >0{,}4994,
+\]
+puisque $B_{N,P'}\le1{,}0002 B_{N,Y}$. La somme des racines carrées des longueurs des blocs est $O(\sqrt H)$ par Cauchy. Cela donne (13).
+
+\topic{Conséquence pour le rang}
+Chaque $i$ compté est premier, $i\le P'/2$ et $N-i>P'$ pour $X$ grand. Le complément étant premier, son plus grand facteur premier dépasse $P'$. Sur $[X,2X]$ entier, on exclut donc tous les échecs de cette famille sauf $O(\sqrt X(\log X)^3)$ valeurs premières de $p$.
+
+\topic{Exemple fini}
+Pour les $8\,392$ premiers $p$ de $[100\,000,200\,000]$, le minimum calculé de $G_{I'}$ vaut $307$, atteint pour $p=100\,613$, $P'=100\,621$, $N=301\,842$. Ce calcul vérifie la positivité dans cet échantillon. Il ne teste aucun seuil asymptotique.
+
+\newpage
+\head{12 \enspace / \enspace TEST DE PROPORTION}{Quand les sommes de type $(2,2)$ dominent}
+Reprenons $I=[P/3,P/2]$, $a_0=1/200$ et $m=3G_I(N)/B_{N,P}$. Pour $h=1,2$, $U_h$ compte les solutions en nombres premiers de
+\[
+ N=rs+p_1\cdots p_h j,\quad rs\in I,\quad P^{1/3}\le r<s,
+ \qquad P^{a_0}<p_1<\cdots<p_h\le P^{2a_0}.
+\]
+Cette page utilise en plus les deux inégalités de crible et le lemme de parité proposés sous EH dans [2, p.~16]. Pour $z=1-\sum t_i$ et $\dd\nu_h=\prod_i(\dd t_i/t_i)/h!$ sur $(a_0,2a_0]^h$, les formules utilisées sont
+\begin{align*}
+ \frac{3U_1}{B_{N,P}}&\ge
+ \int\left(\frac{\log(3z-1)}{z^2}-\frac{1-m}z\right)\dd\nu_1-o(1),\\
+ \frac{3U_2}{B_{N,P}}&\le
+ \int\left(\frac1{z^2}-\frac m z\right)\dd\nu_2+o(1).
+\end{align*}
+
+\topic{Une marge à précision fixée}
+Si $m\ge m_0=0{,}499$, il suffit de remplacer $m$ par $m_0$ à droite. Le premier intégrande est alors croissant sur $[0{,}99,0{,}995]$, car sa dérivée multipliée par $z^3$ vaut $3z/(3z-1)-2\log(3z-1)+(1-m_0)z>0$. Le second est décroissant sur $[0{,}98,0{,}99]$. Ainsi, avec $\ell=\log2$,
+\begin{align*}
+ \frac{U_1}{B_{N,P}}&\ge\frac{\ell}{3}
+ \left(\frac{\log(1{,}97)}{0{,}99^2}-\frac{0{,}501}{0{,}99}\right)-o(1)
+ >0{,}0429,\\
+ \frac{U_2}{B_{N,P}}&\le\frac{\ell^2}{6}
+ \left(\frac1{0{,}98^2}-\frac{0{,}499}{0{,}98}\right)+o(1)
+ <0{,}0427
+\end{align*}
+pour $P$ assez grand. Donc $U_2<U_1$. La condition sur $m$ vaut par (1) avec $\eps=1/4000$ hors de $O(\sqrt H L^3)$ indices à hauteur paire. Elle vaut aussi dans (13) aux rangs conservés.
+
+\topic{Sens de l'implication}
+Ce calcul part de l'abondance de couples premiers. Il ne prouve donc pas $U_2\le31 U_1$ à une hauteur où $G_I=0$. C'est précisément à cette hauteur qu'une preuve directe de l'inégalité, combinée à [2], donnerait une contradiction.
+
+
+\newpage
+\head{13 \enspace / \enspace RECTIFICATION}{Le terme provenant d'un zéro réel}
+La note [3] réservait une progression de multiples d'un entier $d_P$, en plus d'un ensemble d'exceptions de petit cardinal. Il faut corriger ce point en tenant compte de la borne de Banks [4], qui explicite l'argument d'OpenAI [5]. Cette correction est indépendante de la démonstration des pages 2 à 8.
+
+\topic{Le calcul des paramètres}
+La borne de [4, théorème 1.1] est
+\[
+ (1-\beta)\log r\ge0{,}003
+\]
+pour tout zéro réel $0<\beta<1$ d'un caractère primitif réel de conducteur $r\ge10^{10}$. Les conducteurs inférieurs à ce seuil forment une famille finie, pour laquelle la non-annulation en un suffit à notre conclusion asymptotique.
+
+Dans la proposition centrale de [3], le terme $D(N)$ est nul en l'absence d'un caractère primitif réel non principal avec
+\[
+ r\le P^\rho,\qquad \beta_*>1-\frac{\xi}{\log P}.
+\]
+Une fois $\xi$ fixé, diminuons $\rho$ de façon que $\xi\rho<0{,}003$, en gardant toutes les autres contraintes supérieures de [3]. Un tel zéro imposerait alors
+\[
+ (1-\beta_*)\log r<\xi\frac{\log r}{\log P}
+ \le\xi\rho<0{,}003 .
+\]
+Pour $P$ assez grand, c'est impossible, y compris dans la famille finie. Les deux parités sont couvertes. Ainsi, dans le modèle de [3],
+\[
+ \boxed{\qquad D(N)=0\quad\text{simultanément pour toutes les hauteurs.}\qquad}
+\]
+
+\topic{Ce qui change pour la note précédente}
+Les conditions $\mathrm Z(\Fo_2)$ et $\mathrm Z(\Fo_6)$ de [3] découlent de cette borne. Si l'on retient les autres étapes de [3], la progression réservée dans ses théorèmes I et IV peut être supprimée. Le reste $O(H^{1-\eta})$ de ces théorèmes subsiste. Le défaut d'un contrôle ponctuel de ce reste est indépendant de l'exclusion des zéros réels en question.
+
+L'argument des pages 2 à 8 utilise une information différente, la position sur la droite critique de \emph{tous} les zéros non triviaux de Dirichlet. Nous l'avons conservée comme hypothèse explicite pour isoler la dépendance envers [6].
+
+\newpage
+\head{14 \enspace / \enspace UNE HAUTEUR PRESCRITE}{Des représentations de part et d'autre}
+Le contrôle (12) fournit un énoncé centré sur un entier pair $N$ choisi à l'avance. Il autorise un déplacement quadratique, avec un même indice pour les deux signes.
+
+\topic{Corollaire 4}
+Sous $\Gr$, soient $2P\le N\le3P$ pair, $d,M\ge1$ entiers, $2dM^2\le P/2$, et $I=[P/3,P/2]$. Pour tous les $1\le k\le M$ sauf au plus
+\[
+ O\left((L^5M^3\log(2M))^{1/4}\right)
+\]
+valeurs, on a simultanément
+\[
+ \boxed{\quad
+ \min\{G_I(N-2dk^2),G_I(N+2dk^2)\}\ge\kappa P/L^2 .
+ \quad} \tag{14}
+\]
+En particulier, pour $M=\lceil L^{5+\eps}\rceil$ avec $\eps>0$ fixé et $d$ admissible, la proportion de tels indices tend vers un.
+
+\topic{Preuve}
+Pour le signe positif, les indices sont les carrés de $1$ à $M^2$ dans la progression de pas $2d$. Pour le signe négatif, renversons les indices, ce qui conserve l'énergie. Les deux progressions restent dans $(P,4P]$. Notons $S=\{k^2:1\le k\le M\}$. Alors
+\[
+ E(S)\ll M^2\log(2M).
+\]
+En effet, écrivons $x^2-y^2=z^2-t^2$ pour $1\le x,y,z,t\le M$. Il y a $M^2$ solutions de différence nulle. Par symétrie, il suffit ensuite de compter les différences positives. Écrivons $x-y=gu$, $z-t=gv$ avec $(u,v)=1$. Alors $x+y=hv$, $z+t=hu$. Si $r=\max(u,v)$, on a $g\le M/r$, $h\le2M/r$ et au plus $2r$ choix du couple $(u,v)$. La sommation donne la borne annoncée.
+
+Les ensembles de mauvais indices ont chacun une énergie au plus $E(S)$. Appliquons (12) avec $H=M^2$, puis réunissons les exceptions des deux signes. On obtient (14). \hfill$\square$
+
+\topic{Pourquoi $k=0$ reste à part}
+La conclusion permet de choisir beaucoup de décalages non nuls autour de chaque $N$. Elle ne donne aucun couple pour $N$ lui-même. Même si l'on ajoutait $0$ aux indices autorisés, l'estimation admettrait toujours que ce seul indice échoue.
+
+
+\newpage
+\head{15 \enspace / \enspace SOURCES}{Dépendances et points de relecture}
+\topic{Comparaison avec les estimations existantes}
+Pour les intervalles ordinaires, la puissance trois du logarithme apparaît déjà dans le travail de Kaczorowski, Perelli et Pintz [7]. La proposition 3 d'Aquila [8] traite l'énergie des ensembles d'échecs pour une fenêtre du premier sommant et un pas variable. Elle donne une perte $L^{12}$ en général et $L^5$ sous une condition supplémentaire sur le pas. Son corollaire 2 exploite des décalages par des carrés de premiers.
+
+La démonstration proposée ici vise l'écart à la formule asymptotique sur une progression, et la perte $L^5$ dans (12) pour tout pas admissible. Les points à contrôler en priorité sont l'uniformité de (3), le traitement conjoint des relèvements dans (5) et la complétion de la série dans (10)--(11). Aucune priorité n'est revendiquée.
+
+\topic{Références}
+{\small
+[1] I.~O.~Bado, \href{https://github.com/paulbado/Goldbachproof/blob/a2d7d9949a1ab36981dcb9ea9b1b1a1ac7885fbf/docs/tex/closure-chain-reduction-and-obstruction.tex}{\textcolor{accent}{\emph{Prime factors of reflected primes and the two walls in Williamson's approach to Goldbach}}}, manuscrit, version a2d7d99. Le travail initial sur le Mur I est celui d'Idriss Olivier Bado.
+
+[2] \emph{Goldbach et les sommes de deux semi-premiers}, note pour Idriss Olivier Bado, 21 décembre 2026, p.~14--17.
+
+[3] \emph{Goldbach, deux semi-premiers et une progression exceptionnelle}, note pour Idriss Olivier Bado, 21 décembre 2026, p.~3, 9, 13--17.
+
+[4] W.~D.~Banks, \href{https://arxiv.org/abs/2610.15483}{\textcolor{accent}{\emph{On the OpenAI proof that Landau--Siegel zeros do not exist}}}, prépublication, théorème 1.1.
+
+[5] OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/003.md}{\textcolor{accent}{\emph{openai/math}, documentation 003}}, partie sur l'exclusion uniforme des zéros réels proches de un.
+
+[6] OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/384.md}{\textcolor{accent}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}}}, documentation 384, énoncé pour les caractères primitifs de Dirichlet.
+
+[7] J.~Kaczorowski, A.~Perelli et J.~Pintz, \emph{A note on the exceptional set for Goldbach's problem in short intervals}, Monatsh. Math. 116 (1993), 275--282, corrigendum 119 (1995), 215--216.
+
+[8] W.~Aquila, \href{https://hexagonmath.org/pdf/2611.01316v2}{\textcolor{accent}{\emph{Additive energy and the exceptional set in Goldbach's problem}}}, version 2, 6 décembre 2026, proposition 3 et corollaire 2.
+
+[9] H.~Davenport, \emph{Multiplicative Number Theory}, 3\textsuperscript{e} édition, chap.~19. Formule explicite des caractères de Dirichlet.
+
+\medskip
+Le script joint \texttt{verifier\_progressions\_courtes.py} vérifie notamment $104\,960$ centres rationnels, $306$ identités de moyenne et $9\,600$ minorations de sommes tronquées. Ces tests finis ne valident pas les estimations asymptotiques.
+
+Cette note de travail a été préparée avec une assistance d'IA. Les preuves proposées ici n'ont pas été formalisées dans Lean. Les fichiers Lean externes n'ont pas été recompilés pour cette note.}
+\end{document}

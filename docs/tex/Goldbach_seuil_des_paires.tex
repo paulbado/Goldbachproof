@@ -1,0 +1,1255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={Goldbach et le seuil de la moitié},pdfauthor={Note de travail pour Idriss Olivier Bado}]{hyperref}
+\definecolor{deep}{HTML}{123B48}
+\definecolor{accent}{HTML}{087465}
+\newcommand{\Prime}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathrm e}
+\newcommand{\head}[2]{\par\noindent{\color{accent}\sffamily\bfseries\small #1}\par
+  \vspace{4pt}{\LARGE\sffamily\bfseries\color{deep}#2\par}\vspace{7pt}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\sffamily\bfseries\color{deep}#1}\par\smallskip}
+\newcommand{\emphkey}[1]{\textcolor{deep}{\textbf{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{deep}GOLDBACH \enspace/\enspace PAIRES DE COEFFICIENTS}
+\rhead{\small\sffamily\color{accent}20 DÉCEMBRE 2026}
+\lfoot{\small\sffamily\color{deep}Recherche pour Idriss Olivier Bado \enspace\textbullet\enspace À relire}
+\rfoot{\small\sffamily\color{deep}\thepage}
+\linespread{1.02}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rough}{\mathrm{rug}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\av}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eph}[1]{\exp(2\pi\mathrm i #1)}
+\head{01 \enspace / \enspace RÉSULTATS}{Goldbach dans les intervalles courts}
+\emphkey{Note de recherche pour Idriss Olivier Bado.}
+On poursuit le test de la page 14 de [1]. L'argument combine la
+formule de parité issue du travail de Bado [2] avec une estimation
+locale pour les produits de deux premiers. Les preuves sont proposées
+pour relecture. Elles laissent ouverte l'exclusion d'une hauteur isolée.
+
+\topic{Théorème A proposé}
+On suppose Elliott--Halberstam (EH) à tout niveau fixe strictement
+inférieur à un. Soient $X$ grand, $0<\delta<1$ et $A>0$ fixés,
+$H=\lfloor X^\delta\rfloor$. Pour tous les entiers pairs
+$X<N\le X+H$, à l'exception d'au plus
+$O_{\delta,A}(H/(\log X)^A)$ d'entre eux,
+\begin{equation}\label{mainlocal}
+ \boxed{\quad
+ \#\{i\in[X/3,X/2]:i,\ N-i\in\Prime\}
+      =(1+o_{\delta,A}(1))\frac{\Sg(N)X}{6(\log X)^2}.\quad}
+\end{equation}
+Le $o(1)$ est uniforme sur les hauteurs conservées. En particulier,
+pour chaque $\delta$ fixé, tout intervalle de cette longueur contient
+des entiers pairs vérifiant Goldbach dès que $X$ est assez grand.
+La preuve ne permet pas de prescrire une vitesse de décroissance
+de $\delta$ vers zéro.
+
+\topic{Deux autres résultats à hauteur fixée}
+\emphkey{Théorème B, pages 8 à 12.} On examine les deux nombres
+$N-kj$ et $N-k'j$ avec $j$ sans petit facteur premier. Dans la loi
+pondérée détaillée plus loin, EH donne une proportion d'au moins
+$49{,}9\,\%$ de paires dépassant un seuil de comptage commun.
+Une proportion uniforme de $50{,}1\,\%$ au même seuil suffirait
+pour obtenir des représentations de Goldbach. Le point critique
+est la moitié. Il ne s'agit pas d'un échantillon numérique.
+
+\emphkey{Théorème C, pages 13 à 15.} On construit un ensemble
+artificiel qui satisfait des estimations de répartition particulièrement
+fortes dans les classes $N\bmod q$ et laisse pourtant une infinité de
+hauteurs sans représentation. Cette construction précise la portée
+des seules données de répartition utilisées dans le crible.
+Elle ne contredit ni EH ni Goldbach pour les nombres premiers.
+
+Les résultats A et B utilisent les lemmes de parité de [1].
+Aucun des deux ne requiert le transfert marqué de \texttt{openai/math}.
+La page 16 donne une variante sans EH avec trois variables premières.
+Les pages 17 à 22 redonnent la preuve des lemmes de parité.
+Les pages 23 et 24 atteignent exactement la moitié pour un second
+test défini par deux comparaisons successives.
+
+\topic{Contribution de l'auteur}
+Comme le précise la \href{https://github.com/paulbado/Goldbachproof/blob/a2d7d9949a1ab36981dcb9ea9b1b1a1ac7885fbf/docs/tex/closure-chain-reduction-and-obstruction.tex\#L3765-L3775}{\textcolor{accent}{déclaration du manuscrit [2]}},
+Idriss Olivier Bado a conçu l'approche et établi le Mur I pour les
+rangs premiers assez grands avant le recours à l'IA.
+Ce complément rédigé avec ChatGPT porte sur le Mur II.
+\newpage
+\head{02 \enspace / \enspace RÉDUCTION}{Un petit facteur premier dans le complément}
+Dans les pages 2 à 7, $P$ est un paramètre grand et fixé pendant la
+variation de $N$, avec $P<N\le4P$. On note $L=\log P$,
+$I=[P/3,P/2]$, $t_p=(\log p)/L$, et
+\[
+ \Sg(N)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+ \prod_{\substack{p\mid N\\ p>2}}\frac{p-1}{p-2},
+ \qquad B_N=\Sg(N)P/L^2 .
+\]
+Les produits portent sur les premiers. Écrivons $w_k=1-(\log k)/L$. Pour $i,j$ premiers, posons
+$R(k)=\#\{(i,j):i\in I,\ i+kj=N\}$ et $G_I=R(1)$. Pour $k<P$ on pose $Z_k=3w_k k R(k)/B_N$.
+EH signifie que pour $\theta<1$, $A>0$ fixés,
+\[
+ \sum_{q\le x^\theta}\max_{(u,q)=1}
+ \left|\pi(x;q,u)-\pi(x)/\varphi(q)\right|\ll_{\theta,A}x(\log x)^{-A}.
+\]
+
+\topic{L'identité utilisée}
+Pour $0<u<v<1/2$ fixés, la page 13 de [1] donne sous EH, pour $N$
+pair, en posant $Z_p=3(1-t_p)pR(p)/B_N$,
+\begin{equation}\label{input}
+ \sum_{P^u<p\le P^v}\frac{t_p Z_p}{p}
+       =(v-u)(1-3G_I/B_N)+o_{u,v}(1).
+\end{equation}
+Il s'agit de la formule du \textsection\,15 de [2] appliquée à $I$
+avec les poids des deux facteurs. L'intervalle $I$ a longueur $P/6$,
+ce qui explique le facteur trois. La formule est uniforme par le
+critère des suites puisque $\log N/L\to1$ sur toute la plage.
+
+Posons $\tht(n)=\1_{n\in\Prime}\log n$ et
+\[
+ T(N)=\sum_{\substack{i+pj=N\\i\in I,\ P^u<p\le P^v\\p\in\Prime}}
+             \tht(i)t_p\tht(j).
+\]
+Les logarithmes de $i,j$ valent $L+O(1)$ et $(1-t_p)L+O(1)$.
+La positivité et \eqref{input} donnent alors
+\[
+ \frac{3T(N)}{\Sg(N)P}=(v-u)(1-3G_I/B_N)+o(1).
+\]
+
+\topic{La partie indépendante d'EH}
+Prenons $0<\delta\le1/3$, $u=\delta/4$, $v=\delta/3$,
+$H=\lfloor P^\delta\rfloor$. On va montrer, dans tout intervalle
+de $H$ hauteurs contenu dans $(P,4P]$, en dehors de
+$O_{\delta,A}(H/L^A)$ hauteurs paires,
+\begin{equation}\label{target}
+ T(N)=(v-u+o(1))\,\Sg(N)P/6 .
+\end{equation}
+Cette estimation ne fait appel à aucune hypothèse de répartition
+conjecturale. Sa comparaison à \eqref{input} donnera \eqref{mainlocal}.
+\newpage
+\head{03 \enspace / \enspace ANALYSE LOCALE}{Séparer la somme principale et l'erreur}
+Pour $z=\exp(L^{1/10})$, posons
+\[
+ V_z=\prod_{\ell<z,\ \ell\in\Prime}(1-1/\ell),\qquad
+ C_z(m)=\frac{\1_{\ell\mid m,\ \ell\in\Prime\Rightarrow\ell\ge z}}{V_z},
+ \qquad b(m)=\tht(m)-C_z(m).
+\]
+Sur les entiers positifs, définissons
+\[
+ f(n)=\1_{P/3\le n\le4P}
+           \sum_{\substack{pm=n\\P^u<p\le P^v,\ p\in\Prime}} t_p b(m).
+\]
+La restriction sur $n$ couvre tous les $N-i$ utiles.
+Chaque $n$ a $O_\delta(1)$ facteurs premiers dans la plage, donc
+$|f(n)|\ll_\delta L$. Notre estimation centrale est la suivante,
+avec $e(x)=\exp(2\pi\mathrm i x)$ et
+$\widehat f(\alpha)=\sum_n f(n)e(\alpha n)$.
+
+\emphkey{Lemme 1.} Pour tout $D>0$, uniformément sur les arcs
+$\mathcal J\subset\mathbb R/\mathbb Z$ de longueur $1/H$,
+\begin{equation}\label{energy}
+               \int_{\mathcal J}|\widehat f(\alpha)|^2\,d\alpha
+                    \ll_{\delta,D} P L^{-D}.
+\end{equation}
+
+\topic{Pourquoi une économie locale suffit}
+Pour $N=N_0+h$, $1\le h\le H$, notons
+$E(N)=\sum_{i\in I}\tht(i)f(N-i)$. Choisissons les signes $\sigma_h$
+de ces erreurs et écrivons $A(\alpha)=\sum_{h\le H}\sigma_h e(h\alpha)$.
+Pour une partition en $H$ arcs de longueur $1/H$,
+\[
+ \sum_{\mathcal J}\sup_{\mathcal J}|A|^2
+ \le H\int_0^1|A|^2+2\int_0^1|A'||A|\ll H^2.
+\]
+La première inégalité résulte de la variation de $|A|^2$, la seconde
+de Parseval. Par inversion de Fourier, Cauchy--Schwarz et \eqref{energy},
+\[
+ \sum_{h\le H}|E(N_0+h)|
+ \le\left(\sum_{i\in I}\tht(i)^2\right)^{1/2}
+     \left(\int_0^1|\widehat f|^2|A|^2\right)^{1/2}
+ \ll_{\delta,D} PH L^{(1-D)/2}.
+\]
+Le choix de $N_0$ ne change qu'une phase de module un.
+Avec $D>2A+7$, l'erreur est au plus $P/L^2$, sauf pour
+$O_{\delta,A}(H/L^A)$ hauteurs. Le calcul pour $C_z$ est donné page 7.
+
+\topic{Réduction à une somme sur des intervalles courts}
+Par Plancherel sur $\mathbb R$, il suffit de montrer uniformément en
+$\alpha$ que
+\begin{equation}\label{short}
+ \int_{\mathbb R}\left|\sum_{x<n\le x+H}f(n)e(\alpha n)\right|^2 dx
+         \ll_{\delta,D} PH^2 L^{-D}.
+\end{equation}
+En effet le noyau $|\sin(\pi H t)/(\pi t)|^2$ est minoré
+par $4H^2/\pi^2$ pour $|t|\le 1/(2H)$, après translation en fréquence.
+\newpage
+\head{04 \enspace / \enspace ARCS MINEURS}{L'effet du facteur plus court que \(H\)}
+Soit $Q=L^B$, l'exposant $B$ étant choisi assez grand en fonction
+de $D$. Un arc majeur est défini par
+$|\alpha-r/q|\le 2Q/(qH)$ avec $1\le q\le Q$ et $(r,q)=1$,
+modulo un. Hors de ces arcs, l'approximation de Dirichlet de
+dénominateur au plus $\lfloor H/Q\rfloor$ fournit
+\[
+             Q<q\le H/Q,\qquad |\alpha-r/q|\le1/q^2.
+\]
+Découpons $p$ en $O(L)$ intervalles dyadiques, chacun contenu dans
+$(R,2R]$, tronqué si nécessaire. On a $R\asymp P^\rho$ pour
+$u\le\rho\le v$. Restreignons $m$ à $[P/(6R),4P/R]$ et écrivons
+l'opérateur du bloc
+\[
+ T_\alpha g(x)=\sum_{p}\sum_{m}t_p\,g(m)e(\alpha pm)
+     \1_{x<pm\le x+H}\1_{P/3\le pm\le4P}.
+\]
+Le premier indice désigne les premiers du bloc.
+La norme cherchée est celle de $\ell^2$ vers $L^2(dx)$.
+
+\topic{Le produit avec l'adjoint}
+Dans le noyau de $T_\alpha T_\alpha^*$, pour $x,x',p,p'$ fixés,
+la somme sur $m$ est géométrique, sur un intervalle de longueur
+$\le H/R$. Elle est donc
+$\ll\min(H/R,\|\alpha(p-p')\|^{-1})$, la distance étant prise aux
+entiers et la valeur à zéro comprise comme $H/R$.
+Pour $x,p,p'$ fixés, les $x'$ possibles occupent une longueur
+$O(H)$ car $p'/p$ est borné. Chaque différence apparaît $O(R)$ fois.
+Le test de Schur, par symétrie du noyau en valeur absolue, donne
+\begin{align*}
+ \|T_\alpha\|^2
+ &\ll HR\sum_{|d|\le 2R}\min(H/R,\|\alpha d\|^{-1})\\
+ &\ll HR(R+q)\big(H/(Rq)+\log(2q)\big).
+\end{align*}
+Pour la seconde borne, sur chaque bloc de $\lfloor q/2\rfloor$
+entiers, les fréquences sont séparées d'au moins $1/(2q)$.
+On isole la plus proche de zéro puis on somme la série harmonique.
+
+\topic{L'économie obtenue}
+Le quotient de la dernière borne par $H^2R$ est
+\[
+           \ll 1/q+1/R+RL/H+qL/H\ll_\delta L^{1-B}.
+\]
+Or $\|b\|_2^2\ll (P/R)L^2$ sur le bloc. Le carré de la norme est
+donc $\ll PH^2 L^{3-B}$ par bloc. Le coût total du regroupement
+est au plus $O(L^2)$ par l'inégalité triangulaire avant élévation au
+carré. Prendre $B>D+7$ suffit pour \eqref{short} sur les arcs mineurs.
+\newpage
+\head{05 \enspace / \enspace ARCS MAJEURS}{Deux sommes de Dirichlet complémentaires}
+Fixons $q\le Q$ et deux classes $r,s\bmod q$. Les nombres $p$ et les
+$m$ portant $b(m)$ sont premiers à $q$ quand $P$ est grand.
+À chaque bloc de la page 4, associons les polynômes
+\[
+ U_r(t)=\sum_{\substack{p\text{ du bloc}\\p\equiv r\ (q)}}
+          \frac{t_p}{p^{1+\mathrm i t}},\qquad
+ V_s(t)=\sum_{\substack{P/(6R)\le m\le4P/R\\m\equiv s\ (q)}}
+          \frac{b(m)}{m^{1+\mathrm i t}}.
+\]
+Posons $M=P/R$. Pour tout $T\ge1$,
+\begin{equation}\label{mv}
+   |U_r(t)|\ll 1,\qquad
+   \int_{-T}^T |V_s(t)|^2 dt\ll L^2(1+T/M).
+\end{equation}
+Cela résulte du théorème de moyenne quadratique des polynômes de
+Dirichlet [4] et de $|b(m)|\ll L$.
+
+\topic{Grandes fréquences}
+Pour tout $F>0$, il existe $C=C(F,B,\delta)$ tel que
+\begin{equation}\label{high}
+                 |U_r(t)|\ll_{F,B,\delta} L^{-F}
+                 \qquad(L^C\le |t|\le P^2).
+\end{equation}
+On utilise l'estimation de Matomäki, Radziwiłł et Tao [5,
+\textsection\,2.4, (29) et preuve du lemme 2.7] pour $\Lambda$ en
+progression, conséquence de la région sans zéro de Vinogradov et
+Korobov. On prend l'exposant de la plage de fréquences de [5]
+assez grand pour couvrir $P^2$ puisque $R\gg P^u$, puis $C$ plus
+grand encore. La sommation partielle porte seulement sur le poids
+réel supplémentaire. Les puissances premières d'exposant $\ge2$
+coûtent $O(R^{-1/2} L^2)$.
+
+\topic{Petites fréquences}
+Pour ce même $C$ et pour tout $F'>0$,
+\begin{equation}\label{low}
+             |V_s(t)|\ll_{F',B,C,\delta} L^{-F'}
+                   \qquad(|t|\le L^C).
+\end{equation}
+Sur chaque sous-intervalle de longueur $y$ du bloc, Siegel--Walfisz
+donne pour $\tht$ la somme $y/\varphi(q)+O_J(ML^{-J})$ dans
+une classe réduite, pour tout $J$. Pour $C_z$, tronquons
+l'inclusion-exclusion au rang $\lfloor L^{1/3}\rfloor$, avec les
+deux parités adjacentes. Les produits $d$ retenus sont
+$\le\exp(O(L^{0.44}))$, et la queue au rang $l$ est
+$\ll V_z^{-1}(C_0\log L)^l/l!$ dans le modèle de densité.
+Le comptage des multiples de $d$ dans la classe coûte $O(1)$ par
+produit. Seuls $(d,q)=1$ interviennent, d'où le même terme principal
+puisque tous les facteurs de $q$ sont $<z$. La différence des deux
+sommes puis une sommation partielle avec $J>C+F'+3$ donnent \eqref{low}.
+\newpage
+\head{06 \enspace / \enspace ARCS MAJEURS}{Retour aux intervalles additifs}
+Appelons $a(n)$ les coefficients du produit $U_r(t)V_s(t)$ écrit
+$\sum_n a(n)n^{-1-\mathrm i t}$. Dans ce produit, on n'impose pas
+encore la coupure $P/3\le n\le4P$. On a $|a(n)|\ll_\delta L$.
+Pour $0\le\eta\ll H/P$, Plancherel dans la variable $\log x$ donne
+\begin{align}
+ &\int_0^\infty\left|\sum_{x<n\le e^\eta x}\frac{a(n)}n\right|^2
+             \frac{dx}{x}\notag\\
+ &\quad\ll \int_{\mathbb R}|U_r(t)V_s(t)|^2
+             \min(H/P,1/|t|)^2\,dt
+       \ll_{J,\delta,B}(H/P)^2 L^{-J} .\label{mellin}
+\end{align}
+En effet, le multiplicateur exact est de module
+$|(\exp(\mathrm i t\eta)-1)/t|$. Jusqu'à $L^C$, on applique \eqref{low}
+avec $F'$ assez grand après le choix de $C$. De $L^C$ à $P^2$,
+\eqref{high} et \eqref{mv} donnent, en sommant par tranches
+dyadiques à partir de $P/H$,
+\[
+ \ll L^{2-2F}(H/P)^2\left(1+\frac{P}{HM}\right).
+\]
+Le rapport $P/(HM)=R/H$ tend vers zéro. Au-delà de $P^2$,
+\eqref{mv} donne $O(L^2(P^{-4}+P^{-2}/M))$, négligeable.
+
+\topic{Un intervalle de longueur fixe}
+Pour tout $0\le h\le H$, il en résulte
+\[
+  \int_{P/4}^{5P}\left|\sum_{x<n\le x+h}a(n)\right|^2dx
+                       \ll_{J',B,\delta} PH^2 L^{-J'}
+\]
+pour chaque $J'$ fixé. Découpons $x$ en $O(L^E)$ intervalles de
+longueur $\le P/L^E$. Sur chacun d'origine $x_0$, prenons
+$\eta=\log(1+h/x_0)$. L'erreur de changement de bord est
+$O_\delta((H/L^E+1)L)$. En multipliant la somme pondérée par $x$,
+le retrait du poids coûte $O_\delta(H^2 L/P)$.
+On choisit $E>J'+4$ puis $J>J'+E+3$ dans \eqref{mellin}.
+Les fenêtres rencontrant une extrémité de $[P/3,4P]$ coûtent
+$O_\delta(H^3 L^2)$ dans l'intégrale, ce qui rétablit la coupure.
+
+\topic{Rétablir la phase}
+Pour $\alpha=b_0/q+\beta$ sur un arc majeur, la phase rationnelle
+est constante à $r,s$ fixés. Une sommation partielle en longueur
+$h$, puis Minkowski dans $L^2(dx)$, coûtent un facteur
+$1+O(H|\beta|)=O(Q)$ en norme. On peut choisir $J'$ assez grand
+pour absorber ce facteur, les $q^2$ couples de classes et les
+$O(L)$ blocs. Ceci prouve \eqref{short}, donc le lemme 1.
+\newpage
+\head{07 \enspace / \enspace TERME PRINCIPAL}{Du produit de deux premiers à Goldbach}
+Calculons $T_0(N)$, la somme $T(N)$ de la page 2 où $\tht(j)$
+est remplacé par $C_z(j)$. Pour $p\mid N$, aucun $i$ premier de
+$I$ ne convient puisque $p<P/3$. Pour les autres $p$, la condition
+$d\mid j$ dans le développement de $C_z$ s'écrit
+$i\equiv N\bmod pd$. Si $(N,d)>1$ il n'y a aucun terme.
+Sinon le théorème de Bombieri--Vinogradov appliqué à $\tht(i)$
+donne pour tout $D>0$, à chaque hauteur paire,
+\[
+ T_0(N)=\frac{P}{6V_z}
+ \prod_{\substack{\ell<z,\ \ell\in\Prime\\\ell\nmid N}}
+       \left(1-\frac1{\ell-1}\right)
+       \sum_{\substack{P^u<p\le P^v\\p\nmid N}}\frac{t_p}{p-1}
+      +O_{\delta,D}(P L^{-D}).
+\]
+On utilise les deux troncatures de Bonferroni de la page 5.
+Les modules $pd\le P^{v+o(1)}$ sont distincts puisque $p$ est le
+seul grand facteur. Le coût de la queue est négligeable après
+sommation sur $p$ par $\sum_{P^u<p\le P^v}1/p=O_\delta(1)$.
+
+Le quotient du produit par $V_z$ vaut
+$\Sg(N)(1+O(L/z))$ par séparation des premiers divisant $N$.
+La somme vaut $v-u+o(1)$ par Mertens, les $p\mid N$ écartés
+coûtant $O(LP^{-u})$. Comme $T=T_0+E$, la page 3 donne
+\eqref{target}. Pour les hauteurs conservées, \eqref{input} fournit
+\[
+ (v-u)(1-3G_I/B_N)=\tfrac12(v-u)+o(1).
+\]
+Le nombre $v-u>0$ est fixé. On obtient $G_I/B_N=1/6+o(1)$.
+
+\topic{Quantificateurs et conséquences}
+Pour \eqref{mainlocal} on prend $P=X$. Si $\delta>1/3$, on couvre
+l'intervalle par des blocs de longueur $\lfloor X^{1/3}\rfloor$ avec
+au plus un chevauchement final. La preuve sur $(P,4P]$ permet
+de conserver le même $I$ pour tous les blocs. \hfill$\square$
+
+Ainsi, sous les hypothèses de A, la plus longue suite d'entiers
+pairs consécutifs sans représentation dans $[X,2X]$ a longueur
+au plus $X^{o(1)}$, donc $O_\varepsilon(X^\varepsilon)$ pour
+chaque $\varepsilon>0$ fixé. Pour le cas $N=3p+3$,
+$p$ premier dans $[X,X+X^\delta]$, on peut aussi prendre $P=X$
+et couvrir l'image par un nombre borné de blocs. Par injectivité,
+sauf pour $O_{\delta,A}(X^\delta/L^A)$ valeurs de $p$, on obtient
+un premier $i\le X/2$ avec $N-i$ premier, donc $i$ inférieur au
+premier suivant $p$. On ne suppose ici aucune minoration du nombre
+de premiers dans l'intervalle de départ.
+
+\newpage
+\head{08 \enspace / \enspace DEUX FORMES PREMIÈRES}{Quelle proportion de paires a beaucoup de solutions ?}
+Prenons $P<N\le4P$, $N$ pair, et fixons $0<a<1/20$ assez petit.
+Écrivons $c=a^3$, $z=P^c$, $d=\Sg(N)/L$, $\lambda=1.01$.
+Choisissons uniformément un entier $h$ tel que
+\[
+ P^a\le K=\lambda^h\le P^{2a},\qquad J=(N-P/2)/K .
+\]
+À $h$ fixé, tirons $k,k'$ indépendamment selon la même loi $\pi_h$.
+Le tirage attribue une probabilité $1/2$ à chacun des deux types
+ci-dessous. Dans le type retenu il est uniforme parmi les entiers
+de $[K,\lambda K)$ premiers à $N$.
+\[
+ k\in\Prime,\qquad\text{ou}\qquad
+ k=pq,\quad p,q\in\Prime,\quad K^{1/4}\le p\le K^{0.33}.
+\]
+Notons $\mathcal J_h$ l'ensemble des entiers de $[J,\lambda J)$
+sans facteur premier $<z$, et $H_h$ son cardinal.
+Pour $j\in\mathcal J_h$, $N-kj\in I$ car
+$\lambda^2(N-P/2)\le N-P/3$. Pour $k\ne k'$ posons
+\[
+ U=\frac{\#\{j\in\mathcal J_h:N-kj,\ N-k'j\in\Prime\}}{H_h d^2},
+ \qquad
+ \Sigma=\prod_{\substack{2<p<z\\p\nmid N}}
+ \begin{cases}
+  1+1/(p-2)&p\mid k-k',\\
+  1-1/(p-2)^2&p\nmid k-k'.
+ \end{cases}
+\]
+Les deux quantités valent zéro par convention sur la diagonale.
+Le facteur $\Sigma$ tient compte des congruences communes aux deux
+formes. En particulier, il est nul si $3\nmid N$ et $3\nmid k-k'$.
+On note $\mathbb E$ l'espérance sur $h,k,k'$. Pour $0<s<1$, la
+proportion pondérée que nous étudions est
+\[
+       Q_s=\frac{\mathbb E[\Sigma\,\1_{U\ge s\Sigma}]}{\mathbb E\Sigma}.
+\]
+
+\emphkey{Théorème B.} Sous EH complète, uniformément dans ce régime,
+\[
+ \liminf_{a\downarrow0}\ \liminf_{P\to\infty}\ 
+      \inf_{\substack{P<N\le4P\\2\mid N}} Q_s
+ \ \ge\ \frac{1-s}{2-s}.
+\]
+Pour chaque $a,s$ fixés,
+$Q_s\le 1/2+O_{a,s}(G_I/B_N)+o_{a,s}(1)$.
+Pour $s=1/1000$, le premier seuil est $999/1999>49{,}9\,\%$.
+Une minoration uniforme de $50{,}1\,\%$ pour un seul $a$ fixé
+donnerait $G_I\gg B_N$. Cette dernière minoration reste ouverte.
+\newpage
+\head{09 \enspace / \enspace FACTEURS LOCAUX}{Pourquoi la pondération conserve la moitié}
+Pour chaque $h$, les deux types ont chacun $\asymp_a K/L$ éléments.
+En effet, le petit facteur $p$ du second type est unique. Le théorème
+des nombres premiers sur $q$ s'applique uniformément puisque
+$K/p\ge K^{0.67}$, et la somme des $1/p$ dans la fenêtre tend vers
+$\log(0.33/0.25)>0$. Écarter les multiples des premiers $\ge K^{1/4}$
+divisant $N$ coûte $O(LK^{3/4})$ entiers. Ainsi
+$\max_k\pi_h(k)\ll_a L/K$. Pour tout module fixé, les deux types
+sont asymptotiquement uniformes sur les classes inversibles, par le
+même argument en progressions [4].
+
+Écrivons $T$ pour l'événement où les types coïncident. Nous affirmons
+que, uniformément en $h$,
+\[
+ \mathbb E[\Sigma\mid h]=1+o_a(1),\qquad
+ \mathbb E[\Sigma\,\1_T\mid h]=1/2+o_a(1).
+\]
+Limitons d'abord le produit aux premiers $p\le y$ pour $y$ fixé.
+Pour chaque choix des types, la condition $p\mid k-k'$ a une probabilité
+limite $1/(p-1)$, indépendamment aux différents premiers par le
+théorème chinois. Le facteur local a donc espérance limite un,
+y compris si $p=3$ ou si le facteur est absent. La diagonale est
+négligeable. Cette conclusion est uniforme en $N$, car il n'y a
+qu'un nombre fini de sous-ensembles possibles de ces premiers.
+
+\topic{Passage au produit complet}
+Le facteur en $3$ est borné par deux. Pour $5\le p<z$, $p\nmid N$,
+le facteur s'écrit
+\[
+ \big(1-(p-2)^{-2}\big)
+ \big(1+\1_{p\mid k-k'}/(p-3)\big).
+\]
+Le premier produit converge absolument. Développons le second
+en entiers sans carré $m$ avec poids $b(m)=\prod_{p\mid m}1/(p-3)$.
+Pour $m\le K^{1/4}$, à $k$ fixé, Brun--Titchmarsh [4] donne
+$\Pr(k'\equiv k\bmod m\mid h,k)\ll_a1/\varphi(m)$, en criblant $k'$ ou
+$q'$ après choix de $p'$. Tous ces facteurs sont premiers à $m$.
+Pour $m>K^{1/4}$, hors diagonale, la borne brute est $O_a(L/m)$.
+Or $\sum_m b(m)m^{1/2}/\varphi(m)<\infty$ par produit eulérien.
+Les grands $m$ coûtent donc $O_a(LK^{-1/8})$, et ceux contenant
+un premier $>y$ dans la première somme coûtent $O_a(y^{-1/2})$.
+Cela prouve les deux affirmations.
+\newpage
+\head{10 \enspace / \enspace PREMIER MOMENT}{Compter les solutions à une seule condition première}
+Écrivons $V=\prod_{p<z}(1-1/p)$ et $A(k,j)=\1_{N-kj\in\Prime}$.
+Le lemme fondamental du crible de dimension un [3] au niveau $P^a$
+donne, pour une constante absolue $b>0$,
+\[
+ H_h=(\lambda-1)JV\big(1+O(\exp(-b/a^2))+o_a(1)\big)
+       \asymp_a P/(KL).
+\]
+En effet, le paramètre du crible est $a/c=1/a^2$ et les erreurs
+d'arrondi coûtent $O(P^a)$. Pour compter les $j$ avec $A(k,j)=1$,
+on crible $j=(N-i)/k$ sur les premiers $i\equiv N\bmod k$
+de l'intervalle $(N-\lambda kJ,N-kJ]$.
+Avant criblage, le terme principal est
+\[
+ M_k=\frac{\pi(N-kJ)-\pi(N-\lambda kJ)}{\varphi(k)}
+ =(1+o_a(1))\frac{(\lambda-1)J}{L}.
+\]
+Les facteurs de $k$ dépassent $z$. Modulo $p<z$, la classe $j=0$
+a densité $\1_{p\nmid N}/(p-1)$. Le produit de crible vaut donc
+$V\Sg(N)(1+O(L/z))$ par séparation des premiers $p\ge z$ divisant
+$N$. Le même lemme donne
+\[
+ \sum_{j\in\mathcal J_h} A(k,j)
+ =H_h d\big(1+O(\exp(-b/a^2))+o_a(1)\big)+O(R_k).
+\]
+
+\topic{Une erreur commune aux deux cribles}
+Soit $\Delta(q)$ le maximum, sur $x\le P$ et les classes réduites
+$u\bmod q$, de $|\pi(x;q,u)-\pi(x)/\varphi(q)|$. On prend
+\[
+ R_k=2\sum_{l\le P^{1-a}/k}\tau(l)^2\Delta(kl),
+ \qquad \sum_h\sum_{k\in\operatorname{supp}\pi_h} R_k\ll_{a,H}P/L^H
+ \quad(H>0).
+\]
+Ici $\tau$ désigne le nombre de diviseurs. Les intervalles de $k$ sont
+disjoints et le poids du module $q=kl$
+est $O(\tau(q)^3)$. La version maximale d'EH découle d'une grille
+de pas $P/L^B$ avec $B$ arbitrairement grand, en prenant le niveau
+$1-a/2$ aux points positifs. Entre deux points on perd
+$O(P/(L^B\varphi(q))+1)$ par module. Cauchy--Schwarz absorbe ensuite
+les poids via $\Delta(q)\ll P/\varphi(q)$ et
+$\sum_{q\le P}\tau(q)^6/\varphi(q)\ll L^{O(1)}$ par produit eulérien.
+Enfin $\pi_h(k)/(H_h d^2)\ll_a L^4/P$ par la page 9 et
+$\Sg(N)\gg1$. Ainsi $\mathbb E[R_k/(H_h d^2)]\ll_{a,H}L^{4-H}$.
+\newpage
+\head{11 \enspace / \enspace CRIBLE SUPÉRIEUR}{Deux conditions premières à la fois}
+Fixons $k\ne k'$ et posons $i'=N-k'j$. Si $3\nmid N$ et
+$3\nmid k-k'$, un des deux candidats est divisible par trois,
+donc $U=\Sigma=0$. Sinon, sur les premiers $i$ de la page 10,
+multiplions deux majorants non négatifs du crible linéaire [3].
+Le premier exclut $p<z$ de $j$ au niveau $P^a$, le second exclut
+$p<\sqrt D$ de $i'$ au niveau $D=P^{1-2a}/k$. Ils majorent bien
+le comptage voulu puisque $i'\ge P/3$.
+
+Les contraintes $e\mid j$, $f\mid i'$ des deux développements
+donnent au plus une classe de $j$ modulo $l=[e,f]$ car
+$(k',N)=1$. Ainsi $i$ est fixé modulo $kl\le P^{1-a}$.
+Les classes non réduites sont vides. Le reste est $O(R_k)$,
+avec au plus $\tau(l)^2$ choix de $e,f$ et des coefficients
+bornés par un. Dans le terme principal, de masse initiale $M_k$,
+les résidus de $j$ sont indépendants aux différents premiers $p$,
+uniformes hors de la racine de $i$, ou sur toutes les classes
+si $p\mid k$. C'est exactement le rapport $\varphi(k)/\varphi(kl)$
+pour $l$ sans carré.
+
+\topic{Conditionner avant de majorer}
+Dans ce modèle, fixons les indicatrices $p\mid i'$ du second crible.
+Pour $p<z$, la probabilité que $p\mid j$ est nulle si $p\mid N$
+ou $p\mid i'$. Sinon elle vaut $1/(p-1)$ si $p\mid k-k'$ et
+$1/(p-2)$ dans les autres cas. Ces densités vérifient uniformément
+la condition de dimension un par Mertens, le cas $p=3$ ayant été
+traité. Par le lemme fondamental [3], l'espérance conditionnelle du premier
+majorant est donc au plus
+$1+O(\exp(-b/a^2))+o_a(1)$ fois la probabilité conditionnelle de
+rugosité. La positivité du second permet de revenir à la vraie
+condition de rugosité dans le modèle avec ce seul facteur.
+
+Sachant $j$ rugueux, la densité $g(p)$ de $p\mid i'$ est nulle
+pour $p<z$ divisant $N(k-k')$, et vaut $1/(p-2)$ pour les autres
+$p<z$. Au-dessus, elle vaut zéro si $p\mid k'$,
+$1/p$ si $p\mid k$ mais $p\nmid k'$, et
+$\1_{p\nmid N(k-k')}/(p-1)$ si $p\nmid kk'$.
+\newpage
+\head{12 \enspace / \enspace LES DEUX BORNES}{Où intervient la parité}
+Par Mertens et le calcul précédent,
+$\prod_{p<\sqrt D}(1-g(p))=(1+o_a(1))\ee^{-\gamma}\Sg(N)\Sigma/\log\sqrt D$.
+Au-dessus de $z$, les facteurs exceptionnels divisant $Nkk'(k-k')$
+coûtent $1+O(L/z)$ et $\sum_{p\ge z}p^{-2}=o(1)$.
+Les densités de $g$ satisfont la condition de dimension un car,
+à partir de $5$, $g(p)\le1/p+O(1/p^2)$ et $g(2)=g(3)=0$.
+Le crible linéaire à paramètre deux a $F(2)=\ee^\gamma$ [3].
+Comme $L/\log\sqrt D\le 2/(1-4a-o(1))$, on obtient
+\[
+ U\le(2+O(a)+o_a(1))\Sigma+O(R_k/(H_hd^2)).
+\]
+Par indépendance, $\mathbb E U$ est la moyenne sur $h,j$ du carré
+de $\sum_k\pi_h(k)A(k,j)/d$, à la diagonale près, de coût
+$O_a(L^3/P^a)$. La page 10 et Jensen donnent
+$\mathbb E U\ge 1-O(\exp(-b/a^2))-o_a(1)$. En séparant
+$U<s\Sigma$ du reste, la page 9 donne
+$1-O(a)-o_a(1)\le s+(2-s)Q_s$. Ceci prouve la première borne.
+
+\topic{Les paires de types différents}
+Disons qu'une arête $A(k,j)=1$ est mauvaise si $\Omega(kj)$ est
+impair, où $\Omega$ compte les facteurs premiers avec multiplicité.
+Leur nombre total est $O_a(G_I)+o_a(B_N)$. En effet, les multiples
+d'un carré de premier $\ge z$ coûtent $O(P/z+\sqrt N)$, et chaque
+$N-i=kj$ a $O_a(1)$ factorisations rugueuses. Sinon, retirer un
+facteur premier laisse un produit $u$ de $r$ premiers distincts,
+$r$ pair borné, $u\le P^{1-c/2}$. Le lemme 2 au seuil
+$c/2$ borne alors la somme des $R(u)$, car $w_u\ge c/2$.
+
+Pour chaque $j$, $\sum_k\pi_h(k)A(k,j)\ll_a d$.
+Si $(j,N)>1$, il n'y a aucune arête puisque $j<P/3$.
+Sinon le crible supérieur de dimension deux [3] sur $q,N-bjq$
+donne $\ll_a \Sg(N)K/(bL^2)$ solutions pour $b=1$ ou $b=p$
+du second type. On crible à $(K/b)^{1/10}$. Il y a deux racines
+par premier, sauf sur les diviseurs de $bjN$ où il y en a une,
+car $(bj,N)=1$. Les facteurs de $bj$ sont $\ge z$, avec
+$\sum_{\ell\mid bj,\ \ell\in\Prime}1/\ell\ll L/z$. Il suffit de
+sommer sur $p$ par $\sum_p1/p\ll1$ dans la fenêtre.
+
+Hors de $T$, chaque solution a une arête mauvaise. En sommant
+l'autre avec la borne précédente, puis en utilisant
+$\pi_h(k)\ll_a L/K$, $H_h\asymp_a P/(KL)$ et $\asymp_a L$
+choix de $h$, on obtient
+$\mathbb E[U\1_{T^c}]\ll_a G_I/B_N+o_a(1)$.
+Comme $s\Sigma\le U$ sur les paires retenues, la page 9 conclut.
+\hfill$\square$
+
+\newpage
+\head{13 \enspace / \enspace MODÈLE}{Une suite qui sépare les deux parités}
+On peut tester la portée des estimations de répartition en remplaçant les
+premiers par un même ensemble $\A$ dans les deux variables. Les coefficients
+$k$ restent des entiers ordinaires et leurs facteurs premiers gardent leur
+sens usuel. Pour $(a,q)=1$, posons
+\[
+ E(t;q,a)=\#\{i\in\A:2\le i\le t,\ i\equiv a\pmod q\}
+             -\frac1{\varphi(q)}\int_2^t\frac{du}{\log u}.
+\]
+
+\emphkey{Théorème C.} Il existe un ensemble $\A\subset\mathbb N_{\ge2}$
+et une suite de hauteurs paires $X\to\infty$ avec $X\notin\A+\A$.
+Pour tous $0<\delta<1/2$ et $H>0$ fixés, on a
+\[
+ \sum_{q\le y^{1/2-\delta}}\max_{(a,q)=1}\sup_{2\le t\le y}
+ |E(t;q,a)|\ll_{\delta,H} y(\log y)^{-H}.
+\]
+À chaque hauteur choisie, on a même, pour $q\le X^{1-\delta}$, $(q,X)=1$,
+\[
+ \sup_{2\le t\le X}|E(t;q,X)|\ll_{\delta,H}(X/q)(\log X)^{-H}.
+\]
+Pour $P=X-1$, le test de [1, p.\,14] donne
+$\D_{\A}(P,X)=1-O(1/\log X)$ pour tout choix des paires indiqué dans [1].
+Le recouvrement des deux parités dans $I=[P/3,P/2]$ est nul, même avec
+un multiplicateur entier quelconque.
+
+\topic{Construction sur des intervalles disjoints}
+Prenons des entiers pairs $X_{s+1}>X_s^{s+1}$, $X_1$ grand. À l'étape $X=X_s$,
+posons $\ell=\log X$, $U=X\exp(-\sqrt\ell)$, $z=\exp(\ell^{1/10})$ et
+\[
+ V_z=\prod_{p\le z}(1-1/p),\qquad
+ C_z(m)=\frac{\1_{p\mid m\Rightarrow p>z}}{V_z},\qquad
+ \lambda(m)=(-1)^{\Omega(m)},
+\]
+où $p$ parcourt les premiers et $\Omega$ les compte avec multiplicité. Hors des
+intervalles $(U,X]$, gardons les vrais premiers. Supprimons $X/2$ et
+$[X-U,X]$. Pour chaque entier $U<i<X/2$, avec $n=X-i$, choisissons
+$i$, $n$ ou aucun des deux, indépendamment d'une paire à l'autre.
+Les deux premières probabilités sont
+\[
+ \frac{C_z(i)}{\log i}\bigl(1+\1_I(i)\lambda(n)\bigr),
+ \qquad \frac{C_z(n)}{\log n}.
+\]
+Leur somme est $O(\ell^{-9/10})$ par Mertens. Ces choix excluent
+toute somme égale à $X$, y compris celles dont le petit terme est $\le U$.
+Si $X-kj\in I\cap\A$, alors $\lambda(kj)=1$. Pour $k$ premier et
+$k'$ produit de deux premiers, les deux signes sont opposés pour chaque
+$j\ge1$. Les deux indices ne peuvent donc appartenir ensemble à $I\cap\A$.
+
+\newpage
+\head{14 \enspace / \enspace RÉPARTITION}{L'effet du signe de Liouville}
+Étudions d'abord les espérances sur un intervalle $J\subset(U,X-U)$.
+Pour la partie sans signe, dans une classe réduite $a$ modulo $q$, on obtient
+\[
+ \sum_{\substack{i\in J\\i\equiv a\ (q)}} C_z(i)
+ =\frac{|J|}{\varphi(q)}
+ +O_H\!\left(\frac{|J|}{q\ell^H}+D_0\right),
+ \qquad D_0=\exp(\ell^{2/5}),\quad q\le X.
+\]
+En effet, tronquons l'inclusion-exclusion à deux rangs consécutifs voisins
+de $r=\lfloor\ell^{1/4}\rfloor$. Les diviseurs $d\mid i$ retenus sont
+sans carré, premiers à $q$ et $\le z^{r+2}$. Les arrondis cumulés, même
+après division par $V_z$, coûtent $O(D_0)$. La queue du produit est
+majorée au rang $r$ par $(C\log\ell)^r/r!$. Le facteur restant est
+$\prod_{p\mid q,\ p\le z}(1-1/p)^{-1}=(q/\varphi(q))(1+O(\ell/z))$.
+Les mêmes erreurs contrôlent la troncature avec signe, car la différence
+des deux bornes de Bonferroni majore l'erreur en valeur absolue.
+Le poids $1/\log i$ se remet par sommation partielle.
+
+\topic{Classes réduites quelconques}
+Notons $M(Y,h)$ le maximum de la valeur absolue d'une somme de $\lambda$
+sur un intervalle de $[1,Y]$ dans une classe réduite modulo $h$.
+Bombieri--Vinogradov pour $\lambda$ [4, 6] donne, pour $\eta>0$ fixé,
+\[
+ \sum_{h\le Y^{1/2-\eta}}\tau(h) M(Y,h)\ll_{\eta,H} Y(\log Y)^{-H}.
+\]
+On passe aux intervalles par une grille de pas $Y/(\log Y)^B$, avec
+$B$ assez grand. Le poids $\tau$ s'absorbe par Cauchy--Schwarz,
+$M(Y,h)\ll Y/h$ et $\sum_{h\le Y}\tau(h)^2/h\ll(\log Y)^4$.
+
+Pour le terme signé sur $J\cap I$, posons
+\[
+ g=(X-a,q),\qquad e=(X,d),\qquad h=qd/(ge),\qquad Y=X/(ge).
+\]
+Alors $(X-i)/(ge)$ parcourt une classe réduite modulo $h$ sur un intervalle
+de $[1,Y]$. La complète multiplicativité extrait $\lambda(ge)$.
+Pour $q\le X^{1/2-\delta}$, on a $h\le Y^{1/2-\delta/2}$ et
+$\log Y\asymp\ell$. Après majoration par tous les choix de $g,e$,
+chaque $h$ intervient au plus $\tau(h)$ fois à $g,e$ fixés, en décomposant
+$h=(q/g)(d/e)$. Comme $\sum_{g,e\le X}X/(ge)\ll X\ell^2$, le coût total
+est $\ll_{\delta,H} X\ell^{-H}$, même en incluant $V_z^{-1}$.
+
+\newpage
+\head{15 \enspace / \enspace PORTÉE}{La classe centrée et les coefficients}
+Si $a=X$ et $(q,X)=1$, alors $g=q$ et $h=d/e\le D_0$.
+Même pour $q\le X^{1-\delta}$, on a $Y\ge X^{\delta-o(1)}$.
+La borne précédente sur $h$ s'applique à $q$ fixé. En sommant sur $e$,
+on obtient $O_{\delta,H}((X/q)\ell^{-H})$. Les extrémités laissées hors
+du modèle coûtent $O(U/q+1)$ dans cette classe.
+
+\topic{Du tirage à une suite unique}
+Sur chaque moitié, l'inégalité de Hoeffding donne simultanément, pour
+tous les intervalles et toutes les classes de modules $q\le X$, un écart
+à l'espérance $O(\ell\sqrt{X/q+1})$. En effet, le nombre de tests est
+polynomial en $X$ et la probabilité d'échec par test est $\ll\exp(-c\ell^2)$.
+On peut donc fixer un tirage satisfaisant ces bornes à chaque étape,
+y compris les tests sur $k$ ci-dessous.
+
+Pour $U<y\le X$, le terme signé n'intervient que si $y\ge P/3$.
+Les erreurs sans signe se somment avec $|J|\le y$. Les écarts aléatoires
+coûtent $\ll\ell\sqrt{Xy^{1/2-\delta}}$, négligeable puisque $U=X^{1-o(1)}$.
+Sous $U$, Bombieri--Vinogradov pour les premiers s'applique, les changements
+antérieurs coûtant $O(X_{s-1}/q+1)$ par classe, avec $X_{s-1}=X^{o(1)}$.
+Pour $X<y\le X^{1+\delta/2}$, on utilise le niveau $1/2-\delta/2$ au point
+$X$ et le théorème classique au-delà. Jusqu'au bloc suivant, si
+$y>X^{1+\delta/2}$, toutes les modifications coûtent au plus
+$O(X\log y+y^{1/2-\delta})$ au total.
+
+\topic{Valeur du test}
+Dans $R_{\A}(k)$, on prend $i,j\in\A$, $N=X$, $P=X-1$. Fixons
+$0<b<1/2$, $X^b\le k\le X^{1-b}$ sans facteur premier $\le z$.
+Les $j$ possibles sont de vrais premiers car $j\asymp X/k$ est entre
+le bloc précédent et $U$. Si $\lambda(k)=1$, on a $R_{\A}(k)=0$.
+Sinon la probabilité pour $i=X-kj$ est doublée. Le crible de la page 14
+sur les premiers $j$ donne, avec $L=\log P$,
+\[
+ \mathbb E R_{\A}(k)=
+ \frac{P(1+O_b(1/L))}{3kL\log(P/k)}
+ \frac{\prod_{p\le z,\ p\nmid X}(1-1/(p-1))}{V_z}.
+\]
+En effet, $d\mid X-kj$ fixe une classe réduite si $(d,X)=1$, vide sinon.
+Bombieri--Vinogradov suffit car $D_0=(X/k)^{o(1)}$. Le quotient vaut
+$\Sg(X)(1+O(\ell/z))$. Hoeffding donne ici une erreur $O(\ell\sqrt{X/k})$
+pour tous ces $k$. Ainsi $Z_{k,\A}=3w_k kR_{\A}(k)/B_X$ vaut
+$1+O_b(1/L)$ dans ce second cas. Chaque paire de [1, p.\,14] réunit les
+deux cas. La moyenne pondérée des écarts entre les $\min(1,Z_{k,\A})$
+vaut donc $1-O(1/L)$. Le niveau presque un ne porte ici que sur la classe centrée.\hfill$\square$
+
+\newpage
+\head{16 \enspace / \enspace SANS ELLIOTT--HALBERSTAM}{Un facteur supplémentaire de taille \(P^{o(1)}\)}
+\emphkey{Théorème D proposé.} Fixons $2/3<\gamma_1<\gamma_2<1$ et
+$A>0$. Posons $L=\log P$, $Y=\exp(L^{\gamma_1})$ et
+$H=\lfloor\exp(L^{\gamma_2})\rfloor$. Dans tout intervalle de $H$
+hauteurs contenu dans $(P,4P]$, sauf pour $O_{\gamma_1,\gamma_2,A}(H/L^A)$
+hauteurs paires, on a
+\[
+ \boxed{\quad
+ \#\{(i,p,j)\in\Prime^3:i\in I,\ Y<p\le Y^2,\ i+pj=N\}
+    =\left(\frac{\log 2}{6}+o(1)\right)B_N.\quad}
+\]
+Le facteur $p$ est unique dès que $P$ est assez grand, car $j>Y^2$.
+Cette assertion sur les presque-premiers n'utilise pas la parité de [1].
+
+\topic{Les changements dans la preuve de A}
+Dans les pages 2 à 7, remplaçons la fenêtre des $p$ par $(Y,Y^2]$
+et le poids $t_p$ par un. On a alors $|f(n)|\ll L^2$ par comptage
+des diviseurs premiers. La page 4 reste valable car $R$ et $H/R$
+dépassent toute puissance fixe de $L$. Les estimations \eqref{mv} et
+\eqref{low} subsistent, avec $P/R=P^{1-o(1)}$. Les pertes d'une
+puissance fixe de $L$ à la page 6 s'absorbent dans $J$ et $E$.
+La seule adaptation importante est \eqref{high}.
+
+Pour $q\le L^B$ et $L^C\le|t|\le P^2$, utilisons Perron sur
+$-L'/L(s+\mathrm i t,\chi)$, où $\chi$ est un caractère modulo $q$.
+Jusqu'à hauteur $2P^3$ les zéros sont à gauche de $1-2\eta$, pour
+$\eta=c_0 L^{-2/3}(\log L)^{-1/3}$ avec $c_0$ assez petit.
+C'est [7, théorème 1.1] à hauteur $\ge10$ en valeur absolue, et la
+région classique complétée par Siegel en bas, car $q\le L^B$.
+Le cas principal se ramène à $\zeta$. En décalant de $1+1/L$ à
+$1-\eta$, à hauteur de troncature $P^3$, on obtient pour $x\asymp R$
+\[
+ \sum_{n\le x}\Lambda(n)\chi(n)n^{-\mathrm i t}
+ \ll_B x/|t|+x^{1-\eta}L^{O(1)}+O(1).
+\]
+On choisit $x$ demi-entier. La troncature et les horizontales coûtent
+$O(1)$ car $R=P^{o(1)}$. La formule locale des zéros [4] borne la
+dérivée logarithmique sur les nouveaux côtés par $O(L/\eta)$.
+Le premier terme vient du pôle éventuel. Puisque $\eta\log R\gg
+L^{\gamma_1-2/3}/(\log L)^{1/3}$, caractères puis sommation partielle
+donnent \eqref{high} avec poids un, pour $C$ assez grand. Enfin
+$\sum_{Y<p\le Y^2}1/(p-1)=\log 2+o(1)$ et $\log i,\log j\sim L$.
+La page 7 donne la formule annoncée. \hfill$\square$
+\newpage
+\head{17 \enspace / \enspace ANNEXE DE PREUVE}{Les deux lemmes de parité employés}
+Pour permettre une vérification complète, on redonne ici les étapes
+de [1] nécessaires aux théorèmes A et B, dans la plage $P<N\le4P$.
+On conserve $I=[P/3,P/2]$, les notations de la page 2 et EH complète.
+Pour tout $k<P$, on écrit
+\[
+ t_k=\frac{\log k}{L},\quad w_k=1-t_k,\quad
+ Z_k=\frac{3w_k kR(k)}{B_N},\qquad m_P=3G_I/B_N .
+\]
+Pour $0<c<1/2$ et $r$ entier fixé, soit $\K_{r,c}$ l'ensemble des
+produits de $r$ premiers distincts $\ge P^c$ avec $k\le P^{1-c}$.
+On pose $\K_{0,c}=\{1\}$. Dans la suite, $\mu$ désigne la fonction
+de Möbius et $\Lambda$ celle de von Mangoldt.
+
+\topic{Lemme 2. Contrôle du défaut}
+À chaque hauteur paire de la plage,
+\begin{equation}\label{direct}
+ \sum_{k\in\K_{r,c}}\frac1k\left|Z_k-\frac{1-(-1)^r}{2}\right|
+       \le \frac{m_P}{r!\,c^r}+o_{r,c}(1).
+\end{equation}
+En particulier, pour $r$ pair, la somme des $R(k)$ sur cet ensemble
+est $O_{r,c}(G_I)+o_{r,c}(B_N)$ puisque $w_k\ge c$. C'est le seul
+usage de la parité du complément au théorème B.
+
+\topic{Lemme 3. Valeur moyenne sur une fenêtre}
+La formule \eqref{input} résulte de la version intégrée du défaut,
+établie aux pages 21 et 22. Elle est nécessaire pour obtenir la
+constante $1/6$ du théorème A. Le raisonnement reprend la subdivision
+aléatoire des intervalles au \textsection\,15 de Bado [2].
+
+\topic{Ordre des limites}
+Les paramètres de taille des facteurs et de répartition sont toujours
+fixés avant $P\to\infty$. Les formules sont alors uniformes.
+L'exposant $\delta$ de la longueur d'intervalle dans A peut être
+choisi arbitrairement petit, mais la fenêtre $(\delta/4,\delta/3)$
+ne peut pas être remplacée par une fenêtre mobile dans ce raisonnement.
+C'est la raison pour laquelle le théorème D ne fournit pas
+\eqref{mainlocal} à son échelle.
+
+Les résultats A et B sont logiquement indépendants du modèle C.
+Ce dernier met en évidence la différence entre l'information sur
+les seuls modules des diviseurs de $N-i$ et les classes de résidus
+plus générales qu'emploie le crible de la page 11.
+
+\newpage
+\head{18 \enspace / \enspace CRIBLE}{Une comparaison valable avec des signes arbitraires}
+Par EH complète, on entend pour tous $\theta<1$ et $H>0$ fixés
+\[
+ \sum_{q\le x^\theta}\max_{(a,q)=1}
+ \left|\pi(x;q,a)-\pi(x)/\varphi(q)\right|\ll_{\theta,H}x(\log x)^{-H}.
+\]
+Les lettres $p,q$ désignent ci-dessous des premiers lorsqu'elles
+indexent des facteurs premiers. Fixons $0<\eps<c/10$ petit et posons
+$z=P^\eps$, $\delta=\eps^{3/4}$. Un entier est dit $z$-rugueux si ses
+facteurs premiers sont tous $\ge z$, avec $1$ autorisé. Prenons
+$\A=\{N-i:i\in I\cap\Prime,\ i\nmid N\}$ et $\C=[1,P]\cap\mathbb N$.
+Pour $b$ rugueux, $A_b,C_b$ comptent les multiples rugueux de $b$
+dans ces deux ensembles.
+
+\topic{Comparaison des multiples}
+Le lemme fondamental du crible de dimension un [3] donne, pour une
+constante absolue $\gamma_0>0$, en sommant sur $b$ rugueux,
+\begin{align}
+ \sum_{b\le P^{1-\delta}}\left|\frac{A_b}{B_N}-\frac{L C_b}{6P}\right|
+ &\ll \eps^{-2}\exp(-\gamma_0\delta/\eps)+o_\eps(1),\label{cmp}\\
+ \sum_{b\le P^{2\delta}}\left(\frac{A_b}{B_N}+\frac{L C_b}{P}\right)
+ &\ll\delta/\eps^2+o_\eps(1).\label{tail}
+\end{align}
+En effet, pour $(b,N)=1$, on crible par les premiers $p<z$ au niveau
+auxiliaire $P^{\delta/2}$. Les densités de divisibilité sont
+$\1_{p\nmid N}/(p-1)$ et $1/p$. Le produit inverse sur chaque
+intervalle de premiers satisfait uniformément la condition de
+dimension un, par Mertens et la convergence de $\sum_p p^{-2}$.
+Les termes principaux sont
+\[
+ \frac{\#(I\cap\Prime)}{\varphi(b)}
+      \prod_{\substack{p<z\\p\nmid N}}\left(1-\frac1{p-1}\right),
+ \qquad
+ \frac{P}{b}\prod_{p<z}(1-1/p).
+\]
+Après normalisation comme dans \eqref{cmp}, les deux valent
+$(\mathrm e^{-\gamma}+o_\eps(1))/(6b\eps)$, où $\gamma$ est la constante
+d'Euler. On utilise $b/\varphi(b)=1+o_\eps(1)$ et
+$\sum_{p\mid N,\,p\ge z}1/p\ll L/z$.
+L'erreur relative de crible est $O(\exp(-\gamma_0\delta/\eps))$.
+
+Chaque module $bd$ détermine $b$, sa partie rugueuse, car les facteurs
+de $d$ sont $<z$. EH, aux deux extrémités de $I$, s'applique à un
+niveau fixe un peu supérieur à $1-\delta/2$. Les erreurs d'arrondi et
+la suppression des $i\mid N$ coûtent $O(L)$ par module.
+Enfin, pour $z\le Y\le P$,
+\[
+ \sum_{\substack{b\le Y\\ b\ \mathrm{rugueux}}}\frac1b
+ \le\prod_{z\le p\le Y}(1-1/p)^{-1}\ll\frac{\log Y}{\log z}.
+\]
+Les $b$ non premiers à $N$ ont $A_b=0$ et une masse harmonique
+$O(\eps^{-1}L/z)$ dans le second modèle. Cela donne les deux bornes.
+\newpage
+\head{19 \enspace / \enspace RÉCURRENCE}{Passer de \(k\) à \(kp\) sans perdre le signe}
+Pour $\mathcal H=\A$ ou $\C$, posons
+\[
+ U_{\mathcal H}(k)=\sum_{\substack{n\in\mathcal H,\,k\mid n\\ n\ \mathrm{rugueux}}}
+ \frac{\Lambda_2(n/k)}{L^2},\qquad
+ \Lambda_2(j)=\sum_{d\mid j}\mu(d)\log^2(j/d)
+             =\Lambda(j)\log j+(\Lambda*\Lambda)(j).
+\]
+Dans cette page, $k\in\K_{r,c}$. On a
+\begin{equation}\label{U}
+ \sum_k\left|\frac{U_\A(k)}{B_N}-\frac{w_k}{3k}\right|
+       \ll_{r,c}\eps^{1/4}+o_{r,c,\eps}(1).
+\end{equation}
+
+\emphkey{Preuve.} Comparons d'abord $U_\A/B_N$ à $LU_\C/(6P)$
+avec des signes quelconques $\sigma_k=\pm1$ sur leur différence.
+Développons en $b=kd$. Pour $b\le P^{1-\delta}$, on remplace
+$\log(n/b)/L$ par $1-\log b/L$ avec coût $o_{r,c,\eps}(1)$.
+En effet $n\ge P/L^6$ suffit, les entiers restants sont négligeables,
+les rugueux ont un nombre borné de diviseurs à $\eps$ fixé et leur
+masse normalisée est bornée par le crible avec $b=1$.
+Le coefficient de $b$ est alors
+$(1-t_b)^2\sum_{k\mid b}\sigma_k\mu(b/k)=O_{r,c}(1)$
+car les facteurs de $k$ sont $\ge P^c$. On applique \eqref{cmp}.
+
+Pour $b>P^{1-\delta}$, $m=n/b\le P^{2\delta}$ pour $P$ assez grand.
+La pondération vaut au plus $4\delta^2$ et, pour $n,m$ fixés,
+il y a $O_{r,c}(1)$ choix de $k$. Par \eqref{tail}, on perd
+$O_{r,c}(\delta^3/\eps^2)=O_{r,c}(\eps^{1/4})$. On peut donc prendre
+les signes des différences. Pour $y=P/k$, le théorème des nombres
+premiers donne uniformément
+\[
+ U_\C(k)=\frac{y}{L}(2w_k-2\eps+o_{c,\eps}(1)).
+\]
+Les premiers fournissent $w_k$, les couples ordonnés de premiers
+$\ge z$ fournissent $w_k-2\eps$ en sommant
+$\log p\sum_{z\le q\le y/p}\log q$ pour $z\le p\le y/z$.
+Le terme de bord inférieur coûte $O(y)$ avant division par $L^2$.
+Les multiples d'un carré de premier $\ge z$ sont $O(y/z)$.
+Enfin $\sum_k 1/k=O_{r,c}(1)$ par Mertens. Cela prouve \eqref{U}.
+
+\topic{L'excès au-dessus de la valeur extrême}
+Les termes où $n/k$ est premier contribuent
+$(w_k^2+o(1))R(k)$. La suppression des $i\mid N$ coûte au total
+$o(B_N)$ et $\log(n/k)/L=w_k+o(1)$ uniformément.
+Par positivité, \eqref{U} et $w_k\ge c$, en faisant tendre $\eps$
+vers zéro après passage à la limite supérieure en $P$,
+\begin{equation}\label{clip}
+             \sum_{k\in\K_{r,c}}\frac{(Z_k-1)_+}{k}=o_{r,c}(1).
+\end{equation}
+\newpage
+\head{20 \enspace / \enspace DÉMONSTRATION}{Propagation du défaut de parité}
+Pour $k\in\K_{r,c}$, notons $\mathcal P_k$ les premiers $p\nmid k$
+tels que $\eps\le t_p\le w_k-\eps$. Les deux ordres du produit de
+deux premiers dans $\Lambda_2$ donnent, après multiplication par trois,
+\begin{equation}\label{step}
+ \sum_{k\in\K_{r,c}}\frac1k\left|
+ w_k(1-Z_k)-\sum_{p\in\mathcal P_k}\frac{t_p}{p}Z_{kp}\right|
+ \ll_{r,c}\eps^{1/4}+o_{r,c,\eps}(1).
+\end{equation}
+En effet, dans \eqref{U}, un couple ordonné $p,q$ tel que $n=kpq$
+contribue $t_pt_q$. À $k,p$ fixés, $t_q=w_{kp}+o(1)$.
+La contribution normalisée vaut donc, au terme d'erreur près,
+$3t_pw_{kp}R(kp)/B_N=t_p Z_{kp}/(kp)$.
+
+\topic{Contrôle des bords et des multiplicités}
+Les entiers $n=N-i$ divisibles par le carré d'un premier $\ge z$
+sont $O(P/z+\sqrt N)$, par sommation de $P/p^2+1$.
+À $\eps$ fixé, la multiplicité des termes rugueux est bornée.
+Le remplacement de la condition $q\ge z$ par $t_p\le w_k-\eps$
+ne modifie que la bande $|t_p-w_k+\eps|\le\log(2N/P)/L=o(1)$.
+Sur celle-ci $w_{kp}\ge\eps/2$ pour $P$ grand. Appliquons
+\eqref{clip} aux enfants dans $\K_{r+1,\eps/2}$, avec un seuil de
+crible auxiliaire indépendant. La part de $(Z_{kp}-1)_+$ est
+négligeable puisque chaque enfant $h$ est compté avec un poids
+total $\le\sum_{p\mid h}t_p\le1$, en plus du facteur $1/h$.
+La part bornée par un coûte $o_\eps(1)$ par Mertens sur la bande
+et $\sum_k1/k=O_{r,c}(1)$. Le même contrôle sur tout le domaine
+justifie l'erreur $o(1)$ lors du remplacement de $t_q$ par $w_{kp}$.
+Les éventuelles répétitions créées au bord ont encore tous leurs
+facteurs $\ge P^{\eps/2}$.
+
+\topic{Fin de la preuve du lemme 2}
+Écrivons $Y_k=\min(Z_k,1)$ et $d_k=Y_k$ pour $r$ pair,
+$d_k=1-Y_k$ pour $r$ impair. Par \eqref{clip}, on peut remplacer
+$Z$ par $Y$ dans \eqref{step}. Par Mertens,
+$\sum_{p\in\mathcal P_k}t_p/p=w_k-2\eps+o_\eps(1)$ uniformément.
+Il vient, dans les deux cas de parité,
+\[
+ \sum_k\frac1k\sum_{p\in\mathcal P_k}\frac{t_p}{p}d_{kp}
+      \le \sum_k\frac{w_k d_k}k+O_{r,c}(\eps^{1/4})+o_{r,c,\eps}(1).
+\]
+Posons $D_r=\sum_{k\in\K_{r,c}} d_k/k$. Chaque enfant
+$h\in\K_{r+1,c}$ apparaît pour tout $p\mid h$ avec parent $h/p$.
+Comme $\sum_{p\mid h}t_p\ge(r+1)c$, la positivité et le passage
+$\eps\downarrow0$ après $P\to\infty$ donnent
+\[
+           (r+1)c D_{r+1}\le D_r+o_{r,c}(1).
+\]
+Or $D_0\le 3G_I/B_N$. En itérant puis en restaurant $Z$ par
+\eqref{clip}, on obtient \eqref{direct}. \hfill$\square$
+\newpage
+\head{21 \enspace / \enspace COMPLÉMENT}{La valeur exacte du défaut moyen}
+On revient aux hypothèses du lemme 2. La récurrence \eqref{step}
+permet de préciser \eqref{direct} en reprenant l'argument de subdivision
+du \textsection\,15 de Bado [2], ici sur le seul intervalle $I$.
+Posons $m_P=3G_I/B_N$, $e_r=(1-(-1)^r)/2$ et
+\[
+ \Delta_r=\{(u_1,\ldots,u_r):u_i>0,\ \textstyle\sum u_i<1\},
+ \quad w=1-\textstyle\sum u_i .
+\]
+On identifie ce domaine au simplexe de $r+1$ longueurs
+$(u_1,\ldots,u_r,w)$, de mesure $d\mathbf u=du_1\cdots du_r$.
+Pour $r=0$ il s'agit du point $(1)$ de masse un.
+
+\emphkey{Lemme 3, forme intégrée.} Sous EH complète, pour $r\ge 1$ et
+$F$ continue à support compact dans $\Delta_r$, on a
+\begin{equation}\label{distance}
+ \sum_{p_1,\ldots,p_r}^{*}
+       F(t_{p_1},\ldots,t_{p_r})\frac{t_{p_1}\cdots t_{p_r}}{k}
+                    |Z_k-e_r|
+     =m_P\int_{\Delta_r} F(\mathbf u)\,d\mathbf u+o_F(1).
+\end{equation}
+L'étoile impose des premiers ordonnés distincts, $k=p_1\cdots p_r$
+et $k<P$. Les indicatrices de domaines relativement compacts de
+frontière négligeable conviennent également. Ainsi, si
+$\Delta_{r,c}$ impose en plus $u_i,w\ge c$, le membre de gauche
+de \eqref{direct} vaut exactement, à $o_{r,c}(1)$ près,
+\[
+ \frac{m_P}{r!}\int_{\Delta_{r,c}}\frac{d\mathbf u}{u_1\cdots u_r}.
+\]
+
+\topic{Passage aux densités symétriques}
+Remplaçons $|Z_k-e_r|$ par $Z_k$ dans \eqref{distance} pour définir
+des mesures positives, avec masse $m_P$ pour $r=0$.
+Par \eqref{clip} et Mertens, toute limite vague est dominée par
+$d\mathbf u$. En effet, sur un compact les $u_i,w$ sont minorés
+par un $c>0$, chaque $k$ intervient au plus $r!$ fois, et les
+diagonales de facteurs répétés ont masse négligeable dans la somme
+de référence. Extrayons simultanément, pour tous les $r$, des
+limites $f_r\,d\mathbf u$, $0\le f_r\le1$, et $m_P\to m=f_0$.
+
+Ces limites sont symétriques dans les $r+1$ coordonnées. En effet,
+un terme représente $N-i=p_1\cdots p_r j$, avec poids
+$3t_{p_1}\cdots t_{p_r}w_k/B_N$. On peut remplacer $w_k$ par
+$t_j=w_k+o(1)$ dans le poids et dans le point d'évaluation
+sur tout compact intérieur. L'erreur est négligeable par continuité
+uniforme et masse bornée, en élargissant un peu le compact.
+Les répétitions $j=p_i$ coûtent $o(1)$ par la borne des carrés de
+la page 20. Le comptage obtenu est invariant par toute permutation.
+\newpage
+\head{22 \enspace / \enspace COMPLÉMENT}{Un test équivalent sous EH}
+Multiplions \eqref{step} terme à terme par les poids
+$F(t_{p_1},\ldots,t_{p_r})\prod_i t_{p_i}$, en sommant sur les
+ordres. L'erreur reste bornée par $O_F(\eps^{1/4})+o_{F,\eps}(1)$.
+À $\eps$ fixé les deux dernières coordonnées de l'enfant sont
+$\ge\eps$, et les frontières du domaine ont mesure nulle.
+Passons à la limite extraite, puis faisons tendre $\eps$ vers zéro.
+Pour presque tout préfixe, on obtient
+\[
+ w\big(1-f_r(\mathbf u,w)\big)
+    =\int_0^w f_{r+1}(\mathbf u,v,w-v)\,dv .
+\]
+Ici la coordonnée résiduelle est affichée dans les arguments des
+densités. Pour $r=0$, la formule se lit avec le préfixe vide.
+
+\topic{Pourquoi chaque densité est constante}
+Posons $h_r=(-1)^r(f_r-1/2)$. Par symétrie, scinder n'importe quelle
+longueur uniformément préserve en moyenne la valeur de $h_r$.
+Soit $H_r$ la valeur de $h_r$ sur les espacements de $r$ points
+uniformes indépendants de $[0,1]$. Ces espacements ont densité
+$r!$ sur $\Delta_r$. Le point suivant choisit un intervalle avec
+probabilité égale à sa longueur puis le coupe uniformément.
+Ainsi $(H_r)$ est une martingale bornée pour la filtration des points.
+
+Pour $r\ge1$ fixé, groupons $sr$ points en $s$ blocs indépendants
+de $r$ points. Notons $H_r^{(a)}$ la valeur calculée avec le seul
+bloc $a$. En plaçant ce bloc en premier, la propriété de martingale
+donne $\mathbb E[H_{sr}\mid\text{bloc }a]=H_r^{(a)}$.
+Par indépendance des blocs et Cauchy--Schwarz,
+\[
+ s\operatorname{Var}(H_r)
+ =\operatorname{Cov}\Big(H_{sr},\sum_a H_r^{(a)}\Big)
+ \le\sqrt{\operatorname{Var}(H_{sr})\,s\operatorname{Var}(H_r)} .
+\]
+En faisant tendre $s$ vers l'infini, $H_r=H_0=m-1/2$ presque
+sûrement. Ainsi $f_r=m$ pour $r$ pair et $f_r=1-m$ pour $r$ impair.
+Dans le second cas \eqref{clip} permet de remplacer $|Z_k-1|$ par
+$1-Z_k$. Toute sous-suite admettant l'extraction précédente, on
+obtient \eqref{distance} avec la valeur effective de $m_P$. \hfill$\square$
+
+\topic{Retour à la fenêtre de la page 2}
+Pour $r=1$ et $0<a<b<1$, la preuve donne
+\[
+ \boxed{\ \sum_{P^a\le p\le P^b}\frac{t_p Z_p}{p}
+        =(b-a)\left(1-3\frac{G_I}{B_N}\right)+o(1).\ }
+\]
+Les deux extrémités sont de masse limite nulle. On peut donc garder
+un seul des deux signes larges. Avec $a=u$ et $b=v$, c'est précisément
+\eqref{input}. Le lemme 1 est l'information supplémentaire qui
+évalue cette somme dans tout intervalle de $P^\delta$ hauteurs, hors
+d'un ensemble exceptionnel.
+\newpage
+\head{23 \enspace / \enspace SECOND TEST}{Comparer deux coefficients à un troisième}
+Le théorème B approche la moitié pour la proportion $Q_s$.
+On peut atteindre exactement la moitié pour une autre proportion
+qui mesure le recouvrement des relations avec un troisième coefficient.
+Il faut distinguer ces deux énoncés.
+
+Conservons les paramètres de la page 8 et fixons
+\[
+ M_0=\prod_{p\le257}p,\qquad
+ \sigma=\prod_{\substack{2<p\le257\\ p\nmid N}}
+                      \left(1+\frac1{p-2}\right).
+\]
+À l'intérieur de chaque type, limitons le choix des coefficients à
+$k\equiv1\bmod M_0$, sans changer la probabilité $1/2$ de chaque
+type. Appelons $\nu_h$ cette loi. Pour deux coefficients posons
+\[
+ F_h(k,l)=\min\{1,U(k,l)/(2\sigma)\},\qquad
+ D_h(k)=\mathbb E_{l\sim\nu_h} F_h(k,l).
+\]
+La diagonale a toujours valeur zéro. Soit $S_h$ l'ensemble des
+$k$ tels que $D_h(k)>0.35$. Conservons $h$ lorsque $S_h$ contient
+au moins $1\,\%$ de chaque type dans la classe imposée. Pour un tel
+$h$ conditionnons chaque type à $S_h$, toujours à parts égales,
+et notons $\rho_h$ la loi obtenue. Définissons
+\[
+ W_h(k,k')=\mathbb E_{l\sim\nu_h}F_h(k,l)F_h(k',l),\qquad
+ Q_*=\Pr\big(W_h(k,k')\ge1/60\big),
+\]
+où $h$ est uniforme parmi les indices conservés et $k,k'$ sont
+indépendants de loi $\rho_h$.
+
+\emphkey{Théorème E proposé.} Sous EH complète, pour tout $a>0$
+assez petit fixé, une proportion $1-o_a(1)$ des $h$ est conservée.
+Pour toute grande hauteur paire $P<N\le4P$,
+\[
+ \boxed{\qquad \frac12\le Q_*
+       \le\frac12+O_a(G_I/B_N)+o_a(1).\qquad}
+\]
+La minoration vaut sans terme d'erreur dès que le tirage est défini.
+L'égalité asymptotique serait donc nécessaire si $G_I=o(B_N)$.
+
+\topic{Masse disponible}
+À $h$ fixé, les estimations des pages 9 à 12 restent valables avec
+les lois restreintes, les pertes de densité étant des constantes
+fixes. Pour toute paire de types, on a
+$\mathbb E(\Sigma/\sigma)=1+o_a(1)$ par le même calcul sur les
+premiers $>257$. Hors diagonale,
+$\Sigma/\sigma\ge1-\sum_{n>257}(n-2)^{-2}\ge1-1/255$.
+Donc $\mathbb E(\Sigma/\sigma-1)_+\le1/255+o_a(1)$.
+\newpage
+\head{24 \enspace / \enspace DÉMONSTRATION}{La moitié par exclusion des triangles}
+Prenons pour loi $\nu_h$ ou sa restriction à un seul type.
+Pour que $N-kj$ soit premier, il est nécessaire que
+$j\not\equiv N\bmod p$ pour chaque $2<p\le257$, $p\nmid N$.
+Le crible de la page 10 sur $j$ dans les classes modulo $M_0$
+montre que la proportion de colonnes admissibles parmi les $H_h$
+est au plus
+\[
+ \sigma^{-1}\left(1+O_{M_0}(\exp(-b/a^2))+o_a(1)\right).
+\]
+En effet, parmi les $p-1$ classes non nulles, une seule est écartée.
+Le premier moment de la page 10 subsiste pour chacune des trois
+lois. Les erreurs normalisées par $H_hd^2$ sont $o_a(1)$ hors
+d'une proportion $o_a(1)$ de blocs, par Markov, simultanément
+pour ces trois lois. La borne sur la proportion de colonnes et
+Cauchy--Schwarz donnent dans chaque bloc restant
+\[
+ \mathbb E U\ge\sigma(1-O_{M_0}(\exp(-b/a^2))-o_a(1))
+\]
+pour deux tirages indépendants de même loi. Pour tronquer, utilisons
+la majoration de la page 12 et la fin de la page 23. On obtient
+$\mathbb E F_h\ge 1/2-1/255-O_{M_0}(a)-o_a(1)\ge0.49$
+dès que $a$ est assez petit et $P$ assez grand.
+
+\topic{Sélection et comptage}
+Si $m_{uv}$ est la moyenne de $F_h$ entre types $u,v$, la moyenne
+de $D_h$ dans le type 1 diffère de la moyenne générale de
+$(m_{11}-m_{22})/4$. Elle est donc au moins
+$0.49-(1-0.49)/4=0.3625$, et de même pour le type 2.
+Puisque $D_h\le1$, la fraction de chaque type dans $S_h$ est
+$\ge(0.3625-0.35)/(1-0.35)>0.01$.
+
+Relions $k,k'$ lorsque $W_h(k,k')<1/60$. Il n'y a pas de boucle
+par Jensen. Trois sommets de $S_h$ ne peuvent former un triangle.
+En effet, pour $x,y,z\in[0,1]$, on a
+$x+y+z\le1+xy+xz+yz$. Appliquée à leurs trois fonctions de $l$
+puis intégrée, cette inégalité donnerait $1.05<1+3/60$, impossible.
+Pour un graphe sans triangle, les degrés pondérés $d_x,d_y$ de deux
+voisins somment à au plus un. En intégrant sur les arêtes orientées,
+$2\mathbb E d_x^2\le\mathbb E d_x$, donc $\mathbb E d_x\le1/2$.
+
+Enfin si $k,k'$ sont de types différents, $l$ est de type différent
+de l'un d'eux. On majore le facteur correspondant par $U/(2\sigma)$,
+l'autre par un. Les changements de loi coûtent des constantes fixes.
+La dernière borne de la page 12, puis Markov au seuil $1/60$, donnent
+la majoration annoncée, les types identiques pesant $1/2$.
+\hfill$\square$
+\newpage
+\head{25 \enspace / \enspace BILAN}{Ce qui reste à établir}
+\topic{À une hauteur donnée}
+Le théorème B porte sur deux nombres premiers de la forme
+$N-kj$ et $N-k'j$. Le théorème E porte sur les relations que $k$
+et $k'$ entretiennent avec un même troisième coefficient $l$.
+Ses deux comparaisons peuvent employer des entiers $j$ différents.
+Le seuil $1/2$ du théorème E ne relève donc pas la borne numérique
+du théorème B.
+
+Pour une constante $\eta>0$, une borne $Q_*\ge1/2+\eta$ valable
+pour tout $N$ pair assez grand et $P=N-1$ entraînerait sous EH
+$G_I\gg_{a,\eta} B_N$. Il faudrait un écart uniforme, car le terme
+$o_a(1)$ n'a pas de vitesse ici. L'exclusion des triangles donne
+seulement $1/2$, valeur atteinte par un graphe biparti complet
+dont les deux parts ont même masse. Aucun argument ci-dessus
+n'écarte une telle concentration asymptotique aux hauteurs isolées.
+
+\topic{Portée de la vérification}
+Les affirmations A à E sont des résultats proposés pour examen.
+Les pages 17 à 22 reproduisent les ingrédients de [1] utilisés ici
+afin d'en permettre la vérification sans recours au transfert marqué.
+Pour le modèle de la page 13, la répartition jusqu'au niveau
+presque un est démontrée uniquement dans la classe centrée. Aucune vérification formelle dans Lean
+ni validation indépendante de l'ensemble n'est revendiquée.
+
+\topic{Références et entrées de preuve}
+{\small
+[1] \emph{Goldbach et la parité à hauteur fixée}, note de travail
+pour Idriss Olivier Bado, 20 décembre 2026, 14 pages.
+
+[2] I.~O.~Bado, \emph{Prime factors of reflected primes and the two walls
+in Williamson's approach to Goldbach},
+\href{https://github.com/paulbado/Goldbachproof/blob/a2d7d9949a1ab36981dcb9ea9b1b1a1ac7885fbf/docs/tex/closure-chain-reduction-and-obstruction.tex\#L2633-L2892}{\textcolor{accent}{\textsection\,15, version a2d7d99}}.
+La formule de parité du manuscrit est reprise sur l'intervalle $I$.
+
+[3] J.~Friedlander et H.~Iwaniec, \emph{Opera de Cribro}, AMS, 2010.
+Lemme fondamental, crible linéaire et majorations en dimension deux.
+
+[4] H.~Iwaniec et E.~Kowalski, \emph{Analytic Number Theory}, AMS, 2004.
+Estimations de progressions, de polynômes de Dirichlet et de fonctions $L$.
+
+[5] K.~Matomäki, M.~Radziwiłł et T.~Tao,
+\emph{Correlations of the von Mangoldt and higher divisor functions I.
+Long shift ranges}, \href{https://arxiv.org/pdf/1707.01315\#page=19}{\textcolor{accent}{\textsection\,2.4, (29) et preuve du lemme 2.7}}.
+L'estimation sur $\Lambda$ intervient à la page 5.
+
+[6] X.~Shao, \emph{Gowers norms of multiplicative functions in progressions on average},
+\href{https://msp.org/ant/2017/11-4/ant-v11-n4-p.pdf\#page=197}{\textcolor{accent}{Algebra \& Number Theory 11 (2017), p.~961}}.
+Version de Bombieri--Vinogradov pour la fonction de Liouville.
+
+[7] T.~Khale, \emph{An explicit Vinogradov--Korobov zero-free region for
+Dirichlet $L$-functions}, \href{https://arxiv.org/pdf/2210.06457}{\textcolor{accent}{théorème 1.1, (1.2)}}.
+La page 16 utilise aussi la borne de Siegel à petite hauteur.}
+
+\end{document}

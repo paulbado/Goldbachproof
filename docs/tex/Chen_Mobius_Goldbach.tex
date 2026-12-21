@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\definecolor{navy}{HTML}{162F4B}
+\definecolor{sea}{HTML}{006A63}
+\definecolor{muted}{HTML}{476079}
+\usepackage[colorlinks=true,urlcolor=sea,pdftitle={Goldbach et les deux sommes de Moebius}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}THÉORIE DES NOMBRES \quad / \quad GOLDBACH BINAIRE}
+\fancyhead[R]{\small\sffamily\color{sea}NOTE DE RECHERCHE}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Crible linéaire et commutation de Chen \quad $\cdot$ \quad 19 décembre 2026}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{{\color{navy}\sffamily\bfseries\LARGE #1\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SN}{\mathfrak S(N)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\M}{H_N}
+\newcommand{\err}{\mathcal E_N}
+\newcommand{\la}{\lambda}
+\newcommand{\smin}{P^{-}}
+\newcommand{\fzero}{f_0}
+\newcommand{\Fzero}{F_0}
+\newcommand{\labelled}[1]{\textbf{\color{navy}#1}\enspace}
+\raggedbottom
+\begin{document}
+\ttl{Le biais de Möbius qu'imposerait une exception à Goldbach}
+\labelled{Résultat.} Pour tout entier pair $N$ suffisamment grand, l'absence de représentation $N=p+p'$ impose un biais positif dans une combinaison de deux sommes de Möbius. Le résultat est une condition nécessaire. La majoration de ce biais qui donnerait Goldbach reste ouverte.
+
+Soit $G(N)$ le nombre de représentations ordonnées de $N$ par deux premiers. La normalisation utilisée est
+\[
+ \M=\SN\frac{N}{\log^2 N},\qquad
+ \SN=2\prod_{\ell>2}\left(1-\frac{1}{(\ell-1)^2}\right)
+ \prod_{\substack{\ell\mid N\\\ell>2}}\frac{\ell-1}{\ell-2}.
+\]
+Les lettres $p,q,r,s,\ell$ dans les sommes et les produits arithmétiques désignent des premiers. Posons $a=9/100$, $b=1/3$, $z=N^a$, $y=N^b$ et $Z=N^{1/5}$. Pour $n\ge2$, on note $\smin(n)$ son plus petit facteur premier. Définissons
+\[
+  A(n)=\ind_{\smin(n)\ge z}
+  \left(1-\frac12\sum_{\substack{z\le q<y\\q\mid n}}1\right),
+  \qquad B(m)=\ind_{\smin(m)\ge Z}.
+\]
+Le poids $A$ peut être négatif. Soit $\TT$ l'ensemble des entiers $qrs\le N-2$ tels que $z\le q<y\le r\le s$. La factorisation ainsi ordonnée est unique. Pour une fonction $g$ sur les entiers $\ge2$, écrivons
+\[
+ S_g=\sum_{p\le N-2}g(N-p)A(N-p),\qquad
+ U_g=\sum_{t\in\TT}g(N-t)B(N-t).
+\]
+\hd{Une condition nécessaire pour chaque entier pair}
+Pour la fonction de Möbius $\mu$, posons $\err=S_\mu-U_\mu/2$. Les calculs qui suivent donnent, sans hypothèse supplémentaire,
+\[
+ \boxed{\displaystyle 2G(N)\ \ge\ \big(C(1/2)+o(1)\big)\M-\err,\qquad C(1/2)>0{,}3676.}
+\]
+En particulier, si $G(N)=0$, alors, pour $N$ assez grand,
+\[
+ \err>0{,}36\,\M
+ \quad\Longrightarrow\quad
+ S_\mu>0{,}18\,\M \quad\text{ou}\quad U_\mu<-0{,}36\,\M.
+\]
+La borne $\err\le 0{,}36\,\M$ pour tous les grands pairs suffirait donc. Elle porte sur un entier fixé, sans moyenne sur $N$. Le crible usuel contrôle les termes $S_1$ et $U_1$. Le passage aux poids $\mu$ est précisément le point en suspens.
+
+\hd{Portée}
+Cette voie ne dépend ni d'un rang minimal ni d'une hypothèse de friabilité sur les lignes du mur II. L'argument combine la commutation de Chen avec le poids positif ou nul $1-\mu$. Aucune priorité bibliographique n'est revendiquée. Une deuxième condition suffisante, en progressions, est donnée page 4.
+
+\newpage
+\ttl{Pourquoi les produits de trois premiers se compensent}
+\hd{1. L'inégalité combinatoire}
+Par linéarité, $S_{1-\mu}=S_1-S_\mu$ et $U_{1-\mu}=U_1-U_\mu$. Nous allons établir
+\[
+ S_{1-\mu}-\tfrac12 U_{1-\mu}\le 2G(N)+O(N/z+Z). \tag{1}
+\]
+Sur les lignes $n=N-p$ retenues par $A$, celles où un carré premier divise $n$ sont au plus $\sum_{j\ge z}N/j^2=O(N/z)$. Leur poids est borné en valeur absolue puisque $n<N$ a au plus $1/a$ facteurs premiers $\ge z$, comptés avec multiplicité.
+
+Supposons désormais $n$ sans facteur carré et $\smin(n)\ge z$. Si le nombre de ses facteurs premiers est pair, $1-\mu(n)=0$. S'il est impair, ce poids vaut $2$. Un $n$ premier apporte au plus $2$. Si $n$ possède au moins deux facteurs $<y$, alors $A(n)\le0$.
+
+Il reste à examiner un $n$ composé ayant un nombre impair de facteurs premiers et au plus un facteur $<y$. Trois facteurs $\ge y$ auraient un produit $\ge y^3=N$. Donc $n$ a exactement trois facteurs, dont un seul est $<y$. C'est un élément de $\TT$, et sa contribution à $S_{1-\mu}$ vaut exactement $1$.
+
+Pour ce même $t=n$, on a $N-t=p$. Dès que $p\ge Z$, sa contribution à $U_{1-\mu}/2$ vaut aussi $1$. Les exceptions $p<Z$ coûtent au plus $Z$. Tous les autres termes de $U_{1-\mu}$ sont positifs ou nuls. Cela prouve (1). Les erreurs y sont $o(\M)$.
+
+\hd{2. Densités et facteurs communs avec $N$}
+Pour les deux familles, on crible d'abord seulement par les premiers $\ell\nmid N$. Pour un module sans carré $d$ premier à $N$, la densité locale est $1/\ph(d)$. Le produit de crible pour $w=z$ ou $Z$ vérifie
+\[
+ V_N(w)=\prod_{\substack{\ell<w\\\ell\nmid N}}
+ \left(1-\frac1{\ell-1}\right)
+ =(1+o(1))\,\frac{e^{-\gamma}\SN}{\log w}.
+\]
+Cela résulte de la formule de Mertens. Les facteurs omis pour $\ell\mid N$, $\ell\ge w$ modifient le rapport de $O((\log N)/w)$. La condition de dimension un est uniforme, car retirer des premiers ne peut qu'abaisser les produits inverses sur les intervalles de crible.
+
+Dans la première famille, un facteur commun de $N-p$ et $N$ implique $p\mid N$, soit $O(\log N)$ lignes. On peut aussi omettre les $q\mid N$ dans la somme définissant $A$ à ce coût. Dans la seconde famille, le crible restreint suffit pour majorer une somme à termes positifs ou nuls.
+
+\hd{3. Forme uniforme du crible}
+Pour tenir compte des premiers divisant $N$, on emploie la version du crible de Rosser--Iwaniec avec l'hypothèse unilatérale sur le produit, rappelée dans [3, (2.6), lemme 2.5]. Pour chaque $\eta>0$ assez petit fixé, elle donne une erreur relative $O(\eta)+o(1)$ dans les facteurs de crible et un nombre borné en fonction de $\eta$ de sommes de restes à coefficients de module au plus $1$. On fait tendre $N$ vers l'infini avant de faire tendre $\eta$ vers zéro. Les poids $1-\mu$ sont des multiplicités entières.
+
+À niveau $Q$, le lemme s'applique pour un seuil $w\le\sqrt Q$. Dans la majoration où $Q=D/q$ et $z>\sqrt Q$, on abaisse $z$ à $\sqrt Q$. Cela conserve la constante principale puisque $e^{-\gamma}xF(x)=2$ pour $1<x\le 3$. Les diviseurs du crible n'ont encore que des facteurs $<z$.
+
+
+Avec $g=1$, la page suivante établit $S_1-U_1/2\ge (C(1/2)+o(1))\M$. En substituant cette minoration dans (1), on obtient la condition nécessaire de la première page.
+
+\newpage
+\ttl{Les deux estimations de crible}
+Écrivons $D=N^\theta$ pour $\theta=12/25$. Pour $\theta=1/2$, prenons $D=N^{1/2}(\log N)^{-L}$ avec $L$ assez grand. Le facteur logarithmique ne change pas les constantes limites. Les fonctions usuelles du crible linéaire sont $f,F$. On utilise la normalisation $f_0(x)=e^{-\gamma}x f(x)$ et $F_0(x)=e^{-\gamma}x F(x)$.
+
+\hd{4. Famille des premiers}
+Bombieri--Vinogradov contrôle les erreurs en progression dans la classe $N\bmod d$, pour $(d,N)=1$. Le crible inférieur au niveau $D$ donne la contribution $f_0(\theta/a)/\theta$ en unités $\M$. Pour chaque $q$ de la somme dans $A$ avec $q\nmid N$, on utilise le crible supérieur au niveau $D/q$, avec masse principale $\operatorname{li}(N)/\ph(q)$. Les modules $qd$ ne se répètent pas, puisque chaque facteur premier de $d$ est $<z\le q$. Par sommation partielle sur $q$, on obtient
+\[
+ \frac{S_1}{\M}\ge
+ \frac{f_0(\theta/a)}{\theta}
+ -\frac12\int_a^b\frac{F_0((\theta-u)/a)}{u(\theta-u)}\,du+o(1).
+ \tag{2}
+\]
+Tous les paramètres du crible supérieur restent dans un compact de $]1,\infty[$. On peut aussi traiter $u$ par intervalles fixes puis faire tendre leur longueur vers zéro. Le retrait des $q\mid N$ dans l'intégrale coûte $o(1)$.
+
+\hd{5. Famille des produits triples}
+Le théorème des nombres premiers et deux sommations partielles donnent
+\[
+ |\TT|=(J+o(1))\,\frac N{\log N},\qquad
+ J=\int_a^b\int_b^{(1-u)/2}\frac{dv\,du}{uv(1-u-v)}
+ =\int_a^b\frac{\log(2-3u)}{u(1-u)}\,du .
+\]
+En effet, pour $q,r$ fixés avec $qr^2\le N-2$, on compte $s$ entre $r$ et $(N-2)/(qr)$. Le retrait de la borne basse coûte $O(N/\log^2 N)$ car $\sum_{y\le r\le X,\ r\ {\rm premier}}\pi(r)\ll X^2/\log^2 N$ pour $X=\sqrt{N/q}\ge y$, et $\sum_{z\le q<y}1/q=O(1)$.
+
+Pour justifier la distribution de $\TT$, découper les $q$ en intervalles $[Q,(1+\delta)Q)$, $\delta=(\log N)^{-10}$, tronqués aux extrémités. Remplacer dans chaque intervalle $qrs\le N-2$ par $rs\le (N-2)/Q$. On obtient la convolution de deux indicatrices, celle des $q$ et celle des $rs$ avec $y\le r\le s$. Le théorème 16 de [2] s'applique. Les deux longueurs sont de taille au moins $N^a$, leur produit est $O(N)$ et la première suite vérifie Siegel--Walfisz par soustraction aux bornes. La condition de coprimalité auxiliaire y retire $O(\log N)$ premiers.
+
+On absorbe les $O(\log^{11}N)$ intervalles par le choix de $L$. Les produits ajoutés sont distincts et dans un intervalle de longueur $O(\delta N+1)$, d'où une erreur totale $O(\delta N\log N+D)$ sur les progressions et leurs moyennes. Pour chaque $d\le D$, les $t$ non premiers à $d$ sont $O(N/z)$ car $d$ a un nombre borné de facteurs $\ge z$. Remplacer la moyenne réduite par $|\TT|/\ph(d)$ coûte donc $O((N/z)\log N)$ après sommation.
+
+Le crible supérieur appliqué à $N-t$ donne, puisque $1<5\theta<3$ et $F_0(5\theta)=2$,
+\[
+ \frac{U_1}{2\M}\le \frac{J}{\theta}+o(1). \tag{3}
+\]
+
+\newpage
+\ttl{Une constante certifiée et une cible analytique}
+\hd{6. Réduction des intégrales}
+Posons $h=\theta/a-1$. Les équations différentielles du crible linéaire [1] donnent, dans les intervalles nécessaires ($1<x\le5$ pour $F_0$, $4<w\le6$ pour $f_0$),
+\begin{align*}
+ F_0(x)&=2+2\int_2^{\max(2,x-1)}\frac{\log(v-1)}v\,dv,\\
+ f_0(w)&=2\log(w-1)+2\int_2^{w-2}\frac{\log(v-1)}v\log\frac{w-1}{v+1}\,dv .
+\end{align*}
+En échangeant les intégrales dans (2), la correction de $F_0$ donne une intégrale en $u$ de $a$ à $\theta-a(v+1)$, puisque $\theta-3a<b$. Sa primitive est $\theta^{-1}\log(u/(\theta-u))$. Après soustraction de (3), il vient
+\[
+ C(\theta)=\frac{\log(h(3\theta-1))-J-K(\theta)}{\theta},\qquad
+ K(\theta)=\int_2^{h-1}\frac{\log(v-1)}v\log\frac{(v+1)(h-v)}h\,dv.
+\]
+Le script \texttt{certificat\_chen\_mobius.py} encadre les facteurs de chaque intégrande sur $4096$ intervalles. Le second logarithme de $K$ décroît car $h<5$. Les logarithmes sont bornés par la série de $2\operatorname{arctanh}((x-1)/(x+1))$, avec reste géométrique explicite. L'arithmétique est rationnelle. On obtient
+\[
+ 0{,}3676037\le C(1/2)\le 0{,}3686216,\qquad
+ 0{,}0659650\le C(12/25)\le 0{,}0669571.
+\]
+
+\hd{7. Une hypothèse suffisante distincte au niveau $N^{0{,}48}$}
+Soient $\mathcal X_1=\{p\le N-2\}$, avec $p$ premier, et $\mathcal X_3=\TT$. Pour $i=1,3$, posons
+\[
+ R_i(d)=\sum_{\substack{x\in\mathcal X_i\\x\equiv N\pmod d}}\mu(N-x).
+\]
+Il suffirait d'établir, pour tout grand pair $N$, l'estimation encore ouverte
+\[
+ \sum_{\substack{d\le N^{12/25}\\(d,N)=1\\\mu^2(d)=1}}
+ \big(|R_1(d)|+|R_3(d)|\big)=o(\M). \tag{4}
+\]
+En effet, appliquer directement le crible aux masses positives ou nulles $1-\mu(N-x)$ ajoute le reste $-R_i(d)$ aux erreurs ordinaires. L'unicité de $qd$ dans (2) permet d'absorber ces restes par (4), sans facteur logarithmique supplémentaire. Alors (1)--(3) donnent $2G(N)\ge(C(12/25)+o(1))\M$. Même $d=1$ exige ici une économie substantielle. Cette hypothèse porte sur deux familles et ne découle pas du seul théorème de Bombieri--Vinogradov. Le critère de la page 1, qui autorise des compensations, reste la cible directe.
+
+\hd{Références pour les étapes classiques}
+{\small
+[1] T. Tao, \href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{\textit{254A, Supplement 5. The linear sieve and Chen's theorem}}, 2015, théorème 2, proposition 13 et exercice 14.
+
+[2] T. Tao, \href{https://terrytao.wordpress.com/2015/01/10/254a-notes-3-the-large-sieve-and-the-bombieri-vinogradov-theorem/}{\textit{254A, Notes 3. The large sieve and the Bombieri--Vinogradov theorem}}, 2015, théorème 16.
+
+[3] J. Li et J. Liu, \href{https://arxiv.org/abs/2606.05224}{\textit{Theorem (1+1.9) on the Goldbach Conjecture}}, prépublication, 2026, lemmes 2.2 et 2.5 sur le crible linéaire.}
+\end{document}

@@ -1,0 +1,552 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={Goldbach, deux semi-premiers et une progression exceptionnelle},pdfauthor={Note de travail pour Idriss Olivier Bado}]{hyperref}
+\definecolor{deep}{HTML}{123B48}
+\definecolor{accent}{HTML}{087465}
+\newcommand{\Prime}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathrm e}
+\newcommand{\head}[2]{\par\noindent{\color{accent}\sffamily\bfseries\small #1}\par
+  \vspace{4pt}{\LARGE\sffamily\bfseries\color{deep}#2\par}\vspace{7pt}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\sffamily\bfseries\color{deep}#1}\par\smallskip}
+\newcommand{\emphkey}[1]{\textcolor{deep}{\textbf{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{deep}GOLDBACH \enspace/\enspace PROGRESSION EXCEPTIONNELLE}
+\rhead{\small\sffamily\color{accent}21 DÉCEMBRE 2026}
+\lfoot{\small\sffamily\color{deep}Recherche pour Idriss Olivier Bado \enspace\textbullet\enspace À relire}
+\rfoot{\small\sffamily\color{deep}\thepage}
+\linespread{1.02}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\begin{document}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rough}{\mathrm{rug}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\av}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eph}[1]{\exp(2\pi\mathrm i #1)}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ph}{\varphi}
+\newcommand{\liou}{\lambda}
+\newcommand{\mfr}{\mathfrak m}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\V}{\mathcal V}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Min}{\mathfrak m}
+\newcommand{\Maj}{\mathfrak M}
+\newcommand{\Fo}{\mathcal F}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rh}{\varrho}
+\newcommand{\Prm}{\mathcal P}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\db}{\,\mathrm d\beta}
+\newcommand{\da}{\,\mathrm d\alpha}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cond}{\operatorname{cond}}
+\head{01 \enspace / \enspace NOTE DE RECHERCHE}{Goldbach, deux semi-premiers\\et une progression exceptionnelle}
+\emphkey{Pour Idriss Olivier Bado \enspace$\cdot$\enspace 21 décembre 2026.}
+Nous étudions directement l'inégalité $U_2\le31U_1$ proposée dans [1] pour le Mur II. La méthode combine un calcul local de Fourier et la formule explicite des nombres premiers en progressions. Les démonstrations qui suivent sont proposées pour relecture.
+
+\topic{Le résultat principal proposé}
+Soit $P$ grand, $L=\log P$, $I=[P/3,P/2]$ et $a_0=1/200$. À chaque entier pair $P<N\le4P$, notons $U_h$ pour $h=1,2$ le nombre de solutions en nombres premiers de
+\begin{equation}\label{eq:U}
+ N=rs+p_1\cdots p_h j,\quad rs\in I,\quad P^{1/3}\le r<s,
+ \quad P^{a_0}<p_1<\cdots<p_h\le P^{2a_0}.
+\end{equation}
+Le quotient $U_1/(U_1+U_2)$ mesure la part des sommes de deux semi-premiers dans ce comptage. On dit que le test réussit lorsque $U_1+U_2>0$ et $U_2\le31U_1$.
+
+\emphkey{Théorème I.} Fixons $1/100<\delta<1$ et $H=\lfloor P^\delta\rfloor$. Il existe $\eta=\eta(\delta)>0$ tel que, dans \emph{chaque} intervalle de longueur $H$ contenu dans $(P,4P]$, le test réussit hors de
+\[
+ \boxed{\quad O_\delta(H^{1-\eta})\ \text{entiers et,
+ éventuellement, les multiples d'un seul entier } d_P.\quad}
+\]
+L'entier $d_P$ est commun à tous ces intervalles et, s'il apparaît, il est supérieur à toute puissance fixée de $L$ pour $P$ assez grand. Il provient d'un éventuel zéro réel exceptionnel. Cet énoncé sur $U_1,U_2$ ne suppose pas Elliott--Halberstam.
+
+\topic{Portée pour la conjecture}
+Sous EH complète et par le lemme de parité proposé dans [1], la même conclusion vaut pour \emph{tout} $\delta>0$ fixé inférieur à un, et aux hauteurs retenues on obtient une minoration du nombre de couples de Goldbach. La démonstration laisse possibles des exceptions isolées.
+
+La progression supplémentaire a un sens arithmétique. La supprimer tout en gardant une économie en puissance pour ce test équivaut à exclure certaines suites de zéros réels. Les pages suivantes précisent les deux sens de cette affirmation.
+
+\newpage
+\head{02 \enspace / \enspace ÉNONCÉS}{Les conducteurs qui peuvent intervenir}
+Pour un caractère primitif réel non principal $\chi$ de conducteur $r$, on appelle ici zéro réel un zéro $\beta\in(0,1)$ de $L(s,\chi)$. Pour une famille $\mathcal F$ de caractères, écrivons $\mathrm Z(\mathcal F)$ pour l'assertion
+\[
+ \exists c>0\quad\forall\chi\in\mathcal F,\quad
+ L(\beta,\chi)=0,\ 0<\beta<1\quad\Longrightarrow\quad
+                    (1-\beta)\log r\ge c .
+\]
+La constante n'est pas exigée effective. On considère les familles
+\begin{align*}
+ \Fo_6&=\{\chi:\chi(-1)=-1\ \text{ou}\ (r,6)>1\},\\
+ \Fo_2&=\{\chi:\chi(-1)=-1\ \text{ou}\ 2\mid r\}.
+\end{align*}
+Dans ces deux lignes, seuls les caractères primitifs réels non principaux sont considérés.
+
+\topic{Théorème II. Une équivalence pour le test}
+Fixons un seul $\delta\in(1/100,1)$. Les deux assertions suivantes sont équivalentes.
+\begin{enumerate}
+\item $\mathrm Z(\Fo_6)$ est vraie.
+\item Pour un $\eta>0$, chaque intervalle de longueur $\lfloor P^\delta\rfloor$ dans $(P,4P]$ contient $O_\delta(H^{1-\eta})$ échecs pairs du test, pour tout $P$ assez grand.
+\end{enumerate}
+Les constantes peuvent dépendre de la constante de $\mathrm Z$. Il n'y a ici aucune hypothèse EH. Le sens réciproque s'obtient déjà en supposant une borne $O(P^{1-\eta})$ sur toute la plage $(P,4P]$.
+
+\topic{Théorème III. La famille de Williamson}
+Soit $p^+$ le premier suivant $p$. À $N=3p+3$, calculons \eqref{eq:U} avec $P=p^+$. Alors $\mathrm Z(\Fo_2)$ équivaut à l'existence d'un $\eta>0$ tel que
+\[
+ \#\{p\in[X,2X]\cap\Prime:\text{le test échoue à }(p^+,3p+3)\}
+       \ll X^{1-\eta}.
+\]
+La condition $3\mid N$ élimine le cas des caractères pairs de conducteur impair divisible par trois. Les détails figurent aux pages 12 à 14.
+
+\topic{Ce qu'implique une preuve uniforme}
+Une preuve du test à chacun de ces rangs pour $p$ assez grand exclurait donc, entre autres, les suites de zéros de Siegel de caractères impairs. À l'inverse, $\mathrm Z(\Fo_2)$ laisse subsister un ensemble exceptionnel de taille inférieure à une puissance stricte de $X$. La réussite du test est une condition suffisante sous EH. Son échec n'implique pas un contre-exemple à Goldbach.
+
+\newpage
+\head{03 \enspace / \enspace FORMULE LOCALE}{Le terme qui change le signe de la corrélation}
+Pour $0<a\le a_0$, remplaçons $a_0$ par $a$ dans \eqref{eq:U} et notons le résultat $U_h(a)$. Notons $V(a)$ le nombre de triplets de premiers
+\[
+ N=i+pj,\qquad i\in I,\quad P^a<p\le P^{2a}.
+\]
+Posons $\ell=\log 2$ et
+\begin{align*}
+ \Sg(N)&=2\prod_{p>2}(1-(p-1)^{-2})
+                  \prod_{\substack{p>2\\p\mid N}}\frac{p-1}{p-2},
+ &B_N&=\Sg(N)\frac{P}{L^2},\\
+ J_h(a)&=\frac1{h!}\int_{(a,2a]^h}
+      \frac{d\mathbf t}{(1-\sum t_i)t_1\cdots t_h}.
+\end{align*}
+
+\topic{Proposition centrale}
+Fixons $2a<\delta<1$ et $\eps>0$. Il existe des constantes $\eta,\rho,\xi>0$ dépendant de $a,\delta,\eps$. Parmi les caractères primitifs réels non principaux de conducteur $r\le P^\rho$, il y en a au plus un avec un zéro $\beta_*>1-\xi/L$. À défaut d'un tel caractère, posons $D(N)=0$. S'il existe, posons
+\begin{equation}\label{def:D}
+ D(N)=P^{-2(1-\beta_*)}\chi_*(-1)\prod_{p^e\parallel r}
+ \frac{p^e c_{p^e}(N)}{\varphi(p^e)^2\,\Sg_p(N)},\quad
+ \Sg_p(N)=1+\frac{c_p(N)}{(p-1)^2},
+\end{equation}
+où $c_q(N)=\sum_{b\bmod q}^{*}\eph{bN/q}$ est la somme de Ramanujan. L'étoile impose $(b,q)=1$. Pour tous les $N$ pairs de chaque intervalle de longueur $H=\lfloor P^\delta\rfloor$ dans $(P,4P]$, sauf $O_{a,\delta,\eps}(H^{1-\eta})$ entiers, on a simultanément
+\begin{align}
+ \left|\frac{6U_h(a)}{\ell J_h(a) B_N}
+       -1-(-1)^{h+3}D(N)\right|&\le\eps \quad (h=1,2),\label{locU}\\
+ \left|\frac{6V(a)}{J_1(a) B_N}-1+D(N)\right|&\le\eps.\label{locV}
+\end{align}
+Le choix de $\xi$ est possible avec $\xi$ aussi grand que souhaité en réduisant les autres exposants. La précision $\eps$ est fixée à l'avance.
+
+\topic{Organisation de la preuve}
+Les arcs mineurs donnent les exceptions. Les arcs intermédiaires sont traités à chaque hauteur grâce à la phase $\log(N-i-x)$. Les arcs centraux donnent \eqref{def:D}. Cette décomposition s'inspire des arcs majeurs de Montgomery--Vaughan et de Pintz, exposés dans [3], et du calcul local de [2].
+
+\newpage
+\head{04 \enspace / \enspace FOURIER}{Une convolution à deux ou trois facteurs}
+Posons $e(x)=\exp(2\pi\mathrm i x)$. Dans les deux cas, écrivons
+\[
+ A(\alpha)=\sum_{i\in I} a_i e(\alpha i),\qquad
+ F(\alpha)=L\sum_{p_1,\ldots,p_h,j}
+        W(p_1\cdots p_hj/P)\frac{e(\alpha p_1\cdots p_hj)}{h!}.
+\]
+Les $p_i$ sont premiers dans $(P^a,P^{2a}]$, $j$ est premier et $W$ est lisse à support compact dans $(1/4,5)$, égale à un sur $[1/2,4]$. Pour $U_h(a)$, $a_i$ vaut $L$ si $i=rs$ comme en \eqref{eq:U}, et zéro sinon. Pour $V(a)$, on prend $h=1$ et $a_i=L\1_{i\in\Prime}$. Ainsi
+\[
+ \int_0^1 A(\alpha)F(\alpha)e(-N\alpha)\da
+        =L^2\,\mathcal N(N)+O_a(P^{1-a} L^2),
+\]
+où $\mathcal N$ est le comptage considéré. Les répétitions $p_1=p_2$ coûtent au plus $O(L^2\sum_{p>P^a}P/p^2)$. Les facteurs $p_i$ sont toujours inférieurs à $j$. Par Parseval, $\int|A|^2\le PL^2$.
+
+\topic{Les trois zones de fréquences}
+Prenons $\gamma>0$ très petit devant $a,\delta-2a$ et la précision visée, puis $\rho>0$ assez petit devant $\gamma$. Posons $Q=P^\rho$ en l'absence du zéro de la page 3 et $Q=P^{2\rho}$ en sa présence. Ainsi $Q/r\ge P^\rho$ si ce zéro intervient. Posons $Y_0=P^\gamma$. Soit $\Phi$ une fonction lisse paire à valeurs dans $[0,1]$, égale à un sur $[-1,1]$ et nulle hors de $[-2,2]$. Autour de chaque fraction réduite $b/q$ avec $q\le Q$, écrivons $\alpha=b/q+\beta$ sur le cercle et prenons
+\[
+ \text{zone centrale}\ \ \Phi(P\beta/Y_0),\qquad
+ \text{zone totale}\ \ \Phi(H\beta/(10Q)).
+\]
+Les supports des zones totales sont disjoints puisque $Q^3=o(H)$. Leur différence définit les arcs intermédiaires. Le complément pondéré des zones totales est noté $m(\alpha)$.
+
+\topic{Une estimation locale de l'énergie}
+Nous allons prouver que, pour une constante $\lambda>0$, tout arc $\mathcal J$ de longueur $1/H$ satisfait
+\begin{equation}\label{minor}
+ \int_{\mathcal J}|m(\alpha)F(\alpha)|^2\da\ll P^{1-\lambda}.
+\end{equation}
+Pour tout arc rencontrant le support de $m$, son centre $\alpha_0$ est à distance au moins $8Q/H$ des fractions retenues. Le théorème de Dirichlet donne alors une fraction réduite $b/q$ telle que $Q<q\le H/Q$ et $|\alpha_0-b/q|\le q^{-2}$, en prenant la partie entière de $H/Q$.
+
+\newpage
+\head{05 \enspace / \enspace ARCS MINEURS}{Une économie en puissance dans chaque bloc}
+Écrivons $F(\alpha)=\sum f(n)e(\alpha n)$. Par Plancherel appliqué à la fenêtre de longueur $H$, le membre de gauche de \eqref{minor} est majoré à une constante près par
+\[
+ H^{-2}\int_{\mathbb R}
+   \left|\sum_{x<n\le x+H} f(n)e(\alpha_0 n)\right|^2\dx .
+\]
+En effet $|\sin(\pi Ht)/(\pi t)|\gg H$ pour $|t|\le1/(2H)$. Séparons le premier facteur $p=p_1$ en $O(L)$ blocs $R<p\le2R$ éventuellement tronqués. Posons $M=P/R$. Les coefficients de l'autre variable $m'=n/p\asymp M$ valent $O_a(L)$, car le choix du facteur $p_2$, s'il y a lieu, a multiplicité bornée. Leur norme quadratique au carré est $O_a(ML^2)$.
+
+\topic{L'opérateur du bloc}
+Considérons l'opérateur
+\[
+ Tg(x)=\sum_{p,m'}g(m')e(\alpha_0pm')W(pm'/P)\1_{x<pm'\le x+H}.
+\]
+Pour $p,p',x,x'$ fixés dans le noyau de $TT^*$, la somme en $m'$ est géométrique sur un intervalle de longueur $O(H/R)$ avec poids de variation bornée. Elle vaut donc
+$O(\min(H/R,\|\alpha_0(p-p')\|^{-1}))$ en valeur absolue. À $x,p,p'$ fixés, les $x'$ possibles occupent une longueur $O(H)$. Par le test de Schur et la multiplicité $O(R)$ d'une différence,
+\begin{align*}
+ \|T\|^2&\ll HR\sum_{|d|\le 2R}\min(H/R,\|\alpha_0 d\|^{-1})\\
+ &\ll HR(R+q)\left(H/(Rq)+\log(2q)\right).
+\end{align*}
+Sur chaque bloc de $\lfloor q/2\rfloor$ entiers, les fréquences sont séparées d'au moins $1/(2q)$. La somme harmonique après retrait de la fréquence la plus proche de zéro donne la seconde ligne. Après division par $H^2R$, on obtient $O(1/q+1/R+RL/H+qL/H)$. Comme $P^a/2\le R\le P^{2a}$, on gagne une puissance fixe de $P$ même après les pertes logarithmiques. Ceci prouve \eqref{minor}.
+
+\topic{Comptage des hauteurs}
+Pour un sous-ensemble de $E$ hauteurs d'un bloc de longueur $H$, choisissons des phases unitaires qui alignent les erreurs des arcs mineurs. Le polynôme correspondant $B(\alpha)$, après translation des indices, a degré $\le H$. Sur une partition en $H$ arcs,
+$\sum_{\mathcal J}\sup_{\mathcal J}|B|^2\ll HE$, par variation de $|B|^2$ et Parseval. La somme des erreurs absolues sur ces hauteurs est donc
+$\ll (PL^2)^{1/2}(P^{1-\lambda}HE)^{1/2}$. Si chaque erreur dépasse une constante positive fixée fois $P$, alors $E\ll HP^{-\lambda}L^2$. C'est la seule élimination de hauteurs de la preuve.
+
+\newpage
+\head{06 \enspace / \enspace ARCS INTERMÉDIAIRES}{Séparer les grandes valeurs de Mellin}
+Décomposons la différence des coupures de la page 4 en $O(L)$ fonctions lisses $\psi(P\beta/Y)$, de support $1/2\le|P\beta/Y|\le4$ et de dérivées uniformément bornées, avec
+\[
+ P^\gamma/2\le Y\le 20PQ/H.
+\]
+On utilise une partition dyadique lisse. Fixons $b/q$, un bloc $p\asymp R$ et une paire de classes de $p,m'$ modulo $q$. La phase $e(bpm'/q)$ est constante. En incluant les classes dans les coefficients, écrivons
+\[
+ U(t)=\sum_{p}\frac{1}{p^{1+\mathrm i t}},\qquad
+ V(t)=\sum_{m'\asymp M}\frac{v_{m'}}{(m')^{1+\mathrm i t}},\qquad
+ |v_{m'}|\ll_a L.
+\]
+Par inversion de Mellin, la part correspondante de $F$, à une phase constante près, est
+\begin{equation}\label{mell}
+ \frac P{2\pi}\int_{\mathbb R}P^{\mathrm i t} U(t)V(t)
+ K(P\beta,t)\dt,\qquad K(z,t)=\int W(y)y^{\mathrm i t} e(zy)\,dy.
+\end{equation}
+Sur cette bande en $\beta$, on peut limiter $t$ à $cY\le |t|\le CY$ pour deux constantes absolues $c,C$. En dehors, la dérivée de $t\log y+2\pi zy$ est de taille $\gg |t|+Y$ sur le support. Les intégrations par parties répétées donnent une erreur $O_D(P^{-D})$ pour chaque $D$ fixé.
+
+\topic{Les valeurs ordinaires}
+Pour toute fonction $g$ de carré intégrable,
+\[
+ \int_\mathbb R\left|\int g(t)K(z,t)\dt\right|^2 dz
+ \ll_W\int |g(t)|^2\dt .
+\]
+Il suffit d'appliquer Plancherel en $z$, puis en $\log y$. Fixons $\kappa>0$ petit. Sur $|U|\le P^{-\kappa}$, la norme $L^2(d\beta)$ de \eqref{mell} est donc
+$\ll P^{1/2-\kappa}L$, puisque $\int_{-CY}^{CY}|V|^2\dt\ll_a (1+Y/M)L^2$ par le théorème de moyenne quadratique des polynômes de Dirichlet [4], et $Y/M\ll QP^{2a}/H=o(1)$. Par Cauchy avec $A$, le coût est $O_a(P^{1-\kappa}L^2)$.
+
+\topic{Mesure des grandes valeurs}
+Prenons un entier fixé $l>2/a$. Les coefficients de $U^l$ sont majorés par $l!/n$ pour $n\asymp_l R^l$. Le même théorème donne $\int_{-CY}^{CY}|U|^{2l}dt\ll_l1$. L'ensemble $\mathcal E_Y$ où $cY\le |t|\le CY$ et $|U(t)|>P^{-\kappa}$ a donc mesure $O_l(P^{2l\kappa})$. Il reste à gagner une puissance sur chaque fréquence de cet ensemble.
+
+\newpage
+\head{07 \enspace / \enspace ARCS INTERMÉDIAIRES}{Conserver la relation additive}
+Sur $\mathcal E_Y$, on réintroduit $A$ et $e(-N\alpha)$ avant de prendre les valeurs absolues. Avec $\widehat\psi(x)=\int\psi(z)e(-zx)\,dz$, l'identité exacte
+\[
+ \int \psi(P\beta/Y)e(\beta(i-N))K(P\beta,t)\db
+  =\frac1P\int \widehat\psi(x) W(y_i)y_i^{\mathrm i t}\dx,\qquad
+ y_i=\frac{N-i}P-\frac xY
+\]
+s'obtient en intégrant d'abord en $\beta$. On convient que le poids est nul pour $y_i\le0$. La décroissance de $\widehat\psi$ permet d'écarter $|x|>\sqrt Y$ à coût négligeable. Pour $Z=N-Px/Y$, on a $Z,Z-i\asymp P$.
+
+\topic{Estimation à démontrer}
+Pour un $\nu>0$ indépendant de $\rho$ assez petit, nous allons montrer
+\begin{equation}\label{osc}
+ \sum_{i\in I}a_i e(bi/q)W((Z-i)/P)((Z-i)/P)^{\mathrm i t}
+              \ll P^{1-\nu}\qquad(cY\le |t|\le CY).
+\end{equation}
+Il en résulte que la contribution des grandes valeurs est
+$O(P^{1-\nu+2l\kappa}L)$ par \eqref{mell}, car $U\ll1$, $V\ll_a L$ et $\|\widehat\psi\|_1\ll1$. Choisissons $2l\kappa<\nu/2$ et $10\rho<\min(\kappa,\nu/2)$. Les $O(Q^4L^2)$ choix de fractions, de classes et de blocs coûtent alors au total $o(P)$, uniformément en $N$.
+
+\topic{Preuve pour les produits \(i=rs\)}
+Travaillons sur des blocs $m\asymp D$, $n\asymp B$, $DB\asymp P$, $D\le B$, $D\gg P^{1/5}$. Les coefficients séparés en $m,n$ sont $O(P^{o(1)})$. C'est le cas pour $m=r$, $n=s$, les indicatrices de primalité étant dans les coefficients. On prend des blocs dyadiques sur la même grille. Les contraintes $mn\in I$, $m<n$ donnent des intervalles en $n$ à $m$ fixé.
+
+Appliquons Cauchy en $n$ pour supprimer son coefficient et développons en $m,m'$. Pour $m\ne m'$, la dérivée seconde en $n$ de la différence des phases, en radians, a pour module
+\[
+ |t|\left|\frac{m^2}{(Z-mn)^2}-\frac{(m')^2}{(Z-m'n)^2}\right|
+ \asymp\frac{\mathcal F}{B^2},\qquad
+ \mathcal F=|t|\frac{|m-m'|}{D}.
+\]
+En effet la dérivée en $u$ de $u^2/(Z-un)^2$ vaut $2uZ/(Z-un)^3\asymp1/(DB^2)$. La phase rationnelle en $n$ est linéaire et disparaît à cet ordre.
+
+\newpage
+\head{08 \enspace / \enspace ARCS INTERMÉDIAIRES}{La dérivée seconde dans la somme restante}
+Le test de la dérivée seconde de van der Corput [5] donne
+$O(\sqrt{\mathcal F}+B/\sqrt{\mathcal F})$ pour la somme intérieure. On applique la forme usuelle $O(B\sqrt\lambda+1/\sqrt\lambda)$ sur un intervalle de longueur au plus $O(B)$. Les poids lisses ont variation bornée, donc le même résultat suit par sommation partielle. La diagonale coûte $O(B)$ pour chaque $m$. Ainsi, pour la somme bilinéaire $S$,
+\[
+ \frac{|S|^2}{(DB)^2}\ll P^{o(1)}
+ \left(\frac1D+\frac{\sqrt{|t|}}B+\frac1{\sqrt{|t|}}\right).
+\]
+On a utilisé $\sum_{m\ne m'}(D/|m-m'|)^{1/2}\ll D^2$. Comme $B\gg P^{1/2}$ et $P^\gamma\ll |t|\ll P^{1-\delta+2\rho}$, la borne donne \eqref{osc} après sommation des blocs.
+
+\topic{Preuve pour \(i\) premier}
+Écrivons $L\1_{i\in\Prime}$ à l'aide de $\Lambda(i)L/\log i$. Les puissances premières supérieures coûtent $O(P^{1/2}L^2)$ et le poids $L/\log i$ a variation bornée. Avec $U_0=P^{1/5}$, l'identité de Vaughan [4] s'écrit
+\begin{align*}
+ \Lambda={}&\Lambda_{\le U_0}+
+ \mu_{\le U_0}*\log-\mu_{\le U_0}*\Lambda_{\le U_0}*\1\\
+ &+(\mu_{>U_0}*\1)*\Lambda_{>U_0}.
+\end{align*}
+Ici $\1$ est la fonction constante un sur les entiers positifs. Le premier terme ne rencontre pas $I$. Le dernier est bilinéaire, de variables $>U_0$, et relève du calcul précédent, en échangeant les variables s'il le faut. Le nombre de diviseurs est $P^{o(1)}$.
+
+Dans les deux termes restants, on somme d'abord sur la variable libre $n\asymp B$, avec éventuellement un logarithme par sommation partielle. L'autre variable $m$ est au plus $P^{2/5}$, donc $B\gg P^{3/5}$. La dérivée seconde de $t\log(Z-mn)$ vaut en module $\asymp |t|/B^2$. Le même test donne, après normalisation, $O(P^{o(1)}(\sqrt{|t|}/B+|t|^{-1/2}))$. Ainsi, par exemple, tout $\nu<\min(\gamma/5,\delta/10,1/12)$ convient si $2\rho<\delta/4$.
+
+\topic{Rôle de la phase}
+La phase $\log(mn)$ se sépare et disparaîtrait dans la différence après Cauchy. C'est la présence de $Z$ dans $\log(Z-mn)$ qui permet le calcul précédent. Le gain porte sur l'intégrale contre $A(\alpha)e(-N\alpha)$, sans exiger un gain ponctuel analogue sur $U(t)$.
+
+\newpage
+\head{09 \enspace / \enspace ARCS CENTRAUX}{Une formule explicite uniforme}
+Pour $q\le Q$ et $\chi\bmod q$ de caractère primitif associé $\chi^\circ$, prenons $T=P^{10\gamma}$. On impose $1000\gamma<a$. Aux primes des deux sommes on substitue, pour $\chi$ donné, la mesure complexe
+\begin{equation}\label{model}
+ \left(\1_{\chi^\circ=1}-\sum_{\omega} x^{\omega-1}\right)
+                  \frac{\dx}{\log x}.
+\end{equation}
+La somme porte avec multiplicité sur les zéros non triviaux de $L(s,\chi^\circ)$, de partie réelle $\ge3/4$ et $|\Im\omega|\le T$. Pour le caractère trivial on prend les zéros de $\zeta$.
+
+\topic{Contrôle des zéros retenus}
+Posons $u_\omega=(1-\Re\omega)L$. D'après la densité sans perte logarithmique de [6, lemme 8.1], le nombre de ces zéros de conducteurs $\le P^{2\rho}$ et $u_\omega\le v$, comptés une fois par caractère primitif, est
+$\ll (P^{4\rho}T)^{3v/L}\le \exp(36\gamma v)$ à une constante près si $2\rho\le\gamma$. Le théorème de Landau--Page et la région classique sans zéro [6, p.~17] montrent que, pour une constante absolue $c_0>0$, la plage $u_\omega<c_0/\gamma$ contient au plus un zéro, simple, réel, d'un caractère réel non principal.
+
+Choisissons d'abord $\xi$ suffisamment grand, puis $\gamma$ tel que $\xi<c_0/\gamma$ et $36\gamma<a/4$. Le poids total des zéros autres que celui de \eqref{def:D} est donc
+\begin{equation}\label{mass}
+ \sum_{u_\omega\ge\xi,\ \cond\le Q}\exp(-au_\omega/2)\ll_a \exp(-a\xi/4).
+\end{equation}
+Ceci résulte d'une sommation sur les tranches de largeur un. Si le seul zéro avec $u_\omega<\xi$ a un conducteur entre $P^\rho$ exclu et $P^{2\rho}$ inclus, $Q=P^\rho$ et ce zéro n'intervient dans aucune somme du modèle. Chaque variable première est $\ge P^a$ pour $P$ grand, donc $|x^{\omega-1}|\le\exp(-au_\omega)$ sur son domaine.
+
+\topic{Justification de la substitution}
+Sur chaque bloc $y\le x\le2y$ de ces variables, la différence entre la somme des $\chi(p)$ et l'intégrale de \eqref{model} sur tout sous-intervalle est $O(yP^{-8\gamma})$. En effet, on soustrait aux deux extrémités la formule explicite tronquée de [7] pour $\sum\Lambda(n)\chi^\circ(n)$. Les constantes indépendantes de $x$ disparaissent. Chaque zéro donne l'intégrale de $x^{\omega-1}$ avec signe négatif. Le reste est $O((1+y/T)L^2)$, et les zéros écartés de partie réelle $<3/4$ coûtent au plus $O(y^{3/4}TL^2)$. On choisit les extrémités entières à une unité près. En particulier le zéro réfléchi $1-\beta_*$ contribue sur $[x_1,x_2]\subset[y,2y]$ par $\int_{x_1}^{x_2} t^{-\beta_*}dt=O(y^{1/4})$ si $\beta_*\ge3/4$. La soustraction évite toute perte en $1/(1-\beta_*)$. Les puissances supérieures coûtent $O(\sqrt y L^2)$ et on retire $\log x$ par sommation partielle. Les primes en jeu dépassent $q$.
+
+\newpage
+\head{10 \enspace / \enspace ARCS CENTRAUX}{Contrôler les coefficients arithmétiques}
+Sur $\alpha=b/q+\beta$ dans la zone centrale, développons
+\[
+ e(bn/q)=\frac1{\ph(q)}\sum_{\chi\bmod q}
+           \tau_q(\bar\chi)\chi(b)\chi(n),\qquad
+ \tau_q(\chi)=\sum_{x\bmod q}^*\chi(x)e(x/q)
+\]
+pour les unités $n$. Dans une même somme, le même caractère apparaît sur tous les facteurs du produit. On effectue \eqref{model} une variable à la fois. Les coupures en chaque variable sont des intervalles, avec poids de variation $O(1+P|\beta|)$ à variables restantes fixées. La masse en variation de chaque mesure modèle est $O(y/\log y)$ sur un bloc par \eqref{mass}. Sur les blocs pertinents le produit des tailles est $\asymp P$. Le coût par caractère et par somme est donc $O(P^{1-7\gamma}L^{O(1)})$. Après sommation triviale sur les caractères et intégration sur les $O(Q^2)$ arcs de largeur $O(P^{-1+\gamma})$, la perte dans la convolution est $o(P)$, pour $\rho<\gamma/10$.
+
+\topic{Un coefficient pour deux caractères primitifs}
+Fixons $\chi_1,\chi_2$ primitifs de conducteurs $r_1,r_2$, et posons $l=[r_1,r_2]$. Pour $l\mid q$, notons $C_q$ le coefficient obtenu en sommant sur $b$ inversible, avec le facteur $e(-Nb/q)$. Si $\widetilde\chi_i$ est le caractère induit modulo $q$, alors
+\[
+ C_q=\frac{1}{\ph(q)^2}\sum_{b\bmod q}^* e(-Nb/q)
+      \prod_{i=1}^2\sum_{x\bmod q}^*\overline{\widetilde\chi_i(x)}e(bx/q).
+\]
+Cette expression se factorise par le théorème chinois en utilisant les coordonnées locales de $b/q$. Un exposant de $q$ supérieur à celui de $l$ en un premier divisant $l$ annule le facteur par sommation sur les relèvements. Hors de $l$, les seuls facteurs possibles sont $c_p(N)/(p-1)^2$ à l'exposant un. Ainsi
+\[
+ C_{lm}=C_l\frac{\mu^2(m)c_m(N)}{\ph(m)^2}\quad ((m,l)=1).
+\]
+À chaque premier de $l$ l'un des caractères locaux est primitif à l'exposant maximal. Sa somme de Gauss est nulle aux fréquences non inversibles. On peut donc étendre la somme sur $b$ à toutes les fréquences modulo $l$. Par orthogonalité,
+\[
+ |C_l|\le \frac l{\ph(l)^2}\#\{x\bmod l:(x(N-x),l)=1\}
+                =\prod_{p\mid l}\Sg_p(N).
+\]
+Par produit eulérien, $\sum_{q:l\mid q}|C_q|\ll\Sg(N)$, car le passage aux valeurs absolues hors de $l$ coûte au plus $\prod_{p>2}(1+(p-1)^{-2})/(1-(p-1)^{-2})<\infty$.
+
+\newpage
+\head{11 \enspace / \enspace ARCS CENTRAUX}{Extraire les deux termes principaux}
+Après passage de chaque produit à sa variable totale $x$, les densités associées aux caractères triviaux et aux seuls termes principaux de \eqref{model}, facteur $L$ compris, sont
+\[
+ \1_I(x)(c_A+O(1/L)),\qquad W(x/P)(J_h(a)+O_a(1/L)),
+ \quad
+ c_A=\begin{cases}\ell&\text{pour }U_h(a),\\1&\text{pour }V(a).\end{cases}
+\]
+En effet, à gauche, pour deux facteurs, la densité sur $I$ est
+$\int_{1/3}^{(\log x)/(2L)}dt/[t(\log x/L-t)]$ en posant $r=P^t$. À droite le changement $p_i=P^{t_i}$ donne $J_h(a)$ avec $1$ remplacé au dénominateur par $\log x/L$. La même majoration en valeur absolue vaut pour les densités contenant des zéros, multipliée par le produit des $\exp(-au_\omega/2)$ correspondants.
+
+Par Plancherel et Cauchy, l'intégrale en $\beta$ contre la coupure centrale et $e(-N\beta)$ est $O_a(P)$ fois ce produit. La coupure est indépendante de $q$. On peut donc sommer d'abord les $C_q$ pour les deux caractères primitifs fixés. Par la page 10 et \eqref{mass}, les termes contenant au moins un zéro autre que $\beta_*$ coûtent ensemble
+$O_a(P\Sg(N)e^{-a\xi/4})$. La somme des produits de masses est majorée par le développement d'une puissance d'ordre au plus cinq de la masse totale augmentée de un.
+
+\topic{Caractères triviaux ou exceptionnels}
+Les deux caractères triviaux donnent le coefficient $\Sg(N)+o(1)$. En effet pour $M\ge1$,
+\[
+ \sum_{m>M}\frac{\mu^2(m)|c_m(N)|}{\ph(m)^2}
+ \ll M^{-1/2} P^{o(1)}
+\]
+par produit eulérien après insertion de $m^{1/2}$, les premiers divisant $N$ coûtant $\prod_{p\mid N}(1+O(p^{-1/2}))=P^{o(1)}$.
+
+Si un seul des deux caractères est exceptionnel, le coefficient est $o(\Sg(N))$. Si un carré de premier divise $r$, la somme principale de Gauss du caractère trivial s'annule. Si $r$ est sans carré, il est impair et l'orthogonalité de la page 10 donne un facteur relatif nul si $p\mid(r,N)$, et $1/(p-2)$ en module à chaque $p\mid r$ sinon. Le produit tend vers zéro, car $r\to\infty$ par non-annulation en un pour les conducteurs bornés.
+
+Si les deux caractères sont exceptionnels, la formule de Gauss pour un caractère réel primitif donne $C_r=\chi_*(-1)r c_r(N)/\ph(r)^2$. Comme $Q/r\ge P^\rho$ dans ce cas, la même borne de queue complète la série à une erreur $o(\Sg(N))$ près. Ce choix de $Q$ évite une troncature au voisinage du conducteur.
+
+\newpage
+\head{12 \enspace / \enspace TERME EXCEPTIONNEL}{Les facteurs locaux du conducteur}
+Pour le caractère exceptionnel, chaque densité principale de la page 11 est multipliée par $(-1)^k x^{\beta_*-1}$, où $k$ est le nombre de facteurs premiers du produit de taille $x$. En effet le même exposant est utilisé dans chaque variable. Sur les supports,
+$x^{\beta_*-1}=P^{\beta_*-1}(1+O_\xi(1/L))$. Les erreurs de densité $O_{a,\xi}(1/L)$ se traitent par Plancherel comme à la page 11. La coupure centrale sur les densités principales peut ensuite être retirée avec erreur $o(P)$, puisque la transformée de $W(x/P)$ décroît rapidement pour $P|\beta|\ge Y_0$. Par inversion, l'intégrale principale vaut
+\[
+ c_AJ_h(a)\int_I W((N-x)/P)\dx=c_AJ_h(a)P/6.
+\]
+La série pour les deux caractères exceptionnels donne le produit de \eqref{def:D} multiplié par $\Sg(N)$, avant le facteur $P^{-2(1-\beta_*)}$. Le nombre total de facteurs est $h+3$ pour $U_h$ et trois pour $V$. En prenant $\xi$ assez grand dans \eqref{mass} puis les autres paramètres comme indiqué, les pages 4 à 11 prouvent \eqref{locU} et \eqref{locV}. \hfill$\square$
+
+\topic{Calcul des conditions locales}
+Soit $H_p$ le facteur de \eqref{def:D} associé à $p^e\parallel r$. La formule de Ramanujan donne, pour $N$ pair,
+\[
+ H_p=\begin{cases}
+ 1 & p^e\mid N,\\
+ -1/(p-2)&e=1,\ p\nmid N,\\
+ -1/(p-1)&e\ge2,\ p^{e-1}\parallel N,\\
+ 0 &p^{e-1}\nmid N.
+ \end{cases}
+\]
+Le deuxième cas exige $p>2$. Un conducteur réel primitif a ses facteurs impairs à l'exposant un et son exposant en deux dans $\{0,2,3\}$. Cela résulte de la classification des caractères quadratiques primitifs. Par conséquent, si $D(N)<-1/3$, on a nécessairement
+\begin{equation}\label{ob}
+ r\mid 6N,\qquad \chi_*(-1)\prod_{p\mid r}H_p=-1.
+\end{equation}
+En effet, tout facteur local distinct de $0,1,-1$ a module au plus $1/3$. Si le caractère est pair, un signe négatif requiert l'omission d'un facteur deux ou trois. Si $3\mid N$, seule l'omission d'un facteur deux est possible.
+
+\topic{Taille du diviseur}
+Posons $d_P=r/(r,6)$. Alors $r\mid6N$ équivaut à $d_P\mid N$. Le théorème de Siegel $1-\beta_*\gg_\zeta r^{-\zeta}$ pour tout $\zeta>0$ implique $d_P/L^A\to\infty$ pour tout $A$ fixé le long des échelles où le caractère est présent. Cette conclusion est ineffective.
+
+\newpage
+\head{13 \enspace / \enspace PREUVES DES THÉORÈMES I ET II}{Quand le test échoue sur une progression}
+Appliquons \eqref{locU} avec $\eps=1/100$ et $a=a_0$. Si $D(N)\ge-1/3$, alors aux hauteurs conservées,
+\[
+ \frac{U_2}{U_1}\le \frac{J_2(a_0)}{J_1(a_0)}
+   \frac{4/3+1/100}{2/3-1/100}<1.
+\]
+On utilise $J_1(a_0)\ge\ell$ et $J_2(a_0)\le\ell^2/(2\cdot0{,}98)$. En particulier $U_1>0$. Par \eqref{ob}, on a prouvé le théorème I, avec même une majorité hors des deux ensembles indiqués.
+
+Si $\mathrm Z(\Fo_6)$ est vraie, prenons $\rho<c/\xi$. Le caractère de \eqref{ob} appartiendrait à $\Fo_6$ et vérifierait $(1-\beta_*)\log r<\xi\rho<c$. Il ne peut donc pas intervenir avec le signe défavorable. La réduction de $\rho$ ne modifie que l'économie en puissance. Ceci établit le sens direct du théorème II.
+
+\topic{La réciproque}
+Supposons $\mathrm Z(\Fo_6)$ fausse. Il existe une suite de caractères de cette famille avec $r\to\infty$ et $\lambda_r=(1-\beta_*)\log r\to0$. Prenons $b_r\to\infty$ tel que $b_r\lambda_r\to0$ et posons $P=r^{b_r}$. Alors $r=P^{o(1)}$ et $(1-\beta_*)L=o(1)$. Par unicité, le caractère intervenant dans la proposition centrale est précisément celui de cette suite. Choisissons les hauteurs suivantes.
+\begin{itemize}
+ \item Si $\chi_*(-1)=-1$, prenons $N\equiv0\bmod 2r$.
+ \item Si $\chi_*(-1)=1$ et $2\mid r$, prenons $N\equiv r/2\bmod r$. Ici $4\mid r$, donc $N$ est pair.
+ \item Si $\chi_*(-1)=1$ et $r$ est impair, alors $3\mid r$. Prenons $N\equiv 2r/3\bmod 2r$.
+\end{itemize}
+Dans chaque cas, \eqref{def:D} donne $D(N)=-1+o(1)$. Le troisième cas utilise $3\parallel r$. Chaque bloc de longueur $H$ contient $\gg H/r=H^{1-o(1)}$ de ces hauteurs. Hors $O(H^{1-\eta})$ d'entre elles, \eqref{locU} donne $U_2>31U_1$ pour $P$ assez grand, puisque
+\[
+ (2-0{,}011)J_2(a_0)>31\cdot0{,}011 J_1(a_0).
+\]
+On a utilisé $J_2\ge\ell^2/2$ et $J_1\le\ell/0{,}99$. Il reste $H^{1-o(1)}$ échecs, ce qui contredit toute économie en puissance. En couvrant $(P,4P]$ par de tels blocs, on obtient aussi la réciproque pour la borne globale. \hfill$\square$
+
+\newpage
+\head{14 \enspace / \enspace PREUVE DU THÉORÈME III}{Revenir au premier qui précède le rang}
+Pour $p$ premier impair et $N=3p+3$, le témoin $i=3$ suffit jusqu'au rang $p$. Si $P=p^+$ et $N=i+bq$ avec $i\ge3$, $b\ge3$ et $q\ge P$, alors $N\ge3+3P>3p+3$. Un succès au rang $P$ requiert donc un complément premier. Ce fait explique l'intérêt de tester la famille à l'échelle exacte $p^+$.
+
+\topic{Remplacer une échelle fixe par \(p^+\)}
+Découpons $[X,2X]$ en $O((\log X)^6)$ intervalles de longueur au plus $X/(\log X)^6$. Dans chacun, prenons pour $P$ son extrémité gauche. Pour $p$ dans ce bloc, $P<3p+3\le4P$ et $0\le p^+-P\ll X/(\log X)^6$ par le théorème des nombres premiers avec reste classique. Le passage de $P$ à $p^+$ change $U_h$ de $o(B_N)$ uniformément.
+
+En effet les extrémités de $I$ déplacent $O(X/(\log X)^6)$ entiers. Chaque seuil de premier $P^t$ déplacé, $t\in\{1/3,a_0,2a_0\}$, touche au plus $O(X/(\log X)^6+X^{1-t})$ multiples dans $[1,8X]$, par sommation triviale. À sommants fixés les facteurs sont déterminés et ordonnés. Enfin $B_N$ varie d'un facteur $1+o(1)$.
+
+Prenons par exemple $\delta=1/2$ et couvrons chaque bloc d'images $3p+3$ par des intervalles de longueur $H$. Les exceptions des arcs mineurs coûtent $O(X^{1-\eta'})$ au total pour un $\eta'>0$. Si $\mathrm Z(\Fo_2)$ vaut, \eqref{ob} et $3\mid N$ excluent le mauvais signe pour $\rho$ assez petit. La marge stricte de la page 13 absorbe le changement d'échelle. Ceci prouve le sens direct.
+
+\topic{Les classes de premiers dans la réciproque}
+Si $\mathrm Z(\Fo_2)$ est fausse, prenons $X=r^{b_r}$ comme à la page 13. Pour un caractère impair imposons $p\equiv-1\bmod r$. Pour un caractère pair, $4\mid r$, imposons $p\equiv r/2-1\bmod r$. Les deux classes $b$ sont inversibles et vérifient $\chi_*(b)=-1$. Dans le second cas, la primitivité force $\chi_*(1-r/2)=-1$ car cet élément engendre le noyau de la réduction des unités modulo $r/2$.
+
+Ainsi $N=3p+3$ est multiple de $r$ dans le premier cas et congru à $r/2$ modulo $r$ dans le second. Dans les deux cas $D(N)=-1+o(1)$ pour tous les blocs de l'échelle $X$. Il reste à vérifier que la restriction à ces premiers laisse assez de valeurs de $p$.
+
+\newpage
+\head{15 \enspace / \enspace PREUVE DU THÉORÈME III}{Compter les premiers dans la classe prescrite}
+Avec les notations de la page 14, on a
+\begin{equation}\label{ap}
+ \#\{X<p\le2X:p\equiv b\bmod r\}\gg\frac{X}{\ph(r)\log X}.
+\end{equation}
+En effet, appliquons la page 9 à l'échelle $X$, en choisissant $\xi$ assez grand puis $\gamma,\rho$ assez petits. Ici $r=X^{o(1)}$ et $(1-\beta_*)\log X=o(1)$. L'orthogonalité des caractères donne, après multiplication du comptage par $\ph(r)$, un terme principal et un terme exceptionnel de somme
+\[
+ \int_X^{2X}\big(1-\overline{\chi_*(b)}x^{\beta_*-1}\big)
+       \frac{\dx}{\log x}=(2+o(1))\frac{X}{\log X}.
+\]
+Pour chaque caractère modulo $r$, on utilise son primitif associé. Ces primitifs sont tous distincts, donc \eqref{mass} majore l'ensemble des autres termes par $O_a(e^{-a\xi/4}X/\log X)$. La somme des restes de la formule explicite est $\ll rX^{1-8\gamma}=o(X/\log X)$. Il en résulte \eqref{ap}. Le signe $\chi_*(b)=-1$ est essentiel à cette minoration élémentaire par la formule explicite.
+
+La borne \eqref{ap} fournit $X^{1-o(1)}$ premiers. Après retrait des $O(X^{1-\eta'})$ exceptions des blocs, il en reste encore $X^{1-o(1)}$. Les marges strictes de la page 13 et le changement d'échelle de la page 14 donnent $U_2>31U_1$ pour ces premiers, contredisant toute économie en puissance. Cela termine la preuve de l'équivalence. \hfill$\square$
+
+\topic{Conséquence arithmétique pour les rangs}
+Même sans hypothèse sur les zéros, la démonstration donne une borne utile. Pour chaque grand $X$, on peut choisir un seul caractère exceptionnel à l'échelle de tout $[X,2X]$. Il suffit pour cela, dans la page 3, de tester les conducteurs $\le X^\rho$ et les zéros $>1-\xi/\log X$, puis d'utiliser les mêmes bornes dans tous les blocs.
+
+En effet $P/X\in[1,2]$ permet de prendre $Q=X^\rho$ ou $X^{2\rho}$ et $T=X^{10\gamma}$ dans toute la preuve, et les bornes de densité changent au plus d'une constante. Ainsi, hormis $O(X^{1-\eta'})$ premiers $p$, un échec du test imposerait
+\[
+                      r\mid 18(p+1).
+\]
+Dans ce cas $p$ doit donc se trouver dans la seule classe $-1\bmod r/(r,18)$. Si aucun caractère ne convient, seuls les $O(X^{1-\eta'})$ premiers restent à traiter.
+
+\newpage
+\head{16 \enspace / \enspace SOUS ELLIOTT--HALBERSTAM}{Des intervalles de toute longueur polynomiale}
+Soit $G_I=\#\{i\in I\cap\Prime:N-i\in\Prime\}$ et $m_N=3G_I/B_N$. Cette page utilise deux résultats de [1], dont le lemme de parité reprend l'approche de Bado [8]. Leur statut reste celui de démonstrations proposées. On suppose EH aux niveaux fixes $<1$.
+
+\topic{Théorème IV}
+Pour tout $0<\delta<1$ fixé, à l'exception d'au plus $O_\delta(H^{1-\eta})$ entiers pairs par intervalle de longueur $H=\lfloor P^\delta\rfloor$ et, éventuellement, des multiples d'un seul $d_P$ comme au théorème I, on obtient
+\[
+ \boxed{\qquad G_I\ge0{,}11 B_N,\qquad
+           U_1>0,\qquad U_2\le 17U_1.\qquad}
+\]
+Ici $U_1,U_2$ sont toujours les comptages initiaux à $a_0=1/200$. Sous $\mathrm Z(\Fo_6)$, on peut supprimer la progression. Le terme en puissance subsiste.
+
+\topic{Preuve}
+Choisissons $a=\min(1/200,\delta/4)$ et $\eps=1/500$. La formule de parité [1, p.~6, (6)] appliquée à $F(t)=\1_{(a,2a]}(t)/(1-t)$ donne, uniformément en $N$,
+\[
+ \frac{3V(a)}{B_N}=(1-m_N)J_1(a)+o_a(1).
+\]
+En combinant avec \eqref{locV}, on obtient
+$|2m_N-1-D(N)|\le1/500+o_a(1)$. Hors de la progression et des exceptions indiquées, $D(N)\ge-1/3$. Ainsi $m_N\ge0{,}33$ pour $P$ assez grand. Cela donne la première conclusion.
+
+Revenons à $a_0$. La formule (20) de [1, p.~16] minore $3U_1/B_N$ par l'intégrale de $\log(3w-1)/w^2-(1-m_N)/w$, et majore $3U_2/B_N$ par celle de $1/w^2-m_N/w$, à $o(1)$ près. Les mesures sont $d\mathbf t/(h!t_1\cdots t_h)$ et $w=1-\sum t_i$ sur $(a_0,2a_0]^h$. Remplaçons $m_N$ par $0{,}33$. La première fonction est croissante sur $[0{,}99,1]$ et la seconde décroissante sur $[0{,}98,1]$, par dérivation. Il vient
+\begin{align*}
+ U_1/B_N&\ge\frac{\ell}{3}
+ \left(\frac{\log(1{,}97)}{0{,}99^2}-\frac{0{,}67}{0{,}99}\right)-o(1)
+                   >0{,}00347,\\
+ U_2/B_N&\le\frac{\ell^2}{6}
+ \left(\frac1{0{,}98^2}-\frac{0{,}33}{0{,}98}\right)+o(1)
+                   <0{,}05642 .
+\end{align*}
+Puisque $0{,}05642<17\cdot0{,}00347$, le résultat suit. \hfill$\square$
+
+\newpage
+\head{17 \enspace / \enspace ARGUMENT DIRECT}{Un biais à chaque hauteur de la classe}
+L'effet extrême d'un éventuel zéro de Siegel sur $U_1$ se voit également sans méthode du cercle. Prenons une suite de caractères de conducteur $r=P^{o(1)}$, avec $(1-\beta_*)L\to0$. Pour toute hauteur de la plage vérifiant $\chi_*(-1)\prod_{p\mid r}H_p=-1$, nous allons prouver
+\begin{equation}\label{one}
+                       U_1=o(B_N)
+\end{equation}
+uniformément et sans EH. Les caractères et les échelles sont hypothétiques. Cette implication ne postule pas leur existence.
+
+\topic{Les premiers de signe positif}
+Posons $\sigma=1+1/L$. La dérivée logarithmique de la fonction complétée [7], prise sur l'axe réel à droite de un, donne
+\begin{align*}
+ 0\le\sum_{n\ge1}\frac{(1+\chi_*(n))\Lambda(n)}{n^\sigma}
+ &=-\frac{\zeta'}{\zeta}(\sigma)
+       -\frac{L'}{L}(\sigma,\chi_*)\\
+ &\le L-\frac1{\sigma-\beta_*}+\tfrac12\log r+O(1)
+ \le (1-\beta_*)L^2+\tfrac12\log r+O(1)=o(L).
+\end{align*}
+On a gardé un seul zéro, les parties réelles des $1/(\sigma-\omega)$ étant positives. Chaque premier $p\in[P^{a_0},4P]$ de signe positif apporte $\gg a_0L/p$. Par conséquent la somme des inverses de ces premiers est $o(1)$.
+
+\topic{Le signe imposé aux quatre facteurs}
+Pour $l=r$, le calcul des pages 10 et 11 montre que la moyenne de $\chi_*(x)\chi_*(N-x)$ sur les classes $x\bmod r$ avec $(x(N-x),r)=1$ vaut $\chi_*(-1)\prod_{p\mid r}H_p$. Si cette moyenne vaut $-1$, chaque produit est $-1$. Dans une solution de type $U_1$, les quatre facteurs premiers sont supérieurs à $r$ pour $P$ grand. Au moins l'un d'eux, disons $p$, a donc signe positif.
+
+Fixons $p$ et notons $t$ l'autre facteur du même sommant. On a $t\le4P/p$, $t\ge P^{a_0}$ et $N-pt$ n'a pas de facteur premier $<P^{a_0}$. Criblons les deux formes $t,N-pt$ à $P^{a_0/20}$ sur $[1,4P/p]$. Le crible supérieur de dimension deux [9], au niveau $(4P/p)^{1/2}$, donne $\ll_{a_0} B_N/p$ possibilités. En effet, les premiers du crible ont deux racines interdites sauf ceux divisant $N$, qui en ont une. Les restes de comptage sont $\le2^{\omega(d)}$ par module sans carré, de somme $O((4P/p)^{1/2}L)$, négligeable. Le facteur local supplémentaire est donc celui de $\Sg(N)$. À $p,t$ fixés, l'autre produit détermine ses facteurs. La somme sur les premiers de signe positif prouve \eqref{one}.
+
+Sous EH, la minoration $U_1+U_2\ge B_N/40$ de [1] entraînerait ainsi $U_1/(U_1+U_2)\to0$ sur \emph{toute} la classe considérée.
+\newpage
+\head{18 \enspace / \enspace BILAN}{Ce que le test permet de conclure}
+\topic{Une distinction entre deux questions}
+Aux rangs de Williamson $P=p^+$, $N=3p+3$, le théorème III concerne l'inégalité $U_2\le31U_1$. La présence hypothétique de zéros de Siegel dans la famille $\Fo_2$ ferait échouer cette inégalité pour $X^{1-o(1)}$ valeurs premières sur certaines échelles. Cela ne démontrerait pas que les entiers $3p+3$ correspondants violent Goldbach. L'implication du test vers Goldbach sous EH n'a été établie dans [1] que dans un sens.
+
+Aux hauteurs où $G_I=0$, la page 16 impose sous EH soit l'appartenance à la progression distinguée, soit l'appartenance à un ensemble de cardinal $O(H^{1-\eta})$. Une seule exception reste compatible avec cette dernière estimation, quelle que soit la taille de $P$. La conclusion ne ferme donc pas le Mur II.
+
+\topic{Points à vérifier lors de la relecture}
+Les théorèmes I à III sont proposés indépendamment de EH et du lemme de parité. La borne locale en puissance repose en particulier sur le traitement signé des arcs intermédiaires aux pages 6 à 8. La page 16 fait de plus appel au lemme de parité et aux deux inégalités du crible linéaire de [1]. Les constantes dans les estimations asymptotiques ne fournissent aucun seuil numérique applicable à tous les rangs. Les signes locaux ont été contrôlés sur $38\,028$ cas, pour les discriminants fondamentaux $1<|D|\le350$ et les entiers pairs $2\le N\le2|D|$. Ce contrôle vérifie la formule locale, sans valider les estimations analytiques.
+
+\topic{Références}
+{\small
+[1] \emph{Goldbach et les sommes de deux semi-premiers}, note pour Idriss Olivier Bado, 21 décembre 2026, p.~6--12 et 14--17.
+
+[2] \emph{Goldbach dans les intervalles courts}, note pour Idriss Olivier Bado, 20 décembre 2026, p.~2--7.
+
+[3] G.~Bhowmik et L.~Grimmelt, \href{https://arxiv.org/abs/2607.27282}{\textcolor{accent}{\emph{The exceptional set of the Goldbach problem}}}, 2026, \textsection\textsection\,5--8. Voir aussi K.~Matomäki et J.~Merikoski, \href{https://arxiv.org/abs/2112.11412}{\textcolor{accent}{\emph{Siegel zeros, twin primes, Goldbach's conjecture, and primes in short intervals}}}.
+
+[4] H.~Iwaniec et E.~Kowalski, \emph{Analytic Number Theory}, AMS, 2004. Moyenne quadratique, sommes de Gauss et identité de Vaughan.
+
+[5] D.~R.~Heath-Brown, \href{https://arxiv.org/pdf/1601.04493}{\textcolor{accent}{\emph{A new $k$-th derivative estimate for exponential sums via Vinogradov's mean value}}}, formule (1) avec $k=2$.
+
+[6] O.~Klurman, A.~P.~Mangerel et J.~Teräväinen, \href{https://archive.mpim-bonn.mpg.de/id/eprint/4591/1/mpim-preprint_2021-33.pdf}{\textcolor{accent}{\emph{Multiplicative functions in short arithmetic progressions}}}, prépublication MPIM 2021-33, p.~17 et lemme 8.1.
+
+[7] H.~Davenport, \emph{Multiplicative Number Theory}, ch.~19. Voir également \href{https://w3.impa.br/~goncalves/NotesDavenport.pdf\#page=37}{\textcolor{accent}{\emph{S4B1, Analytic Number Theory}, notes de séminaire, formule (2.4)}}.
+
+[8] I.~O.~Bado, \href{https://github.com/paulbado/Goldbachproof/blob/a2d7d9949a1ab36981dcb9ea9b1b1a1ac7885fbf/docs/tex/closure-chain-reduction-and-obstruction.tex}{\textcolor{accent}{\emph{Prime factors of reflected primes and the two walls in Williamson's approach to Goldbach}}}, \textsection\,15. Le travail initial sur le Mur I est celui d'Idriss Olivier Bado.
+
+[9] J.~Friedlander et H.~Iwaniec, \emph{Opera de Cribro}, AMS, 2010. Crible supérieur en dimension deux.
+
+Cette note de recherche préparée avec une assistance d'IA n'a pas été formalisée dans Lean ni validée par une relecture indépendante.}
+\end{document}

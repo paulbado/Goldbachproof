@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=24mm,top=26mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{teal}{HTML}{006660}
+\definecolor{light}{HTML}{ECF5F3}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Le Mur II aux hauteurs 3p+3},pdfsubject={Note de vérification pour Idriss Olivier Bado}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}WILLIAMSON\quad / \quad MUR II}
+\fancyhead[R]{\small\sffamily\color{ink}Note de vérification\quad 21 décembre 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Dossier de recherche d'Idriss Olivier Bado}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage\enspace / \enspace 3}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\medskip}
+\newcommand{\topic}[1]{\par\medskip{\sffamily\bfseries\color{teal}\large #1\par}\nobreak}
+\newcommand{\keybox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\Primes}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wt}{\widehat}
+\begin{document}
+\titleline{Le Mur II aux hauteurs \(3p+3\)}
+Soient \(p\ge3\) premier, \(P\) le premier qui le suit et \(N=3p+3\).
+Le rang \(P\) réussit si un premier impair \(i\le P\) donne un complément \(N-i\)
+premier ou divisible par un premier au moins égal à \(P\).
+
+\keybox{\textbf{Bilan.} Les \(50\,847\,533\) premiers impairs \(p\le10^9\) passent le test.
+Au-delà, une adaptation de la méthode de Wroński suggère au plus
+\(O(Y^{0{,}1169})\) exceptions pour \(p\le Y\). Elle reste à valider et laisse ouverte
+la question d'un éventuel échec isolé.}
+
+\topic{Pourquoi il faut contrôler la taille du premier}
+La ligne \(i=3\) donne \(N-3=3p\), donc elle suffit à tout rang premier de \(3\)
+à \(p\). Au rang suivant, un complément composé est impair et son plus grand
+facteur premier est au plus \((N-i)/3\le p<P\). De plus \(P<2p\) par le postulat
+de Bertrand, donc \(N-i>1\). Le critère exact devient
+\[
+ \exists\,i\in\Primes\cap[3,P]\quad\text{tel que}\quad N-i\in\Primes .
+\]
+Une représentation avec deux premiers strictement supérieurs à \(P\) ne suffit
+donc pas. Par exemple \(36=17+19\) ne certifie pas le rang \(13\) pour \(p=11\).
+La représentation \(36=5+31\) le certifie.
+
+\topic{Vérification exhaustive jusqu'à un milliard}
+Le fichier \texttt{Verifier\_3p\_plus\_3.cpp} crible les impairs jusqu'à \(3\cdot10^9+3\).
+Pour chaque \(p\), il essaie les premiers \(i\le p\) par ordre décroissant jusqu'au
+premier succès. Si nécessaire, il essaie aussi \(i=P\). Il vérifie la primalité des
+deux termes et l'inégalité \(N-i>P\) pour le témoin retenu.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Contrôle} & \textbf{Résultat} \\
+\midrule
+Premiers impairs \(p\le 10^9\) & \(50\,847\,533\)\\
+Échecs au rang \(P\) & \(0\)\\
+Seul cas nécessitant l'indice \(P\) & \(p=3,\quad 12=5+7\)\\
+Cas sans témoin dans \(N/5<i\le p\) & \(p=3,\ 11\)\\
+Plus grand écart \(p-i_{\max}\) pour \(p\ge5\) & \(2\,652\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ici \(i_{\max}\) est le plus grand indice premier au plus égal à \(p\) avec
+complément premier. Le maximum de l'écart est atteint pour \(p=896\,184\,713\).
+Une seconde vérification par divisions d'essai confirme le couple et
+l'absence d'indice admissible plus grand jusqu'à \(p\).
+\[
+ 2\,688\,554\,142=896\,182\,061+1\,792\,372\,081 .
+\]
+Cette valeur de l'écart décrit le calcul fini. Elle ne fournit aucune borne
+uniforme pour les premiers au-delà de \(10^9\).
+
+\topic{Reproduire le calcul}
+Le programme nécessite un compilateur C++17 et environ 190 Mo pour le crible.
+Il conserve les 512 derniers premiers impairs et poursuit la recherche directement
+dans le crible si aucun ne convient. Cette limite de mémoire ne tronque donc
+pas la recherche.
+\begin{verbatim}
+g++ -O3 -std=c++17 Verifier_3p_plus_3.cpp -o verifier
+./verifier
+\end{verbatim}
+\newpage
+\titleline{Adapter la fenêtre de Wroński}
+\textbf{Domaine du théorème cité.} Le théorème 8 de [1, p.~83] situe le plus
+petit premier dans \(((b/2-\delta)n,bn)\) pour \(2/5+\delta\le b\le1/2\).
+Or \(P/(3p+3)\to1/3\) par le théorème des nombres premiers. Toutes ces fenêtres
+contiennent \((n/4,2n/5)\). Les représentations garanties pourraient donc
+toutes avoir leur petit premier entre \(P\) et \(2n/5\).
+
+\topic{Proposition de localisation à relire}
+Posons \(t=1169/10000\) et
+\[
+ T(n)=\#\{i\in\Primes:n/5<i\le n/3,\ n-i\in\Primes\}.
+\]
+En admettant les estimations analytiques de [1] et leur localisation justifiée
+ci-dessous, on obtient la borne proposée
+\[
+ \boxed{\displaystyle
+ \#\left\{6\le n\le Y:6\mid n,\ T(n)<\frac{n}{5000(\log n)^2}\right\}
+ \ll Y^t.}
+\]
+Pour \(n=3p+3\), un premier \(i\le n/3=p+1\) vérifie \(i\le p\), puisque
+\(p+1\) est pair et supérieur à \(2\). De plus \(n-i\ge2p+3>P\).
+La spécialisation à \(p\le Y\) suit par injectivité de \(p\mapsto3p+3\)
+et par \((3Y+3)^t\ll Y^t\).
+
+\topic{Modification des deux intervalles}
+Pour \(X\le n\le5X/4\), remplaçons le premier intervalle de [1, §1.2] par
+\(I_1=(X/4,X/3]\) et gardons \(I_2=(X/2,X]\). Pour tout \(i\in I_1\),
+\[
+ n/5\le X/4<i\le X/3\le n/3,\qquad 2X/3\le n-i<X.
+\]
+Ainsi l'intersection \(I_j\cap(n-I_{3-j})\) a longueur \(X/12\) dans
+les deux orientations. Appliquons la coupure à tous les termes du noyau
+signé avant de sommer. Cela préserve sa majoration par l'indicatrice
+d'un couple premier, sans supposer la positivité de chaque terme.
+
+\textbf{Terme principal.} Les moyennes et les estimations en progressions
+de [1, C.3--4, pp.~42--44] sont uniformes sur les sous-intervalles. La densité
+libre \(\rho\) garde deux sauts et une variation bornée. Dans la formule (B)
+de la p.~44, \(X/4\) est donc remplacé par \(X/12\).
+
+\textbf{Erreur spectrale.} La restauration de l'intervalle en C.5, p.~46,
+traite une intersection avec tout intervalle. C.6 utilise la variation de \(\rho\).
+En B.4, la borne \(X/3\) remplace une des deux bornes testées sur chaque
+boîte. Le plus petit produit conservé reste dans \((X/4,X]\) et la coupure
+globale à \(X\) reste exacte. Les hypothèses de E.1 et F.1, pp.~51 et 56,
+sont préservées. En B.5, la variable première distinguée reste restreinte
+à un intervalle. Ces observations motivent la reprise de (M) pour les
+intervalles modifiés. Cette étape n'est pas couverte par l'énoncé Lean cité.
+
+\topic{Portée de l'adaptation}
+Le résultat de [1] sur les sommes de deux premiers sans contrainte de taille
+donne déjà au plus \(O(Y^t)\) échecs de Goldbach ordinaire sur cette famille,
+par injectivité. La modification analysée ici vise à conserver cet exposant
+lorsqu'on impose la borne sur \(i\) exigée au rang \(P\). La page suivante
+isole la dépendance envers l'estimation (M) de [1, p.~34].
+\newpage
+\titleline{La constante et la limite de la méthode}
+Soit \(A\) un ensemble de \(m\ge X^t\) multiples de six dans le bloc et
+\(u=\ind_A/m\). Avec les notations de [1, §1.2], \(H_X\) est la convolution
+signée des poids physiques et \(M_X\) le modèle obtenu en remplaçant le
+facteur libre \(V\) par \(\rho g\) dans chaque terme. Posons \(L=1+\log(2X)\).
+Pour \(F=\wt{V-\rho g}\) et \(G=\wt W\), l'estimation (M) à conserver est
+\[
+ \int_{\{|\wt u|\ge L^{-5}\}}\min(|F|^2,|G|^2)\,d\alpha=o(XL^{-5}).
+\]
+Sur cet ensemble, Cauchy--Schwarz et \(\int(|F|^2+|G|^2)\ll XL^2\) donnent
+\(\int|FG\wt u|=o(X)\). Sur le complément le coût est \(O(XL^{-3})\).
+Par inversion de Fourier et sommation sur les termes en nombre fixe,
+\[
+ \frac1m\sum_{n\in A}(M_X(n)-H_X(n))=o(X),\qquad
+ H_X(n)\le(\log n)^2 T(n).
+\]
+
+\topic{Un calcul direct du facteur local pour \(6\mid n\)}
+Pour \(R=\lfloor X^{1/30}\rfloor\), la décomposition de [1, C.4] s'écrit
+\[
+ S_R(n)=\sum_{\substack{a\mid n\\ a\le R}}\frac{\mu^2(a)}{\varphi(a)}
+ \sum_{\substack{b\le R/a\\(b,n)=1}}\frac{\mu(b)}{\varphi(b)^2}.
+\]
+La somme intérieure est au moins \(2-\prod_{r\ge5,\ r\ {\rm premier}}
+(1+(r-1)^{-2})\). Le logarithme de ce produit est majoré par
+\[
+ \frac14\sum_{k\ge2}k^{-2}
+ \le\frac14\left(\frac14+\frac19+\int_3^\infty x^{-2}dx\right)
+ =\frac{25}{144}<\frac9{50}\le\log(6/5).
+\]
+La somme intérieure dépasse donc \(4/5\). Les seuls termes \(a=1,2,3,6\)
+ont un poids total de \(3\) dès que \(R\ge6\). Ainsi \(S_R(n)>12/5\).
+Avec \(m_0\ge0{,}001260467\) de [1, p.~3], la formule localisée donne
+\[
+ M_X(n)=S_R(n)\big(m_0 X/12+o(X)\big)+o(X)
+ \ge (0{,}0002520934-o(1))X .
+\]
+Si tous les éléments de \(A\) étaient exceptionnels, on aurait
+\(H_X(n)< n/5000\le0{,}00025 X\), en contradiction avec l'estimation
+moyenne. Chaque bloc contient donc moins de \(X^t\) exceptions pour
+\(X\) assez grand. La sommation géométrique des blocs donne la borne annoncée.
+
+\topic{Pourquoi un échec isolé reste possible}
+Dans [1, B.5, p.~38], le terme de fréquence nulle, après division par la
+longueur de la tranche première, vaut le nombre de premiers de cette tranche
+divisé par \(m\). Pour \(m=1\), une tranche non vide suffit à empêcher la
+petitesse requise. De plus \(|\wt u|=1\) sur tout le cercle dans ce cas.\par Le résultat de Wakid [2] ne corrige pas
+cette perte. Son poids fixe est à support compact dans \((1/3,1/2)\), donc
+au-delà de \(P/N\) à terme. Son corollaire 1.3 laisse aussi à contrôler
+la somme signée \(T_K(N)\). L'hypothèse ordinaire d'Elliott--Halberstam
+ne donne pas directement cette estimation.
+
+\medskip
+
+{\footnotesize
+[1] Projet de M.~Wroński, \href{https://hexagonmath.org/2612.05348v1}{Hexagon 2612.05348v1}, pp.~2--4, 34--47, 51, 56, 78--84.
+Les résultats sur les zéros de fonctions \(L\) et la vérification Lean y sont repris sans audit indépendant.\par
+[2] M.~Wakid, \href{https://hexagonmath.org/2612.04274v1}{Hexagon 2612.04274v1}, théorème 1.2 et corollaire 1.3, p.~3.\par}
+\end{document}
