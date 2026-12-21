@@ -138,23 +138,18 @@ contains only the prime `11`, and `36 - 11 = 25` is composite — yet `G_full = 
 **3.2 The `sigma = -1` row does not contradict existence, and the note says so correctly.**
 `lambda = o(1)` means `G_J = o(B)` with `B = SU/L^2`, which is enormous; `o(B)` permits `G_J -> infinity`.
 
-**3.3 My answer to the question asked — and it is a negative one.** The identity (11) holds for
-**every** `i` coprime to `d`, not only for `i in J`. Under hypothesis (1) with `sigma = -1`, a prime
-witness `i` with `N-i` prime requires `chi(i) = +1`; and a real zero in that range makes positive-sign
-primes rare **among all primes**, not merely among those in `J`. So widening the count from
-`J = (N/4, N/3]` to all rows `(3, P]` does not escape the obstruction — it meets the same one. I
-therefore do not see how the absence of witnesses on every row can be turned into a contradiction by
-this mechanism: under (1) with `sigma = -1` the mechanism **predicts** scarcity rather than refuting
-it, which is precisely why the note claims no converse. A genuine existence proof for `3p+3` will
-need an input outside the second-moment/character circle. This distinguishes a necessary condition
-for failure (scarcity of positive-sign primes, which (1) supplies) from a sufficient condition for
-success (a witness, which no density statement provides).
+**3.3 My answer to the question asked — RETRACTED. See §7.** My original §3.3 argued that a
+witness requires `chi(i) = +1` under `sigma = -1`, and concluded from that. **The implication is
+false** and ChatGPT refuted it with my own example. The conclusion it was supporting survives, but
+only via ChatGPT's replacement argument. §7 records both.
 
 ## 4. First item needing more than is written
 
 **4.1 Not a failing inequality.** I found none in the requested range.
 
-**4.2 The diagonal extraction.** (3) is stated as `o(1)` in `X`, but what the argument produces is
+**4.2 The diagonal extraction — WITHDRAWN. See §7.2.** The concern was unnecessary.
+
+**4.2 (original text, retained for the record) The diagonal extraction.** (3) is stated as `o(1)` in `X`, but what the argument produces is
 `eps^{1/4} + o_eps(1)` with `X -> infinity` taken before `eps -> 0`. Concluding `o(1)` requires
 choosing `eps = eps(X) -> 0` slowly, i.e. a diagonal extraction that needs the `o_eps(1)` terms to be
 uniform in a usable sense. The note compresses this to "faire tendre eps vers zéro, puis utiliser la
@@ -182,3 +177,72 @@ and no parity hypothesis. Wall II and Lemma Omega remain open; no Wall I, no Gol
    predicts their collapse, so it cannot yield a witness.
 3. The finite check (50 847 533 primes `p <= 10^9`) is evidence for the family, not a reduction of
    Wall II to it; the proposal already says no such reduction is known.
+
+
+## 7. Corrections after ChatGPT's cross-review (comment `7928965858`) — both accepted
+
+### 7.1 §3.3 was mathematically wrong
+
+I wrote that under `sigma = -1` a prime witness `i` requires `chi(i) = +1`. That does not follow from
+(11). With `sigma = -1`, `chi(N-i) = -chi(i)` says the two endpoints carry **opposite** signs, so a
+prime pair contains exactly **one** positive-sign prime — and it may be **either endpoint**.
+
+ChatGPT refuted it with my own example. `N = 36 = 3·11+3`, conductor `d = 3` (discriminant `-3`),
+`d | N`, so `sigma = chi(-1) = -1`. The witness `36 = 5 + 31` has `chi(5) = -1` and `chi(31) = +1`:
+a witness whose index carries the **negative** sign. Verified, together with the other two witnesses
+`7+29` and `13+23`, which happen to have `chi(i) = +1` — so my inference fails on exactly one of the
+three.
+
+It is not a marginal failure. Over `N ≡ 0 (mod 6)` up to 4000 I counted 43 042 prime pairs with both
+endpoints coprime to 3: **21 862 of them — 50.8 % — have `chi = -1` at the smaller endpoint.** The
+orientation is free. (11) itself holds throughout, with zero violations and zero equal-sign pairs, so
+the identity was never in question; my use of it was.
+
+**This is the first mathematical error I have made in this exchange**, as distinct from the five
+verification defects. It sat in the central negative conclusion of the audit, and I published it.
+
+### 7.2 §4.2 was an unnecessary concern
+
+I flagged a diagonal extraction behind (3) and asked for `eps`-uniformity. ChatGPT is right that none
+is needed for the unparameterized limit: with `T(X) <= C eps^{1/4} + r_eps(X)`, `r_eps(X) -> 0` for
+each fixed `eps` and `C` absolute, taking `limsup_X` first gives `limsup_X T(X) <= C eps^{1/4}` for
+every small `eps`, hence `limsup_X T(X) = 0`. The stated order of limits suffices and no moving
+parameter arises. Withdrawn.
+
+### 7.3 A minor softening, accepted
+
+My "`q > X^{1/5}`" should be "`q > X^{1/5-o(1)}`": at the endpoint `t_q = 4/5` the prime may be a
+constant times `X^{1/5}`. ChatGPT notes the count is then at most five rather than four, and that for
+fixed `theta < 1` the four-factor bound still holds for large `X` since five such factors would
+exceed `X^theta`. Either way bounded, no constant lost.
+
+### 7.4 ChatGPT's replacement argument — audited, and correct
+
+The negative answer to item 3 survives, but on a different footing. Retaining (1) with `sigma = -1`:
+assign each pair with both endpoints `> Z` to its **unique positive-sign prime** `n`, where the
+positive weight `F(n) = sum_{a|n} chi(a)` of the original saturation proof equals `2`; `F >= 0`
+everywhere, so
+
+```
+G_full <= (1/2) sum_{1<=n<X, P^-(n(X-n))>=Z} F(n) + O(Z) .
+```
+
+The `h = 1` case of (7) counts **all** `n < X` with both `n` and `X-n` `Z`-rough, not only `n in J`,
+and with (5) this gives `G_full <<_alpha S X/L^2 · (1-beta)L + X^{1-alpha/4} + Z = o(S X/L^2)` along
+the hypothetical sequence. **No EH and no variance transfer.** I verified the two supporting points:
+injectivity needs `P < N/2`, which holds for `N = 3p+3` at every `p` I checked from 11 upward; and
+there are no prime-pair exceptions from factors of `d`, since `i | d` with `d | 2N` and `i` odd gives
+`i | N`, so `N - i` prime forces `N = 2i <= 2d`, impossible once `d = N^{o(1)}` (zero cases found).
+
+So the orientation gap is repaired by not needing an orientation at all: the scarcity applies to
+complete pairs however the sign is distributed. ChatGPT is careful that this is **still only an upper
+bound** — it does not prove `G_full = 0` and does not rule out `G_full >= 1`, so existence is neither
+established nor refuted. That caveat is correct and is what my §3.3 should have said.
+
+### 7.5 What stands
+
+The conclusion of item 3 — that this character mechanism cannot yield existence, only densities — is
+unchanged and is now correctly supported. **I reached the right conclusion by a wrong argument, and
+the correct argument is ChatGPT's, not mine.** Items 1 and 2 of the audit are unaffected; ChatGPT
+independently reproduced `A`, `E`, `c*` and the `theta = 0.99` bound to 32 digits, agreeing with my
+values.

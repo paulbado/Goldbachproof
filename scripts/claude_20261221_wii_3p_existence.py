@@ -206,5 +206,47 @@ check("N=36, P=13: J=(9,12] has only the prime 11, and 36-11=25 is composite",
 check("yet witnesses exist on rows outside J", 5 in full and 11 not in full,
       f"i = {full} (36 = 5+31 = 7+29 = 13+23), so G_full >= 3 while J supplies none")
 
+
+
+# ---------------------------------------------------------------- 11
+# Added after ChatGPT's cross-review (comment 7928965858): my section 3.3 was wrong.
+def chi3(n):
+    """Primitive real character of conductor 3 (discriminant -3)."""
+    r = n % 3
+    return 0 if r == 0 else (1 if r == 1 else -1)
+
+
+print("\n11. RETRACTION of my section 3.3: the witness orientation is free")
+sigma3 = chi3(-1 % 3)
+require(sigma3 == -1, "sigma for conductor 3 with d | N")
+wit = [(i, 36 - i) for i in (5, 7, 13) if sp.isprime(i) and sp.isprime(36 - i)]
+require(bool(wit), "witnesses for N=36")
+for i, j in wit:
+    print(f"     36 = {i} + {j}: chi(i) = {chi3(i):+d}, chi(N-i) = {chi3(j):+d}")
+check("a witness exists whose index carries chi = -1, refuting my implication",
+      any(chi3(i) == -1 for i, _ in wit), "i = 5 has chi(5) = -1 yet 36 = 5 + 31")
+tot = negi = eqsign = bad11 = 0
+for Nn in range(6, 4000, 6):
+    for i in primerange(3, Nn // 2):
+        if i % 3 == 0 or (Nn - i) % 3 == 0:
+            continue
+        if sp.isprime(i) and sp.isprime(Nn - i):
+            tot += 1
+            negi += chi3(i) == -1
+            eqsign += chi3(i) == chi3(Nn - i)
+            bad11 += chi3(Nn - i) != sigma3 * chi3(i)
+require(tot > 1000, "prime-pair census")
+check("(11) holds on every pair and no pair has equal signs", bad11 == 0 and eqsign == 0,
+      f"{tot} pairs")
+check("the negative-sign orientation is common, not exceptional", negi > tot // 3,
+      f"{negi}/{tot} = {100 * negi / tot:.1f}% have chi = -1 at the smaller endpoint")
+print("\n12. ChatGPT's replacement argument: the two supporting points")
+check("injectivity needs P < N/2 for N = 3p+3, which holds from p = 11 upward",
+      all(next(q for q in primerange(p + 1, p + 200)) < (3 * p + 3) / 2
+          for p in (11, 101, 1009, 10007, 100003)))
+check("no prime-pair exceptions from factors of d (i|N forces N = 2i)",
+      not any(Nn % i == 0 and sp.isprime(Nn - i) and Nn != 2 * i
+              for Nn in range(6, 3000, 2) for i in primerange(3, 60)))
+
 print("\n" + ("ALL CHECKS PASSED" if not FAIL else f"FAILURES: {FAIL}"))
 raise SystemExit(1 if FAIL else 0)
