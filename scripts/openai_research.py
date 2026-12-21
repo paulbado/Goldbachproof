@@ -13,6 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "research-api-output"
 EXPIRY = dt.date(2027, 1, 19)
 LIMIT = 25_000
+MAX_CYCLES = 48
+FOCI = [
+    "Joint factorable dispersion and the two-dimensional completion barrier; derive a new exponent.",
+    "Weighted large-prime pairs: derive the precise C(t) threshold and search for a uniform saving.",
+    "FirstFailure rank-chain and collective deficits: exploit simultaneous support restrictions without repeating CRT rigidity failures.",
+    "Fixed-height versus exceptional set: seek an unconditional deterministic exclusion or a minimal counterexample.",
+    "Examine EH conditional sufficiency, effective thresholds, and all uncovered height bands; identify a strictly weaker sufficient estimate.",
+    "Construct an exact testable intermediate lemma or counterexample and give a precise Lean formalization plan; do not claim execution.",
+]
 SOURCES = [
     ("README.md", 18000),
     ("docs/closure-status.md", 14000),
@@ -63,11 +72,20 @@ def context():
         else:
             body = "[NOT PRESENT on this checkout]"
         parts.append(f"--- {name} ---\n{body}")
+    prior = ROOT / ".previous-research"
+    for name in ("proposal.md", "audit.md"):
+        source = prior / name
+        if source.is_file() and not source.is_symlink():
+            data = source.read_bytes()
+            body = data[-6000:].decode("utf-8", errors="ignore")
+            parts.append(f"--- Prior UNVERIFIED {name} (tail only) ---\n{body}")
     return "\n\n".join(parts)
 
 def call(role, evidence, key, revision):
     model, in_price, out_price, task = ROLES[role]
-    prompt = f"Commit: {revision}\nTask: {task}\n\nEvidence:\n{evidence}"
+    cycle = int(os.environ.get("GITHUB_RUN_NUMBER", "1"))
+    focus = FOCI[(cycle - 1) % len(FOCI)]
+    prompt = f"Commit: {revision}\nCycle: {cycle}\nFocus: {focus}\nTask: {task}\n\nEvidence:\n{evidence}"
     size = len((INSTRUCTIONS + prompt).encode("utf-8"))
     if size > 220_000:
         raise RuntimeError("Context size guard exceeded; narrow the source selection.")
@@ -117,7 +135,12 @@ def main():
         print(f"Dry run: {revision}, context bytes={len(evidence.encode('utf-8'))}, no API requests.")
         return
     if dt.datetime.now(dt.timezone.utc).date() >= EXPIRY:
-        raise SystemExit("Credit expiry guard: not running on or after 2027-01-19 (UTC).")
+        print("Credit expiry guard: no API calls on or after 2027-01-19 (UTC).")
+        return
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if not 1 <= int(os.environ["GITHUB_RUN_NUMBER"]) <= MAX_CYCLES or int(os.environ["GITHUB_RUN_ATTEMPT"]) != 1:
+            print("Lifetime cycle limit or retry guard: no API calls.")
+            return
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         raise SystemExit("Missing OPENAI_API_KEY GitHub Actions secret.")
