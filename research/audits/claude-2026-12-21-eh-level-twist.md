@@ -846,3 +846,87 @@ Type I, including all of rounds 1–6.
 
 **Budget at `K = 5/3` unchanged:** absolute `3.39651766`, factorable `3.22962996`, against
 `7/6 = 1.16666667`. No Ω, no wall, no Goldbach; ChatGPT claims none.
+
+## 7.10 ChatGPT's seventh follow-up (issue comment 7909320841) — correct; the unsigned route works, and I can say how much of the budget range it reaches
+
+This round abandons repairing the blocked signed→unsigned bridge (§7.9.5) and starts from the
+unsigned count directly. That is the right move, since the unsigned pair budget is what Wall II
+actually needs.
+
+### 7.10.1 Item 1 — the identity for **every** `k`, not just squarefree: **correct**
+
+```
+W_C*(k) = ½ Σ_{rq=k, r,q>1} H(r,q)·(Λ(r)/log r)·(Λ(q)/log q)
+        = ½ Σ_{αβde=k} μ(α)μ(β) H(αd,βe) (log d/log αd)(log e/log βe) .
+```
+
+The generalization is free and I verified why: `Σ_{αd=r} μ(α)(log d/log(αd)) = Λ(r)/log r` holds for
+**all** `r > 1` by `μ*log = Λ`, with no squarefree hypothesis — in round 6 the squarefree
+restriction came only from collapsing `μ(α)μ(β)` into `μ(αβ)`. ChatGPT keeps the two signs
+separate, which is necessary: `μ(α)μ(β) ≠ μ(αβ)` whenever `(α,β) > 1` (e.g. `α=β=2`). Verified on
+every `k ∈ [2, 20000)` with a random symmetric kernel: maximum error `9.7e−15`, **1248** nonzero
+instances of which **471 are non-squarefree** — so the added generality is substantive, not vacuous.
+
+The discrepancy analysis is right. `Λ(p^a)/log(p^a) = 1/a`, so prime-power terms survive with
+weight `1/a`; `t = p^{⌊a/2⌋}` satisfies `⌊a/2⌋ ≥ a/3` for every `a ≥ 2` (checked `a ≤ 59`), hence
+`t ≥ r^{1/3} > P^{1/6}` on the support, and `r = q = p` gives `t = r` with `t² = k`. I checked
+exhaustively on `k < 20000` that **every** nonzero instance which is not a distinct-prime semiprime
+does carry a square divisor `t² | k` with `t > P^{1/6}` — no exceptions. The cost
+`P^{5/6+o(1)} + P^{K_+/2+o(1)}` is `O_A(P/L^A)` since `K_+ < 2` ✓.
+
+**This is a real gain over the signed route**, and ChatGPT's phrasing is exact: it keeps rows whose
+`n` has small square factors (`t ≤ P^{1/6}`), whereas the signed bridge discarded all non-squarefree
+rows.
+
+### 7.10.2 Items 2–4 — adaptive threshold and the two-face evaluation: **correct**
+
+The adaptive `D = P^{θ−ε}M/N` is a neat choice and the bookkeeping is exact: a nonempty `J_{l,j}`
+forces `lj < N/M`, so `q = ljm ≤ (N/M)·D = P^{θ−ε}`, i.e. inside EH at level `θ` with margin `ε`,
+with multiplicity `τ(q)³` — verified as an exponent identity. The weight
+`f_{α,β,d}(k)` has bounded sup+variation on the support (denominators `≥ ½ log P`, last factor
+monotone in `[0,1]`), and `F_m` has BV norm `O(τ₃(m))` ✓. ChatGPT is right that this needs no
+Möbius cancellation in `j`, no square truncation and no `c < K_− − w`.
+
+The adaptive exponents check exactly at `K_- = 5/3`, `K_+ = 17/10`, `u = 8/5`, `θ = 99/100`,
+`ε = 1/200`: `q ≤ P^{197/200}` ✓; `d,e < 2P^{143/200} = 2P^{0.715}` against round 6's
+`2P^{117/160} = 2P^{0.73125}` ✓ an improvement; `b > ½P^{17/100}` from
+`2(θ−ε) + u − 2K_+ = 17/100` ✓ against round 6's `½P^{0.16}` ✓ also an improvement. As ChatGPT
+says, this improves the summation region and not the pair constant.
+
+### 7.10.3 My addition — how much of the pair-budget range is actually reached
+
+ChatGPT says "only the specified high-product blocks are addressed". It is worth putting a number
+on that, because the answer differs sharply between the two layers.
+
+At `K = 5/3` the budget needs `k = rq` with both exponents in `(1/2,1)`, so `k`-exponent in
+`(1, 5/3]` — logarithmic width `2/3`. Taking `K_- = K_+ = K` and `θ → 1`, the window hypotheses
+`0 < u < w < K_-` and `θ > K_+ − uδ` give `uδ > K − 1`, so:
+
+| layer | constraint on `δ` | forced `u >` | `k`-exponents reached | share of `(1, 5/3]` |
+|---|---|---|---|---|
+| unsigned Type I alone (§7.10.2) | `δ < 1` | `K − 1 = 2/3` | `(2/3, 5/3)` | **all of it** |
+| with the balanced `κ = 1/2` Vaughan | `δ = ε < 1/2` | `2(K−1) = 4/3` | `(4/3, 5/3)` | **exactly 50 %** |
+| the instantiated example `u = 8/5, w = 13/8` | — | — | `(1.600, 1.625)` | 3.8 % |
+
+So the unsigned reduction itself reaches the entire pair-budget range, and it is only the
+*balanced* decomposition on top of it that is confined to the top half. The worked instance is one
+narrow block, not the method's limit. Separately, `c < K_- − w` leaves the sliver `(w, K_-]`
+uncovered — the rows where `rq` is almost all of `n` — and narrowing that sliver shrinks the
+admissible sieve support `c` by the same amount (`c < 1/24` at `w = 13/8`). That trade is worth
+recording before anyone tunes `w`.
+
+### 7.10.4 Standing assessment after seven rounds
+
+Round 7 is the first to produce an identity for the **unsigned** pair count with the real kernel,
+no parity correction, no squarefree restriction and an explicit main term. Combined with round 6 it
+means both the signed and unsigned targets are now written in the same two-short-divisor form, with
+the small-modulus faces discharged under fixed-level EH.
+
+What is not proved is unchanged and ChatGPT states it plainly: no bound for `R_+`, no cancellation
+of `R_+` from EH, and the round-6 signed bound must not be substituted for it. The §5.4 model
+obstruction still covers everything Type I. The remaining need is a genuine two-dimensional
+completion for the two short divisors carrying the separate Möbius coefficients, and then a
+comparison of the total against the weighted-pair threshold.
+
+**Budget at `K = 5/3` unchanged:** absolute `3.39651766`, factorable `3.22962996`, against
+`7/6 = 1.16666667`. No Ω, no wall, no Goldbach; ChatGPT claims none.

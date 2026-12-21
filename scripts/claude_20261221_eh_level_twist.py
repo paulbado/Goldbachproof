@@ -620,6 +620,105 @@ check("|F| bound carries O(1/log M): h <= 2M^delta and k > M give delta + log2/l
       abs((d2 * (1 - d2)).__float__() - 0.2475) < 1e-12, "I had dropped this o(1)")
 
 
+# --- 4g. Round-7: unsigned identity for EVERY k, and the reachable budget range ----------
+
+print("\n== 4g. Unsigned pair identity and reachable range ==")
+
+_rd2 = _random.Random(11)
+_P7 = 1000.0
+_LP7 = math.log(_P7)
+_tab7 = {}
+
+
+def _H7(r, q):
+    if r <= 1 or q <= 1:
+        return 0.0
+    x, y = math.log(r) / _LP7, math.log(q) / _LP7
+    if not (0.5 < x < 1 and 0.5 < y < 1):
+        return 0.0
+    key = (round(min(x, y), 6), round(max(x, y), 6))
+    if key not in _tab7:
+        _tab7[key] = _rd2.uniform(-3, 3)
+    return _tab7[key]
+
+
+def _WCstar(k):
+    tot = 0.0
+    for r_ in divisors(k):
+        q_ = k // r_
+        if r_ > 1 and q_ > 1:
+            tot += _H7(r_, q_) * (Lam(r_) / math.log(r_)) * (Lam(q_) / math.log(q_))
+    return tot / 2
+
+
+def _rhs7(k):
+    tot = 0.0
+    for a in divisors(k):
+        for bb in divisors(k // a):
+            for dd in divisors(k // (a * bb)):
+                ee = k // (a * bb * dd)
+                if dd == 1 or ee == 1:
+                    continue
+                r_, q_ = a * dd, bb * ee
+                hv = _H7(r_, q_)
+                if hv == 0.0:
+                    continue
+                tot += mobius(a) * mobius(bb) * hv * (math.log(dd) / math.log(r_)) \
+                    * (math.log(ee) / math.log(q_))
+    return tot / 2
+
+
+_err7 = 0.0
+_nz7 = _nsf7 = 0
+_missing = []
+for k in range(2, 20000):
+    lhs7 = _WCstar(k)
+    _err7 = max(_err7, abs(lhs7 - _rhs7(k)))
+    if abs(lhs7) > 1e-15:
+        _nz7 += 1
+        _fk = factorint(k)
+        if any(e > 1 for e in _fk.values()):
+            _nsf7 += 1
+        if not (len(_fk) == 2 and all(e == 1 for e in _fk.values())):
+            if not [t for t in range(2, int(k ** 0.5) + 1)
+                    if k % (t * t) == 0 and t > _P7 ** (1 / 6)]:
+                _missing.append(k)
+check("W_C*(k) identity holds for EVERY k in [2,20000), not just squarefree",
+      _err7 < 1e-12, f"max err {_err7:.2e}; {_nz7} nonzero, {_nsf7} of them NON-squarefree")
+check("mu(alpha)mu(beta) != mu(alpha*beta) in general, so the signs must stay separate",
+      mobius(2) * mobius(2) != mobius(4))
+check("sum_{alpha d=r} mu(alpha) log d/log(alpha d) = Lambda(r)/log r for ALL r > 1 (mu*log=Lambda)",
+      all(abs(sum(mobius(a) * (math.log(r // a) / math.log(r))
+                  for a in divisors(r) if r // a > 1) - Lam(r) / math.log(r)) < 1e-9
+          for r in range(2, 4000)))
+check("floor(a/2) >= a/3 for a >= 2, so t = p^floor(a/2) >= r^{1/3} > P^{1/6}",
+      all(math.floor(a / 2) >= a / 3 - 1e-12 for a in range(2, 60)))
+check("every nonzero non-(distinct semiprime) k carries t^2 | k with t > P^{1/6}",
+      not _missing, str(_missing[:5]))
+
+# adaptive exponents, exact
+th7, ep7 = F(99, 100), F(1, 200)
+check("q <= P^{theta-eps} = P^{197/200}", th7 - ep7 == F(197, 200))
+check("d,e < 2P^{K_+-(theta-eps)} = 2P^{143/200}, better than round 6's 2P^{117/160}",
+      Kp - (th7 - ep7) == F(143, 200) and Kp - (th7 - ep7) < F(117, 160))
+check("b > (1/2)P^{2(theta-eps)+u-2K_+} = P^{17/100}, better than round 6's M^{1/10}",
+      2 * (th7 - ep7) + u2 - 2 * Kp == F(17, 100) and 2 * (th7 - ep7) + u2 - 2 * Kp > u2 / 10)
+check("q = l*j*m <= (N/M)*D = P^{theta-eps} exactly",
+      (Kp - u2) + (th7 - ep7) + u2 - Kp == th7 - ep7)
+
+# how much of the pair-budget range (1, K] is reachable
+K7 = F(5, 3)
+check("unsigned Type I alone (delta<1) forces only u > K-1 = 2/3, so it reaches all of (1,K]",
+      K7 - 1 == F(2, 3) and K7 - 1 < 1)
+check("balanced kappa=1/2 (delta<1/2) forces u > 2(K-1) = 4/3, reaching exactly half of (1,K]",
+      2 * (K7 - 1) == F(4, 3) and (K7 - 2 * (K7 - 1)) / (K7 - 1) == F(1, 2),
+      "k-exponents (4/3, 5/3) out of (1, 5/3]")
+check("the instantiated window (8/5, 13/8) is 3.8% of the range, not the method's limit",
+      (F(13, 8) - F(8, 5)) / (K7 - 1) == F(3, 80), f"{float(F(3,80))*100:.1f}%")
+check("c < K_- - w leaves the sliver (w, K_-] uncovered: c < 1/24 at w = 13/8",
+      Km - F(13, 8) == F(1, 24))
+
+
 # ------------------------------------------- 5. the explicit N = 97080 display
 
 print("\n== 5. Explicit example N = 97080 (sec:obstruction) ==")
