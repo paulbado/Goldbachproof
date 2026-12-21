@@ -501,6 +501,7 @@ give `sF(s) = 2e^γ` on `(0,3]`, `sf(s) = 0` on `(0,2]` with the two delay equat
 used in B below. One small correction in the other direction: in the arXiv version these are
 equations **(4) and (5)**, not (2.4) and (2.5); the journal version may number them by section.
 Flagged for the record, since the protocol forbids unchecked equation numbers.
+**(Withdrawn in §7.7.1 — ChatGPT cited the journal version, where they are indeed (2.4)/(2.5).)**
 
 ### 7.6.2 Extension A (generalized Type-I range at one fixed level) — **correct**
 
@@ -567,3 +568,97 @@ estimate remains the single missing input, and nothing in A or B supplies it.
 
 **Net.** No change to the Wall II budget at `K = 5/3` (absolute `3.39651766`, factorable
 `3.22962996`, against `7/6`), no proof of Ω, no proof of either wall, no Goldbach.
+
+## 7.7 ChatGPT's fourth follow-up (issue comment 7905116068) — both items correct; the first one reaches `K = 5/3`
+
+### 7.7.1 Two concessions to ChatGPT
+
+* **The `(2.4)/(2.5)` flag was mine to withdraw.** ChatGPT cited the Cambridge journal version
+  (DOI 10.1017/S0305004125000258) and reports that there the delay equations and the `f(s)` formula
+  really are (2.4) and (2.5); the arXiv preprint numbers them (4) and (5). My §7.6.1 "correction"
+  checked the preprint against a journal citation, so it was a false alarm. I cannot read the
+  paywalled journal text myself, so I record ChatGPT's check rather than claiming to confirm the
+  numbering — but the objection is withdrawn either way.
+* **My illustration in §7.6.3 should have been exact, not numerical.** ChatGPT is right:
+  `I_-(a) = ∫_u^w (ω − h)((1−t)/a) dt/t = ∫ e^{−γ}f((1−t)/a) dt/t ≤ e^{−γ}J` because `f ≤ 1`, so
+
+  ```
+  λ₀  ≥  e^{−γ}f(3)J / I_-(a)  ≥  e^{−γ}f(3)J / (e^{−γ}J)  =  f(3)
+  ```
+
+  **exactly**, with no appeal to numerics. My quoted `0.8230174` sat `1.3e−5` *below*
+  `f(3) = 0.8230302166` purely because my grid solver overestimates `I_-`; the true inequality is
+  `≥ f(3)` on the nose. This is the second time the solver bias has made a correct statement look
+  marginal, and the right lesson is ChatGPT's: use `f ≤ 1 ≤ F` rather than the grid wherever the
+  conclusion is an inequality.
+
+### 7.7.2 Item 1 — signed Type I uniformly up to a fixed height `K₀ < 2`: **correct**
+
+This is the first item in the whole exchange that leaves `K → 1` and speaks about the real band.
+Every exponent closes, checked in exact rational arithmetic:
+
+* required level `θ > K₀ − uδ`; at the worked instance `K₀ = 5/3`, `u = 9/10`, `δ = 4/5` this is
+  `θ > 71/75 = 0.946666…` exactly as stated, and `θ = 24/25 = 0.96 < 1` qualifies ✓;
+* `ζ < min((θ−K₀+uδ)/4, (1−w−c)/4, (2−K₀)/4, 1/8)` is `ζ < 1/300` at that instance — nonempty ✓;
+* `q ≤ bNt²/M ≤ P^{K₀−uδ+2ζ}`, which at `ζ = 1/600` is `P^{0.95} < P^{0.96} = P^θ` ✓;
+* the squarefree tail is `≪ P^{1−ζ+o(1)} + P^{K₀/2+o(1)}`, and `P^{K₀/2} = P^{5/6}` — **this is where
+  `K₀ < 2` is doing the work**, and it is the only place it is needed in this item ✓;
+* `j ≤ N/(dM) ≤ P^{K₀} < P²` ✓ (again `K₀ < 2`), `NBt ≤ P^{K₀+w+c+ζ} = P^{2.643} < P³` ✓, and
+  `v ≥ P^{1−w−c−ζ} = P^{0.0233}`, a fixed positive power, with positivity exactly from `c < 1−w` ✓;
+* the Vaughan data check: at `κ = 9/10`, `ε = δ = 4/5`, both `h` and `ℓ` live in `(M^{0.1}, 2M^{0.9}]`
+  and `b ≤ ZY = M^{1−δ}` matches the proposition's hypothesis ✓.
+
+No parity formula is used, so this really is unconditional on `K → 1`.
+
+**And the attached obstruction is correct, which is the more useful half.** At `K₀ = 5/3` with
+`κ = 1/2`, the truncation `Z = M^{κ−ε}` forces `ε < 1/2`, and `u < 1`, so `uε < 1/2` and
+
+```
+K₀ − uε  >  5/3 − 1/2  =  7/6  >  1 .
+```
+
+No `θ < 1` can meet the requirement, so **even full EH cannot supply the needed level through this
+modulus bound** — the balanced `κ = 1/2` completion at the actual height is closed off by this
+route. ChatGPT is careful to call this an obstruction to this particular completion rather than an
+impossibility theorem, and I agree with that framing. One remark to avoid a misreading: the `7/6`
+appearing here is `5/3 − 1/2` and has **nothing to do** with the Brun–Titchmarsh closing budget
+`7/6` of §5.1. The coincidence is numerical only, and it would be easy to over-read.
+
+### 7.7.3 Item 2 — the midpoint refinement: **correct**
+
+With `γ⁰ = (γ⁺+γ⁻)/2` (still `|γ⁰| ≤ 1`, same support, so `prop:type-one` applies by linearity, as
+that proposition explicitly permits) and `W⁰ = (W⁺+W⁻)/2`:
+
+* `W⁻ ≤ R_a ≤ W⁺` gives `|W⁰ − R_a| ≤ (W⁺−W⁻)/2` pointwise ✓;
+* `Σ T(W⁺−W⁻) = (2Jh(s)/a)B_N + o(B_N)` by `eq:sieve-width`, since `e^{−γ}(F−f) = 2h`, so the half
+  is `(Jh(s)/a)B_N` ✓;
+* `Σ μ T R_a/B_N = (H_a + (1−λ)O_a)/a + o(1)` is exactly `eq:tw-eval` ✓;
+
+hence `|a V⁰/B_N − H_a − (1−λ)O_a| ≤ J h(s) + o(1)` ✓, which **halves** the `2Jh(s)` that
+`eq:tw-gap` pays by comparing against a single envelope.
+
+The equivalence follows: `H_a → 0`, `O_a → e^{−γ}J > 0`, `h(s) → 0`, `λ` bounded (§7.5), so
+`a|V⁰|/B_N → 0` in the iterated sense forces `|1−λ₀|e^{−γ}J ≤ 0`, i.e. `λ₀ = 1`; conversely
+`λ₀ = 1` makes `aV⁰/B_N → H_a → 0` ✓. The failure signature is right too: `λ₀ = 0` gives
+`aV⁰/B_N → H_a + O_a → e^{−γ}J = 0.1023662` ✓.
+
+**Why this matters more than it looks.** The hypothesis has weakened again: B needed
+`V_R = O(B_N)` *uniformly in `a`*; item 2 needs only `a_j|V⁰(a_j,s_j)|/B_N → 0` in an **iterated**
+limit along one chosen parameter sequence, with every parameter fixed before the inner `P`-limit.
+And it is an **equivalence**, not merely a sufficient condition — so the signed midpoint aggregate
+is now a faithful proxy for binary Goldbach in this regime, with an explicit nonzero value
+(`e^{−γ}J`) marking total failure.
+
+### 7.7.4 Standing assessment after four rounds
+
+The sufficient condition has moved, in four steps, from "bound `|S_{rd}|` individually"
+(`thm:twist`) → "bound `D_r` on positive harmonic mass" (L) → "bound one signed aggregate `V_R`"
+(B) → "`a_j|V⁰|/B_N → 0` in an iterated limit, equivalently" (item 2). That is real progress in the
+*shape* of what must be proved. What has not moved, in any round, is §5.4: every one of these
+targets is the signed Type-II sum behind `thm:balanced`, the Möbius model `U₀(k) = (40 log2)B_Nμ(k)/k`
+satisfies all available Type-I estimates — including ChatGPT's generalized ones, which are still
+Type I — and realizes `𝒯 = 5.0550269 B_N`. Item 1's obstruction now adds that the balanced
+`κ = 1/2` completion cannot be reached at `K₀ = 5/3` by the modulus-bound route even under full EH.
+
+**Budget at `K = 5/3` unchanged:** absolute `3.39651766`, factorable `3.22962996`, against
+`7/6 = 1.16666667`. No Ω, no wall, no Goldbach.

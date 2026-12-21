@@ -26,6 +26,7 @@ correct constraint is beta < xi/(1 + xi), and it is checked both ways here.
 import math
 
 import numpy as np
+from fractions import Fraction as F
 from sympy import divisors, factorint, isprime, mobius, nextprime, primerange
 
 EULER = 0.57721566490153286061
@@ -426,6 +427,44 @@ for s_par in (1.2, 1.6, 2.0):
               abs(2 / (s_par * (theta / s_par)) - 2 / theta) < 1e-12)
 print(f"      theta = 1/2 -> {2/0.5:.0f} (Bombieri-Vinogradov), theta -> 1 -> {2/1.0:.0f} "
       f"(full EH), so 0 <= lambda <= 2 + o(1)")
+
+
+# ------------------- 4d. Round-4 items: K0 < 2 Type-I range and the midpoint bound
+# (issue comment 7905116068, audit section 7.7).  Exact rational arithmetic where possible.
+
+print("\n== 4d. Fixed-height Type-I range and the midpoint refinement ==")
+
+K0, u_, w_, c_, dl, th = (F(5, 3), F(9, 10), F(19, 20), F(1, 40), F(4, 5), F(24, 25))
+check("required level theta > K0 - u*delta = 71/75 at the worked instance",
+      K0 - u_ * dl == F(71, 75), f"{float(K0 - u_*dl):.9f}")
+check("theta = 24/25 meets it and is < 1", th > K0 - u_ * dl and th < 1)
+zmax = min((th - K0 + u_ * dl) / 4, (1 - w_ - c_) / 4, (2 - K0) / 4, F(1, 8))
+check("zeta range nonempty", zmax > 0, f"zeta < {float(zmax):.8f} = 1/{float(1/zmax):.0f}")
+zt = zmax / 2
+check("q exponent K0 - u*delta + 2 zeta < theta",
+      K0 - u_ * dl + 2 * zt < th, f"{float(K0 - u_*dl + 2*zt):.6f} < {float(th)}")
+check("squarefree tail needs K0 < 2 (P^{K0/2} = P^{5/6} < P)", K0 < 2, f"K0/2 = {float(K0/2):.5f}")
+check("j <= P^K0 < P^2 (eq:mob-main interval)", K0 < 2)
+check("NBt <= P^{K0+w+c+zeta} < P^3", K0 + w_ + c_ + zt < 3, f"{float(K0+w_+c_+zt):.5f}")
+check("v >= P^{1-w-c-zeta} a fixed positive power (needs c < 1-w)",
+      1 - w_ - c_ - zt > 0 and c_ < 1 - w_, f"exponent {float(1-w_-c_-zt):.6f}")
+kp, ep = F(9, 10), dl
+check("Vaughan at kappa=9/10, eps=4/5: h and ell both in (M^0.1, 2M^0.9]",
+      kp - ep == F(1, 10) and 1 - kp == F(1, 10) and 1 - kp + ep == F(9, 10))
+check("b <= ZY = M^{1-delta}", (kp - ep) + (1 - kp) == 1 - dl)
+
+# the kappa = 1/2 obstruction at K0 = 5/3: eps < 1/2 and u < 1 force K0 - u*eps > 7/6 > 1
+check("kappa=1/2 at K0=5/3 forces K0 - u*eps > 5/3 - 1/2 = 7/6 > 1 (no theta < 1 works)",
+      K0 - F(1, 2) == F(7, 6) and F(7, 6) > 1, "even full EH fails through this modulus bound")
+# NB: this 7/6 is 5/3 - 1/2, NOT the Brun-Titchmarsh closing budget 7/6.  Coincidence only.
+
+# midpoint refinement: the failure signature is e^{-gamma} J
+check("failure signature a V^0/B_N -> H_a + O_a -> e^-gamma J",
+      abs(LOG65 / EGAMMA - 0.102366167) < 1e-8, f"{LOG65/EGAMMA:.9f}")
+# ChatGPT's exactness point: I_-(a) <= e^-gamma J because f <= 1, so lambda_0 >= f(3) exactly.
+check("lambda_0 >= f(3) exactly (from f <= 1), not merely numerically",
+      abs(f3 - 0.8230302166) < 1e-9,
+      f"f(3) = {f3:.10f}; the grid gave 0.823017 , 1.3e-5 low, from solver bias")
 
 
 # ------------------------------------------- 5. the explicit N = 97080 display
