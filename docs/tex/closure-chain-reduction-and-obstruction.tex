@@ -103,7 +103,11 @@ bound for a set of exceptions and a bound at a specified integer.
 We count exceptional heights using the fact that two distinct heights
 can be congruent only at prime divisors of their difference. We also
 keep the residue at the preceding prime fixed and count actual
-witnesses from other rows. The last sections identify the pointwise
+witnesses from other rows. Theorem~\ref{thm:prc-saving} proposes
+a power saving in the exceptional count for each prescribed residue,
+using a two-dimensional spacing estimate on the support of the upper
+sieve. Proposition~\ref{prop:variance-reflected} treats a fixed
+height with a smaller prime-factor cutoff. The last sections identify the pointwise
 estimate still needed and test two proposed local densities.
 In particular, we revisit the cutoff in the local-density estimate
 of \cite[Section~19]{BadoCC}.
@@ -1026,6 +1030,164 @@ proportion of rows with a prime divisor above $P$.
 The existence of one successful row is a weaker conclusion. With
 $q=P$ allowed, even a row contributing nothing to $W_1$ can suffice.
 This distinction is used in Section~\ref{sec:obstruction}.
+
+
+\subsection{Variance over prime indices at a fixed height}
+\label{sec:shaik-variance}
+
+Shaik \cite[pp.~10--11]{Shaik} studies the logarithmic mass from
+small prime factors of $N-i$ by averaging over even heights $N$.
+For almost every such $N$ in a prescribed block $(X,X+X^{3/4}]$,
+at least a proportion $5/8-o(1)$ of the odd primes
+$i\le(\log X)^2$ have a composite complement with a prime factor
+above $X^{3/8}$. This is the choice $\omega(X)=\log X$ in his
+proposition. We first explain the implication of his two results
+for ranks, and then change the variable of averaging.
+
+\begin{corollary}\label{cor:shaik-ranks}
+Assume the statements of Theorem~1 and the large-factor proposition
+of \cite{Shaik}. In each such block, outside one set of $o(X^{3/4})$
+even heights, every prime rank $3\le P<N$ succeeds for $X$
+sufficiently large.
+\end{corollary}
+\begin{proof}
+Shaik's Theorem~1 with exponent $3/8>0.37$ supplies a prime
+summand at most $X^{3/8}$, so all ranks at least $X^{3/8}$ succeed.
+His proposition supplies an index at most $(\log X)^2$ with a
+factor above $X^{3/8}$, covering the intervening ranks. For
+$P_*\le P\le(\log X)^2$ use Theorem~\ref{thm:overview} since
+$(\log X)^{102/5}< X$ eventually. For the finitely many smaller
+ranks use Theorem~\ref{thm:height}. The two exceptional sets are
+taken in union before choosing a rank.
+\end{proof}
+This argument gives no control over a specified height. For instance,
+there are only $O(X^{3/4}/\log X)$ heights $3p+3$ in the block
+with $p$ prime, by Brun--Titchmarsh. An exceptional set of size
+$o(X^{3/4})$ could contain them all.
+
+\begin{proposition}\label{prop:variance-reflected}
+Fix an even $N$ with $2P\le N\le4P$. Choose $i$ uniformly among
+the odd primes at most $P$ and write $n=N-i$. Uniformly in $N$,
+\[
+ \Pr\big(n\ {\rm composite},\ P^+(n)>N^{3/8}\big)
+ \ \ge\ \frac{31-\sqrt{11}}{38}-o(1)>0.7285
+\]
+for sufficiently large $P$. One may also replace $3/8$ by $0.445$
+and $0.7285$ by $5/8$ in the strict lower bound.
+\end{proposition}
+\begin{proof}
+Put $\ell=\log N$. For $1/4<a<1/2$ fixed, let
+\[
+ T=\frac1\ell\sum_{\substack{r\mid n\\r\le N^{1/4}}}\log r,
+ \qquad C=\frac1\ell\sum_{\substack{r\mid n\\N^{1/4}<r\le N^a}}\log r ,
+\]
+where $r$ runs over distinct prime divisors. Then
+\begin{equation}\label{eq:variance-input}
+ \mathbb E T=\tfrac14+o(1),\quad
+ \mathbb E C=a-\tfrac14+o(1),\quad
+ \operatorname{Var}(T)=\tfrac1{32}+o(1).
+\end{equation}
+Indeed apply Bombieri--Vinogradov to the classes $i\equiv N$
+modulo $r$ for the first moments. For the second moment first
+cut $r$ at $P^{1/4}/L^A$ with $A$ sufficiently large. Restoring
+the omitted primes costs $O_A(\log L/L)$ in the first moment
+by Brun--Titchmarsh and hence $O_A(\log L/L)$ in the second since
+$0\le T\le1$. Primes dividing $N$ occur only on indices $i\mid N$,
+of total probability $O(L/m)$. Their deletion from the model
+first moments costs $O(\log L/L)$ as in Lemma~\ref{lem:smallmass}.
+On the off-diagonal the squarefree moduli $rs$ have multiplicity
+at most two. Bombieri--Vinogradov gives the square of the first
+moment up to $o(1)$, the omitted model diagonal costing
+$O(\ell^{-2}\sum_r(\log r)^2/(r-1)^2)$. The actual diagonal gives
+\[
+ \frac1{\ell^2}\sum_{r\le N^{1/4}}\frac{(\log r)^2}{r-1}
+     =\frac1{32}+o(1)
+\]
+by partial summation. This proves \eqref{eq:variance-input}.
+
+Let $A_a$ be the event $P^+(n)\le N^a$ and $x=\Pr(A_a)$.
+The extra mass of repeated powers has mean $o(1)$ after
+division by $\ell$, as in Theorem~\ref{thm:mass}.
+Since $\log n=\ell+O(1)$,
+\[
+ x\le \mathbb E[T\mathbf1_{A_a}]+\mathbb E C+o(1)
+ \le \frac x4+\sqrt{\frac{x(1-x)}{32}}+a-\frac14+o(1).
+\]
+For $a=3/8$ any limiting value $x>1/6$ satisfies
+$38x^2-14x+1\le0$. Hence $x\le(7+\sqrt{11})/38+o(1)$.
+For $a=0.445$ the expression
+$3x/4-\sqrt{x(1-x)/32}$ is increasing on $[3/8,1]$
+and exceeds $0.195$ at $3/8$.
+In both cases prime complements have probability $o(1)$:
+the upper sieve on $i$ and $N-i$ gives
+$O(\mathfrak S(N)P/L^2)$ such indices, and $\mathfrak S(N)\ll\log L$.
+\end{proof}
+
+\subsubsection*{The profile under full Elliott--Halberstam}
+For comparison with the distribution of large prime factors of
+well-distributed sequences, see Bharadwaj and Rodgers
+\cite[Theorem~7 and Lemma~8]{BR}. We give the short argument
+needed for this varying shift, keeping the boundary of the
+modulus range separate.
+
+\begin{proposition}\label{prop:factor-profile}
+Assume full EH. For $2P\le N\le4P$ even, with the same sampling
+of $i$, and fixed $1/3<a<1$, one has uniformly in $N$
+\begin{align*}
+ \Pr(n\ {\rm composite},\ P^+(n)>N^a)
+ &=\log(1/a)-J(a)+o_a(1),\\
+ J(a)&=
+ \begin{cases}
+ \displaystyle\frac12\int_a^{1-a}\log\frac{1-u}{a}\frac{du}{u},
+            &a<1/2,\\[4pt]
+ 0,&a\ge1/2 .
+ \end{cases}
+\end{align*}
+In particular this proportion tends to $0.904627806\ldots$ at
+$a=3/8$, and to $\log(1/a)$ for each fixed $1/2\le a<1$.
+\end{proposition}
+\begin{proof}
+There are at most two distinct prime factors exceeding $N^a$.
+Use inclusion-exclusion over single such primes and unordered pairs.
+For $0<\eta<\beta=1/20$ first restrict the single prime or the
+product $d$ of the pair to $d\le N^{1-\eta}$. Full EH at level
+$1-\eta/2$ replaces the probability of divisibility by
+$1/\varphi(d)$ for $(d,N)=1$, with total error $o_\eta(1)$.
+As above one can discard $i\mid N$, and omitting the primes of $N$
+above $N^a$ changes the reciprocal sums by $o_a(1)$.
+By Mertens' theorem the single-prime sum tends to
+$\int_a^{1-\eta}du/u$ when $1-\eta>a$, and the pair sum to
+\[
+ \frac12\iint_{u,v>a,\ u+v\le1-\eta}\frac{du\,dv}{uv}.
+\]
+The reciprocal contribution from coinciding primes is negligible.
+
+If an omitted product or a single prime $d>N^{1-\eta}$ divides
+$n$, the cofactor is at most $N^\eta$. Thus $n$ has no factor
+in the prime interval $(N^\eta,N^\beta]$. An upper sieve on the
+prime indices at level $P^{1/3}$ bounds the probability by
+\[
+ \ll \prod_{\substack{N^\eta<r\le N^\beta\\r\nmid N}}
+      \left(1-\frac1{r-1}\right)+o_\eta(1)
+ \ll \eta/\beta+o_\eta(1).
+\]
+The implied constants are absolute by the dimension-one bound
+for a subset of the sifting primes. Bombieri--Vinogradov handles
+the remainder, and the product over the omitted primes dividing
+$N$ changes the estimate by a factor $1+o_\eta(1)$. Since the
+inclusion-exclusion multiplicities are bounded, let $\eta$ decrease
+to zero after taking the limit in $P$. Removing the prime
+complements as above proves the assertion.
+\end{proof}
+
+At $N=3p+3$ with $p$ the prime preceding $P$, the index $3$
+has complement $3p$. For $i>3$ the odd integer $N-i$ is coprime
+to $3$. If composite, it has largest prime factor at most
+$(N-i)/5<3p/5$. Thus every previous rank has a witness, but at
+rank $P$ a prime complement is required. Even the last proposition
+is compatible with this failure since $N^a<3p/5$ eventually for
+every fixed $a<1$. The distribution does not control the endpoint
+when $a$ varies with $N$.
 
 \section{A numerical height bound for the multiple-deficit branch}
 \label{sec:compact-height}
@@ -1969,6 +2131,285 @@ Let $\eta\downarrow0$. Finally
 $H_j(b)/M\le\min(1+o(1),W_1)$. The required proportion is at least
 $(\log v-0.0004)/0.9996-o(1)$ with $v=4/3,17/12$ respectively.
 \end{proof}
+
+
+\subsection{A power saving for a prescribed residue}\label{sec:prc-saving}
+
+We estimate the lower tail of the witness count on a longer
+progression. We keep $p$ and $j$ fixed, even when we pass to a
+subset of multipliers. Thus the result can exclude a concentration
+of failures on one residue class which the global bound in
+Section~\ref{sec:exceptions} would allow.
+
+\begin{theorem}[Proposed fixed-residue estimate]\label{thm:prc-saving}
+Let $P$ be a sufficiently large prime, $p$ its predecessor, and
+$1\le j\le p$ odd. Suppose
+\[
+ \tfrac12 P^{2/3}\le B\le 2P,\qquad
+ \mathcal B=\{b\in[B,2B]\cap(2\mathbb Z+1):
+                      P^{5/3}\le bp+j\le P^2\}.
+\]
+With $H_j$ as in Theorem~\ref{thm:fix}, uniformly in these parameters,
+\begin{equation}\label{eq:prc-saving}
+ \boxed{\quad
+ \#\{b\in\mathcal B:H_j(b)\le0.003\,P/L\}<B P^{-1/100}.
+ \quad}
+\end{equation}
+In particular this bounds the number of bad families on the
+progression. No distribution hypothesis is used. The result for
+$B\asymp P^{2/3}$ gives an exceptional count $O(P^{197/300})$
+even if the residue is chosen after $P$. It does not address a
+fixed multiplier such as $b=3$.
+\end{theorem}
+
+Below $P^{0.8282}$ the collision estimate of
+Lemma~\ref{lem:collisions} controls the fluctuations of
+the logarithmic mass on any proposed exceptional set. Above that
+cutoff we need an upper sieve for the prime index. The main issue
+is the concentration of two rational frequencies. The two
+coordinates record $p$ and $j$ separately. Shaik
+\cite[Appendix~C]{Shaik} also splits an upper sieve remainder
+into unequal factors in a different correlation problem.
+
+\subsubsection*{Spacing of the frequencies}
+Write $Q=P^u$ with $0.8282\le u\le1$. For primes $Q<q\le2Q$ we
+omit $q=p$. Set
+\begin{equation}\label{eq:prc-parameters}
+ W=P/Q,\quad \delta(u)=\frac{7-4u-0.031}{8},\quad
+ D=P^{\delta(u)},\quad S=(D/W^2)^{1/3},\quad R=D/S=S^2W^2.
+\end{equation}
+In particular $D>W^2$, $D<Q$, and $SW=P^{(\delta(u)+1-u)/3}=o(p)$.
+For each modulus $d$ considered below assume that $d\le D$ and
+$d=rs$ with $r\le R$, $s\le S$. Choose just one such factorization
+per $d$. For $D'\le d<2D'$ let
+\[
+ A_{qd}=\frac{p\overline d}{q},\qquad C_{qd}=\frac{j\overline d}{q}
+      \pmod 1,\qquad T\ge\max(1,D'/W),
+\]
+where $\overline d$ is an inverse modulo $q$.
+
+\begin{lemma}\label{lem:prc-box}
+If $1\le j<p$, any box on the two-dimensional torus with side
+lengths $1/(BT)$ and $1/T$ contains at most
+\[
+ P^{o(1)}R\left(1+\frac{Q^2}{pBT}\right)
+\]
+pairs $(q,d)$ counted with multiplicity. For the first coordinate
+alone an interval of length $1/(BT)$ contains at most
+\[
+ O\left(D' W\left(1+\frac{Q^2}{pBT}\right)\right)
+\]
+pairs, with no restriction on $j$.
+\end{lemma}
+\begin{proof}
+Use $\overline d/q=m'/d+1/(dq)$ with $m'q\equiv-1\bmod d$.
+Choose a lift $(a,c)$ of the box centre. To each pair in the box
+associate integers $x,y$ with
+\[
+ (x,y)\equiv (m'p,m'j)\pmod d,\qquad
+ |x-da|+|y-dc|\ll W .
+\]
+Indeed $p/q,j/q\ll W$ and $d/T\le2W$. Here $(x,d)=1$ because
+$p>D$, and $d\mid jx-py$. For each fixed $(d,x)$ the residue
+$m'\bmod d$ and hence $q\bmod d$ are fixed. Moreover
+\[
+      |x+p/q-da|\ll d/(BT).
+\]
+Since $q\asymp Q$, the possible $q$ lie in an interval of length
+$O(d Q^2/(pBT))$. This proves the one-coordinate assertion by
+counting the $O(W)$ possible $x$ per $d$.
+
+For the two-coordinate bound it remains to count distinct triples
+$(d,x,y)$. Split $s$ into intervals $[S',2S')$. Within one such
+interval and for each $r$ with a triple, fix one reference triple
+$(rs_0,x_0,y_0)$. There are at most $R$ references. For another
+triple with this $r$ put
+\[
+        w_1=s_0 x-sx_0,\qquad w_2=s_0 y-sy_0.
+\]
+Both coordinates are $O(SW)$ since the terms in $a,c$ cancel.
+The vector is nonzero. Otherwise $x/(rs)=x_0/(rs_0)$, an equality
+of reduced fractions, forcing $s=s_0$ and then both triples equal.
+Also
+\[
+                  r\mid jw_1-pw_2,\qquad jw_1-pw_2\ne0 .
+\]
+Indeed $p\nmid j$ and $|w_1|<p$ for $P$ large. Each nonzero vector
+therefore determines at most $P^{o(1)}$ choices of $r$ by the
+divisor bound. Once $r$ is known its reference is fixed, and
+$w_1\equiv-sx_0\bmod s_0$ determines $s\bmod s_0$ since
+$(x_0,s_0)=1$. There is at most one such $s$ in the half-open
+interval of length $S'\le s_0$. The vector then recovers $x,y$.
+Summing over the vectors and the $O(L)$ intervals gives
+$P^{o(1)}(R+S^2W^2)=P^{o(1)}R$ triples. The preceding count of
+$q$ completes the proof.
+\end{proof}
+
+\subsubsection*{The sieve on a subset of multipliers}
+
+Let $E\subseteq\mathcal B$, $H=|E|\ge BP^{-1/100}$. We show
+uniformly for any segment $\mathcal Q$ of the primes in $(Q,2Q]$,
+omitting $p$, that
+\begin{equation}\label{eq:prc-sieve}
+ \frac1{HP}\sum_{b\in E}\sum_{q\in\mathcal Q}
+    (\log q)n_{bp+j}(q)
+ \le \frac{2}{\delta(u)L}\sum_{q\in\mathcal Q}\frac{\log q}q
+       +o(1/L).
+\end{equation}
+In this estimate an arbitrarily small fixed relative loss in the
+main term is allowed before passing to the limit.
+
+Take a nonnegative smooth function $f$ of compact support majorizing
+$\mathbf1_{[0,1]}$ with $\int f\le1+\sigma$, $\sigma>0$ fixed.
+For each $q$ use the multiset of integers $i\equiv bp+j\bmod q$,
+$b\in E$, with weights $f(i/P)$. Sieve by all primes $<D^{1/3}$,
+including $2$. One may translate the entire finite multiset by a
+multiple of the sifting product to work with positive integers.
+The primes below the sifting limit contribute $O(HD^{1/3}\log(4P))$
+after summing over $q$, since $\sum_{q\mid bp+j-i}\log q\le2L$.
+Here and below we may enlarge the absolute constant in this bound.
+Use the upper linear sieve with well-factorable remainder
+\cite[Theorem~1]{Iwaniec}, in the form of
+\cite[Theorem~2.10]{Lichtman}. The density is $1/d$ on the sifting
+divisors, since $q>D$. Mertens' theorem and
+$3F(3)=2\exp(\gamma_{\rm E})$ give the main bound
+\[
+ \left(2+O(\sigma)+o(1)\right)
+     \frac{HP}{q\log D}\int f .
+\]
+We have taken the sieve tolerance equal to $\sigma$.
+The sieve inequality applies to nonnegative weights by linearity
+of the majorant. The reference size is $HP\int f/q$. Equivalently,
+using the actual size first introduces its difference from this
+reference size. Its coefficient is $O(P^{o(1)})$ by the bound
+$\sum_{d\le D}|\lambda_d|/d\ll P^{o(1)}$ for the remainder
+weights $\lambda_d$. The $d=1$ estimate below absorbs it.
+
+For fixed tolerance the remainder weights are a bounded number of
+well-factorable sequences of level $D$, bounded by $P^{o(1)}$.
+For the particular split $D=RS$ this implies the support property
+in Lemma~\ref{lem:prc-box}. Indeed, a nonzero convolution coefficient
+requires a factorization $d=rs$ in the two support ranges. For
+each $(q,d)$ we sum over $b\in E$ before taking absolute values.
+
+By Poisson summation the error for $d\mid i$, after the zero
+frequency is removed, is
+\[
+ \frac{P}{dq}\sum_{h\ne0}\widehat f\left(\frac{Ph}{dq}\right)
+       \sum_{b\in E}e\big(hb A_{qd}+h C_{qd}\big),
+ \qquad \widehat f(y)=\int_{\mathbb R}f(v)e(-vy)\,dv.
+\]
+Split $d$ into $D'\le d<2D'$ and take
+$\xi=1/30000$. If $D'<WP^{-\xi}$, all nonzero frequencies
+are negligible by rapid decay. Otherwise truncate at
+$|h|\le T=\lceil 4P^\xi D'/W\rceil$. The discarded tails in
+total are $O_{f}(HP^{-2})$ by choosing a sufficiently large
+fixed decay exponent. For either sign, partial summation removes
+$\widehat f$ at bounded cost in terms of $f$, leaving the maximum
+over partial sums. For the positive sign write
+\[
+ F_t(a,c)=\sum_{1\le h\le t}\sum_{b\in E}e(hba+hc),\qquad
+ F_*(a,c)=\max_{t\le T}|F_t(a,c)|.
+\]
+
+We recall the sampling inequality used here. For a polynomial
+with frequencies of size $O(U),O(V)$ and at most $M_0$ sampling
+points per box of sides $1/U,1/V$, its sum of squared absolute
+values on the sample is $\ll M_0 UV$ times its squared integral
+norm. Indeed, on an interval $J$ of length $\ell$,
+$\sup_J |g|^2\ll \ell^{-1}\int_J|g|^2+\ell\int_J|g'|^2$.
+Apply this successively on each coordinate of a rectangular
+partition at these scales, then use Parseval for the derivatives.
+The same proof applies in one dimension.
+
+For $j<p$ take $U=BT$, $V=T$ and let $M_0$ be the box bound
+in Lemma~\ref{lem:prc-box}. The frequencies $(hb,h)$ are distinct.
+Splitting each initial segment of $h$ into dyadic intervals costs
+$O(\log^2(2T))$ in the squared inequality. Indeed at most one block
+of each size is used per point, and the blocks of any one size
+have total squared integral norm at most $TH$. Thus
+\[
+ \sum_{q,d} F_*(A_{qd},C_{qd})^2
+       \ll M_0 BT^2\cdot TH\log^2(2T).
+\]
+Apply Cauchy--Schwarz over the $O(QD')$ pairs, retaining the
+factor $P/(QD')$. If $\mathcal R_{D'}$ denotes the total absolute
+error in this block including the logarithmic weights, then
+\begin{align*}
+ \left(\frac{\mathcal R_{D'}}{PH}\right)^2
+ &\ll P^{o(1)}\frac BH\frac{RT^3}{QD'}
+          \left(1+\frac{Q^2}{pBT}\right)\\
+ &\ll P^{3\xi+o(1)}\frac BH
+       \frac{D^{8/3}}{QW^{7/3}}\left(1+\frac{Q}{BD}\right).
+\end{align*}
+Both terms increase upon replacing $D'$ by $D$ after substitution
+of $T\asymp P^\xi D'/W$. The last parenthesis is bounded since
+$u-2/3-\delta(u)\le 1/3-\delta(1)<0$. The remaining exponent is at most
+\[
+ 3\xi+\frac1{100}+\frac{8\delta(u)-7+4u}{3}+o(1)
+           =3\xi-\frac1{3000}+o(1)<0 .
+\]
+
+If $j=p$, the frequencies are $h(b+1)$ in the single variable
+$A_{qd}$. Each has multiplicity $P^{o(1)}$ by the divisor bound.
+Use the one-coordinate estimate of Lemma~\ref{lem:prc-box} and
+the same dyadic argument. The squared error ratio is now at most
+\[
+ P^{o(1)}\frac BH\frac{D'WT^2}{QD'}
+          \left(1+\frac{Q^2}{pBT}\right)
+ \ll P^{2\xi+o(1)}\frac BH\frac{D^2}P
+                \left(1+\frac Q{BD}\right)=o(P^{-0.01}),
+\]
+since $\delta(u)\le0.457025$. This proves \eqref{eq:prc-sieve}
+after summing the blocks and letting $\sigma$ decrease to zero.
+
+\begin{proof}[Proof of Theorem~\ref{thm:prc-saving}]
+Suppose the exceptional set in \eqref{eq:prc-saving} has size
+$H\ge BP^{-1/100}$ and take it for $E$. Put $u_0=0.8282$.
+Using Lemma~\ref{lem:collisions} with the $H$ distinct heights
+$bp+j$, in an interval of length at most $P^2$, gives
+\[
+ \frac1H\sum_{b\in E} V_{P^{u_0}}(bp+j)
+ \ll\frac{P^{u_0}}{\sqrt{PH}}+\sqrt{2P^{u_0-1}L}=o(1).
+\]
+Indeed $u_0<(1+2/3-1/100)/2$. Consequently the mean of the
+first-power mass in $(\sqrt P,P^{u_0}]$, divided by $P$, is
+$u_0-1/2+o(1)$ by Mertens' theorem.
+
+Partition $(P^{u_0},P]$ dyadically, with the last block shortened
+if needed, and apply \eqref{eq:prc-sieve}. The omitted prime $p$
+costs $O(L/P)$ after normalization per height since $p>P/2$.
+By partial summation the normalized mean mass in this range is at most
+\[
+ \int_{u_0}^1\frac{2\,du}{\delta(u)}+o(1)
+ =4\log\frac{3.6562}{2.969}+o(1)<0.83280
+\]
+for all sufficiently large $P$. Here $\delta$ is bounded away from
+zero, the mesh in $u$ is $O(1/L)$, and the uniform $o(1/L)$
+error in \eqref{eq:prc-sieve} contributes $o(1)$.
+
+Set $K_b=\log(bp+j)/L$ and $\overline K=H^{-1}\sum_{b\in E}K_b$.
+By Theorem~\ref{thm:mass}, $W_1^*=W_1$ on this band, and
+\[
+ \frac1H\sum_{b\in E}W_1(bp+j,P)
+ \ge \overline K-u_0-0.83280-o(1).
+\]
+Every row with a prime factor above $P$ contributes at most
+$K_bL/P$. At most two indices were dropped in defining $H_j$,
+namely $P$ and possibly $j$. Hence the left side is at most
+$0.003\overline K+o(1)$. This contradicts
+\[
+ (1-0.003)\overline K-u_0-0.83280
+       \ge 0.997\cdot\frac53-1.66100 >0.00066.
+\]
+\end{proof}
+
+The progression estimate applies in particular to every prime
+residue $j\le p$ allowed by $\mathrm{PRC}$. For each such residue
+it excludes all but a power-saving number of multipliers in the
+stated range. The exceptional multipliers can depend on $p,j$.
+Shrinking $E$ to a singleton would destroy both the collision
+estimate and the saving in the sampling argument.
 
 \section{A covering inequality for pairs of prime divisors}\label{sec:pair}
 
@@ -3887,6 +4328,9 @@ configurations by subset enumeration.
 The script \path{scripts/verifier_hauteur_fixe.py} encloses the
 integrals of Proposition~\ref{prop:fixed-height-test} using rational
 arithmetic and checks four representations at a single height.
+The script \path{scripts/check_prc_spacing.py} verifies the numerical
+margins in Theorem~\ref{thm:prc-saving}, the two fixed-height constants,
+and finite instances of the spacing argument.
 Finite tests do not certify asymptotic estimates.
 
 \clearpage
@@ -3913,6 +4357,10 @@ and computational certificates,
 \url{https://github.com/paulbado/Goldbachproof}.
 The earlier source and numerical programs are archived at
 \href{https://github.com/paulbado/Goldbachproof/tree/b5cd99d379d39393f0c4b0e6b79e021559332aaf}{revision \texttt{b5cd99d}}.
+
+\bibitem{BR}
+A.~Bharadwaj and B.~Rodgers, Large prime factors of well-distributed
+sequences, \url{https://arxiv.org/abs/2402.11884}.
 
 \bibitem{Bombieri}
 E.~Bombieri, On twin almost primes, \emph{Acta Arith.}~28 (1975),
@@ -3969,6 +4417,11 @@ H.~Iwaniec, A new form of the error term in the linear sieve,
 H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications~53, American Mathematical Society,
 Providence, RI, 2004.
 
+\bibitem{Lichtman}
+J.~D.~Lichtman, A modification of the linear sieve, and the count of
+twin primes, \emph{Algebra Number Theory}~19 (2025), no.~1.
+We use Theorem~2.10 of \url{https://arxiv.org/abs/2109.02851}.
+
 \bibitem{LiLiu}
 J.~Li and J.~Liu, Theorem $(1+1.9)$ on the Goldbach conjecture,
 preprint, 2026, \url{https://arxiv.org/abs/2606.05224}.
@@ -3984,6 +4437,12 @@ H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Socie
 O.~Ramar\'e, On Bombieri's asymptotic sieve,
 \emph{J. Number Theory} \textbf{130} (2010), 1155--1189,
 \href{https://doi.org/10.1016/j.jnt.2009.10.014}{doi:10.1016/j.jnt.2009.10.014}.
+
+\bibitem{Shaik}
+I.~A.~Shaik, Goldbach representations with a summand at most
+$X^{0.37+\varepsilon}$ for almost all even integers in
+$(X,X+X^{3/4}]$, Hexagon preprint 2612.03609v1, 2026,
+\url{https://hexagonmath.org/2612.03609v1}.
 
 \bibitem{Shao}
 X.~Shao, Character sums over unions of intervals,
