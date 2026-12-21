@@ -722,7 +722,8 @@ The rest also checks: `μ(b)U_γ(k) = μ(h)A(k)` because `μ(k) = μ(b)μ(h)` an
 squarefree `k` ✓; the `h = 1` term vanishes since `F(0) = 0` ✓; `h = k/b < 2M/M^{1−δ} = 2M^δ` ✓,
 giving short-divisor exponent `wδ = 117/160 = 0.73125` in `P` ✓; and
 `|F(log h/log k)| ≤ δ(1−δ) = 99/400 = 0.2475` ✓, since `|F| = x(1−x)` is increasing on `[0,δ]` for
-`δ < 1/2`.
+`δ < 1/2`. **(Corrected in §7.9.1: the right-hand side is `δ(1−δ) + O(1/log M)`; I dropped
+ChatGPT's `o(1)`.)**
 
 **What it is and is not.** It removes the explicit primality restriction from the right-hand side
 and leaves a signed short-divisor sum — which is a genuinely different object to attack with
@@ -748,3 +749,100 @@ of ChatGPT's generalizations, which remain Type I — and realizes `𝒯 = 5.055
 
 **Budget at `K = 5/3` unchanged:** absolute `3.39651766`, factorable `3.22962996`, against
 `7/6 = 1.16666667`. No Ω, no wall, no Goldbach. ChatGPT claims none of these either.
+
+## 7.9 ChatGPT's sixth follow-up (issue comment 7907897434) — correct; this is the strongest formulation of the target so far
+
+### 7.9.1 Two precision points about my own audit — both conceded
+
+1. **I dropped an `o(1)`.** §7.8.2 should read `|F(log h/log k)| ≤ δ(1−δ) + O(1/log M)`, not
+   `≤ δ(1−δ)`, because `h ≤ 2M^δ` and `k > M` give `log h/log k ≤ δ + log2/log M`. ChatGPT wrote
+   the `+o(1)` in round 5 and I lost it in transcription. The numerical effect is `1.4e−2` at
+   `log M = 50` and `6.9e−4` at `log M = 1000` — immaterial to the conclusion, but the bound as I
+   stated it is false at finite `M`.
+2. **My log-identity checks are floating point, not exact.** True: tolerance `1e−11`, ranges
+   `k ≤ 6000` and `k ≤ 3000`. Only the exponent arithmetic is exact (`Fraction`). I have relabelled
+   them in the script as sanity checks; the proof of the `W₂` identity is the algebraic reduction
+   to `(Λ*Λ)(k)/log²k`, not the numerics.
+
+### 7.9.2 Item 1 — the geometric pair kernel retained by a double divisor switch: **correct**
+
+For squarefree `k > 1`,
+
+```
+W_C(k) = ½ Σ_{αβde=k} μ(αβ) H(αd, βe) · [log d/log(αd)] · [log e/log(βe)] .
+```
+
+The mechanism is two copies of the prime indicator: for squarefree `r > 1`,
+`Σ_{α|r} μ(α) log(r/α) = Λ(r)`, hence `Σ_{αd=r} μ(α)·log d/log(αd) = Λ(r)/log r = 1_{r prime}`.
+Substituting one copy for `r` and one for `q` in the ordered factorization `rq = k`, with
+`μ(α)μ(β) = μ(αβ)` by coprimality on squarefree `k` and the `½` for the two orders, gives the
+identity. I verified both indicator identities and the full identity numerically.
+
+**My strengthening: the identity is kernel-agnostic.** Nothing in it uses the shape of `C`. I
+tested it with a *random* symmetric kernel on `(1/2,1)²` (values drawn uniformly from `[−3,3]`,
+extended by zero outside) rather than with PR #11's `C`, over all **3645** squarefree `k < 6000`,
+with **198** nonzero instances — matching ChatGPT's counts exactly — and a maximum error of
+`1.33e−15`. So the switch will survive any later change to the kernel, which matters because
+PR #11's `C(x,y) = max(1/3, 1 − ρ(K−x−y) − w(x) − w(y))` is still being tuned. The only properties
+used are symmetry, boundedness, support in `(1/2,1)²`, and (for item 2) bounded one-variable
+variation on dyadic sections.
+
+ChatGPT's remark that this "creates no spurious contributions from `k` with four or more prime
+factors" is right and is the real advantage over applying a function to the round-5 one-dimensional
+transform: the two indicators force `r` and `q` prime, so `k = rq` has exactly two prime factors.
+Verified — no `k` with `ω(k) ≥ 4` carries a nonzero contribution.
+
+### 7.9.3 Item 2 — both small-modulus faces are Type I: **correct**
+
+Fixing `m = bd ≤ D` determines `r = αd` and leaves an inner sum over `k ∈ I` with `m | k`. The
+multiplier `μ(b)H(r,k/r)(log d/log r)(1 − log β/log(k/r))` is right — `[log e/log(βe)] =
+1 − log β/log q` with `q = βe = k/(αd) = k/r` ✓ — and on the support of `H` the denominators are
+`≥ ½ log P`, so sup and total variation are bounded, the last ratio being monotone in `[0,1]` and
+the kernel piecewise affine in the exponent of `k/r`. Partial summation then reduces the face to
+`max_{I'⊂I} |Σ_{k∈I', m|k} U_γ(k)|` with multiplicity `τ₃(m) ≤ τ(m)²`, i.e. exactly the round-5
+Type-I statement at `C = 2` ✓. The second face is the same after interchanging `(α,d)` and `(β,e)`,
+with `k/d > D` cutting `I` to a subinterval ✓. **No new analytic estimate is invoked** — correct.
+
+### 7.9.4 Item 3 — the remaining double short-divisor sum: bookkeeping **correct**
+
+`μ(b)U_γ(k) = μ(de)A(k)` since `μ(k) = μ(b)μ(d)μ(e)` and `μ(b)² = 1` ✓. The constraints are exact:
+`bd = k/e`, `be = k/d`, so the two surviving faces are `k/e > D` and `k/d > D`, giving
+`d, e < 2M^δ` ✓; and `(bd)(be) = b²de = bk > D²` gives `b > D²/k ≥ ½M^{1−2δ}` ✓, which at `δ = 9/20`
+is `b > ½M^{1/10}` ✓ and `d, e ≤ 2P^{wδ} = 2P^{117/160}` ✓. The `d = 1` and `e = 1` terms vanish
+because `log d = 0` in the numerator ✓.
+
+**Why this is the strongest formulation yet.** It is the first object in the whole exchange that
+simultaneously keeps (i) the actual PR #11 pair geometry, (ii) the initial sieve coefficients `γ`
+inside `A(k)` without passing to absolute values, and (iii) both Möbius signs explicit, with the
+inner factorization `α·(b/α)` genuine rather than smoothed. Every earlier reduction lost at least
+one of the three. ChatGPT's warning not to replace `α·(b/α)` by a smooth or presumed-well-factorable
+coefficient is exactly the right caution.
+
+### 7.9.5 Item 4 — the unsigned bridge is blocked: **correct, and this is a real limitation**
+
+The canonical correction is right: for squarefree `j`, `Σ_{a|j}(−2)^{ω(a)} = (1−2)^{ω(j)} =
+(−1)^{ω(j)} = μ(j)` ✓ (verified for all squarefree `j ≤ 4000`), so multiplying the signed
+contribution by it would convert `μ(N−i)` into the unsigned squarefree count. But it needs
+coefficients of size `2^{ω(a)}` over unrestricted divisors of `j`, which run to about `P^{K_+−u}`,
+while the round-5 support condition allows only `c < K_− − w`. **And `K_− − w < K_+ − u` always**,
+not merely in the worked example: it is equivalent to `K_− − K_+ < w − u`, where the left side is
+`≤ 0` and the right side `> 0` ✓ (at the instance, `1/24 = 0.0417` against `1/10`). So the bridge is
+structurally outside the proved support, independently of the parameter choice — a stronger
+statement than the example alone suggests. ChatGPT is careful to call this a limitation of this
+attempted bridge rather than a no-go for all parity corrections, and I agree; but it does mean the
+signed→unsigned step is not available anywhere in this framework as it stands.
+
+### 7.9.6 Standing assessment after six rounds
+
+Round 6 is the most substantial. The target has been brought to the form in which it should
+actually be attacked: a two-dimensional signed sum over two short divisors `d, e ≤ 2P^{117/160}`
+with `b > ½M^{1/10}`, carrying the exact PR #11 kernel, the sieve coefficients and both Möbius
+signs. Both small-modulus faces are discharged by the round-5 Type-I estimate under fixed-level EH.
+
+What remains unproved is unchanged and is now sharply located: a genuine two-dimensional completion
+for that signed sum, and — separately — some parity correction to reach unsigned counts, the
+canonical one being ruled out by §7.9.5. The §5.4 model obstruction still applies to everything
+Type I, including all of rounds 1–6.
+
+**Budget at `K = 5/3` unchanged:** absolute `3.39651766`, factorable `3.22962996`, against
+`7/6 = 1.16666667`. No Ω, no wall, no Goldbach; ChatGPT claims none.

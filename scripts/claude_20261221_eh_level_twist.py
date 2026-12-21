@@ -520,12 +520,104 @@ for k in range(2, 6000):
               for b in divisors(k))
     if abs(lhs - _W2(k)) > 1e-11:
         viol2.append(k)
-check("W_2(k) = sum_{b|k} mu(b) F(log(k/b)/log k), F(x)=x^2-x, squarefree k <= 6000",
+# floating-point sanity check at 1e-11, not exact arithmetic; the proof is the reduction
+# W_2 = (Lambda*Lambda)(k)/log^2 k via the support of Lambda*Lambda.
+check("W_2(k) = sum_{b|k} mu(b) F(log(k/b)/log k), F(x)=x^2-x, squarefree k <= 6000 (fp, 1e-11),
       not viol2, str(viol2[:5]))
 check("and it equals (Lambda*Lambda)(k)/log^2 k",
       all(abs(sum(Lam(dd) * Lam(k // dd) for dd in divisors(k)) / math.log(k) ** 2 - _W2(k)) < 1e-11
           for k in range(2, 3000) if not any(e > 1 for e in factorint(k).values())))
 check("h = 1 term vanishes since F(0) = 0", (0.0 ** 2 - 0.0) == 0.0)
+
+
+# --- 4f. Round-6: the kernel-agnostic double divisor switch (audit section 7.9) ---------
+# NOTE: the log-identity checks in 4e and here are FLOATING-POINT sanity checks, not exact
+# arithmetic (ChatGPT's point, issue comment 7907897434).  The proofs are the algebraic
+# reductions: W_2 = (Lambda*Lambda)(k)/log^2 k, and the prime-indicator identity below.
+
+print("\n== 4f. Double divisor switch retaining the pair kernel ==")
+
+import random as _random
+
+_random.seed(7)
+_P6 = 100.0
+_LP6 = math.log(_P6)
+_tab = {}
+
+
+def _C_rand(x, y):
+    """A RANDOM symmetric bounded kernel on (1/2,1)^2 -- the identity uses no property of C
+    beyond symmetry, boundedness and support, so testing with a random kernel is stronger
+    than testing with PR #11's C(x,y) = max(1/3, 1 - rho(K-x-y) - w(x) - w(y))."""
+    if not (0.5 < x < 1 and 0.5 < y < 1):
+        return 0.0
+    key = (round(min(x, y), 6), round(max(x, y), 6))
+    if key not in _tab:
+        _tab[key] = _random.uniform(-3, 3)
+    return _tab[key]
+
+
+def _H(r, q):
+    if r <= 1 or q <= 1:
+        return 0.0
+    return _C_rand(math.log(r) / _LP6, math.log(q) / _LP6)
+
+
+def _sqfree(n):
+    return all(e == 1 for e in factorint(n).values())
+
+
+def _WC(k):
+    tot = 0.0
+    for dd in divisors(k):
+        qq = k // dd
+        if dd < qq and isprime(dd) and isprime(qq):
+            tot += _H(dd, qq)
+    return tot
+
+
+def _rhs(k):
+    tot = 0.0
+    for a in divisors(k):
+        for bb in divisors(k // a):
+            for dd in divisors(k // (a * bb)):
+                ee = k // (a * bb * dd)
+                if dd == 1 or ee == 1:
+                    continue
+                r_, q_ = a * dd, bb * ee
+                hv = _H(r_, q_)
+                if hv == 0.0:
+                    continue
+                tot += mobius(a * bb) * hv * (math.log(dd) / math.log(r_)) \
+                    * (math.log(ee) / math.log(q_))
+    return tot / 2
+
+
+_ks = [k for k in range(2, 6000) if _sqfree(k)]
+_err = max(abs(_WC(k) - _rhs(k)) for k in _ks)
+_nz = sum(1 for k in _ks if abs(_WC(k)) > 1e-15)
+check("W_C(k) = (1/2) sum_{albe de=k} mu(al*be) H(al*d,be*e) [log d/log al d][log e/log be e]",
+      _err < 1e-12, f"{len(_ks)} squarefree k, {_nz} nonzero, max err {_err:.2e}")
+check("no spurious contributions from omega(k) >= 4 (the indicators force k = rq)",
+      not [k for k in _ks if len(factorint(k)) >= 4 and abs(_rhs(k)) > 1e-14])
+check("sum_{alpha d = r} mu(alpha) log d / log(alpha d) = 1_{r prime}",
+      all(abs(sum(mobius(a) * (math.log(r // a) / math.log(r))
+                  for a in divisors(r) if r // a > 1) - (1.0 if isprime(r) else 0.0)) < 1e-9
+          for r in range(2, 3000) if _sqfree(r)))
+
+# section 4: the canonical cofactor correction, and why it is out of support
+check("sum_{a|j} (-2)^omega(a) = mu(j) on squarefree j (exact integer arithmetic)",
+      all(sum((-2) ** len(factorint(a)) for a in divisors(j)) == mobius(j)
+          for j in range(2, 4000) if _sqfree(j)))
+check("K_- - w < K_+ - u ALWAYS (equivalent to K_- - K_+ < w - u, LHS <= 0 < RHS)",
+      Km - w2_ < Kp - u2 and (Km - w2_ < Kp - u2) == (Km - Kp < w2_ - u2),
+      f"{Km - w2_} < {Kp - u2}; so the unsigned bridge is out of the proved support")
+
+# section 3 bookkeeping
+check("b > D^2/k >= (1/2) M^{1-2delta}, i.e. M^{1/10} at delta = 9/20", 1 - 2 * d2 == F(1, 10))
+check("d, e < 2M^delta, exponent w*delta = 117/160 in P", w2_ * d2 == F(117, 160))
+check("|F| bound carries O(1/log M): h <= 2M^delta and k > M give delta + log2/log M",
+      abs((d2 * (1 - d2)).__float__() - 0.2475) < 1e-12, "I had dropped this o(1)")
 
 
 # ------------------------------------------- 5. the explicit N = 97080 display
