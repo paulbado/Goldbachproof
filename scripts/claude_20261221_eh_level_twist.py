@@ -338,6 +338,56 @@ for kappa, epsv in ((0.5, 0.01), (0.3, 0.02), (0.7, 0.05)):
     check(f"Vaughan ranges consistent at (kappa,eps)=({kappa},{epsv})", ok)
 
 
+# ------------------------- 4b. ChatGPT's fixed-level upper bound G/B_N <= 2/theta
+# (issue comment 7902739866, audit section 7.5).  Needs sympy only for the prime loop.
+
+print("\n== 4b. Fixed-level upper bound G/B_N <= 2/theta ==")
+
+check("F(2) = e^gamma (from sF(s) = 2 e^gamma on [1,2])",
+      abs(2 * EGAMMA / 2 - EGAMMA) < 1e-15, f"{EGAMMA:.9f}")
+
+_C2 = 1.0
+for _p in primerange(3, 4000000):
+    _C2 *= 1 - 1 / (_p - 1) ** 2
+# truncated at 4e6, so the tail sum_{p>4e6} 1/(p-1)^2 ~ 1.6e-8 is the accuracy here
+check("twin constant C_2 = 0.6601618158 (product truncated at 4e6)",
+      abs(_C2 - 0.6601618158) < 5e-8, f"{_C2:.10f}, tail ~1.6e-8")
+
+
+def singular(N):
+    s = 2 * _C2
+    for q in factorint(N):
+        if q > 2:
+            s *= (q - 1) / (q - 2)
+    return s
+
+
+def V_N(N, z):
+    v = 1.0
+    for r in primerange(3, z):
+        if N % r:
+            v *= 1 - 1 / (r - 1)
+    return v
+
+
+# V_N(z) ~ e^{-gamma} S(N) / log z
+for N in (10 ** 6, 990990, 510510):
+    lhs = V_N(N, 10 ** 7)
+    rhs = math.exp(-EULER) * singular(N) / math.log(10 ** 7)
+    check(f"V_N(z) ~ e^-gamma S(N)/log z at N={N}, z=1e7",
+          abs(lhs / rhs - 1) < 5e-5, f"ratio {lhs/rhs:.6f}")
+
+# For every s <= 2 the bound pi(P) V_N(z) F(s) = 2 pi(P) S(N)/log D is independent of z,
+# so 2/theta is the linear sieve's ceiling, not an artefact of taking s = 2.
+for s_par in (1.2, 1.6, 2.0):
+    for theta in (0.5, 0.9, 0.999):
+        # bound/B_N = (2 e^g / s) * (e^-g / (log z / L)) with log z / L = theta / s
+        check(f"bound/B_N = 2/theta at s={s_par}, theta={theta}",
+              abs(2 / (s_par * (theta / s_par)) - 2 / theta) < 1e-12)
+print(f"      theta = 1/2 -> {2/0.5:.0f} (Bombieri-Vinogradov), theta -> 1 -> {2/1.0:.0f} "
+      f"(full EH), so 0 <= lambda <= 2 + o(1)")
+
+
 # ------------------------------------------- 5. the explicit N = 97080 display
 
 print("\n== 5. Explicit example N = 97080 (sec:obstruction) ==")

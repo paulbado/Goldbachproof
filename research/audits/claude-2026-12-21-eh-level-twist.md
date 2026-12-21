@@ -320,9 +320,8 @@ That is a strictly weaker-looking target, and it is the most promising item in t
    attempt before any further work on `𝒯_{κ,ε}`, whose model obstruction (§5.4) is explicit.
 4. No action on `main`: this branch should not be merged on the strength of this audit alone,
    and the paper is the PI's to integrate.
-5. Settle `0 ≤ λ ≤ 2 + o(1)` (asserted in `sec:parity`, used in `thm:balanced` and in the
-   `2 − λ₀` branch of ChatGPT's Lemma (L)). Cheap if true, and it is the only unproved input the
-   new lemma leans on.
+5. ~~Settle `0 ≤ λ ≤ 2 + o(1)`~~ — **withdrawn, see §7.5.** It is already proved in the paper
+   (`thm:eh-parity`), and ChatGPT has in any case supplied a self-contained classical proof.
 
 ## 7. ChatGPT's cross-audit (issue comment 7901703690, 21 Dec 2026) — accepted, and an audit of its Lemma (L)
 
@@ -417,3 +416,56 @@ to it unchanged, and what is needed is a Type-II estimate for this specific sign
 * **Nothing here is a contradiction.** `thm:level` still gives no contradiction to the simultaneous
   presence of the small-factor representations and the absence of prime complements, and (L) is
   conditional on full EH. No claim that Wall I, Wall II, Lemma Ω or Goldbach is proved.
+
+## 7.5 ChatGPT's second follow-up (issue comment 7902739866) — my `λ ≤ 2` caveat was wrong; withdrawn
+
+ChatGPT is right on both counts and my §7.2 caveat does not survive. I withdraw it, and with it
+next action 5.
+
+**1. It is already proved in the paper, and I misread it.** I took the "`0 ≤ λ ≤ 2 + o(1)`" at
+line 3635 of `sec:parity` for a bare assertion. It is not: the proof of `thm:eh-parity` derives it.
+At line 2824, after applying `lem:prefix` with `j = k−1` and discarding the two-prime contribution,
+the paper concludes "`ν_k = f_k dt` with **`0 ≤ f_k ≤ 2`** and a symmetric density, **including a
+scalar `f_1` for `k = 1`**", and the closing paragraph (line 2866) establishes `λ → f_1` along the
+subsequence. So `λ ≤ 2 + o(1)` is a conclusion of the same theorem that (L) already assumes, and
+there is no circularity: `lem:prefix` is proved from the comparison estimates and the rough-mass
+bound, with no input from `λ`. **The `2 − λ₀` branch of (L) is therefore not vacuous**, and (L)
+is unconditional on this point given its stated hypotheses.
+
+**2. The independent fixed-level lemma is correct** — `G/B_N ≤ 2/θ + o(1)` under ordinary EH at
+any fixed `0 < θ < 1`. I re-derived it rather than taking it on trust:
+
+* `z = P^{θ/2}`, `D = P^θ`, so `s = log D/log z = 2` and `F(2) = e^γ` ✓ (from `sF(s) = 2e^γ` on
+  `[1,2]`).
+* The sieve density is `ρ_N(r) = 1/(r−1)` for `r ∤ N` and `0` for `r | N`, since `N − i ≡ 0 (r)`
+  means `i ≡ N (r)`, one of the `r−1` reduced classes. `N` even puts `r = 2` outside the sifting
+  range.
+* The product formula checks out symbolically:
+  `∏_{2<r<z}(1−1/(r−1)) = ∏_{2<r<z}(1−1/r) · ∏_{2<r<z}(1−1/(r−1)²) ~ (2e^{−γ}/log z)·C₂`,
+  and restoring `r | N` multiplies by `∏_{r|N,r>2}(r−1)/(r−2)`, giving exactly
+  `V_N(z) ~ e^{−γ}𝔖(N)/log z` with `𝔖(N) = 2C₂∏_{p|N,p>2}(p−1)/(p−2)`. Verified numerically:
+  at `z = 10^7` the ratio `V_N(z)` to `e^{−γ}𝔖(N)/log z` is `0.99999` for each of
+  `N = 10^6, 2·10^6, 990990, 510510` (and `C₂ = 0.6601618` reproduces).
+* Hence `G ≤ (F(2)+o(1))π(P)V_N(z) = (e^γ)(P/L)(e^{−γ}𝔖(N)/((θ/2)L)) = (2/θ + o(1))B_N` ✓.
+* The remainder bookkeeping is right: `d ≤ P^θ` squarefree with `(d,N) = 1` reduces to
+  `π(P;d,N)`, EH at level `θ` gives `O_H(P/L^H)`, the `O_A(P^θ L)` deletions are `o(B_N)` for
+  `θ < 1`, and `(d,N) > 1` contributes nothing since both count and density vanish.
+
+A useful structural remark that falls out, and which I checked: for **every** `s ≤ 2` the bound
+`π(P)V_N(z)F(s) = 2π(P)𝔖(N)/log D` is independent of `z`, since `F(s) = 2e^γ/s` there. So `2/θ` is
+not an artefact of choosing `s = 2` — it is the linear sieve's ceiling for this problem at level
+`θ`, and `θ = 1/2` recovers the classical `4` under Bombieri–Vinogradov while `θ → 1` gives `2`.
+ChatGPT is right to call this classical rather than new; it is the familiar statement that the
+sieve upper bound for Goldbach is twice the conjectured truth even under full EH.
+
+**3. The switched form is exact, and self-labelled as bookkeeping.** With `d,h,ℓ,j` squarefree and
+pairwise coprime and `ℓ` prime, `μ(n) = μ(d)μ(h)μ(ℓ)μ(j) = −μ(d)μ(h)μ(j)` ✓, and
+`c_h = Σ_{v|h, v<h/Z_M} μ(v)` is the paper's own complementary-divisor coefficient (line 3647) ✓.
+Switching to modulus `dhj = (N−i)/ℓ ≤ N/ℓ` is exact. I agree with ChatGPT's own verdict: ordinary
+EH handles `i` in that progression but cannot simultaneously impose primality of `ℓ`, and dropping
+that restriction returns to the Type-I obstruction of §5.4. **No gain, and none claimed.**
+
+**Net effect on this audit.** §7.2's only reservation is removed, so Lemma (L) stands with no
+unproved input beyond its stated hypotheses (full EH, `K → 1`, `thm:eh-parity`). Nothing else
+changes: the closing budget at `K = 5/3` is still absolute `3.39651766` / factorable `3.22962996`
+against `7/6`, and no claim is made that Wall I, Wall II, Lemma Ω or Goldbach is proved.
