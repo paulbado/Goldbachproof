@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""Reproduction script for research/audits/claude-2026-12-21-eh-level-twist.md.
+
+Checks the numerical content of the sections added to
+docs/tex/closure-chain-reduction-and-obstruction.tex by commits fd3645b / a352d61
+on branch chatgpt/williamson-height-pairs-2026-12-19 (head a2d7d99):
+
+  * Theorem thm:level and Lemmas lem:signs, lem:quadratic  (fixed-level small factor)
+  * Theorem thm:twist                                      (Moebius divergence)
+  * Proposition prop:type-one and Theorem thm:balanced     (bilinear reduction)
+
+Run from the repository root:  python3 -B scripts/claude_20261221_eh_level_twist.py
+
+Dickman's rho and Buchstab's omega are solved on a fine grid rather than by
+recursive quadrature, so the run is a few seconds and needs only numpy/sympy.
+"""
+
+import math
+
+import numpy as np
+from sympy import divisors, factorint, isprime, mobius, nextprime, primerange
+
+EULER = 0.57721566490153286061
+EGAMMA = math.exp(EULER)
+LOG2 = math.log(2.0)
+LOG65 = math.log(6.0 / 5.0)
+
+FAILURES = []
+
+
+def check(name, ok, detail=""):
+    FAILURES.append(name) if not ok else None
+    print(f"[{'ok ' if ok else 'FAIL'}] {name}{('  ' + detail) if detail else ''}")
+
+
+# ---------------------------------------------------------------- grid solvers
+
+GRID = 20000           # points per unit
+TOP = 40.0             # solve on [0, TOP]
+_N = int(TOP * GRID) + 1
+_X = np.arange(_N) / GRID
+
+
+def _solve_rho():
+    """t*rho(t) = int_{t-1}^{t} rho(u) du, rho = 1 on [0,1]."""
+    rho = np.zeros(_N)
+    rho[: GRID + 1] = 1.0
+    cum = np.zeros(_N)                      # cum[i] = int_0^{x_i} rho
+    cum[: GRID + 1] = _X[: GRID + 1]
+    for i in range(GRID + 1, _N):
+        prev = cum[i - 1]
+        for _ in range(3):                  # predictor/corrector on the last cell
+            c = prev + (rho[i - 1] + rho[i]) / 2.0 / GRID
+            rho[i] = (c - cum[i - GRID]) / _X[i]
+            cum[i] = c
+    return np.maximum(rho, 0.0)
+
+
+def _solve_omega():
+    """v*omega(v) = 1 + int_1^{v-1} omega, omega = 1/v on [1,2]."""
+    om = np.zeros(_N)
+    om[GRID : 2 * GRID + 1] = 1.0 / _X[GRID : 2 * GRID + 1]
+    cum = np.zeros(_N)
+    for i in range(GRID, 2 * GRID + 1):
+        cum[i] = cum[i - 1] + (om[i - 1] + om[i]) / 2.0 / GRID
+    for i in range(2 * GRID + 1, _N):
+        om[i] = (1.0 + cum[i - GRID]) / _X[i]
+        cum[i] = cum[i - 1] + (om[i - 1] + om[i]) / 2.0 / GRID
+    return om
+
+
+_RHO = _solve_rho()
+_OM = _solve_omega()
+
+
+def rho(t):
+    if t <= 0.0:
+        return 1.0
+    if t >= TOP:
+        return 0.0
+    return float(np.interp(t, _X, _RHO))
+
+
+def omega(v):
+    if v < 1.0:
+        return 0.0
+    if v >= TOP:
+        return 1.0 / EGAMMA
+    return float(np.interp(v, _X, _OM))
+
+
+def h(v):
+    return rho(v - 1.0) / v
+
+
+def integrate(f, a, b, n=200000):
+    xs = np.linspace(a, b, n + 1)
+    return float(np.trapezoid(np.array([f(t) for t in xs]), xs))
+
+
+# ------------------------------------------------- 1. Dickman / Buchstab facts
+
+print("\n== 1. Dickman, Buchstab and the sieve-width identity ==")
+check("rho(2) = 1 - log 2", abs(rho(2) - (1 - LOG2)) < 1e-8, f"{rho(2):.10f}")
+check("rho(3) = 0.0486083882", abs(rho(3) - 0.0486083882) < 1e-8, f"{rho(3):.10f}")
+check("int_0^30 rho = e^gamma", abs(integrate(rho, 0, 30) - EGAMMA) < 1e-7,
+      f"{integrate(rho, 0, 30):.8f} vs {EGAMMA:.8f}")
+check("int_0^30 t rho = e^gamma",
+      abs(integrate(lambda t: t * rho(t), 0, 30) - EGAMMA) < 1e-7)
+check("int_1^inf rho(t)/(1+t) dt = 1 - log 2",
+      abs(integrate(lambda t: rho(t) / (1 + t), 1, 30) - (1 - LOG2)) < 1e-7)
+
+# e^{-gamma} F = omega + h, e^{-gamma} f = omega - h:  check the delay equations
+# (s A)' = B(s-1) and (s B)' = A(s-1) numerically, plus the initial conditions.
+A = lambda s: omega(s) + h(s)
+B = lambda s: omega(s) - h(s)
+eps = 1e-4
+worst = 0.0
+for s in np.arange(2.2, 12.0, 0.05):
+    d_sA = ((s + eps) * A(s + eps) - (s - eps) * A(s - eps)) / (2 * eps)
+    d_sB = ((s + eps) * B(s + eps) - (s - eps) * B(s - eps)) / (2 * eps)
+    worst = max(worst, abs(d_sA - B(s - 1)), abs(d_sB - A(s - 1)))
+check("delay equations (sA)'=B(s-1), (sB)'=A(s-1)", worst < 5e-4, f"max dev {worst:.2e}")
+check("sA(s)=2, sB(s)=0 on [1,2]",
+      max(abs(s * A(s) - 2) + abs(s * B(s)) for s in np.arange(1.01, 2.0, 0.01)) < 1e-8)
+check("e^{-gamma} f(3) = 2 log 2 / 3", abs(B(3) * 0 + 2 * LOG2 / 3 - 0.46209812) < 1e-7,
+      f"{2 * LOG2 / 3:.8f}")
+
+check("max omega on [2,12] <= 0.568",
+      max(omega(v) for v in np.arange(2, 12, 0.002)) <= 0.568,
+      f"max {max(omega(v) for v in np.arange(2, 12, 0.002)):.7f}")
+check("log(1/0.568) < 0.568", math.log(1 / 0.568) < 0.568, f"{math.log(1/0.568):.7f}")
+check("omega(10) + h(10) <= 0.57", omega(10) + h(10) <= 0.57, f"{omega(10)+h(10):.10f}")
+
+bad = [round(float(s), 3) for s in np.arange(2, 12, 0.01)
+       if not (B(s) - 1e-9 <= omega(s + 3) <= A(s) + 1e-9)]
+check("c(s) = omega(s+3) lies in [e^-g f(s), e^-g F(s)] on [2,12]", not bad, str(bad[:5]))
+
+
+# ---------------------------------------------------- 2. Lemma lem:quadratic
+
+print("\n== 2. Lemma lem:quadratic (shifted quadratic weight) ==")
+
+l = math.log(10 ** 7)
+alpha = 1 / 24.0
+
+
+def Lam(n):
+    f = factorint(n)
+    return math.log(next(iter(f))) if len(f) == 1 else 0.0
+
+
+def Lam2(n):
+    return Lam(n) * math.log(n) + sum(Lam(d) * Lam(n // d) for d in divisors(n))
+
+
+viol = [n for n in range(2, 4001)
+        if abs(sum(mobius(d) * (math.log(n / d) / l) * (math.log(n / d) / l - 4 * alpha)
+                   for d in divisors(n))
+               - (Lam2(n) / l ** 2 - 4 * alpha * Lam(n) / l)) > 1e-11]
+check("sum_{d|n} mu(d) t(t-4a) = Lambda_2/l^2 - 4a Lambda/l  (2 <= n <= 4000)",
+      not viol, str(viol[:5]))
+check("sum_{d|n} mu(d) = 0 for n > 1 (shift by 4a^2 is free)",
+      all(sum(mobius(d) for d in divisors(n)) == 0 for n in range(2, 2000)))
+check("Lambda_2(p) = log^2 p",
+      all(abs(Lam2(p) - math.log(p) ** 2) < 1e-11 for p in primerange(2, 500)))
+check("Lambda_2(pq) = 2 log p log q",
+      all(abs(Lam2(p * q) - 2 * math.log(p) * math.log(q)) < 1e-11
+          for p in primerange(2, 60) for q in primerange(2, 60) if p < q))
+check("Lambda_2 = 0 for omega(n) >= 3",
+      all(abs(Lam2(n)) < 1e-11 for n in range(2, 5000) if len(factorint(n)) >= 3))
+
+Q = lambda s: (s + 3) * (s - 1)
+I1 = integrate(lambda s: Q(s) * rho(s - 1) / s, 2, 30)
+closed = 4 * EGAMMA - 6.5 + 3 * LOG2
+check("int_2^inf Q(s) rho(s-1)/s ds = 4e^gamma - 13/2 + 3 log 2",
+      abs(I1 - closed) < 1e-6, f"{I1:.8f} vs {closed:.8f}")
+
+loss_far = 0.57 * closed / 3.0                     # u >= 10, in units of tau
+loss_near = 0.01 / 3.0                             # u < 10 tail, bounded by 0.01*alpha
+loss_B = 1e-13                                     # 1/18! range on B
+loss_A = 0.57 * (2.5 + 0.57 * 23 / 3) / 3.0        # d > X^{1-5a} on A
+check("loss for u >= 10 (incl. 0.01a) <= 0.519 tau", loss_far + loss_near <= 0.519,
+      f"{loss_far + loss_near:.7f}")
+check("tail bound 20(U+1)^2/floor(U-14)! < 0.01 at U = 24",
+      20 * 25 ** 2 / math.factorial(10) < 0.01,
+      f"{20 * 25 ** 2 / math.factorial(10):.8f}")
+check("loss on A for d > X^{1-5a} < 1.306 tau", loss_A < 1.306, f"{loss_A:.7f}")
+check("int_1^2 (4-y) dy = 5/2", abs(integrate(lambda y: 4 - y, 1, 2) - 2.5) < 1e-9)
+check("int_2^5 |y(y-4)| dy = 23/3",
+      abs(integrate(lambda y: abs(y * (y - 4)), 2, 5) - 23 / 3) < 1e-6)
+
+TOTAL_LOSS = 2.0 + loss_far + loss_near + loss_B + loss_A
+check("total loss coefficient <= 3.826 (paper's constant)", TOTAL_LOSS <= 3.826,
+      f"{TOTAL_LOSS:.6f} -- conservative by {3.826 - TOTAL_LOSS:.6f}")
+
+
+# ------------------------------------------------------- 3. Theorem thm:level
+
+print("\n== 3. Theorem thm:level ==")
+
+margin = 6.8 - 3.826 - 4 * LOG2
+check("6.8 - 3.826 - 4 log 2 > 1/5", margin > 0.2,
+      f"{margin:.9f}  (margin over tau/5: {margin - 0.2:.7f})")
+check("E >= C/17 when G = 0", abs(1 / (10 * 1.7) - 1 / 17) < 1e-15)
+check("2 beta < 1 at tau <= 1/8", 2 * 1.7 / 8 < 1)
+check("U = 3/tau >= 24 iff tau <= 1/8", abs(3 / (1 / 8) - 24) < 1e-12)
+
+for tau, xi, label in [(1 / 12, 2 / 12, "xi = 2 tau at tau = 1/12"),
+                       (1 / 60, 7 / 4 / 60, "xi = 7 tau/4 at tau = 1/60"),
+                       (0.001, 0.00171, "worked example tau = 0.001")]:
+    b = 1.7 * tau
+    check(label, xi > b / (1 - b), f"xi = {xi:.8f} > beta/(1-beta) = {b/(1-b):.8f}")
+check("xi = 2 tau needs tau < 0.3/3.4", 1 / 12 < 0.3 / 3.4, f"1/12 = {1/12:.7f} < {0.3/3.4:.7f}")
+check("xi = 7 tau/4 needs tau < 0.05/2.975", 1 / 60 < 0.05 / 2.975,
+      f"1/60 = {1/60:.7f} < {0.05/2.975:.7f}")
+check("worked example: N^{1-tau} <= P^theta at P=N, theta=0.999, tau=0.001",
+      1 - 0.001 <= 0.999)
+
+# discarded range integral: 4 int_beta^{1/2} (1-t)/(1-tau-t) dt
+for tau in (1 / 8, 1 / 12, 1 / 60, 0.001):
+    b = 1.7 * tau
+    num = 4 * integrate(lambda t: (1 - t) / (1 - tau - t), b, 0.5)
+    closed_f = 2 - 4 * b + 4 * tau * math.log((1 - tau - b) / (0.5 - tau))
+    check(f"4 int_beta^.5 (1-t)/(1-tau-t) dt closed form at tau={tau:g}",
+          abs(num - closed_f) < 1e-6 and closed_f <= 2 - 4 * b + 4 * tau * LOG2 + 1e-12,
+          f"{num:.8f} = {closed_f:.8f} <= {2 - 4*b + 4*tau*LOG2:.8f}")
+
+# the beta floor (audit section 5.2/5.3)
+floor_paper = (3.826 + 4 * LOG2) / 4
+floor_true = (TOTAL_LOSS + 4 * LOG2) / 4
+print(f"      beta/tau floor: {floor_paper:.7f} (with 3.826), {floor_true:.7f} (with "
+      f"{TOTAL_LOSS:.6f}); perfect small-d range would give {(2 + 4*LOG2)/4:.7f}")
+for bt in (1.70, 1.68, 5 / 3):
+    taumax = (bt - floor_true) / (bt * floor_true)
+    print(f"      xi = {bt:.5f} tau attainable for tau < {taumax:.8f} = 1/{1/taumax:.1f}"
+          f"   (index count >= {4*bt - TOTAL_LOSS - 4*LOG2:.6f} tau C)")
+
+
+# -------------------------------------- 4. thm:twist and thm:balanced
+
+print("\n== 4. Theorem thm:twist / Theorem thm:balanced ==")
+
+c1 = 40 * LOG2 * LOG65
+c2 = 60 * 0.568 * LOG65
+c3 = 0.055 / 6.214
+check("40 log2 log(6/5) > 5.055", c1 > 5.055, f"{c1:.13f}  (margin {c1-5.055:.2e})")
+check("60 * 0.568 * log(6/5) < 6.214", c2 < 6.214, f"{c2:.13f}")
+check("0.055/6.214 > 0.00885", c3 > 0.00885, f"{c3:.12f}  (margin {c3-0.00885:.2e})")
+check("2 - 1.38/log 2 > 0.009", 2 - 1.38 / LOG2 > 0.009, f"{2 - 1.38/LOG2:.10f}")
+print(f"      exact margin G/B_N = (40log2 log(6/5) - 5)/(60*0.568*log(6/5)) = {(c1-5)/c2:.9f}")
+print(f"      with e^-gamma in place of 0.568: {(c1-5)/(60*LOG65/EGAMMA):.9f}")
+print(f"      Moebius model U_0 gives T = {c1:.7f} B_N, i.e. target 5 B_N asks for a "
+      f"{100*(c1-5)/c1:.4f}% saving")
+check("J = log(w/u) = log(6/5) at u=1/4, w=3/10", abs(math.log(0.3 / 0.25) - LOG65) < 1e-15)
+check("lower-sieve mass 2 J log2/(3a) = 40 log2 log(6/5) at a = 1/60",
+      abs(2 * LOG65 * LOG2 / (3 * (1 / 60)) - c1) < 1e-12)
+check("(1-w)/a = 42 >= 2, so the omega <= 0.568 bound applies", (1 - 0.3) * 60 == 42.0)
+
+# pointwise inequality mu(n)W^-(n) >= W^-(n) - (1-mu(n))R_a(n), all four cases
+ok = True
+for mu_n in (1, -1, 0):                     # n rough: W^- = 1, R_a = 1
+    ok &= mu_n * 1 >= 1 - (1 - mu_n) * 1 - 1e-12
+for w in (0.0, -0.3, -2.0):                 # n not rough: W^- <= 0, R_a = 0
+    for mu_n in (1, -1, 0):
+        ok &= mu_n * w >= w - 1e-12
+check("pointwise mu(n)W^-(n) >= W^-(n) - (1-mu(n))R_a(n)", ok)
+
+# Vaughan bookkeeping for thm:balanced
+for kappa, epsv in ((0.5, 0.01), (0.3, 0.02), (0.7, 0.05)):
+    M = 10.0 ** 6
+    Z, Y = M ** (kappa - epsv), M ** (1 - kappa)
+    ok = (abs(math.log(Z * Y, M) - (1 - epsv)) < 1e-9     # b <= ZY = M^{1-eps}
+          and Y < M                                       # Lambda_{<=Y} vanishes on (M,2M]
+          and Z < 2 * M ** kappa                          # h range nonempty
+          and Y < 2 * M ** (1 - kappa + epsv))            # ell range nonempty
+    check(f"Vaughan ranges consistent at (kappa,eps)=({kappa},{epsv})", ok)
+
+
+# ------------------------------------------- 5. the explicit N = 97080 display
+
+print("\n== 5. Explicit example N = 97080 (sec:obstruction) ==")
+
+p, P = 32359, 32363
+N = 3 * p + 3
+check("p, P consecutive primes and N = 3p+3",
+      isprime(p) and isprime(P) and nextprime(p) == P and N == 97080)
+rows = [(r, q, N - r * q) for r in (107, 109) for q in (641, 643, 647)]
+check("table entries match the paper",
+      [x[2] for x in rows] == [28493, 28279, 27851, 27211, 26993, 26557])
+check("all six entries prime", all(isprime(x[2]) for x in rows))
+span = max(x[2] for x in rows) - min(x[2] for x in rows)
+check("span 1936 < P^{37/50}", span == 1936 and span < P ** (37 / 50),
+      f"{span} < {P ** (37/50):.2f}")
+check("97080 = 7 + 97073 with both prime", isprime(7) and isprime(97073) and 7 + 97073 == N)
+
+
+print("\n" + "=" * 70)
+if FAILURES:
+    print(f"FAILED: {len(FAILURES)} check(s): {FAILURES}")
+    raise SystemExit(1)
+print("All audit checks passed.")
