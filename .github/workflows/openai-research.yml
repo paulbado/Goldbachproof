@@ -1,10 +1,17 @@
-name: Goldbach API research (manual pilot)
+name: Goldbach API research (bounded recurring)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 0,12 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/openai-research.yml'
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: goldbach-api-research
@@ -12,6 +19,7 @@ concurrency:
 
 jobs:
   research:
+    if: github.run_number <= 48 && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -21,6 +29,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Restore last successful report as untrusted research context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          last="$(gh run list --workflow openai-research.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -n "$last" ]; then
+            mkdir -p .previous-research
+            gh run download "$last" --name "goldbach-api-research-$last" --dir .previous-research || echo "Prior artifact unavailable; continuing from repository record."
+          fi
       - name: Validate script and source inventory (no API)
         run: |
           python -m py_compile scripts/openai_research.py
@@ -29,7 +48,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python scripts/openai_research.py
-      - name: Upload unverified research reports and usage
+      - name: Upload unverified reports and usage
         if: always()
         uses: actions/upload-artifact@v4
         with:
