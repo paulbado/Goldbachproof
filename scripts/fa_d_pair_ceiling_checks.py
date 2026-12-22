@@ -133,7 +133,7 @@ if __name__ == "__main__":
     abstract_cases, ratios = abstract_saturation_checks()
     threshold = threshold_check()
 
-    print(f"power gap 1-theta-delta={gap:.6f}; required saving sigma>{sigma:.6f}")
+    print(f"power gap 1-theta-delta={gap:.6f}; with the L^-3 ceiling, sigma>={sigma:.6f} suffices")
     print(
         f"actual finite cases={cases}; rows={rows}; "
         f"large-prime incidences={incidences}; shared pairs={pairs}"
