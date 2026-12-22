@@ -6,7 +6,7 @@
 - **Task ID:** issue #1 / Wall II / short summand, deterministic at one height
 - **Status:** proposal with a conditional exclusion and a proved variational obstruction submitted for independent review. The spectral estimate is open.
 - **Assumptions:** [J. Li and J. Liu, A conditional proof of the Goldbach conjecture, Hexagon 2612.01076v1](https://hexagonmath.org/pdf/2612.01076v1), abbreviated LL. We use their operator construction in Proposition 5.3 under GRH(N), the reproducing-kernel and Mellin calculations in §§5 and 7 (Lemmas 7.1–7.2, Proposition 7.4 and Theorem 7.1), and Theorem 6.1 for the optional zero-free formulation. The support change is justified below. Only the conditional implications involving that operator require GRH(N).
-- **Dependencies:** Goldbach/WilliamsonMurII.lean (Index, BadFamily), docs/residual-region.md §7.11 (scope of Ω), scripts/check_li_liu_wall.py. Independent of FA, LS and any averages over heights.
+- **Dependencies:** Goldbach/WilliamsonMurII.lean (Index, BadFamily), Goldbach/WilliamsonTwoSided.lean (finite conditional implication), docs/residual-region.md §7.11 (scope of Ω), scripts/check_li_liu_wall.py. Independent of FA, LS and any averages over heights.
 
 ## Statement
 
@@ -112,6 +112,8 @@ Since $0.540\cdot1.851153<1$, (3) implies $W_-\gg dS$ under (1).
 Proper powers among $n<P$ number $O(\sqrt P+P^{1/3}\log P)$. For $N-n$ the $k$th powers in $[N-P,N]$ number at most $1+P(N-P)^{1/k-1}$ per $2\le k\le\log_2 N$, by the mean value theorem. Together their weighted contribution is
 $O((\sqrt P+P^{1/3}\log P+(1+P/\sqrt N)\log N)(\log N)^2/N)=o(d)$.
 The weights are bounded independently of $N$. Each prime pair contributes at most $O((\log N)^2/N)$ and both primes are odd by the unit condition. This proves (1), including the proper-power removal at the top of the band.
+
+**Finite Lean interface.** In Goldbach/WilliamsonTwoSided.lean, take $M=SdB$, $a_i$ the summand of $W_-$ including the unit indicator and the factor $1/N$, and $a_P=0$ at an integral endpoint. The rows at 1 and 2 vanish. The theorem twoSidedPrimeMass_lower takes the identity (3), nonnegative $W_+$, positive $M$, the one-sided estimate $R\le0.540\cdot1.851153M$ and a bound $M/3000$ on all non-prime-pair mass as inputs. It retains strictly more than $M/25000$ of prime-pair mass. The theorem not_badFamily_of_twoSided then rules out BadFamily. This checks the finite implication only. The Mellin argument, asymptotics and spectral assumptions are outside that formalization.
 
 ### 3. How much more can optimization of these weights buy?
 
