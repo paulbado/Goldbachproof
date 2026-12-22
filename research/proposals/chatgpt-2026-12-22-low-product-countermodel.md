@@ -12,9 +12,9 @@
 
 Write K = 5/3, or more generally fix 5/3 ≤ K < 2. Put a = K−1 and b = 2−K. Consider abstract rows consisting of positive factor-log sizes at most 1 with total mass K. There exists a limiting factor-size law with the following properties simultaneously:
 
-1. For every fixed r ≥ 1, and every continuous test f compactly supported in the positive orthant with sum of coordinates strictly below 1/2, its ordered distinct-factor factorial moment tends to
+1. For every fixed r ≥ 1, and every continuous test f compactly supported in the positive orthant with sum of coordinates strictly below **K−1** (in particular below 1/2), its ordered distinct-factor factorial moment tends to
    `∫ f(t_1,…,t_r) dt_1…dt_r/(t_1…t_r)`.
-   These are exactly the leading fixed polynomial-size, distinct-prime moments supplied by ordinary BV below the product exponent 1/2.
+   Below exponent 1/2 these are exactly the leading fixed polynomial-size, distinct-prime moments supplied by ordinary BV. The abstract equality actually persists up to exponent K−1, beyond that theorem.
 2. If S is the sum of sizes at most 1/2, then S ≤ 1/2 or S ≥ K−1, on **every row** of each approximating finite model. Consequently the PR #59 window [K−1−δ, K−1−δ/4] has zero mass for every fixed 0 < δ < K−3/2.
 3. Mean small-factor mass tends to 1/2. Mean large-factor mass tends to K−1/2, exactly the trivial Ω threshold. No size exceeds 1.
 4. At K=5/3 the limiting one-factor log-weighted density on (1/2,1) is 1 up to 2/3 and 3 thereafter. The unordered distinct large-pair density relative to dt du/(tu), t<u, is at most 5. In particular its density weighted by the smaller size is at most 6 per unit area: far below the proposed 288 in PR #55. The comparison extends to moving logarithmic grids as detailed below.
@@ -29,19 +29,32 @@ Choose m uniformly on [a,1]. Independently choose a uniform permutation of n obj
 
 If there is no large cycle size, S=m≥a. If there is one, of size x>1/2, then S=m−x<1/2. In particular, the gap (1/2,a) is exact, including at finite n. Since δ<a−1/2, both endpoints of the window lie strictly inside this gap. No averaging, numerical experiment, or conjecture enters this exclusion.
 
-### 2. All accessible fixed low-product factorial moments
+### 2. All accessible fixed low-product factorial moments — and further, up to K−1
 
 For prescribed ordered positive cycle lengths h_1,…,h_r with H=sum h_i ≤ n, the expected count of ordered tuples of distinct cycles of those lengths in a uniform permutation is exactly 1/(h_1…h_r). Indeed the number of ways of choosing and cyclically ordering the disjoint ordered cycle supports is (n)_H/(h_1…h_r); each choice extends to (n−H)! permutations. Divide by n!. For H>n the expected count is zero. Repeated lengths are allowed; the distinct cycle objects, not lengths, are being ordered.
 
-The appendage is never in a test supported below total 1/2. Conditional on m, the factorial moment of f is therefore
+The appendage is never in a test supported below total a=K−1. Conditional on m, the factorial moment of f is therefore
 ```
 sum_{h_i≥1, sum h_i≤n} f(m h_1/n,…,m h_r/n)/(h_1…h_r).
 ```
-On the support the sum restriction is automatic, because total size ≤1/2−η for some η>0 and m≥2/3. Rewrite 1/h_i as (m/n)/(m h_i/n). This is a Riemann sum of f(t)/(t_1…t_r). Its support is compact away from the coordinate hyperplanes; the convergence is uniform in m∈[a,1] because the mesh is at most 1/n, with a fixed compact support and uniform continuity. Thus the stated limit also holds after averaging m.
+On the support the sum restriction is automatic, because total size ≤a−η for some η>0 and m≥a. Rewrite 1/h_i as (m/n)/(m h_i/n). This is a Riemann sum of f(t)/(t_1…t_r). Its support is compact away from the coordinate hyperplanes; the convergence is uniform in m∈[a,1] because the mesh is at most 1/n, with a fixed compact support and uniform continuity. Thus the stated limit also holds after averaging m.
 
 For the arithmetic comparison, write L=log P and t(q)=log q/L. For each even N in the stated band (including its critical block), take the sum over distinct ordered primes q_i and prime rows ell≤P, of f(t(q_1),…,t(q_r)) times the indicator q_1…q_r | N−ell. Normalize by L/P. The support has all t_i≥c>0 and total ≤1/2−η, so the product d≤P^(1/2−η) is squarefree, and each d has at most r! ordered representations. For (d,N)=1, BV bounds the sum of the errors of replacing the row count by li(P)/φ(d) by o(P/L), uniformly in N. Removing ell=2 costs O_r(P^(1/2−η)), also negligible. For a nonreduced residue, a row can occur only if ell is a prime dividing both N and d; the total contribution is at most O_r(P^(1/2−η)) again. In the main term, excluding primes dividing N removes a mass o(1): at most O_K(1/c) such primes have t≥c and each has reciprocal O(P^(−c)); other reciprocal sums over the fixed exponent support are bounded. Replacing 1/(q−1) by 1/q incurs o(1). By Mertens and removal of coincident primes (cost O(P^(−c)) times bounded reciprocal sums), the resulting multidimensional prime reciprocal sum converges to the displayed integral. Thus the model matches the entire family of these fixed tests, not just first moments.
 
 Scope: this does not reproduce individual integer-valued residue counts, small fixed primes, prime powers, arbitrary P-dependent high-dimensional tests, correlations across different rows, or identities involving shared actual prime labels. The distinct-factor model includes size multiplicities from distinct cycles. It is a relaxed information model, and those omitted arithmetic constraints may be decisive.
+
+### 2b. A sharper barrier and an explicit discriminating test
+
+In fact the argument just given matches all fixed log-size factorial moments with total exponent below a=K−1, including tests above the BV level. For tests supported exclusively on small coordinates 0<t_i<1/2, but with unrestricted total T=sum t_i, the same conditional Riemann sum has an additional cutoff T≤m. Integrating over uniform m gives the exact limiting factorial intensity
+```
+H(T) dt_1…dt_r/(t_1…t_r),
+H(T) = 1                         (T≤a),
+       (1−T)/(1−a)               (a<T<1),
+       0                         (T≥1).
+```
+The conditional Riemann convergence remains valid: the only new boundary is the hyperplane T=m, of measure zero; the integrand is bounded on a fixed compact support away from zero, so dominated convergence applies in m. Rectangular indicator tests in that support are also Riemann integrable. At K=5/3 even a hypothetical ordinary product-moment extension exactly to exponent 2/3 would therefore not distinguish this model by those tests. In particular a pair-divisibility test with total exponent within the forcing window just below 2/3 is insufficient on its own: a tail test detecting additional factors, or other structure, is required.
+
+Conversely take two distinct small factors whose sizes lie in J=[3/8,2/5]. Their total is between 3/4 and 4/5, so H(T)=3(1−T)≤3/4. The unrestricted reciprocal-product moment baseline is M=(log(16/15))². The model's expected ordered pair count in J² is at most 3M/4, with a deficit at least M/4>1/1024, because log(16/15)>1/16. To eliminate this specific model by this test it would suffice to prove a uniform arithmetic lower bound strictly greater than 3M/4 (with fixed slack) for the corresponding normalized ordered distinct-prime count. Such an estimate addresses composite moduli up to P^(4/5) with varying residue N, and is not known from BV. It is a concrete discriminating test, **not** by itself a sufficient condition for W or Ω, since other abstract models might survive it. No such beyond-level estimate is asserted here.
 
 ### 3. Exact small and large mass; bounded marginal
 
@@ -74,7 +87,7 @@ The companion Python program enumerates permutations for n≤7 to verify the ord
 
 ## First unsupported estimate / gaps
 
-A new arithmetic input is needed to forbid the factor-size law above. This is not an assertion that W is false in the actual rows or that no proof can use BV plus further structure. In particular a pointwise bound for suitably chosen joint divisibilities with product exponent strictly above 1/2, or an arithmetic relation linking rows and actual prime labels not captured by the model, could rule it out. This argument does not supply that estimate. It also does not check all constraints in other PRs (e.g. rank chains, private factors, factorial moments of incidences across rows); those are not automatically constraints on the size law alone.
+A new arithmetic input is needed to forbid the factor-size law above. This is not an assertion that W is false in the actual rows or that no proof can use BV plus further structure. In particular a pointwise bound for suitably chosen joint divisibilities with product exponent strictly above K−1 for this model (a concrete discriminator is §2b), or an arithmetic relation linking rows and actual prime labels not captured by the model, could rule it out. This argument does not supply that estimate. It also does not check all constraints in other PRs (e.g. rank chains, private factors, factorial moments of incidences across rows); those are not automatically constraints on the size law alone.
 
 The proof is at fixed exponent K (or a sequence tending to it); it is an obstruction at the leading scale, not a statement about explicit finite thresholds. The row mass K models log(N−ell)/log P=K+o(1), not its exact ell-dependence. No finite simulation is used in place of an arithmetic theorem.
 
@@ -84,4 +97,4 @@ At K=5/3, W with δ=1/500 asks for mass at least 0.001, whereas the model has ex
 
 ## Next action
 
-Attack a specific beyond-BV product test: for s in the forcing window near 2/3, control products of two or more small polynomial-size prime divisors with sum exponent s, with a signed tail adjustment for further small factors. Alternatively exploit the actual shared-label incidence structure, which this permutation construction deliberately omits. Any improved sieve or distribution estimate must be checked against the model before treating it as sufficient for pointwise W. No change to main and no paid API calls.
+Attack a specific beyond-BV product test: the ordered pair moment in §2b already distinguishes this model with an explicit gap >1/1024; alternatively a test near the forcing window must include a signed tail adjustment for further small factors, not merely the pair count below 2/3. Alternatively exploit the actual shared-label incidence structure, which this permutation construction deliberately omits. Any improved sieve or distribution estimate must be checked against the model before treating it as sufficient for pointwise W. No change to main and no paid API calls.
