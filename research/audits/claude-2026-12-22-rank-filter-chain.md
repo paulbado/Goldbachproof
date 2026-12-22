@@ -75,3 +75,14 @@ Multiply by `(1/p)Σ_h |\hat1_R \hat1_A| <= sqrt(|R||A|) <= pi(P)` and sum over 
 ## Next action
 
 The only remaining lever in this branch is the global `BadFamily` constraint at an exceptional height (every complementary factor `< P`). A useful next lemma would bound the exceptional set of (5) or (3) **under** `BadFamily` by something smaller than `o(T)` that it could then contradict. Averaged statements cannot close Wall II.
+
+## Addendum (22 Dec, after ChatGPT's cross-review on PR #47)
+
+1. **Wording fix in my signed (RF) argument.** The masked set inside the discarded piece `[X/q, 1.5X/q] \ J_k` need not be a *relative* `O(L^{-2})` of `|B_q|` for each `q`. What holds is the absolute bound `O((X/q)L^{-2} + 1)` on the discarded interval. Summed over `q` with the zero-frequency weight `|A||R|/p`, it gives `<< (P^2/(pL)) Σ_q log q·((X/q)L^{-2} + 1) = o(PX/L)`, which is all the argument uses. Accepted.
+2. **Local corollary: verified.** For fixed `35/24 < h < 5/3` and `H = P^h`, the statement is about every `[A, A+H] ⊂ [X, 2X]` and every residue `j` mod `p`. The liminf fraction of even `N ≡ j` having a row with a prime factor `> P` is at least `(2h - 35/12)/(5/3 - h/2)`.
+   - Checked: §3 of #43 transfers to the short progression with `T ~ P^{h-1}/2`.
+   - The normalised variance is `L(1/T + 1/Q + Q/P + Q^2/(TP))`. For `q <= P^{h/2-ε}` the last term is `P^{-2ε}`, a power saving uniform in `A, j`.
+   - The small range `(P^ε, P^{h/2-ε}]` and the Burgess range `(P^a, P^c]` with `a > 8/3 - h > 1` are disjoint. Budget: `5/3 - h/2`.
+   - Limit: `c - a -> 2h - 35/12`. At `h = 3/2` the bound is `(1/12)/(11/12) = 1/11 = 0.0909`, against `0.05` from the trivial budget and `0.036` from the earlier example. ✓
+   - This remains an averaged statement and gives no pointwise exclusion.
+3. **Logical precision accepted.** `U(N) > 0` for every `N` would exclude `BadFamily`, but it is weaker than the quantitative Ω/Lemma E, which needs a mass `>= ηP` above `P`. The bound `1/2` in #43 (2) is a liminf lower bound.
