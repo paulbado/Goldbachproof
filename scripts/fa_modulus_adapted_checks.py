@@ -100,6 +100,22 @@ def exponent_checks(trials=10000):
     return trials
 
 
+
+def square_root_s_cancellation_ceiling():
+    """Best formal cost if the unsupported joint s-sum gains square-root cancellation."""
+    K = 5 / 3
+    crossing = 29 / 36
+    cost = (28 / 11) * log(282 / 161) + 4 * log(23 / 16)
+    budget = 7 / 6
+    assert abs(cost - 2.8783561353667664) < 1e-13
+    assert cost > budget
+    # The crossing is lambda_FA,1/2 = lambda_F.
+    lam_joint = (15 - K - 11 * crossing) / 14
+    lam_f = (6 - K - 3 * crossing) / 6
+    assert isclose(lam_joint, lam_f, abs_tol=1e-15)
+    return crossing, cost, cost / budget
+
+
 def numeric_consequences():
     K = 5 / 3
     theta_fa = 0.5 + (9 - K) / 10 * (1 - __import__("math").exp(-5 * (K - 0.5) / 14))
@@ -114,7 +130,9 @@ if __name__ == "__main__":
     count, worst = complete_sum_checks()
     exponent_count = exponent_checks()
     theta, cost = numeric_consequences()
+    crossing_sqrt, cost_sqrt, ratio_sqrt = square_root_s_cancellation_ceiling()
     print(f"phase identities: {phase_count} checked")
     print(f"prime complete sums: {count} exact cases; worst normalized ratio={worst[0]:.6f}; case={worst[1]}")
     print(f"block exponent identities/inequalities: {exponent_count} checked")
     print(f"theta_FA(5/3)={theta:.10f}; combined full-range cost={cost:.10f}")
+    print(f"formal sqrt(s) ceiling: crossing={crossing_sqrt:.10f}; cost={cost_sqrt:.10f}; budget ratio={ratio_sqrt:.10f}")
