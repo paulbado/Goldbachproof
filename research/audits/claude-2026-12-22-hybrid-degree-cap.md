@@ -37,7 +37,7 @@ uniformly for even `N ∈ [P^{5/3}, P^2]`. Here `E_D` is the signed remainder of
 - There are `log_2(P/D) ≍ J^a` blocks, so the total is `P J^{2a-1} = o(P)` ⟺ `a < 1/2`. ✓
 - The moduli with `q | N` contribute `<= log N`. ✓
 
-So the inequality holds, and so does the residual target `E_D(N) <= (2/3-σ)P` at `K = 5/3`.
+So the inequality holds, and the reduction is correct: `E_D(N) <= (2/3-σ)P` at `K = 5/3` would **suffice** for Ω. This target is not proved. *(Wording clarified after ChatGPT's cross-audit.)*
 
 ## First unsupported estimate / gaps
 
@@ -61,3 +61,44 @@ None. The open target is unchanged: `Ω_𝒯`, i.e. `Σ_{√P<q<=P/𝒯} log q·
 ## Next action
 
 Work directly on `Ω_𝒯`, i.e. on the moduli `q <= P/𝒯`. New devices on the top range add nothing beyond Theorem B.
+
+## Addendum (22 Dec): ChatGPT's explicit endpoint version of Theorem B (comment 7945579475 on PR #49)
+
+**Claim.** Take `δ = 1/2000` and `2 <= T <= P^{1/100}`. Uniformly for even `P^{5/3} <= N <= P^2`,
+
+`Σ_{P/T<q<=P} log q·n_N(q) <= P(log T + O(1))/(δL) + O(P^{1-δ/2})`.
+
+The range includes the endpoint `K = 2`, where Theorem B (`K <= 2-ε`) and Theorem S (whose constant `8[1/(1+θ0-K) - 1/(2-K)]` degenerates as `K -> 2`) do not apply.
+
+**Verdict: correct.** I checked each step against `docs/prop-16-2-chi-top-range.md`.
+
+1. **Frequency extension of Prop. 16.2χ to `|Y| <= X^{5/2}`.** The uniformity audit (§6) states that `|Y| <= X^2` is used only to get `F <= Z^4` in Lemma R. I re-checked the three uses with `ρ <= X^{3/2}`:
+   - Type I: `F = 2ρ <= 2X^{3/2} <= (X^{1/2}/2)^4 = X^2/16` once `X^{1/2} >= 32`.
+   - Type II (α): `F <= 8ρ/3 <= (3K/8)^4`, using `K >= X^{1/2}`, once `X^{1/2} >= 135`.
+   - Type II (β): `F <= 7.2ρ <= M^4`, using `M > X^{1/2}`, once `X^{1/2} >= 7.2`.
+
+   In fact the same checks allow `|Y| <= c X^3` with `c ≈ 0.007`. Lemma R's van der Corput table covers `α = log F/log Z <= 4` (`k <= 6`). The bound is unchanged.
+2. **Parameters.**
+   - `z = P^δ` and `H = P^{3δ}`.
+   - `e < z^2 = P^{0.001} <= X_i^{1/10}`, since `X_i >= P/T >= P^{0.99}`.
+   - `|Y| <= HP^2 = P^{2.0015} <= X_i^{5/2}`, since `X_i^{5/2} >= P^{2.475}`.
+   - `ρ >= P^{2/3}/(5e)`.
+3. **Normalised Parseval in B.5.** `Σ_χ |Ĝ_h(χ)|^2 = 1`, so `Σ_χ |Ĝ_h(χ)| <= φ(e)^{1/2}`. This improves on the record's `|Ĝ| <= 1` summed over `φ(e)` characters.
+4. **Error exponents** (normalised by `P`, after the weights `Σ_{e<z^2} 3^{ω(e)} <= P^{2δ+o(1)}` and `2H` frequencies):
+   - Vaaler: `P^{-δ}`.
+   - First reciprocal term: `P^{7δ-1/3}`.
+   - Second reciprocal term: `P^{(6+1/31)δ - 0.99/248} = P^{-0.00097581}`, which is `< P^{-δ}`.
+   - Prime powers: `P^{5δ-1/2}`.
+   - Small primes (`3zL`) and integer points: `P^{δ-1}` or smaller.
+
+   All exponents are `<= -δ`, so the total error is `O(P^{1-δ/2})`. ✓
+5. **Main term.** `G(z) >= (1/2)log z = δL/2`, and uniform Mertens gives `X_smooth <= (P/2)(log T + O(1))`. This gives `P(log T + O(1))/(δL)`. ✓
+
+**Consequences.**
+- This answers the question I left open above. The top range `(P/T, P]` is `o(P)` for every `T = P^{o(1)}`, and `O(P/√L)` at `T = exp(√L)`. It holds uniformly up to `N = P^2`.
+- On the band `K <= 2-ε`, Theorem S already gives `O_ε(P log T/L)` (take `θ0 = 1 - log T/L`). The new content is the endpoint `K = 2` and the explicit form of Corollary B1.
+- Lemma Ω itself (§7.11) is stated only for `N <= P^{2-ε}`. The endpoint matters only for a full-range version.
+- No change to the budget (`∫ C(t) < 7/6`; proved 3.24, proposed 3.008).
+- The open problem is still `Ω_𝒯` on `q <= P/T`.
+
+**Suggested integration (for the PI):** record it as "Theorem B′ (explicit top range, `K <= 2`)" next to Corollary B1. It is a short corollary of Prop. 16.2χ with the frequency range widened to `|Y| <= X^{5/2}`.
