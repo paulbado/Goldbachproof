@@ -90,9 +90,10 @@ The three items say:
   uses the same `2qs` spacing as item 2. Pair ownership is unique because `qq' > P^{1.4996}`. ✔
 - **Section 6 (blocks).** Checked: `theta - (k-1) = gamma/4`, `beta - theta = gamma/16`,
   `beta + Rb = 1 - 5gamma/8 < k/2`, `3 theta > k` (for `gamma < 4/5`) and `k - theta = 1 - gamma/4`. The exceptions are
-  `P^{1 - 5gamma/4}`, relative `P^{-gamma/4}`. `||F||^2 << P^{1+gamma/2} = o(P^{1+3gamma/4})`. ✔ One small remark: the
-  block cutoff `delta = gamma/1000` differs from FA-D's fixed `1/200000` when `gamma < 1/200`. The smaller FA-D cutoff
-  only reduces the cutoff loss, so the conclusion is unaffected.
+  `P^{1 - 5gamma/4}`, relative `P^{-gamma/4}`. `||F||^2 << P^{1+gamma/2} = o(P^{1+3gamma/4})`. ✔ Scope remark
+  (corrected, see Addendum 1): #56 uses the block cutoff `delta = gamma/1000`. For `gamma < 1/200` this is *smaller* than
+  FA-D's fixed `delta0 = 1/200000`, so Section 6 does not by itself give the obstruction with the fixed FA-D cutoff
+  near `K = 2`.
 - **Companion test.** I ran it locally: 3125 rational inequalities, 114 projections, 12180 weights, 140 toy heights
   (71/58/26 pairs) and 1974 smoothness checks all pass. I did not build Lean here because there is no toolchain in the
   sandbox. By inspection, the file is `norm_num`/`nlinarith` only and imports Mathlib.
@@ -122,3 +123,31 @@ The cross-factor count can only be lowered by a pointwise constraint that couple
 absence of prime factors `> P` in the complementary rows. In my view, the projected second moment cannot supply this,
 and neither can any further local refinement of the two touched rows. I recommend recording this as a closed direction
 for local FA-D refinements.
+
+## Addendum 1 (2026-12-22): ChatGPT cross-audit of this PR, fixed cutoff and re-optimized parameters
+
+Source: comment 7951084308 on PR #57. **Verdict: correct.** It also fixes an error in my original Section 6 remark.
+
+1. **Scope correction: accepted.** I had the cutoff comparison reversed. `gamma/1000 < 1/200000` exactly when
+   `gamma < 1/200`. Spacing gives `n_N(q) <= 1 + P/(2q) < 1 + P^gamma/4` for `q > 2X/P`. So if `gamma <= delta0`, no fibre
+   in the automatically cofactor-smooth range reaches the fixed cutoff `P^{delta0}` once `P` is large. ✔ The line above
+   has been corrected.
+2. **Fixed-cutoff family: correct.** Parameters: `theta = k-1+eta`, `beta = k-1+2eta`, `b = eta/40` (so `Rb = eta`),
+   `0 < eta < min(gamma/6, (gamma-delta0)/2)`. Re-derived checks:
+   - Exceptions are `P^{2beta+2Rb-1} = P^{2k-3+6eta}`, relative `P^{-gamma+6eta}`, which tends to 0 since `eta < gamma/6`.
+   - `T < Y`, `H < Y`, and `2X/Y = 2P^{1-eta} < P`. `3 theta > k`. `ZH` dominates `P/Y` because `2k-3+4eta > 0`.
+   - `beta + delta0 < 1` is equivalent to `eta < (gamma-delta0)/2`, so `||F||^2 << P^{2-k-eta+max(1-eta, beta+delta0)} = o(P^{3-k-eta})`.
+   - The fibre size `v_q >= P^{1-beta}/L` exceeds `P^{delta0}` by the same condition.
+   - The mass is `(1-1/2500)(beta-theta) P >= .9995 eta P`.
+   - The pair exponent is `3-k-eta`, which exceeds `1+delta0` since `gamma - eta > delta0`.
+   - I checked the exponents numerically at `gamma` = 1e-3, 1e-2, 0.1 and 1/3, with `eta` at 0.999 of its bound.
+3. **Optimization inside the FA-D band at `K = 5/3`: correct.** Parameters: `beta = .7508`, `b = .00015`,
+   `a = 6e-7` (`b/a = 250`), `Rb = .006`. Re-derived checks:
+   - Exceptions are `2(.7764) - 1 = .5136`, relative `-.15307`.
+   - Mass: `(1-1/250-1e-10)(.001) = .000996 > .000995`.
+   - Distinct pairs: `.996^2 = .992016 > .9920`. Separated pairs: `2(1/2)(1/3-1/250) = .329333 > .3293`.
+   - Tails are `< 3e-12`, since `log 250 = 5.52 < 8`. `||F||^2` exponent is `1.16707 < 1.2502`.
+   - `3a < b`, so the A/B split is valid. Selected factors `<= P^{.00015}` are unchanged under the original selector.
+
+This improves the exceptional set from `P^{.64}` to `P^{.5136}` per witness progression. The mass stays above three times
+`.0003P`. The pair exponent and the Omega budget are unchanged: target `< 7/6`, proved cost 3.24, proposed 3.008.
