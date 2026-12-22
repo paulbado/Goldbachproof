@@ -8,21 +8,21 @@ K=F(5,3)
 # K,alpha,gamma,a,b,r; prime mean conditions
 prime_cases=[
 (K,F(1),F(27,100),F(1271,1000),F(1278,1000),100),
-(K,F(6,5),F(108,1000),F(1309,1000),F(1312,1000),1000),
+(K,F(101,100),F(218,1000),F(1229,1000),F(1231,1000),7),
 (F(237,100),F(1),F(68,100),F(1681,1000),F(1688,1000),3)]
 for k,A,g,a,b,r in prime_cases:
     assert max(1,A+g,k-A,k/2)<a<b<k-g
-    assert k-g/2-b>A*(r+1)/(4*r)
+    assert k-g/2-b>A*(r+1)/(4*r)+r*(A-1)/2
     assert 2*k-g-2*a<A
     assert k-g-A>0
-    print('prime margin',k,A,k-g/2-b-A*(r+1)/(4*r),'gap',k-g-A)
-beta=F(1,5); A=1+beta; g=F(95,1000); a=F(1296,1000); b=F(13,10);r=200
+    print('prime margin',k,A,k-g/2-b-A*(r+1)/(4*r)-r*(A-1)/2,'gap',k-g-A)
+beta=F(1,100); A=1+beta; g=F(195,1000); a=F(1206,1000); b=F(1208,1000);r=7
 s=K-g-b
-assert A+g<a<b<K-g and s>beta/2
-assert s+g/3>A*(r+1)/(4*r) and s>A/(2*r)
-assert (b-a)/b>F(3,1000)
+assert A+g<a<b<K-g and s>beta
+assert s+g/3>A*(r+1)/(4*r)+r*(A-1)/2 and s>A/(2*r)
+assert (b-a)/b>F(1,1000)
 assert (F(1278,1000)-F(1271,1000))/F(1278,1000)>F(5,1000)
-print('composite margin',s+g/3-A*(r+1)/(4*r),'gap',K-g-A)
+print('composite margin',s+g/3-A*(r+1)/(4*r)-r*(A-1)/2,'gap',K-g-A)
 assert K/3-F(1,6)==F(7,18)
 assert F(11,24)-F(7,18)==F(5,72)
 assert 2*K/5-(1+beta)/4==F(5,12)-beta/4

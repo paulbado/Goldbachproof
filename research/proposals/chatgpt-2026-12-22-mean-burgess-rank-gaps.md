@@ -4,7 +4,7 @@
 - **Date:** 2026-12-22
 - **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a
 - **Task ID:** issue #1 / 20:21 UTC Burgess gap comment 7966330086 / large moduli and deterministic exceptional heights
-- **Status:** written proposed theorem with classical analytic inputs and independent exact checks of parameter margins and counting sandwiches; analytic audit requested. Actual witnesses, not model statistics; does not exclude isolated exceptional heights.
+- **Status:** corrected derivation (v2; initial draft omitted the relative main-term loss for alpha>1). Written proposed theorem with classical analytic inputs and independent exact checks of parameter margins and counting sandwiches; analytic audit requested. Actual witnesses, not model statistics; does not exclude isolated exceptional heights.
 - **Assumptions:** PNT and Mertens for primes; finite multiplicative character orthogonality; Friedlander–Iwaniec, *Estimates for character sums*, Proc. AMS **119** (1993), 365–372, Theorem 2', p.366, DOI 10.1090/S0002-9939-1993-1152276-X (scan read at https://scispace.com/pdf/estimates-for-character-sums-ubu2solmt3.pdf); D. R. Heath-Brown, *Burgess's bounds for character sums*, arXiv:1203.5219v2, Theorem pp.1–2 (prime or cube-free modulus, H>=q^(1/(2r)+epsilon), read https://arxiv.org/pdf/1203.5219); Pólya–Vinogradov for nonprincipal prime-modulus characters (e.g. FI Theorem 1 p.366). No EH, F, H++, or source reciprocal phase conjecture.
 - **Dependencies:** issue #1 comment 7966330086 (its rectangular sandwich and pointwise Burgess argument). PR #64 is complementary; PR #68 model hierarchy is not used. CI for #68 succeeded; no new scheduled API run after 51148832790, exact usage artifact still unavailable; no paid rerun.
 
@@ -20,29 +20,26 @@ In both cases below, uniformly in V,j and the allowed modulus,
 
 Every such witness violates BadFamily because a>1. Our restrictions include 2a>K, so W<=|I| for sufficiently large P. Thus a fraction at least log(b/a)-o(1) of EVERY segment has actual witnesses.
 
-**Prime modulus.** Let M be any prime ~P^alpha, alpha>=1, and 5alpha/4<K<3alpha. It suffices to choose fixed gamma>0 and a,b satisfying
+**Prime modulus.** Let M be any prime ~P^alpha, alpha>=1. It suffices to choose fixed gamma>0, integer r>=2 and a,b satisfying
 
     max(1,alpha+gamma,K-alpha,K/2)<a<b<K-gamma,
-    K-gamma/2-b>alpha/4,       2K-gamma-2a<alpha.         (2)
+    K-gamma/2-b>alpha(r+1)/(4r)+r(alpha-1)/2,
+    2K-gamma-2a<alpha.                                    (2)
 
-These are achievable for gamma arbitrarily close below gamma*=min((2/3)(K-5alpha/4),(K-alpha)/2). Consequently the maximal gap, in TERMS OF THE EVEN PROGRESSION, is
+For alpha=1, 5/4<K<3, taking r large gives gamma arbitrarily close below gamma*=min((2/3)(K-5/4),(K-1)/2). The maximal gap in TERMS OF THE EVEN PROGRESSION is
 
-    O_(K,alpha,eps)(P^(K/3-alpha/6+eps))    if K<=2alpha,
-    O_(K,alpha,eps)(P^((K-alpha)/2+eps))    if 2alpha<=K<3alpha.       (3)
+    O_(K,eps)(P^(K/3-1/6+eps))    if K<=2,
+    O_(K,eps)(P^((K-1)/2+eps))    if 2<=K<3.                (3)
 
-In particular K=5/3, M=p the preceding prime, the old exponent 11/24 becomes **7/18**, and for arbitrary prime M~P^alpha, 1<=alpha<4/3, the same result holds with exponent 5/9-alpha/6. The theorem also crosses P^2 for alpha=1 and K<3, e.g. K=2.37 has exponent .685+eps. This is stronger local control, not an improved global exception count.
+In particular K=5/3, M=p the preceding prime, the old exponent 11/24 becomes **7/18**. It also crosses P^2, e.g. K=2.37 gives .685+eps. For prime M~P^1.01, K=5/3 choose gamma=.218, a=1.229,b=1.231,r=7, giving a new uniform shorter-segment bound with exponent K-1.01-.218. The initial draft's assertion for all alpha<4/3 was incorrect and is withdrawn.
 
-**Genuine rank refinement (composite modulus).** K=5/3, M=p*r0 with p the preceding prime and r0~P^beta another prime, 0<beta<1/3, alpha=1+beta. Choose gamma>0 arbitrarily close below gamma_c=(3/5)(K-5alpha/4), and
+**Genuine rank refinement (composite modulus).** K=5/3, M=p*r0 with p the preceding prime and r0~P^beta another prime, 0<beta<1, alpha=1+beta. Choose fixed gamma>0, integer r>=2 and
 
     alpha+gamma<a<b<K-gamma,
-    s_min=K-gamma-b>beta/2,
-    s_min+gamma/3>alpha/4.                                (4)
+    s_min=K-gamma-b>max(beta,alpha/(2r)),
+    s_min+gamma/3>alpha(r+1)/(4r)+r beta/2.                (4)
 
-Then (1) holds in EVERY compatible even residue class modulo p*r0, no restrictions on j. Its gap bound is
-
-    O_(beta,eps)(P^(5/12-beta/4+eps))                     (5)
-
-in number of terms of the refined progression. In particular a prescribed extra prime congruence of exponent beta up to 1/3 is compatible with actual witnesses in short segments. We do NOT assert (5) for arbitrary composite extra moduli.
+Then (1) holds in every compatible even residue mod p*r0, with gap O(P^(K-alpha-gamma)) terms. Concrete beta=.01, gamma=.195, a=1.206,b=1.208,r=7 satisfy all conditions, giving gap exponent 277/600=.4616667. The initial draft's beta<1/3 range and exponent 5/12-beta/4 were not justified and are withdrawn. No arbitrary composite extra modulus claim.
 
 ## Proof or derivation
 
@@ -68,7 +65,9 @@ The first uses bounded row multiplicity since M>=c P; the second uses integer re
 
 If sup_nonprincipal ||C||_2 <= B0^(1/2) U P^-c for c>0, then (6), D B0=Q, |I|~P/L give remainder
 
-    << (Q/L) sqrt(P/M) U P^-c <= (Y/L) P^-c.             (7)
+    << (Y/L) sqrt(P/M) P^-c.                              (7)
+
+CORRECTION (v2): the principal sum over dyads is of order P Y/(M L), NOT Y/L for alpha>1. Thus the relative power saving requires c>(alpha-1)/2. Dropping this factor was unjustified in the initial draft; (2) and (4) now include it.
 
 This is the key new aggregation: apply Cauchy jointly in block AND character, rather than a pointwise character maximum on each block.
 
@@ -96,17 +95,17 @@ Relative to sqrt(B0) U the exponent at Q=P^t is
 
     -(K-gamma-t+gamma/2)/r + alpha(r+1)/(4r²)+alpha eta.
 
-Condition (2) allows fixed r large enough and eta small enough that this is < -c, uniformly t<=b. Inserting in (7), summing O(L) dyads gives o(Y/L). The principal sum of both rectangular counts is
+With the fixed r in (2), choose eta small enough that this is < -c with c>(alpha-1)/2, uniformly t<=b. Inserting in (7), summing O(L) dyads gives o(PY/(ML)). The principal sum of both rectangular counts is
 
     (1+O(lambda)+o(1)) |I| Y/(2M) sum_(P^a<q<=P^b) 1/q.
 
 Divide by |I||J|, |J|=Y/(2M)+O(1), then let lambda->0 after P->infinity. Mertens gives (1). Since a>alpha+gamma and b<K-gamma, Y/M grows as a power. All error bounds are uniform for V/X in a fixed compact positive interval and all j.
 
-Optimization: if K<2alpha, at gamma*=(2/3)(K-5alpha/4), t*=alpha+gamma*, s*=K-gamma*-t*=(2alpha-K)/3>0 and U Z exponent is alpha/2. If K>=2alpha, gamma*=(K-alpha)/2, t*=(K+alpha)/2, s*=0, U Z exponent (K-alpha)/2<alpha. In either case back off gamma by a fixed small positive amount and choose a,b slightly above alpha+gamma. Then every inequality (2) is strict (at K=2alpha use gamma below gamma* for both constraints). The remaining requirements a>1, a>K-alpha, 2a>K hold since alpha>=1 and K<3alpha. This proves (3) for any fixed eps>0 (large eps follows from smaller eps). Uniformity in fixed K and alpha is not claimed at the endpoints of 5alpha/4<K<3alpha.
+Optimization for alpha=1 only: if K<2, at gamma*=(2/3)(K-5/4), t*=1+gamma*, s*=(2-K)/3>0 and U Z exponent is 1/2. If K>=2, gamma*=(K-1)/2, t*=(K+1)/2, s*=0, U Z exponent (K-1)/2<1. Back off gamma by a fixed small amount and choose a,b just above 1+gamma. Every condition (2) is then strict for r sufficiently large. This proves (3); no optimization for alpha>1 without the modulus-loss term.
 
 ### 3. Composite rank case: Heath-Brown mean + imprimitive characters
 
-For primitive characters modulo M=p*r0, squarefree as beta<1/3, apply Heath-Brown's theorem to the same colored variable-length intervals with common maximal length H=ceil(CU). The starts meet the H-spacing hypothesis. The theorem gives
+For primitive characters modulo M=p*r0, squarefree as beta<1, apply Heath-Brown's theorem to the same colored variable-length intervals with common maximal length H=ceil(CU). The starts meet the H-spacing hypothesis. The theorem gives
 
     ||C||_(3r) << U^(1-1/r) M^((r+1)/(4r²)+eta),
 
@@ -114,9 +113,9 @@ provided H>=M^(1/(2r)+eta), which holds if r sufficiently large since s_min>0. H
 
     ||C||_2 << B0^(1/2-1/(3r)) U^(1-1/r) M^((r+1)/(4r²)+eta).
 
-Relative to sqrt(B0)U the exponent is -(s+gamma/3)/r+alpha(r+1)/(4r²)+alpha eta< -c by (4). Important: the FI prime theorem was NOT applied to composite moduli. For nonprincipal characters induced from p, use the same HB bound with conductor p (u<p ensures no wrapping), then subtract multiples of r0, at most U/r0+1 per block, giving relative O(1/r0+1/U). For nonprincipal characters induced from r0, u<p so no deletion of multiples of p; a nonprincipal sum modulo r0 over odd u is O(sqrt(r0) log r0) by Pólya–Vinogradov, full periods sum zero, hence relative o(1) with a power by s_min>beta/2. These exhaust nonprincipal characters since M has exactly two distinct prime factors. Principal term for unit cofactors differs by o(1) relatively due to deleted rows, U/r0+1 deletion, and M/phi(M)=1+o(1).
+Relative to sqrt(B0)U the exponent is -(s+gamma/3)/r+alpha(r+1)/(4r²)+alpha eta< -c with c>beta/2 by (4). Important: the FI prime theorem was NOT applied to composite moduli. For nonprincipal characters induced from p, use the same HB bound with conductor p (u<p ensures no wrapping), then subtract multiples of r0, at most U/r0+1 per block, giving relative after (7) O(P^(beta/2)(1/r0+1/U))=o(1). For nonprincipal characters induced from r0, u<p so no deletion of multiples of p; a nonprincipal sum modulo r0 over odd u is O(sqrt(r0) log r0) by Pólya–Vinogradov, full periods sum zero, hence relative o(1) with a power by s_min>beta after inclusion of P^(beta/2). These exhaust nonprincipal characters since M has exactly two distinct prime factors. Principal term for unit cofactors differs by o(1) relatively due to deleted rows, U/r0+1 deletion, and M/phi(M)=1+o(1).
 
-At gamma_c=(3/5)(K-5alpha/4), t*=alpha+gamma_c, s*=alpha/2-K/5=1/6+beta/2. Thus s* > beta/2 and gamma_c>0. Backing off gamma slightly and then selecting a,b proves (4) and (5).
+For beta=.01 and r=7 the given numerical parameters satisfy the corrected margin. No asymptotic optimization in beta is asserted.
 
 ### 4. Nonunit witnesses in composite modulus: exact negligible bound
 
@@ -138,7 +137,7 @@ The above derivation has not yet received independent mathematical audit. Exact 
 
 ## Quantitative gain (or quantified obstruction)
 
-At K=5/3, M=p, improve the gap exponent 11/24=.458333 (20:21 pointwise Burgess) to 7/18=.388889 using FI's spaced-interval mean. For gamma=.27, a=1.271,b=1.278, r=100, all margins hold and log(b/a)>7/1278>.005. Every sufficiently large segment of O(P^(2/3-.27)) rank terms contains at least .005 times |I| witnesses at some height, and at least .005 of its heights contain a witness. For the rank+extra prime beta=.2 choose gamma=.095, a=1.296,b=1.300,r=200: exponent 2/3-.2-.095=.3716667 and witness fraction >.003. No source phase estimates or conjectural sieve inputs are involved.
+At K=5/3, M=p, improve the gap exponent 11/24=.458333 (20:21 pointwise Burgess) to 7/18=.388889 using FI's spaced-interval mean. For gamma=.27, a=1.271,b=1.278,r=100, all margins hold and log(b/a)>7/1278>.005. Every sufficiently large segment of O(P^(2/3-.27)) rank terms contains at least .005 times |I| witnesses at some height, and at least .005 of its heights contain a witness. For the rank+extra prime beta=.01, the corrected gap exponent is 277/600 and log(b/a)>2/1208. No source phase estimates or conjectural sieve inputs used. Wider large-modulus range from initial draft withdrawn: the main-term loss costs P^((alpha-1)/2), a concrete obstruction to that extrapolation.
 
 ## Next action
 
