@@ -99,7 +99,26 @@ At K=5/3 the profile gives theta_FA=0.7498902045. Combining FA below t=20/27 wit
 
 ## Quantitative gain or obstruction
 
-The verified candidate gain is lambda_FA and the resulting smooth-support threshold. The remaining obstruction is explicit: even after the modulus-adapted shift the full cost is 2.9523 versus 1.1667. A signed joint average over s could improve the nonzero-frequency term, but even formal square-root cancellation in s adds only 1/42 to the level at K=5/3,t=2/3 and vanishes as t tends to 1. A second architectural gain would still be required.
+The verified candidate gain is lambda_FA and the resulting smooth-support threshold. The remaining obstruction is explicit: even after the modulus-adapted shift the full cost is 2.9523 versus 1.1667.
+
+There is a stronger full-range ceiling on the proposed signed joint s-average. Grant equation (17) with an exponent 0 <= nu <= 1/2, where nu=1/2 is formal square-root cancellation, while leaving the diagonal and shift constraints unchanged. Then
+
+    lambda_FA,nu(K,t)
+      = (14-K-10t+2nu(1-t))/14.
+
+Put x=2nu. Its crossing with Proposition F is
+
+    t_x = (4K+3x)/(9+3x).
+
+At K=5/3 and x=1 this is t_1=29/36. The optimal combined integrated cost within this one-parameter architecture is decreasing in nu: differentiating the FA integrand gives a negative derivative for t<1, and the moving-boundary terms cancel because the FA and F integrands agree at the crossing. Hence the most favorable allowed case is nu=1/2. Even there the exact cost is
+
+    C_sqrt
+      = integral_{1/2}^{29/36} 28/(15-5/3-11t) dt
+        + integral_{29/36}^{1} 12/(6-5/3-3t) dt
+      = (28/11) log(282/161) + 4 log(23/16)
+      = 2.878356135366766...
+
+This is 2.46716 times the closing budget 7/6 and exceeds it by 1.7116894687. Relative to FA+F, perfect square-root cancellation lowers the integrated cost by only 0.0739433090, about 2.50 percent. Thus cancellation in the retained factor s alone cannot close Lemma Omega within the present dispersion architecture; a second independent architectural gain is quantitatively necessary. This is stronger than the pointwise observation that the gain is 1/42 at t=2/3 and vanishes as t tends to 1.
 
 ## Next action
 
