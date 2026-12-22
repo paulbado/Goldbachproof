@@ -5,7 +5,7 @@
 - **Base commit:** main `6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a`; stacked on PR #39 head `0daf70dedd7f9467ffbd75bcc90356a3b8b460d6`
 - **Task ID:** issue #1 / Wall II / FA-D mass obstruction
 - **Status:** proved asymptotically; finite exact-definition check supplied
-- **Assumptions:** Bombieri--Vinogradov for moduli at most (P^{0.49}); the prime number theorem and Mertens' theorem for primes. No Proposition FA, EH, GRH, or paid model output is used.
+- **Assumptions:** Bombieri--Vinogradov in the classical max-over-reduced-classes form for moduli at most $P^{1/2}(\log P)^{-B}$ (H. Davenport, *Multiplicative Number Theory*, 3rd ed., revised by H. L. Montgomery, Springer GTM 74, 2000, Chapter 28); the prime number theorem and Mertens' theorem for primes. No Proposition FA, EH, GRH, or paid model output is used.
 - **Dependencies:** `Goldbach/WilliamsonMurII.lean` for `Index`, `Private`, and `Deficient`; PR #39, section 6, for the good-prime-power construction.
 
 ## Statement
