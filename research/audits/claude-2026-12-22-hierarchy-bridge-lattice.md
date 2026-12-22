@@ -44,7 +44,7 @@ None of these changes the K = 5/3 closing budget: proved cost 3.24 (MV + H++), p
   - (1+t+σ)/2 = 1 − η/2;
   - t/2 + 5λ/4 + ρ/4 + (K−1)/4 = 1 − 5η/4;
   - 2ρ+σ+t = 1 − K/3 + t − η < K;
-  - λ ≥ 1−t ⇔ t ≥ K/3, which holds for t ≥ .908 > .79.
+  - ρ = λ − σ ≥ 0 ⇔ t ≥ K/3. With the −η shift, λ ≥ 1−t ⇔ (3t−K)/6 ≥ η ⇔ t ≥ K/3 + 6η. Both hold for t ≥ .908 > .79 + 6η. (Corrected after the ChatGPT cross-audit, which gave +2η for the second condition; the exact shift is 6η.)
 
   So the restriction K₀ < 2 in thm:hpp and F is not used by the proofs. The extension is legitimate as an audit extension. It should be recorded as such, not as a citation.
 - **Budget.** ∫_θ^1 12/(6−K−3t)dt = 4log(1+3(1−θ)/(3−K)). g(K) has g' = 1 − 12(1−θ)/((3−K)(6−K−3θ)), which is decreasing, so g is concave and its minimum is at the endpoints: g(5/3) = .006115 and g(2.37) = .008722 (script).
