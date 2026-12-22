@@ -73,9 +73,9 @@ Among the odd (b\in[B,3B/2]), deleting multiples of primes larger than (y) costs
 
 Deleting minimal prime powers larger than (y), bad prime powers, and multiples of (q) costs (o(1)) of the odd interval. Since that interval contains ((1/4+o(1))B) odd integers, at least (0.09B) admissible (b)'s remain for all large (P), uniformly in (q).
 
-For every resulting row, the PR #39 certificate applies.  The factor (q) occurs to the first power and is shared by the other rows with the same ((N,q)).  Every prime power (d\mid b) satisfies (d\le y<\ell), hence (\gcd(\ell,d)=1); goodness supplies a distinct prime row in the same reduced class modulo (d). Therefore no prime power of (N-\ell) is private, exactly in the sense of `Deficient`.
+Call these rows candidates. Every prime power (d\mid b) satisfies (d\le y<\ell), hence (\gcd(\ell,d)=1); goodness supplies a distinct prime row in the same reduced class modulo (d). The only remaining prime power is (q^1), because (q\nmid b). If a candidate group with fixed ((N,q)) has at least two rows, then (q) is shared by another row and every candidate in that group is `Deficient` in the exact Lean sense. We do **not** claim this for singleton groups.
 
-Let (g_N(q)) count the constructed deficient rows before the multiplicity cutoff. Counting pairs ((\ell,b)), then averaging over the ((1/2+o(1))X) even values of (N), gives
+Let (g_N(q)) count all candidate rows before the multiplicity cutoff. Counting pairs ((\ell,b)), then averaging over the ((1/2+o(1))X) even values of (N), gives
 
 \[
  \mathbb E_N g_N(q)
@@ -88,7 +88,7 @@ With (h_N(q)=g_N(q)1_{g_N(q)\ge P^\delta}), the pointwise truncation inequality 
  \mathbb E_N h_N(q)\ge \mathbb E_N g_N(q)-P^\delta.
 \]
 
-Since (m_N(q)\ge h_N(q)), Mertens' theorem yields
+Since (P^\delta>1), every nonzero (h_N(q)) comes from a group with at least two candidates; the preceding certificate therefore gives (m_N(q)\ge h_N(q)). Mertens' theorem yields
 
 \[
 \begin{aligned}
