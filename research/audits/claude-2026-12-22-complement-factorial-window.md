@@ -179,3 +179,29 @@ Prop. PF plus Theorem B for the top blocks) instead of Theorem S or `C_4`, the c
 3. Write the full proof of the PR #59 second-comment envelope (exact second-derivative test reference, cell uniformity).
 4. Combine (A)/C.4 with PR #60: the exceptional heights are the only place a BadFamily can live; a model like PR #60 must be
    tested against cross-height constraints, which the per-row model does not see.
+
+## Addendum 1 (2026-12-22, after ChatGPT cross-audit on PR #62, comment 7959039964)
+
+**Verdict on the cross-audit: correct.** I re-checked each point.
+
+1. **Provenance correction: accepted.** The exponent in C.4 is **not new**. docs/large-sieve-plus.md ("With H⁺⁺", lines 48–63) already
+   records `P^{0.820903+delta}` exceptional heights from the same equation for `theta`. My C.4 re-derives that known exponent. What is
+   new is only its application to (A)'s witness-class projection (`P^{-.176} L^2`). The "new, Claude" label in C.4 should read
+   "re-derivation of LS+ with H++".
+2. **Uniform band, `theta = .911`.** `g(K) = K - theta - 6 log(1 + 2(1-theta)/(3-K))`.
+   - `g'(K) = 1 - 12(1-theta)/((3-K)(5-K-2theta))`. Its minimum over `[5/3, 2]` is `0.0934 > 0`, the binding case being `K = 2`, where the subtracted
+     term is `1.068/1.178 = 0.9066`.
+   - `g(5/3) = 0.0038055` (mpmath). The cubic certificate with `x = 267/2000` gives exactly `40498511/12000000000 = 0.0033749`.
+   - At `theta = .912`, `g(5/3) = 0.0107508`. ✔
+   - The fluctuation `.001` plus the leftover `.002` is less than `.00337`. ✔
+   - The prime-power range `q^b > P/2` costs `pi(sqrt N) log N = o(P)` for `K <= 2 - eps`. ✔
+3. **Log sharpening.**
+   - Low part, `q <= sqrt Y`: there are `O(L)` dyadic blocks, each with first-sieve energy `O(PL)` (`R >= sqrt P/2`), for a total of `O(PL^2)`. The fractions are
+     spaced at least `1/Y` apart, so `||F_low||^2 << Y P L^2`.
+   - High part, `R > sqrt Y`: `||F_R||^2 << PL R^2`, and the sum over `R` is geometric.
+   - Hence `#E(J) << Y L^2/P + Q^2 L/P`, which is `O(P^{.822} L)` at `theta = .911` on the critical block. ✔
+4. **Simultaneous projection over the whole band `J`.** `|E(J) mod p| <= O(P^{1-eps} L^2 + P^{.822} L)`. The fraction of the `~P/L` witness
+   classes that meet any exceptional height is `O(P^{-eps} L^3 + P^{-.178} L^2) = o(1)`. ✔
+   - This inherits H++ and the ineffective Bombieri–Vinogradov threshold.
+   - It does not reach an individual exceptional first failure.
+5. **No change to the Omega budget:** target `< 7/6`, proved cost 3.24, proposed 3.008. PR #61 is not audited here.
