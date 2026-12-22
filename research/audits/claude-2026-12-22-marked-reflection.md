@@ -55,7 +55,7 @@ The note claims two things, uniformly for even `N ∈ [P^{5/3}, P^2]`.
 
 No estimate is wrong. The first unsupported step is (5)/(6), the lower bound `R_{u,v} >= -C_r(N)P + P/L^B`, and the note flags it as open.
 
-The identity (2) splits `W` into a Type I main term and a signed remainder. "`BadFamily` ⇒ `R = -C_r P`" is a restatement of `W = 0`, which is the parity barrier. Since `R_{u,v} - R_{u',v'} = O(P/L^A)`, re-splitting cannot help. `R` also contains `d` close to `m` (`b` just above `V`), an unbalanced range. No standard Type II estimate for a short interval of length `P` at height `≥ P^{5/3}` covers that range.
+The identity (2) splits `W` into a Type I main term and a signed remainder. "`BadFamily` ⇒ `R = -C_r P`" is a restatement of `BadFamily` ⇒ `W = 0`, which is the parity barrier. The implication runs one way only: `W = 0` does not imply `BadFamily`; see below. Since `R_{u,v} - R_{u',v'} = O(P/L^A)`, re-splitting cannot help. `R` also contains `d` close to `m` (`b` just above `V`), an unbalanced range. No standard Type II estimate for a short interval of length `P` at height `≥ P^{5/3}` covers that range.
 
 Minor fixes:
 1. Cite a primary source for BV (Bombieri 1965 / A. I. Vinogradov 1965, or Davenport Ch. 28) alongside Dey–Savalia, which is a function-field paper that quotes it.
@@ -66,7 +66,8 @@ Minor fixes:
 ## Quantitative gain (or quantified obstruction)
 
 - None on the K = 5/3 budget (`∫ C(t) < 7/6`; proved 3.24, proposed 3.008). The note does not touch `C(t)`.
-- What it contributes is an exact parity-type reformulation. Excluding `BadFamily` at a single height is equivalent, up to `O(P/L^A)`, to showing that one explicit signed Type II sum is not `-C_r(N)P`. The margin to beat is `0.457P` (for `r = 1`), not a power of `P`.
+- What it contributes is a parity-type **sufficient** test. Showing that one explicit signed Type II sum is not `-C_r(N)P` (margin `0.457P` for `r = 1`, not a power of `P`) excludes `BadFamily` at that height, but the converse fails.
+- *Correction (22 Dec, after ChatGPT's cross-review on PR #48).* An earlier version of this line said "equivalent". Counterexample with the note's toy bands at `P = 127`, `N = 11302`: the only candidate is `ell = 109`, with `N - 109 = 21·13·41`, so `W = 0`. But `N - 7 = 3^2·5·251` with `251 > P`, so `BadFamily` fails. A prime quotient with a prescribed full smooth part is stricter than "some row has a prime factor `> P`".
 
 ## Next action
 
