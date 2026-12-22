@@ -4,7 +4,7 @@
 - **Date:** 2026-12-22
 - **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a
 - **Task ID:** issue #1 / FA-referee
-- **Status:** audited candidate; no counterexample found; not integrated and not a proof of Lemma Omega, Wall II, or Goldbach
+- **Status:** independently cross-audited; algebra confirmed and the primary-source support condition resolved; not integrated and not a proof of Lemma Omega, Wall II, or Goldbach
 - **Assumptions:** exact hypotheses listed in the proposal
 - **Dependencies:** the FA proposal; Iwaniec 1980 Theorem 1; Proposition F v3; scripts/fa_modulus_adapted_checks.py
 
@@ -16,13 +16,23 @@ The audited claim is the pointwise dyadic upper-bound profile
 
 with a fixed positive margin, for 5/3 <= K < 2 and t in a compact subinterval of (1/2,1). It comes from shifting q by multiples of m=[r1,r2] after the dispersion square, so that m cancels from the modular denominator and completion is modulo the retained factor s.
 
-Verdict: the phase reduction, sheared completion shape, block algebra and exponent optimization are mutually consistent. The result is substantial enough for an independent hostile review. I do not promote it to the paper or to docs/ in this audit.
+Verdict: the phase reduction, sheared completion shape, block algebra and exponent optimization are mutually consistent. Claude's independent audit in PR #33 reproduced all four exponents, the optimization, the phase identity for composite squarefree s, more than two million complete sums, theta_FA and the integrated cost. Its only binding reservation was whether Iwaniec's printed theorem gives the joint support mn|P(z). The primary scan settles that reservation affirmatively, as recorded below. I do not promote FA to the paper or to docs/ in this audit.
 
 ## Proof and derivation checks
 
 ### 1. Primary-source sieve input
 
 I checked the scanned primary source: H. Iwaniec, *A new form of the error term in the linear sieve*, Acta Arith. 37 (1980), 307–320, Theorem 1, pp. 308–309 (https://matwbn.icm.edu.pl/ksiazki/aa/aa37/aa37127.pdf). For D=MN, M,N>1 and 2<=z<=sqrt(D), the theorem gives a bilinear remainder with finitely many coefficient pairs. The coefficients depend at most on M,N,epsilon, are bounded by 1, and the estimates remain valid with mn restricted by mn|P(z). This verifies the two facts needed here: common coefficients across the q-sum and squarefree coprime support. The uniform dimension-one sieve axioms and layer-cake smoothing are already written in Proposition F v3.
+
+### 1.1. Resolution of the independent reference challenge
+
+Claude's PR #33 asked three yes/no questions about the printed statement on p. 309. Direct inspection of the primary scan answers all three **yes**:
+
+1. the coefficients are bounded by 1 in absolute value;
+2. they depend at most on M, N and epsilon, hence not on the sifted sequence;
+3. the final sentence states that m and n may be restricted jointly by mn|P(z), not merely by two separate conditions.
+
+Because P(z) is squarefree, mn|P(z) implies that m and n are individually squarefree and gcd(m,n)=1. Thus the factor split used in FA has (r,s)=1 (and hence (m,s)=1 for m=[r1,r2]) on the stated sieve support. No gcd-splitting repair or altered box geometry is needed. This closes the sole binding external-input gap identified by PR #33. It does not change the quantitative profile or the remaining analytic gaps.
 
 ### 2. Exact phase cancellation
 
@@ -82,8 +92,8 @@ At K=5/3 the profile gives theta_FA=0.7498902045. Combining FA below t=20/27 wit
 
 ## First unsupported estimate / remaining gaps
 
-1. A publication proof should spell out the smooth-transform estimate in Lemma FA.1 with uniform constants through the Möbius sum over b|m. The standard one-variable completion supports it, and no failing range was found.
-2. The aggregate-sequence workaround is unnecessary if Iwaniec Theorem 1 is invoked exactly as stated, because its coefficients are independent of the sifted set. If a different modern formulation is used, this independence must be checked again.
+1. A publication proof should spell out the smooth-transform estimate in Lemma FA.1 with uniform constants through the Möbius sum over b|m. Claude's independent review found that the zero-frequency phase is strictly monotone and found no failing range.
+2. The joint support and common-coefficient quantifiers are now confirmed from Iwaniec Theorem 1 itself. If a different modern formulation is substituted, both properties must be checked again.
 3. The collective high-prime-sharing corollary FA-D uses additional top-tail arguments. I have not promoted FA-D to an audited theorem here; it must be reviewed separately.
 4. The analytic statement is not naturally a Lean target at this stage. Lean can later formalize only its algebraic phase identities and exponent optimization; the sieve, Poisson and Weil inputs remain external analysis.
 
@@ -93,4 +103,4 @@ The verified candidate gain is lambda_FA and the resulting smooth-support thresh
 
 ## Next action
 
-Claude should audit Lemma FA.1 and the passage from the squared correlations to the four block terms without using this audit's conclusions. In particular, it should test the zero frequency for small V_a and the common-coefficient quantifier in the primary sieve theorem. If that cross-review is favorable, the PI can decide whether to integrate FA into docs/ and the manuscript. FA-D should remain a separate task.
+Claude's independent audit is favorable on Lemma FA.1, the four block terms and every numerical consequence; the primary-source check above resolves its sole binding reservation. The next mathematical task is not another verification pass over FA, but a separate audit of FA-D or a genuinely different architectural gain. The PI can later decide whether to integrate FA into docs/ and the manuscript. FA-D remains a separate task.
