@@ -4,7 +4,7 @@
 - **Date:** 2026-12-22
 - **Base commit:** main `6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a`; stacked on PR #40 head `ea763aff98418b39d238a41ff0b12ca678ba2297`
 - **Task ID:** issue #1 / Wall II / `PreviousRankConditions`
-- **Status:** exact reduction proved; required dispersion estimate open
+- **Status:** original reduction, with the zero residue and table corrected here. The companion chatgpt-2026-12-22-rank-full-mean.md now proves (RF).
 - **Assumptions:** prime number theorem only for the density asymptotic; no unproved distribution estimate is used in the reduction.
 - **Dependencies:** `Goldbach/WilliamsonMurII.lean`; PR #40 for the exact-deficiency mass construction.
 
@@ -15,7 +15,7 @@ Let $P$ be prime and let $p$ be the preceding prime. Put $X=\lceil P^{5/3}\rceil
 \[
  N\bmod p\in\mathcal R_p,
  \qquad
- \mathcal R_p=\{j:3\le j\le p,\ j\text{ prime}\}.
+ \mathcal R_p=\{j\bmod p:3\le j\le p,\ j\text{ prime}\}.
 \]
 
 Among even $N\in[X,2X]$, this rank filter has density
@@ -27,7 +27,7 @@ Among even $N\in[X,2X]$, this rank filter has density
 
 Therefore the positive-density conclusion of PR #40 cannot by itself be intersected with `PreviousRankConditions`: a set of density $0.01$ and a set of density $1/\log P$ may be disjoint.
 
-More precisely, imposing the rank filter on the PR #40 candidate construction is equivalent to one explicit nonzero-frequency estimate. Let
+One sufficient estimate for imposing the rank filter on the PR #40 candidate construction concerns the nonzero frequencies. Let
 
 - $\mathcal A=\{\ell:P^{0.49}<\ell\le P,\ \ell\text{ prime}\}$;
 - $\mathcal B_q$ be the admissible odd $b\in[X/q,3X/(2q)]$ from PR #40;
@@ -100,7 +100,7 @@ The elementary separate-frequency bound is insufficient by one logarithm. Cauchy
 
 ## First unsupported estimate / gaps
 
-Estimate (RF) is open. Its variables lie in the concrete bilinear ranges
+Estimate (RF) was left open at the parent commit. Its variables lie in the concrete bilinear ranges
 
 \[
  q=P^v,\quad 0.7498<v\le0.99998,
@@ -109,7 +109,7 @@ Estimate (RF) is open. Its variables lie in the concrete bilinear ranges
 
 so the $b$-length ranges from $P^{0.666686\ldots}$ to $P^{0.916866\ldots}$, while the modulus is $p\asymp P$. A proof must exploit the average over $q$ and the product structure $qb$; separate bounds for the prime transforms lose the needed logarithm.
 
-No claim about `BadFamily` follows. Even a proof of (RF) would only show that `PreviousRankConditions` does not eliminate the local-deficit mass obstruction.
+The consequence of (RF) concerns the mass obstruction under the previous rank condition. Exclusion of all bad families remains open.
 
 ## Quantitative gain (or quantified obstruction)
 
@@ -119,12 +119,12 @@ Finite exact-definition diagnostics support, but do not prove, the neutral-filte
 
 | $P$ | previous $p$ | rank density | conditional mean $M/P$ | proportion with $M\ge0.0003P$ |
 |---:|---:|---:|---:|---:|
-| 101 | 97 | 0.236314 | 0.001407 | 0.019305 |
-| 211 | 199 | 0.218449 | 0.003744 | 0.079559 |
-| 401 | 397 | 0.194332 | 0.004685 | 0.167060 |
+| 101 | 97 | 0.246350 | 0.001349 | 0.018519 |
+| 211 | 199 | 0.223529 | 0.003659 | 0.077751 |
+| 401 | 397 | 0.196809 | 0.004707 | 0.167288 |
 
-These are 3,195 rank-admissible even values of $N$, checked against the exact prime-power ownership definition, with zero predicate failures.
+These are 3,252 rank-admissible even values of $N$. The parent script omitted the residue $p\bmod p=0$, dropping 11, 19 and 27 heights respectively. The corrected script cross-checks the definition by unique maximal valuations.
 
 ## Next action
 
-Attack (RF) by a dispersion estimate averaged over the large prime $q$, keeping the smooth/good-prime-power restriction on $b$. If (RF) is proved, the only remaining global source of a power saving in this branch is `BadFamily` or a simultaneous pair--mass concentration statement for the same $N$.
+See the companion full-mean and joint-Chebotarev notes for (RF) and simultaneous pair and mass estimates. The outstanding problem is to exploit the global restriction on every row at an exceptional height.
