@@ -129,3 +129,16 @@ Removing sqrt(d) changes the sieve denominator from (u+gamma)L/3 to (u+gamma)L/2
 Cross-audit the stride identity and the F integration. Extend direct phase estimates to factorable moduli by shifting on a proper divisor and completing the remaining factor, rather than asserting arbitrary large d works. Main remains untouched.
 
 Checks: 781 exact scalar inequalities, 50,000 exact unit-phase cancellations, 2,016 exact stride-energy/inequality tests. API job 157963598824/run 51148832790 remains the last scheduled success (2 calls); artifact 17587256208 text unavailable. Source budget guard estimates at most $3.470 per two-call cycle/$166.56 over 48 cycles, not verified usage or balance. No paid rerun/call. #70's Lean CI succeeded in run 51183850051.
+
+### Follow-up: average the nonzero shift lengths in the actual critical block
+
+For the narrower 5/3<=K<=1.73, we can increase the direct saving .039 to **.069**. Use Vaughan U=V=floor X^(1/4), so T>=X^(1/4)/4 and Type I a<=X^(1/2); the same coefficient norms and decomposition hold for these cutoffs. Set R=floor P^.14, d<=P^.08, X>=P^.99, P^(5/3)/4<=|Y|d<=P^(K+.08). Now Rd<=P^.22<<T. In Type I Z>=P^.4149, and P^.5865<=F<=P^.8201. The third derivative test saves at least min((3*.4149-.8201)/6,.5865/6)>.069; endpoint X^(.5)d costs o(XP^-.069).
+
+In Type II M>=P^.4949, and F_h<=P^(mu-.0299) uniformly (including the P^.0001 allowance for constants in (1)). The relative first term of the second derivative test sqrt(F_h)/M is O(P^-.2624), or with harmless endpoint constants O(P^-.262). But use the actual lower bound F_h >> P^(1/6)|h| rather than replacing all h by 1. In the weighted stride expansion the normalized off-diagonal contribution from F_h^-1/2 is
+    << P^(-1/12) R^-1 sum_(1<=h<R) h^-1/2
+    << P^(-1/12) R^-1/2.
+After Cauchy the saving from this term is (1/6+.14)/4=.076666..., while the diagonal saves .14/2=.07. Thus the direct periodic prime phase bound holds with gamma=.069. For the sieve D²=(P/Q)P^.069 L^-10 and u<=.01, d,H<=P^.08; all height/stride hypotheses hold. The near-top profile (4) holds with .069 instead of .039 in this narrower band. No application beyond K=1.73 of this particular estimate is asserted.
+
+On the source F dependencies only, further specialize III to theta=.9072, tau=5e-6, eta=tau/4, smoothing slack .00005 and low-mass tolerance .00015. The concave ideal gap g(K)>.0009 at both K=5/3 and 1.73 (exact log series). Endpoint tail 2tau/.069<.000145, F increase <.00005 by the same conservative .63 denominator calculation. The residual log mass is >(.0005-o(1))P, giving >=.0002 P/L actual witness rows outside
+    O(H L²/P + P^.8144 L)
+exceptions in compatible classes D0<=P^47. The pointwise critical exclusion is still open. The companion checker verifies the extra parameter margins exactly; this last refinement requires the same independent analytic audit.
