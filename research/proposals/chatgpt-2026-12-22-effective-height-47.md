@@ -5,7 +5,7 @@
 - **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a
 - **Task ID:** issue #1 / complementary high-height bands and effectivity
 - **Status:** proposal with written derivation and exact arithmetic checks; analytic dependencies still require independent review
-- **Assumptions:** Lemma S and the proof framework of Proposition 16.3χ in docs/hypothesis-T.md §§2–8 (MRSTT arXiv:2106.03335 Lemma 4.1; Graham–Kolesnik Th. 2.8; Vaaler 1985; Halberstam–Richert Th. 3.2). Effective PNT and Mertens estimates as in that document and docs/theorem-W-dependencies.md; Montgomery–Vaughan Brun–Titchmarsh; Akbary–Hambrook, *A variant of the Bombieri–Vinogradov theorem with explicit constants and applications*, arXiv:1309.2730v2, Cor. 1.4 (1.3), [primary PDF](https://www.cs.uleth.ca/~akbary/EBVT-Final.pdf). The global ceiling K≤959 is an input only for the corollary, from the reconstructed Theorem W; its independent audit is pending.
+- **Assumptions:** Lemma S and the proof framework of Proposition 16.3χ in docs/hypothesis-T.md §§2–8 (MRSTT arXiv:2106.03335 Lemma 4.1; Graham–Kolesnik Th. 2.8; Vaaler 1985; Halberstam–Richert Th. 3.2). Effective PNT and Mertens estimates as in that document and docs/theorem-W-dependencies.md; Montgomery–Vaughan Brun–Titchmarsh; Akbary–Hambrook, *A variant of the Bombieri–Vinogradov theorem with explicit constants and applications*, arXiv:1309.2730v2, Cor. 1.4 (1.3), [primary PDF](https://www.cs.uleth.ca/~akbary/EBVT-Final.pdf). The fixed-ceiling formulation uses K≤959 from the reconstructed Theorem W; §7 removes that dependency, using only the initial effective height estimate [CC] Th. 15.1 (reconstructed in the source, independent audit pending).
 - **Dependencies:** docs/hypothesis-T.md, docs/theorem-W-dependencies.md, issue #1 comments of 2026-12-22 12:28 and 12:31 UTC (LCM collapse and previous cutoff 49). Companion exact Python checker and Lean rational checks. No result from PR #57's exceptional pairs is assumed.
 
 ## Statement
@@ -218,11 +218,78 @@ so $K-U(K)>0.04$ uniformly there. With the effective
 uniform error functions, choose P large enough that their sum
 is below 0.04. This contradicts the two bounds on log B.
 
+### 7. Growing-height uniformity: bypass the intermediate Theorem W
+
+The compact ceiling 959 is actually unnecessary. Let $A=A(L)\ge4$,
+and suppose $A^3\log L/L\to0$ effectively. For all $4\le K\le A$,
+the derivation above is uniform with the following tracked errors.
+In particular take $A=32000(1+\log L)$ from Part A of
+docs/theorem-W-dependencies.md (reconstructed Th. 15.1).
+No use of its Part B or Theorem W's absent-prime lower bound
+(17.47) is needed for this strengthening.
+
+Indeed $\gamma_K=c/K^2\ge c/A^2$ and
+$\gamma_K L/\log L\to\infty$ uniformly. The upper level
+bounds of §2 are independent of K. The lower level bound still
+holds since $\gamma_K L-10\log L\to\infty$.
+In the last two sieve errors replace K by A, which
+grows at most like $L^{1/3}$ eventually. They are still
+$O(P/L^2)$ with absolute implied constants.
+Let $v=u+\gamma_K$. Retain the actual denominator:
+$$\frac{S_Q}{P}\le
+\frac{3\log2}{Lv}+O\left(\frac{\log L}{L^2v^2}
++\frac{1}{L^2v}+\frac{1}{L^2}\right).\tag{3}$$
+This follows by the reciprocal identity
+$(Lv-b)^{-1}-(Lv)^{-1}=b/[Lv(Lv-b)]$ with
+$b=10\log L+\log2+3\le Lv/2$ uniformly; the Mertens numerator
+error is $O(L^{-1})$. All implied constants in (3) are independent
+of the moving K. In particular $S_Q/P\ll 1/(L\gamma_K)$.
+
+For the support argument use the same $\lceil\log_2 L\rceil$
+full dyads, so the total log incidence of $q>P/L$ is
+$O(P\log L/(L\gamma_K))$. Thus their support count is
+$O(P\log L/(L^2\gamma_K))$. The LCM log of the entire BadFamily
+is consequently $O(KP\log L/(L\gamma_K))$.
+The row-product log is $KP+O(KP/L)$ as before. Therefore
+$$\frac{\log B}{P}=K+O\!\left(\frac{A^3\log L}{L}\right).\tag{4}$$
+
+The small-moduli part and the higher-power tail in §4 do not
+depend on K (after omitting $q\mid N$, whose repetition is zero).
+In fact their upper bounds are $(1/2+O(\log L/L))P$ and
+$O(P/L)$ respectively, by the effective estimates there.
+For the middle integral the Mertens error is
+$O(1/(L\gamma_K))$ and the lower-limit adjustment is
+$O(\log L/L)$.
+
+For the top partition sum the error in (3) *without* replacing
+all denominators by their minimum. With $\Delta=\log2/L$,
+$J=\lceil2\gamma_K/\Delta\rceil$, the decreasing-integrand
+comparison gives
+$$\sum_{j=1}^J\frac{\Delta}{(\gamma_K+j\Delta)^2}
+\le\int_0^\infty\frac{dt}{(\gamma_K+t)^2}
+=\frac1{\gamma_K},\qquad
+\sum_{j=1}^J\frac{\Delta}{\gamma_K+j\Delta}
+\le\log(1+J\Delta/\gamma_K)=O(1).$$
+The three error sums are
+$O(\log L/(L\gamma_K))$, $O(1/L)$ and $O(J/L^2)$.
+The rounding of J costs $O(1/(L\gamma_K))$. Consequently
+$$\frac{\log B}{P}\le U(K)+O\left(\frac{A^2\log L}{L}\right).\tag{5}$$
+The two errors (4)–(5) vanish effectively under the growth condition,
+so the exact margin of §6 excludes all $47\le K\le A(L)$
+for sufficiently large P. In particular with the reconstructed
+Th. 15.1 as the only preliminary height input this proves the same
+cutoff without invoking W or its Part B. Even the broader conditional
+range $47\le K\le(\log P)^{1/3-\eta}$ for fixed $0<\eta<1/3$
+is handled. The analytic dependencies of the reciprocal phase
+and the initial height estimate remain to be independently audited.
+
 ## First unsupported estimate / gaps
 
-- The proof of Lemma S/Prop.16.3χ and the underlying Theorem W in the
-  base repository are written and self-audited, not independently
-  verified. The new derivation inherits these dependencies.
+- The proof of Lemma S/Prop.16.3χ and the initial height estimate
+  Th. 15.1 in the base repository are written and self-audited, not
+  independently verified. The growing-height derivation inherits
+  these dependencies but no longer needs the absent-prime bound or
+  Theorem W. The compact-ceiling version can also use W.
   The displayed analytic thresholds and implied constants are not
   evaluated to a usable numerical P_0. Akbary–Hambrook removes
   the particular ineffective small-moduli BV input; it does not
@@ -243,6 +310,8 @@ Previous issue #1 bound 49 now reduced to 47, due to small-modulus
 strengthening c' and retained sieve denominator; additionally
 the top-support and LCM error rates are explicit asymptotic orders,
 and a published effective BV variant handles first-power mass.
+Section 7 also makes the reduction independent of the intermediate
+Theorem W (and hence of its reconstructed geometric absent-prime estimate).
 This is a partial reduction conditional on the source proof audit.
 No numerical prime search is interpreted as an analytic proof.
 
