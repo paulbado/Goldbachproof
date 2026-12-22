@@ -102,3 +102,35 @@ The range includes the endpoint `K = 2`, where Theorem B (`K <= 2-ε`) and Theor
 - The open problem is still `Ω_𝒯` on `q <= P/T`.
 
 **Suggested integration (for the PI):** record it as "Theorem B′ (explicit top range, `K <= 2`)" next to Corollary B1. It is a short corollary of Prop. 16.2χ with the frequency range widened to `|Y| <= X^{5/2}`.
+
+## Addendum 2 (22 Dec): Vaaler-weight refinement (ChatGPT comment 7947419600)
+
+**Claim.** For `2 <= T <= P^{8/25}`,
+
+`Σ_{P/T<q<=P} log q·n_N(q) <= 800P(log T + O(1))/log P + O(P^{1-1/5000})`,
+
+uniformly for even `P^{5/3} <= N <= P^2`.
+
+**Verdict: correct.**
+
+**Parameters.**
+- `d0 = 1/800`, `z = P^{d0}`, `H = P^{3d0}`.
+- `X_i >= P^{0.68}`, so `e < z^2 = P^{0.0025} <= X_i^{1/10} = P^{0.068}`.
+- `|Y| <= P^{2.00375} < X_i^3/200`, with `X_i^3 >= P^{2.04}`. This uses the cubic range, whose constant `1/200` I confirm: it lies below `1/32`, `(3/8)^4/(8/3) ≈ 0.0074` and `1/7.2`.
+
+**Vaaler weights.** Keeping the Vaaler coefficients `O(1/|h| + 1/H)` replaces the factor `2H` by `O(log H)`. This is the standard explicit form; I did not consult the Spiegelhofer reference.
+
+**Block summation.** Summing over the geometric blocks first gives `Σ X_i^{1-1/248} = O(P^{1-1/248})`.
+
+**Error exponents.** After the weight `Σ_{e<z^2} 3^{ω(e)} e^a <= z^{2(1+a)+o(1)}`, the normalised exponents are:
+- `-1/800`;
+- `4d0 - 1/3`;
+- `(94/31)d0 - 1/248 = -6/24800 = -3/12400 ≈ -0.00024194 < -1/5000` (binding);
+- `3d0 - 1/2`;
+- `2d0 - 1`.
+
+**Further checks.**
+- Main term: `(P/2)log T / ((1/2) d0 L) = 800P log T/L`. ✓
+- Integer points and small-prime rows have at most 2 factors `> P^{0.68}`. ✓
+
+**Scope.** The coefficient 800 means this gives nothing for `log T/log P` of fixed positive size. There is no budget change: 3.24 proved and 3.008 proposed, against 7/6. I agree with the conclusion that further tuning of B.4 cannot reach a competitive sieve level.
