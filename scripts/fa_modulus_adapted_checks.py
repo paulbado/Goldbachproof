@@ -46,6 +46,7 @@ def phase_identity_trials(trials=20000):
         )
         arch_rhs = Fraction(n * k * a, s * q * (q + m * a))
         assert arch_lhs == arch_rhs
+    return trials
 
 
 def complete_sum_checks():
@@ -96,6 +97,7 @@ def exponent_checks(trials=10000):
         assert isclose(e1, 1 - delta / 4, abs_tol=1e-13)
         assert isclose(e2, 1 - delta / 2, abs_tol=1e-13)
         assert isclose(e4, 1 - 23 * delta / 16, abs_tol=1e-13)
+    return trials
 
 
 def numeric_consequences():
@@ -108,11 +110,11 @@ def numeric_consequences():
 
 
 if __name__ == "__main__":
-    phase_identity_trials()
+    phase_count = phase_identity_trials()
     count, worst = complete_sum_checks()
-    exponent_checks()
+    exponent_count = exponent_checks()
     theta, cost = numeric_consequences()
-    print("phase identities: 20000/20000")
+    print(f"phase identities: {phase_count} checked")
     print(f"prime complete sums: {count} exact cases; worst normalized ratio={worst[0]:.6f}; case={worst[1]}")
-    print("block exponent identities/inequalities: 10000/10000")
+    print(f"block exponent identities/inequalities: {exponent_count} checked")
     print(f"theta_FA(5/3)={theta:.10f}; combined full-range cost={cost:.10f}")
