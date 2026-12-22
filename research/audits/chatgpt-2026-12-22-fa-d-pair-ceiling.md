@@ -88,7 +88,7 @@ The preceding argument used only that \(D\) has \(O(P/L)\) rows. For fixed \(q\n
 \]
 The variable \(b\) runs through an interval of length
 \[
- H_q\ll\frac Pq.
+ H_q=\frac{P+O(1)}q\asymp\frac Pq.
 \]
 Let
 \[
