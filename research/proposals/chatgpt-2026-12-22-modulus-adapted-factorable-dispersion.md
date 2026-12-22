@@ -26,10 +26,10 @@ The resulting candidate level is
 It improves Proposition F on
 
 \[
-\frac12<t<\frac{4K}{9},
+\frac12<t<\frac{4K}{9}.
 \]
 
-where F is on its first branch, and improves the H‴ profile on a substantial part of the same interval.
+For \(t\ge K/3\), F is on its first branch; below \(K/3\), FA also beats F's second branch. It improves the H‴ profile on a substantial part of the same interval.
 
 At \(K=5/3\), the proposed numerical consequences are:
 
