@@ -4,7 +4,7 @@
 - **Date:** 2026-12-22
 - **Base commit:** main 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a; stacked on Proposition FA head 6f6e63acdb169a19fd263f33ec91a1b8676f62bc
 - **Task ID:** issue #1 / FA-D / joint deficits
-- **Status:** audited reduction with a new deterministic strengthening. The switched polylogarithmic tail and the incidence deductions are proved below. The first remaining analytic input is the log-uniform fixed-level H++ estimate in Section 2.
+- **Status:** cross-audited reduction with a new deterministic strengthening. The H++ fixed-log diagonal is now supplied by PR #37, the switched tail is corrected below, and the incidence deductions are audited. This remains conditional on Proposition FA and is not Lemma Omega or Wall II.
 - **Assumptions:** Proposition FA as cross-audited in PRs #31 and #33; the rank-chain private-certificate injection already used in the FA proposal; the dimension-two Selberg upper-bound sieve in Gyujin Oh, *Applications of the Selberg sieve*, Theorem 1.1, https://web.math.princeton.edu/~gyujino/Selbergsieve.pdf.
 - **Dependencies:** research/proposals/chatgpt-2026-12-22-modulus-adapted-factorable-dispersion.md; research/audits/chatgpt-2026-12-22-fa-verification.md; scripts/fa_d_incidence_checks.py.
 
@@ -61,92 +61,115 @@ The primes with \(m_D(q)<P^\delta\) contribute at most
 \]
 Hence the same lower bound holds on \(\mathcal Q_*\).
 
-### 2. The intermediate tail and its exact uniformity obligation
+### 2. The intermediate tail: the fixed-log input is now discharged
 
-Use H++ with the fixed level \(\lambda=0.1\). The claimed off-diagonal exponent at \(K=2,t=1\) is
+Use H++ with fixed level \(\lambda=0.1\). PR #37 supplies the logarithmic diagonal rather than hiding it in \(P^{o(1)}\). If \(a_d\) are the squarefree sieve coefficients on \(d\asymp E\), then
 \[
- \frac12+\frac{3}{20}+\frac14=0.90.
+\begin{aligned}
+ G_E
+ &=\sum_{d_1,d_2\asymp E}|a_{d_1}a_{d_2}|(d_1,d_2)\\
+ &=\sum_g\varphi(g)
+   \left(\sum_{\substack{d\asymp E\\g\mid d}}|a_d|\right)^2
+ \ll E^2L^{13}.
+\end{aligned}
 \]
-The diagonal is asserted in the FA proposal in the log-uniform form
+The equality uses \((x,y)=\sum_{g\mid x,\ g\mid y}\varphi(g)\). The bound follows from
 \[
-  O\bigl((PQ)^{1/2}L^C\bigr)
+ \sum_{b\leq x}\tau_3(b)\ll x(1+\log x)^2,
+ \qquad
+ \prod_{p\leq y}\left(1+\frac9p\right)\ll(\log y)^9.
 \]
-for some fixed \(C\), after keeping the bounded sieve coefficients, the \(O(RH\log R)\) diagonal count, and the rapidly decreasing dyadic \(h\)-weights separate.
 
-On
+The inner diagonal is therefore
 \[
- P^{1-\eta}<Q\leq P/L^B
+ Q\left(\frac{P}{EQ}\right)^2\frac QP\,G_E\ll PL^{13}.
 \]
-the largest diagonal is \(O(P L^{C-B/2})\). After \(O(L)\) dyadic blocks it is \(o(P)\) whenever
+Outer Cauchy gives \((\sum|\beta_q|^2)^{1/2}\ll(QL^2)^{1/2}\), with the \(\log q\) weight already contained in \(\beta_q\). After the internal \(O(L)\) divisor blocks,
 \[
- B>2C+4.
+ \mathcal R_Q^{\rm diag}
+ \ll(PQ)^{1/2}L^{17/2}
+ \leq(PQ)^{1/2}L^9.
 \]
-The off-diagonal remains \(P^{0.90+o(1)}\). The main-term density is \(2/\lambda=20\), so integration over a \(t\)-interval of width at most \(\eta\) gives
-\[
-  (20\eta+o(1))P=(0.0002+o(1))P.
-\]
-Thus the claimed coefficient is correct **provided the displayed logarithmic diagonal is written with one fixed \(C\), uniformly up to \(Q=P/L^B\)**. A fixed-\(t\) \(P^{o(1)}\) statement alone is insufficient.
+Thus \(C=8.5\) is available and \(C=9\) is conservative.
 
-### 3. The polylogarithmic tail by switching
+Take \(B=24\). For \(Q\leq P/L^{24}\), one dyadic \(Q\)-block costs at most \(PL^{-3}\); summing the \(O(L)\) external \(Q\)-blocks gives \(PL^{-2}=o(P)\). No unspecified logarithmic exponent remains.
 
-Consider \(q>P/L^B\) and write
+The off-diagonal reconstructed in PR #37 is
 \[
- N-\ell=bq.
+ E^{3/2}Q^{1/2}P^{(K-1)/4+5\xi/4}.
 \]
-Away from the two truncation zones, a nonempty \(q\)-interval for fixed \(b\) has length
-\[
- X_b\asymp P/b\geq P^\varepsilon/L^B,
-\]
-and
-\[
- \frac{N-P}{P}<b<\frac{NL^B}{P}.
-\]
-The upper truncation involves \(O(1)\) values of \(b\). At the lower truncation \(q=P/L^B\), the endpoint moves by \(\asymp P^2/(NL^{2B})\) per unit change in \(b\), whereas a full interval has length \(\asymp P^2/(NL^B)\); hence only \(O(L^B)\) values occur. Their total \(q\)-length is \(O(P^\varepsilon)\), so their weighted contribution is \(O(P^\varepsilon L)=o(P/L)\).
+At \(E=P^{0.1}\), \(Q=P\), \(K=2\), and \(\xi=10^{-3}\), its exponent is \(0.90125<0.92\). The \(J<1\) Fourier branch is real but harmless: no nonzero frequency is retained, and integration by parts gives a negligible \(Q(m/Q)^A\).
 
-If \((b,N)>1\), primality of \(N-bq\) forces it to be a prime divisor of \((b,N)\). The total of these exceptional pairs is \(P^{1-\varepsilon+o(1)}\), hence negligible after the \(\log q\) weight. We may therefore suppose \((b,N)=1\).
+The main-term density is \(2/\lambda=20\). Integrating over
+\[
+ P^{1-\eta}<Q\leq P/L^{24},
+ \qquad \eta=10^{-5},
+\]
+therefore gives
+\[
+ (20\eta+o(1))P=(0.0002+o(1))P.
+\]
+This closes the former fixed-\(C\) gap.
 
-For fixed \(b\), sieve simultaneously the two linear forms
+### 3. The polylogarithmic tail by switching — corrected
+
+Consider \(q>P/L^{24}\) and write \(N-\ell=bq\). The earlier version tried to show that the truncated endpoint intervals have total length \(O(P^\varepsilon)\). That assertion is withdrawn: it is not uniform when \(K<2-\varepsilon\).
+
+No endpoint estimate is needed. For every \(b\), majorize the truncated \(q\)-interval by the full interval
+\[
+ J_b=\left[\frac{N-P}{b},\frac{N-3}{b}\right],
+ \qquad |J_b|\ll\frac Pb.
+\]
+For every relevant \(b\leq NL^{24}/P\),
+\[
+ \frac Pb\geq\frac{P^2}{NL^{24}}
+ \geq\frac{P^\varepsilon}{L^{24}}.
+\]
+Thus the same fixed-level two-form Selberg sieve applies uniformly to the majorant; enlarging the interval can only increase the upper bound.
+
+If \((b,N)>1\), primality of \(\ell=N-bq\) forces \(\ell\) to be a prime divisor of \(N\). For each such \(\ell\), the integer \(N-\ell\) has only \(O_\varepsilon(1)\) prime divisors \(q>P/L^{24}\). Hence this exceptional contribution is \(O(\omega(N)L)=O(L^2)\).
+
+For \((b,N)=1\), sieve simultaneously
 \[
  q,\qquad N-bq.
 \]
-For \(p\nmid2bN\) there are two excluded residue classes modulo \(p\); primes dividing \(2bN\) contribute the usual local factor. Theorem 1.1 of the cited Selberg-sieve notes, with a fixed level \(z=P^{c\varepsilon}\), gives
+For \(p\nmid2bN\) there are two excluded classes modulo \(p\). The dimension-two Selberg upper bound at \(z=P^{c\varepsilon}\) gives
 \[
  \#\{q\in J_b:q,\ N-bq\ {\rm prime}\}
- \ll_{\varepsilon}
- \frac{X_b}{L^2}\,\mathfrak S(b,N)
- +P^{O(c\varepsilon)+o(1)}.
+ \ll_\varepsilon
+ \frac{P}{bL^2}\,\mathfrak S(b,N)
+ +P^{O(c\varepsilon)+o(1)},
 \]
-Here one may take
+where
 \[
  \mathfrak S(b,N)\ll
- \prod_{\substack{p\mid bN\\p>2}}\left(1+\frac{2}{p}\right).
+ \prod_{\substack{p\mid bN\\p>2}}\left(1+\frac2p\right).
 \]
-The fixed \(N\)-part is \(O((\log L)^2)\), while the \(b\)-part has bounded mean because its prime increments have convergent mean series \(\sum_p O(p^{-2})\). Since the \(b\)-range has multiplicative width \(O(L^B)\),
+The fixed \(N\)-part is \(O((\log L)^2)\). The \(b\)-part has bounded mean because its prime increments have mean series \(\sum_pO(p^{-2})\). Over the multiplicative \(b\)-range of width \(L^{24}\),
 \[
- \sum_b\frac{\mathfrak S(b,N)}b
- \ll_{\varepsilon,B}(\log L)^3.
+ \sum_b\frac{\mathfrak S(b,N)}b\ll_{\varepsilon}(\log L)^3.
 \]
-Multiplying by \(\log q\ll L\) yields
+After the \(\log q\ll L\) weight, the main term is
 \[
- \ll_{\varepsilon,B}P\frac{(\log L)^3}{L}=o(P).
+ \ll_\varepsilon P\frac{(\log L)^3}{L}=o(P).
 \]
 
-There are \(O(P^{1-\varepsilon}L^B)\) values of \(b\). Choosing \(c>0\) sufficiently small makes the total weighted Selberg remainder
+There are \(O(P^{1-\varepsilon}L^{24})\) relevant \(b\). Choosing \(c>0\) sufficiently small makes the total weighted Selberg remainder
 \[
  P^{1-\varepsilon+O(c\varepsilon)+o(1)}=o(P/L).
 \]
 Consequently
 \[
- \sum_{P/L^B<q\leq P}\log q\,n_N(q)
- \ll_{\varepsilon,B}P\frac{(\log L)^3}{L}=o(P).
+ \sum_{P/L^{24}<q\leq P}\log q\,n_N(q)
+ \ll_\varepsilon P\frac{(\log L)^3}{L}=o(P).
 \]
-This proves the switched part without any fixed-\(t\) limiting argument.
+This corrected proof uses no estimate for truncated boundary lengths.
 
 ### 4. Rows, distinct primes, and shared pairs
 
 On \(\mathcal Q_*\),
 \[
- M_*=(0.0003-o(1))P.
+ M_*\geq(0.0003-o(1))P.
 \]
 
 **Rows.** A row contributes at most
@@ -182,10 +205,15 @@ If two different primes in \(\mathcal Q_*\) divided the same nonzero row differe
 
 ## First unsupported estimate / gaps
 
-1. The fixed-level H++ diagonal must be written with an explicit fixed logarithmic exponent \(C\), uniform for \(Q\leq P/L^B\). Once supplied, choosing \(B>2C+4\) closes the intermediate tail.
-2. The private-certificate injection is imported from the rank-chain work. The exact definition must be quoted when FA-D is integrated: the argument needs at most one nondeficient row per prime base, not merely per prime power.
-3. The Selberg-sieve citation is expository. A publication version should replace it with a precise book theorem, but the local densities and summed remainder are explicit above.
-4. No Lean claim is made. The pair-uniqueness lemma is elementary enough to formalize later; the sieve and FA inputs remain external analysis.
+1. FA-D now has no extra fixed-\(C\) hypothesis: PR #37 supplies \(C=8.5\), and the conservative choice \(C=9,B=24\) is sufficient.
+2. The private-certificate injection is valid for the actual divisibility definition: \(p^a\) is private when no other row is divisible by \(p^a\). Under the different exact-valuation reading it would be false; \(N=32\), \(\ell=7\) (\(25=5^2\)) and \(\ell=17\) (\(15=3\cdot5\)) are a counterexample. The divisibility definition must therefore be printed adjacent to the injection.
+3. The pair lower bound becomes nonvacuous only when \(P^\delta\geq2\), i.e.
+\[
+ \log P\geq\frac{\log2}{\delta}=200000\log2\approx138629.44.
+\]
+This height threshold must accompany the statement.
+4. The remaining mathematical dependency is Proposition FA itself, plus standard Selberg and Weil–Estermann inputs. The exact book numbering for the latter still needs a publication reference check.
+5. No Lean theorem is added. The repository's WilliamsonMurII definition uses the required divisibility notion; the analytic estimates remain external.
 
 ## Quantitative gain (or quantified obstruction)
 
@@ -199,8 +227,8 @@ This does not contradict the available \(O(P^2/L^2)\) pair space. It identifies 
 
 ## Next action
 
-Independently audit the fixed-\(\lambda\) H++ diagonal with all logarithmic losses exposed. If it passes, audit the private-certificate injection in its exact quantified form. Only then should FA-D be promoted from a conditional reduction. The new incidence graph suggests the focused next lemma
+The H++ diagonal and the private-certificate injection have now been independently audited. The next genuine target is an upper bound for
 \[
- \sum_{q>P^{0.7498}}{m_D(q)\choose2}
+ \sum_{q\in\mathcal Q_*}{m_D(q)\choose2}
 \]
-with an upper bound using the defining joint deficits rather than spacing alone.
+using the defining joint deficits rather than spacing alone. To contradict FA-D it would have to be (o(P^{1+\delta}/L)), or at least beat the explicit lower constant on the same range. Merely applying spacing reproduces the already-known upper capacity and cannot close the argument.
