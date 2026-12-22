@@ -73,7 +73,42 @@ def powers():
     assert 6*288 == 1728
     assert 6*24**3/(2*288) == 144
 
+def clipped_bound():
+    s, K = F(99,100), F(5,3)
+    a = K/2
+    M = 288*(2-s/a)
+    G = K-F(1,2)-s-4*(1-s)**2/(1+s-K)**2
+    assert M == F(29232,125) and G == F(487877,2822700)
+    assert 288*(K-s) < 228 and F(288,228) < F(9,8)**2
+    assert 288/a >= 345 and 288*(s-a)/a**2 >= 64
+    assert (12*M-288/a)*F(228,288) >= 1900
+    assert 228*(s-a-F(1,48))/a**2 >= 44
+    excess = (M-228)**3/6*(F(1,64*(345+64))+F(1,44*(1900+44)))
+    margin = G-excess-228*F(3,4000)
+    assert margin > F(17,100000)
+    print('clipped margin',margin,float(margin))
+    # Check both choices of the partner of the smallest base in triples.
+    def charge(t,u):
+        return t*min(1,max(K-s,(t+u-s)/t))
+    grid = [F(j,60) for j in range(31,61)]
+    for count in range(4):
+        for coords in combinations(grid,count):
+            y = sum(coords)
+            if y > K:
+                continue
+            req = y-s-sum(max(0,u-s) for u in coords)
+            for pairs in (zip(coords,coords[1:]), ((t,coords[-1]) for t in coords[:-1])):
+                assert req <= sum(charge(t,u) for t,u in pairs)
+    for t,u in combinations(grid,2):
+        if t+u > K:
+            continue
+        cap = (288 if u<=a else 8/(1+u-K)**2)*charge(t,u)/t
+        A,B = (345,64) if u<=a else (1900,44)
+        assert max(0,cap-228) <= max(0,M-228-A*abs(u-a)-B*(a-t))
+
+
 if __name__ == '__main__':
+    clipped_bound()
     local()
     powers()
     rows()

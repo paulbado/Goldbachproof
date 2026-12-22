@@ -41,4 +41,25 @@ theorem endpoint (total baseline escape area loss : ℝ)
 #print axioms packing
 #print axioms endpoint
 
+/-- The three-base estimate only needs a lower bound for each weight. -/
+theorem three_charge (x y z k s f g : ℝ) (hx : 1/2 < x) (hy : 1/2 < y)
+    (hk : x + y + z ≤ k) (hs : s ≤ k) (hf : k-s ≤ f) (hg : k-s ≤ g) :
+    x + y + z ≤ s + x*f + y*g := by
+  have hxy : 0 ≤ x+y-1 := by linarith
+  have hx' : 0 ≤ x := by linarith
+  have hy' : 0 ≤ y := by linarith
+  nlinarith [mul_nonneg hxy (sub_nonneg.mpr hs),
+    mul_nonneg hx' (sub_nonneg.mpr hf), mul_nonneg hy' (sub_nonneg.mpr hg)]
+
+/-- Rational certificate for Section 8, with an explicit error allowance. -/
+theorem clipped_endpoint (area loss : ℝ)
+    (hp : 487877 / 2822700 ≤ 228 * area + loss +
+      (29232 / 125 - 228)^3 / 6 * (1 / (64 * (345 + 64)) + 1 / (44 * (1900 + 44)))) :
+    228 * (3 / 4000) + 17 / 100000 ≤ 228 * area + loss := by
+  norm_num at hp ⊢
+  linarith
+
+#print axioms three_charge
+#print axioms clipped_endpoint
+
 end WilliamsonPairSpread

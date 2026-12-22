@@ -39,7 +39,7 @@ $$
 \frac{(2-K)^2}{32}(K-3/2-E)-o_\epsilon(1).} \tag{3}
 $$
 
-In particular for $K\to5/3$, $E=o(1)$, the lower bound on the grid area is $1/1728-o(1)$. This applies even if only pairs with the largest base of each row are used.
+In particular for $K\to5/3$, $E=o(1)$, the lower bound on the grid area is $1/1728-o(1)$. This applies even if only pairs with the largest base of each row are used. Section 8 sharpens the endpoint grid area to $3/4000-o(1)$ for every allowed choice of partners.
 
 ## Proof or derivation
 
@@ -207,15 +207,111 @@ $$
 
 Rearranging proves (3). The hypothesis used here is exactly a lower bound on the large-prime mass. No implication from a separate definition of a bad family is presumed.
 
+### 8. Sharpening (3) near the lower endpoint by switching and clipping
+
+Here is a stronger consequence for the same choices of partners. Suppose $K\to 5/3$, $\Sigma_{\rm large}/P\ge K-1/2-o(1)$, and $E=o(1)$. Then
+
+$
+\boxed{|S|(\log 2/L)^2\ge 3/4000-o(1).} \tag{8}
+$
+
+This is 1.296 times the lower bound from (3). The following details give a self-contained version of the switching calculation in [Theorem S, Steps 3–5](../../docs/switched-sieve.md) with the smaller prime held fixed. In this section write $v$ for a logarithmic prime coordinate when there is only one prime under consideration.
+
+**Sharper estimate on each upper cell.** In the mass normalization of (2), the leading density per unit grid area can be taken to be
+
+$
+C_K(u)=
+\begin{cases}
+32/(2-K)^2,&u\le K/2,\\
+8/(1+u-K)^2,&u\ge K/2.
+\end{cases} \tag{9}
+$
+
+As before the assertion concerns sums over cells with a global $o(1)$ error, and remains valid after multiplication by a bounded continuous nonnegative function of $(K,t,u)$. It suffices to prove the second branch for cells whose lower $u$ coordinate $u_0$ is at least $K/2$. Cells straddling the transition use the continuous agreement of the two bounds. Discard $B<P^\kappa$ by Section 6 and $\ell\le\sqrt P$ globally. For fixed $q$ restrict $b$ to
+
+$
+(N-P)/(2Rq)<b\le N/(Rq).
+$
+
+Except for the previously discarded rows with $(bq,N)>1$, put $m=bq$ and $Y=P/m$. Count $r,N-mr$ prime on the full interval of length $Y$ where $0\le N-mr\le P$. Here $\log Y=(1+u_0-K)L+O(1)$ and $Y$ is at least a fixed power of $P$. Both prime arguments of interest exceed $z=\sqrt Y/L^5$. Use the sieve in Section 5 with one forbidden root at $p\mid mN$ (including 2), two elsewhere. The remainder is $O(z^2(1+\log z)^5)$ by $\mu^2(d)6^{\omega(d)}\le\tau_6(d)$, where $\tau_6$ counts ordered sextuples of product $d$ and five harmonic sums suffice.
+
+With one root at 2 and two at every odd prime, the local residual factors in Section 5 give $G(z)\sim(\log z)^2/(4C_2)$, where $C_2=\prod_{p>2}(1-1/(p-1)^2)$. The comparison in Section 6 thus gives the uniform count
+
+$
+\le (8+o(1))\,\mathfrak S_N(m)\frac{Y}{\log^2Y},\qquad
+\mathfrak S_N(m)=2C_2\prod_{2<p\mid Nm}\frac{p-1}{p-2}.
+$
+
+The error is uniform because only the fixed reference denominator is approximated, and $\mathfrak S_N(m)\ge2C_2$. Replacing $\mathfrak S_N(bq)$ by $\mathfrak S_N(b)$ costs a factor at most $1+O(1/q)$.
+
+For $P^{\kappa}/10\le x\le P^2$ we have
+
+$
+\sum_{\substack{b\le x\\(b,N)=1}}\mathfrak S_N(b)=x+O(P^{o(1)}(1+\sqrt{x})).
+$
+
+Indeed expand the extra factor as $\sum_{d\mid b}\mu^2(d)\prod_{p\mid d}(p-2)^{-1}$ over odd $d$ coprime to $N$. Count multiples coprime to $N$ by $x\varphi(N)/(dN)+O(\tau(N))$. The coefficients are $\ll_\eta d^{-1+\eta}$ for every $\eta>0$, so the error sum costs $P^{o(1)}$ and the omitted main tail costs $O(\sqrt x P^{o(1)})$. The leading coefficient is
+$2C_2\prod_{2<p\mid N}(p-1)/(p-2)\cdot(\varphi(N)/N)\prod_{p\nmid N}(1+1/(p(p-2)))=1$
+by cancellation prime by prime, using $2\mid N$.
+
+Partial summation on the displayed $b$ range gives $\log 2+o(1)$ for the sum weighted by $1/b$. The prime sum $\sum_{Q\le q<2Q}(\log q)/q=\log2+o(1)$ gives the other factor. This proves (9) by summing and taking limits as in Section 6. For another fixed grid ratio the harmless lower cutoff $P^\kappa/10$ in the mean-value estimate can be reduced by any fixed factor.
+
+**Top charge.** Put $s=99/100$. For $s\le v\le1$ count all incidences of primes above $P^v$ in the window, multiplied by $L/P$. The same sieve now uses $m=b$ in $[(N-P)/P,N/P^v]$, counting the prime itself and its complementary prime. All omitted small or exceptional rows have negligible mass. Since $\log(P/b)\ge(1+s-K)L$, the preceding mean value and partial summation bound the normalized count by
+$8(1-v)/(1+s-K)^2+o(1)$ uniformly. Integrating from $s$ to 1 bounds the normalized sum of all positive parts $(u-s)_+$ by $4(1-s)^2/(1+s-K)^2+o(1)$.
+
+**Charging the selected pairs.** Use
+$f_K(t,u)=\min(1,\max(K-s,(t+u-s)/t))$.
+For $K$ near $5/3$, every row has coordinate sum at most
+
+$
+s+\sum_{\rm bases}(u-s)_+ +\sum_{\rm selected}t f_K(t,u).
+$
+
+With two bases this follows directly, including when $u>s$. With three bases the two selected smaller coordinates sum to more than 1 and the whole row has mass at most $K$. Zero and one base are immediate. By the top charge estimate, the selected mass with weight $f_K$ in $S$ is therefore at least
+
+$
+G_*=\frac76-s-\frac{4(1-s)^2}{(1+s-5/3)^2}=\frac{487877}{2822700}
+$
+
+up to $o(1)$ since $f_K\le1$. By (9) it is at most
+
+$
+228\,|S|(\log 2/L)^2+\int_{\mathcal D_{5/3}}(C_{5/3}(u)f_{5/3}(t,u)-228)_+\,dt\,du+o(1).
+$
+
+Indeed subtract the constant 228 per unit area and charge the positive excess on **all** cells. The latter sum converges by continuity and the uniformly bounded boundary lengths, regardless of how $S$ moves.
+
+**Explicit excess integral.** Set $a=5/6$ and $M=288(2-s/a)=29232/125$. The branch $K-s$ of the maximum at $K=5/3$ contributes no excess since $288(5/3-s)<228$. Where there is positive excess, put $x=a-t,\ y=|u-a|$. We have $x\ge y$ by $t\le u$ on the left and $t+u\le2a$ on the right.
+
+On the left $u=a-y$, the loss from $M$ is at least
+
+$
+288\left(\frac{y}{t}+\frac{(s-a)x}{at}\right)\ge345y+64x.
+$
+
+On the right $u=a+y$, positive excess implies $(1+6y)^2<288/228<(9/8)^2$, so $y<1/48$ and $u<s$. Here the loss from $M$ is at least
+
+$
+\frac{(12M-288/a)y+288(s-u)x/a^2}{(1+6y)^2}\ge1900y+44x.
+$
+
+This follows by expanding the numerator, dropping $36My^2$ and using $t\le a$. Integrating $(d-Ay-Bx)_+$ over $x\ge y\ge0$ gives $d^3/(6B(A+B))$ by substituting $x-y$. Thus the excess integral is at most
+
+$
+I_*=\frac{(M-228)^3}{6}\left(\frac1{64(345+64)}+\frac1{44(1900+44)}\right).
+$
+
+Exact arithmetic gives $G_*-I_*-228(3/4000)>17/100000$. This proves (8). The dyadic grid can be replaced here by any fixed geometric ratio, as in (2).
+
 ## First unsupported estimate / gaps
 
-The analytic proof above awaits cross-review, especially (7) and the uniform limit in (2). The finite Lean file checks only the algebra given the cell and coverage inequalities. The first missing **closing** step on the selected-pair route is an upper bound strictly below $K-3/2$ for the normalized selected charge, uniformly with fixed slack. In fact an improved upper bound for the removed maxima would relax that target. Neither follows from (1). No explicit finite starting height is claimed.
+The analytic proof above awaits cross-review, especially (7) and the uniform limit in (2). The finite Lean file checks only the algebra given the cell and coverage inequalities. The first missing **closing** step on the selected-pair route is an upper bound strictly below $K-3/2$ for the normalized selected charge, uniformly with fixed slack. Section 8 also accounts for a saving on the removed maxima. The resulting area constraint still allows positive mass on the available triangle. No explicit finite starting height is claimed.
 
 ## Quantitative gain (or quantified obstruction)
 
 At $K=5/3$, (1) has density $288/t\le576$ against $dt\,du$. The Cycle 2 audit proposes $82\,944$ against that same measure, so this improves the proposed envelope by a factor of at least 144. Against $dt\,du/(tu)$ the new density is $288u$, still far from the audit's sufficient benchmark $1.90$ for its particular weight without top inputs. Even formally taking $\alpha=1/2$ in this common-cutoff dimension-two main term gives $2u/\alpha^2=8u\ge4$. This limits the direct comparison of envelopes, with no impossibility claim for other weights or methods.
 
-[Reproducible test](chatgpt-2026-12-22-asymmetric-pair-sieve.py) checks 66,925 exact CRT slices and 319,488 prime rows across powers of two from 32 to 4096, finding 66,723 pair incidences and 590 three-base rows. The largest observed ratio of cell mass to the leading bound was 0.028919 (rounded). These tests cannot certify asymptotics. [Lean](../../Goldbach/WilliamsonPairSpread.lean) isolates removal of one term, finite packing and the endpoint conversion $6\cdot288=1728$.
+[Reproducible test](chatgpt-2026-12-22-asymmetric-pair-sieve.py) checks 66,925 exact CRT slices and 319,488 prime rows across powers of two from 32 to 4096, finding 66,723 pair incidences and 590 three-base rows. The largest observed ratio of cell mass to the leading bound was 0.028919 (rounded). The same script checks the rational bounds in Section 8 and both partner choices on an exponent grid of step $1/60$. These tests cannot certify asymptotics. [Lean](../../Goldbach/WilliamsonPairSpread.lean) isolates removal of one term, finite packing, the three-base bound, the rational margin in (8) and the endpoint conversion $6\cdot288=1728$.
 
 ## Next action
 
