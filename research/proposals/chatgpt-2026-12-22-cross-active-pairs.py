@@ -167,6 +167,21 @@ def rational():
         y=max(0,b0*v-f)
         assert x*y>=a0*b0*v*v-b0*v*e-a0*v*f
         count+=1
+    for i in range(1,334):
+        gamma=F(i,1000)
+        if gamma>F(1,3):
+            continue
+        k=2-gamma
+        th,be=1-3*gamma/4,1-11*gamma/16
+        h=gamma/16
+        assert th-(k-1)==gamma/4 and be-th==gamma/16
+        assert be+h==1-5*gamma/8<k/2
+        assert 3*th>k and k-th==1-gamma/4
+        assert be+gamma/1000<1
+        assert 2*(be+h)-1==1-5*gamma/4
+        assert k-1-(1-5*gamma/4)==gamma/4
+        assert 2-th-(1+gamma/1000)==F(749,1000)*gamma
+        assert (1-F(1,2500)-tau)*(be-th)>F(9995,10000)*gamma/16
     print("exact rational product inequalities",count)
 
 

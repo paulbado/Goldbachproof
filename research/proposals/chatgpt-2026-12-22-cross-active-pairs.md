@@ -172,6 +172,27 @@ All these pairs have distinct selected factors and even a polynomial gap. There 
 \]
 complete (1). The slack absorbs the uniform little-oh terms.
 
+### 6. Uniform family of blocks away from the endpoint K=2
+
+The same projection gives an obstruction in every fixed complementary block, not only at the lower boundary. Fix epsilon in (0,1/3). For a real block exponent k in [5/3,2−epsilon] let gamma=2−k and X=ceil(P^k). Keep the same progression definition, with T~P^(k−1)/2. Use the **block-dependent** choices
+\[
+\theta=1-3\gamma/4,\quad \beta=1-11\gamma/16,\quad
+b=\gamma/640,\quad a=b/2500,\quad \delta=\gamma/1000,\quad R=40.
+\]
+Select the smallest prime in (P^a,P^b] not dividing N as before. This is a different band from the fixed selector used in (1). The proof applies with all constants and o(1) errors uniform in k in the specified compact range. In fact
+\[
+\theta-(k-1)=\gamma/4,\qquad
+\beta-\theta=\gamma/16,\qquad
+\beta+Rb=1-5\gamma/8< k/2,
+\]
+so T<Y, H<Y and the denominator argument still holds. Also 3theta>k and k−theta=1−gamma/4<1. Thus every touched row is individually P-smooth and composite, and (7) still gives squared error o(A) since both k−theta and beta+delta are bounded below 1 by a fixed gap. In (4) one obtains the same power P Z H^2, and (5) now gives at most
+\[
+O_\epsilon(P^{1-5\gamma/4}L^6)\quad\text{exceptions per progression,}
+\]
+a relative bound O_epsilon(P^(−gamma/4)L^6). The box boundaries 2X instead of X cause only fixed factors in (7). Mertens and BV are uniform since a>=epsilon/1600000 and Rb<=1/48.
+
+The rational mass inequality in Section 4 gives M_act(N)>=.9995 (gamma/16) P for all sufficiently large P, uniformly in k. The two pair bounds in (1) remain unchanged in their relative constants with A=P^(1+3gamma/4)/(theta L^3). The pair-scale exponent exceeds the cutoff-based scale exponent 1+delta by .749gamma, uniformly positive for fixed epsilon. Thus the obstruction to any purely local saving persists on every such block. At gamma tending to zero with P no uniform assertion is proved; the lower exponent a degenerates and the proof of negligible same-factor pairs would require reexamination.
+
 ## First unsupported estimate / gaps
 
 The proof makes no claim about the exception set in (5) beyond its size. Even though its relative size in each J_j is O(P^(-2/75) L^6), all BadFamily heights may lie in it. Nothing in the proof guarantees these typical heights are bad. Nor does (10) apply to distinct factors. To turn active-factor extraction into an actual contradiction one needs a restriction from BadFamily or first-failure that changes the cross-factor count at an individual admissible N. The product-modulus projection establishes an average estimate only.
@@ -184,7 +205,7 @@ The first unresolved target is thus a pointwise upper bound for the cross-factor
 - Retained mass at least .01019P, far above .0003P.
 - At least .9992 times the full asymptotic pair scale with distinct active factors, and at least .3329 times that scale with polynomially separated active factors. These counts have the same exponent 1.2502 as PR #43.
 - The active band cutoff b=.0015 is smaller than the selector's original .012. Every selected factor in the smaller band is unchanged under the original selector. The new result does not estimate all of the remaining fibers above .0015.
-- [Companion Python test](chatgpt-2026-12-22-cross-active-pairs.py) uses exact finite identities for (2), the denominator weights, truncated inclusion-exclusion, private-power ownership, spacing, and rational constants. The run passed 3,125 rational inequalities, 114 finite projections (exact residue energies compared with DFT), 12,180 rational denominator weight checks and 140 toy rank heights (71 retained pairs, 58 distinct-factor pairs, 26 separated pairs). Toy intervals are used for the very small exponents because P^a is near 1 at computationally accessible P. This does not certify the asymptotics.
+- [Companion Python test](chatgpt-2026-12-22-cross-active-pairs.py) uses exact finite identities for (2), the denominator weights, truncated inclusion-exclusion, private-power ownership, spacing, and rational constants. The run passed 3,125 rational inequalities, 114 finite projections (exact residue energies compared with DFT), 12,180 rational denominator weight checks, 140 toy rank heights (71 retained pairs, 58 distinct-factor pairs, 26 separated pairs), and 1,974 automatic smoothness checks. The block-dependent parameters of Section 6 are tested on a rational grid. Toy intervals are used for the very small exponents because P^a is near 1 at computationally accessible P. This does not certify the asymptotics.
 - [Lean file](../../Goldbach/WilliamsonActiveCross.lean) isolates the finite product inequality and the rational threshold certificates. Analytic distribution is not formalized.
 
 ## Next action
