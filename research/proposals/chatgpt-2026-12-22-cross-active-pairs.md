@@ -32,7 +32,7 @@ Put A=P^(2−theta)/(theta L^3). Outside a set of at most O(P^(.64)L^6) heights 
  C_{\rm act}(N)\ge .9992\frac A2,\qquad
  C_{\rm gap}(N)\ge .3329\frac A2.} \tag{1}
 \]
-The same exceptional set works for all three conclusions. The total unordered deficient pair count in B before the active-factor restriction is asymptotic to A/2 on these heights. In C_gap the ratio of the two active primes exceeds P^a. A row pair can be counted for at most one q, since the product of two distinct q>sqrt(P) exceeds the allowed row difference.
+The same exceptional set works for all three conclusions. The total unordered deficient pair count in B before the active-factor restriction is asymptotic to A/2 on these heights. In C_gap the ratio of the two active primes exceeds P^a. A row pair can be counted for at most one q, since the product of two distinct q>sqrt(P) exceeds the allowed row difference. Moreover **every touched row already satisfies the composite, P-smooth part of BadFamily individually**: write N−ell=q m, with q<=P and 1<m<=2X/Y<P for large P since theta>2/3. This is also true after either active-factor extraction. The unresolved constraint is smoothness simultaneously on all other rows.
 
 Thus the actual prime rows, with the exact selected active factors, private-power deficiency, multiplicity cutoff and previous-rank restrictions, already give mixed pairs of order P^(1.2502)/L^3 on almost every height of each witness progression. The extra restrictions still permit a pair scale larger than the FA-D lower target P^(1+delta)/L by a factor of order P^(.250195)/L^2. This is an obstruction to deriving a power saving from these restrictions alone. It does not assert a single BadFamily height exists.
 
@@ -138,7 +138,7 @@ Each error vector has squared norm o(A) on the good heights. The first inequalit
 \[
 M_{\rm act}(N)/P\ge (1-1/2500-\tau)(\beta-\theta)-o(1)>.01019.
 \]
-No conditional lower bound on FA-D deficient mass is needed for this almost-everywhere assertion.
+No conditional lower bound on FA-D deficient mass is needed for this almost-everywhere assertion. Each counted row is individually composite and P-smooth as noted in the statement.
 
 ### 5. Cross-factor pairs, including a polynomial gap
 
@@ -176,7 +176,7 @@ complete (1). The slack absorbs the uniform little-oh terms.
 
 The proof makes no claim about the exception set in (5) beyond its size. Even though its relative size in each J_j is O(P^(-2/75) L^6), all BadFamily heights may lie in it. Nothing in the proof guarantees these typical heights are bad. Nor does (10) apply to distinct factors. To turn active-factor extraction into an actual contradiction one needs a restriction from BadFamily or first-failure that changes the cross-factor count at an individual admissible N. The product-modulus projection establishes an average estimate only.
 
-The first unresolved target is thus a pointwise upper bound for the cross-factor pairs on BadFamily, below the lower scale forced by FA-D. This cannot follow from the active selector, deficiency, previous-rank condition, and distinct or separated selected factors alone, in view of (1).
+The first unresolved target is thus a pointwise upper bound for the cross-factor pairs on BadFamily, below the lower scale forced by FA-D. This cannot follow from the active selector, deficiency, previous-rank condition, distinct or separated selected factors, or even the composite and P-smooth condition on the two incident rows alone, in view of (1).
 
 ## Quantitative gain (or quantified obstruction)
 
@@ -189,5 +189,5 @@ The first unresolved target is thus a pointwise upper bound for the cross-factor
 
 ## Next action
 
-Seek a genuinely pointwise BadFamily constraint for mixed active factors. In particular, the cofactor after extracting the two different selected primes must be P-smooth simultaneously on the two rows. Testing a bound on those cross-factor pairs with the smoothness condition retained would distinguish the above typical arithmetic counts from hypothetical bad heights. No change to the claimed status of Lemma Ω, Wall II or binary Goldbach.
+Seek a genuinely pointwise BadFamily constraint for mixed active factors involving the rows *outside* the two touched rows. Their two cofactors are already less than P, and hence smoothness of those cofactors cannot distinguish the counts above from hypothetical bad heights. One concrete target is a correlation between the selected repeated-q groups and the absence of any prime factor above P in the complementary set of rows. The projected second moment alone gives no such estimate. No change to the claimed status of Lemma Ω, Wall II or binary Goldbach.
 

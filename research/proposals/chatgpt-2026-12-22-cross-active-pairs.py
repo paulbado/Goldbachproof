@@ -78,7 +78,7 @@ def factor(n):
 
 
 def toy_rows():
-    nheights = npairs = cross = gap = 0
+    nheights = npairs = cross = gap = smooth = 0
     active_primes = (3,5,7,11,13)
     for P in (61,101,211,401):
         rows = [p for p in primes(P) if p>2]
@@ -114,6 +114,10 @@ def toy_rows():
                 seen=set()
                 for q, incident in qrows.items():
                     assert all((N-ell)%q==0 for ell in incident)
+                    for ell in incident:
+                        if q*P>N:
+                            assert 1<(N-ell)//q<P and max(factors[ell])<=P
+                            smooth+=1
                     usable=[ell for ell in incident if selected[ell] is not None]
                     # Toy versions of (6), exact two-sided inclusion-exclusion.
                     for upper in (5,7,13):
@@ -142,6 +146,7 @@ def toy_rows():
                         gap+=min(su,sv)<=5 and max(su,sv)>7
                 nheights+=1
     print("toy rank heights / retained pairs / distinct / separated", nheights,npairs,cross,gap)
+    print("automatic smooth touched incidences",smooth)
 
 
 def rational():
