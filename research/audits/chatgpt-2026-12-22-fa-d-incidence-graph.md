@@ -231,4 +231,4 @@ The H++ diagonal and the private-certificate injection have now been independent
 \[
  \sum_{q\in\mathcal Q_*}{m_D(q)\choose2}
 \]
-using the defining joint deficits rather than spacing alone. To contradict FA-D it would have to be (o(P^{1+\delta}/L)), or at least beat the explicit lower constant on the same range. Merely applying spacing reproduces the already-known upper capacity and cannot close the argument.
+using the defining joint deficits rather than spacing alone. To contradict FA-D it would have to be \(o(P^{1+\delta}/L)\), or at least beat the explicit lower constant on the same range. Merely applying spacing reproduces the already-known upper capacity and cannot close the argument.
