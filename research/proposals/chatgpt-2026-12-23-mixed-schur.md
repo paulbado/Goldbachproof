@@ -4,7 +4,7 @@
 - **Date:** 2026-12-23
 - **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a
 - **Task ID:** #1, collective deficits / Cycle 3 AP2 / estimate (28)
-- **Status:** proposal. Power saving on two previously uncovered mixed boxes. Quantified residual loss on the referee's box. No claim of SP3 or Goldbach.
+- **Status:** proposal. Revision 2. Power savings on two mixed boxes and, for the smooth prime weights, on the referee’s box itself. No claim of SP3 or Goldbach.
 - **Assumptions:** Elementary Dirichlet mean squares proved below, Poisson summation, second derivative integral estimate proved below, [Heath-Brown Th. 1](https://arxiv.org/pdf/1601.04493) for the centered supremum.
 - **Dependencies:** [API run 51148832790](https://github.com/paulbado/Goldbachproof/actions/runs/51148832790), artifact 17587256208, proposal §§4.5, 6.3 and audit §3. The following local inequality is independent of the rest of the API argument. Retain the auditor's condition f h_d divides d before any hybrid large sieve in the large-conductor application.
 
@@ -32,7 +32,7 @@ The three checks at K=5/3 are as follows.
 | .56 | .88 | 17/75 | 3 | 1/18 | saving .0015 |
 | .55 | .82 | 89/300 | 2 | .065 | saving .0015 |
 
-Both savings persist at v=2/3+.0001. They absorb summing the small conductors. Both are genuinely mixed Q<T<R. On the requested first box the separate prime mean squares cost 7/120 in the exponent before exploiting b. Formula (A) lowers this to 1/180 at the original height. A strict saving there is still missing.
+Both savings persist at v=2/3+.0001. They absorb summing the small conductors. Both are genuinely mixed Q<T<R. On the requested first box the separate prime mean squares cost 7/120 in the exponent before exploiting b. Formula (A) lowers this to 1/180 at the original height. For arbitrary coefficients a strict saving there is still missing. For the actual smooth prime polynomial see (E) in Revision 2 below.
 
 ## Proof or derivation
 
@@ -84,8 +84,64 @@ At s=7/120 the left side is 7/20 for m=2, 1/4 for m=3 and at least 7/20 for m>=4
 
 ## Quantitative gain (or quantified obstruction)
 
-A direct target for the missing mixed box is a saving greater than 1/30 in the exponent of the off-diagonal kernel row integral relative to the crude estimate at s=7/120, with a little slack to increase s. Alternatively the same improvement in (C) would suffice. Neither is asserted. The successful boxes persist in open neighborhoods by strict inequalities, with a slightly smaller saving. They do not cover the full triangle or imply the aggregate SP3 estimate.
+A direct target for the missing mixed box is a saving greater than 1/30 in the exponent of the off-diagonal kernel row integral relative to the crude estimate at s=7/120, with a little slack to increase s. Alternatively the same improvement in (C) would suffice. Neither is asserted for arbitrary coefficients. Revision 2 takes another route for prime weights. The successful boxes persist in open neighborhoods by strict inequalities, with a slightly smaller saving. They do not cover the full triangle or imply the aggregate SP3 estimate.
 
 ## Next action
 
 Estimate shifted correlations between the smooth kernel K and the large-value set of b, retaining their common Mellin variable. The companion exact script verifies the scalar optimizations and tests the weighted Schur inequality on finite complex matrices. These tests do not settle the analytic estimates.
+
+## Revision 2. A power saving on the referee's box for the actual prime polynomial
+
+The obstruction in (A) concerns arbitrary coefficients. Use the arithmetic structure of the longer prime sum. At t=.55, u=.90, beta=13/60 and v=2/3+.0001, assume
+
+    A_R(y) = R^-1 sum_(p prime) (log p) W_R(p/R) chi(p) p^(-iy)
+
+with fixed smooth W_R supported in (1,2), and retain the same hypotheses on A_Q, b, f and h. Then the proposed improvement is
+
+    integral_(-T)^T |A_Q A_R b| dy <= P^(-.0015+o(1)).             (E)
+
+This is precisely a local saving for the smooth prime polynomial of (28), also valid with f<=P^.0001 after insertion of the auditor's h restrictions as above. Summing the small conductors leaves -.0014+o(1). As usual constants may depend on the smooth cutoffs. Removing prime divisors of N from A_R costs O(log(N) log(R)/R) pointwise when N is polynomial in P. The arbitrary coefficients of A_Q still allow those deletions.
+
+### 3. Splitting the longer polynomial
+
+For |y|<=P^.15 take the supremum of b and the two ordinary mean squares on that shorter range. This gives (E) there. On the rest we can replace the prime sum by a von Mangoldt sum. Prime powers of exponent at least two cost O(R^(-1/2) log² R) pointwise. Integrated against |A_Q b| this costs at most
+
+    P^(-.45 + v/2 + (v-.55)/2 + o(1))
+
+by Cauchy and the trivial bound for b, which suffices.
+
+Here is the precise Heath-Brown identity used, with its proof. Let M be the Möbius function truncated at (2R)^(1/5), let 1 be the constant arithmetic function, and let e0 be the convolution identity. The function e0-M*1 vanishes up to the truncation. Therefore its fifth convolution power vanishes through 2R. Multiply the expansion of e0-(e0-M*1)^{*5} by convolution with Lambda and use 1*Lambda=log. Through 2R this expresses Lambda as the sum for j=1,...,5 of
+
+    (-1)^(j-1) binom(5,j) M^{*j} * 1^{*(j-1)} * log.
+
+Use a smooth dyadic partition on each variable (keeping the sharp cutoff on M). Discard boxes whose product support misses the support of W_R. For scales X_i write alpha_i=log X_i/log P, taking the initial bounded box at scale 1. Thus alpha_i>=0 and their sum is .90+O(1/L). Every M factor has alpha_i<=.18+O(1/L). All other factors have smooth weights, possibly times log. Separate W_R by Fourier inversion in the logarithm of the product divided by R. This costs a bounded L¹ norm and shifts the frequency of all the R factors by the same real number of size <=P^.01, with negligible integrated error by rapid decay beyond this cutoff. The character splits multiplicatively. Normalize each factor by 1/X_i, with only a bounded overall change. Any grouped product is a polynomial at the product scale with coefficients P^o(1) before normalization, by the fixed divisor bound. Shifts can be absorbed in its coefficients without changing their sizes. When a product enlarges a dyadic support to a fixed compact interval, enlarge the plateau V in §2 accordingly. All estimates are uniform in the shift, and the number of boxes is logarithmic to a fixed power.
+
+### 4. Exhaustive alternatives
+
+**A subset of scales has exponent sum d in [.03,.23].** Group it with Q. The new exponents are t'=.55+d>=.58 and u'=.90-d+O(1/L)>=.67+O(1/L)>v. Apply the weighted Q estimate from §2 with m=3 and s=.052. For t'>=v the first variable term in (A) must read (max(0,v-t')-2s)/2, directly by §1. Uniformly the two variable numerators are at most
+
+    max(0,v-.58)-.104,    v/2-.58+(v-.65)+.208.
+
+Both are below -.003. The use of the same time variable is essential, but no character property of the grouped Q polynomial is needed.
+
+**No such subset.** Each exponent is either <.03 or >.23. The total of all exponents <.03 is <.03, since otherwise the first crossing of .03 would give a sum below .06. Thus all the remaining factors are smooth, with total exponent at least .87+O(1/L). There are between one and three of them since 4 times .23 exceeds .90.
+
+* One smooth factor has scale at least P^(.87+o(1)). Its normalized sum on the shifted high frequencies is smaller than every fixed inverse power by Poisson on residue classes modulo f. Indeed X/f dominates T, and the zero integral is rapidly decreasing at |y+shift|>=P^.15/2. All other sums have trivial subpower bounds.
+* With three smooth factors, choose one of smallest exponent alpha in (.23,.30+O(1/L)]. Group the other factors of R, including the small ones, into length P^(.90-alpha+o(1))>=P^(.60+o(1)). Group Q with the original b to make the other polynomial of length P^(.55+13/60)>T. The original continuous subtraction is negligible on this high range. Use the selected smooth factor as the new cofactor weight in §2, with h=1. Its own possible principal integral is likewise negligible. Its supremum and sixth moment obey §1 since the shift preserves the high range up to constants, and the moment interval can be enlarged to [-2T,2T]. The logarithmic weight costs P^o(1). With m=3 and s=.05 the two variable numerators are at most v-.60-.10+o(1) and v/2-.60+.20+o(1), both below -.003. This gives (E).
+* With two smooth factors of scales X1,X2, group Q with the original b as before and use its bounded mean square up to P^o(1). Discard the small R factors by their suprema. On a dyad Y<=|y+shift|<=2Y at high frequency each of the two normalized smooth polynomials D_X satisfies
+
+      integral |D_X|^4 dy << P^o(1) f² Y / X².                    (F)
+
+  Hölder therefore gives at most P^o(1) f sqrt(Y/(X1 X2)), which saves more than .09 by the lower bound on the product. Sum over O(L) dyads.
+
+For completeness, prove (F) without a fourth moment theorem for L-functions. If X²<=Y it follows from the ordinary mean square on the square of the polynomial. Otherwise apply Poisson on residue classes modulo f. The frequency coefficients after normalization have modulus at most 1 by the triangle inequality. Put J=fY/X. The integrals have phases -w log x - 2 pi j X x/f with w=y+shift and x in a fixed compact positive interval. Keep only the sign of j opposite to w with |j| comparable to J, using a smooth cutoff equal to one around the whole possible stationary range. The other terms including zero cost O_A((1+J)Y^(-A)) by integration by parts. This is negligible since Y>=P^.15/4. If the retained support has no integer there is nothing left.
+
+For the retained terms substitute x'=x |j|/J. This extracts (|j|/J)^(iw) and gives a phase independent of |j|. After multiplication by sqrt(Y) the remaining amplitude as a function of |j|/J, including the integral, has uniformly bounded derivatives of every fixed order up to log factors. Indeed differentiating this parameter only changes smooth weights, and the second derivative argument in (D) applies. Expand it on a fixed enclosing interval in a Fourier series with coefficients O_A(P^o(1)(1+|k|)^(-A)), uniformly in w. For each mode the remaining sum is a polynomial of length comparable to J with bounded coefficients and phase |j|^(iw). The fourth norm triangle inequality and the mean square of each squared polynomial give
+
+    integral |D_X|^4 dy << P^o(1) Y^-2 (Y+J²) J².
+
+If X²>=f²Y this gives (F). For the transition Y<X²<f²Y simply use the original squared polynomial mean square, O(P^o(1)(1+Y/X²)), which is also within (F). This completes the case analysis.
+
+### Revised status and first remaining gap
+
+The proposed (E) removes the residual loss on the specific smooth prime box. No comparable conclusion for arbitrary long coefficients follows. The argument does not establish the required uniform estimate for all mixed boxes, including when the cofactor becomes very short, nor does it control the full SP3 mass. It requires independent review of the decomposition, the use of shifted centered weights and (F). The finite script now also checks all worst-case scalar inequalities in §4. The computational tests do not validate the analytic proof.

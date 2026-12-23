@@ -49,3 +49,20 @@ if __name__ == '__main__':
     check_boxes()
     check_schur()
     print('3 boxes, moment comparisons and 2000 weighted Gram tests passed')
+
+def prime_box():
+    v = V+xi
+    assert -F(45,100)+v/2+(v-F(55,100))/2 < -saving
+    assert F(18,100)<F(23,100) and 4*F(23,100)>F(90,100)
+    assert F(90,100)-F(23,100)>v
+    assert F(55,100)+F(13,60)>v
+    assert xi+(v-F(87,100))/2 < -F(9,100)
+    assert F(87,100)-xi > v
+    for t,beta,s in ((F(58,100),F(13,60),F(52,1000)),
+                     (F(60,100),F(23,100),F(5,100))):
+        assert max(0,v-t)-2*s < -2*saving
+        assert v/2-t+max(0,v-3*beta)+4*s < -2*saving
+    print('Prime-box alternatives passed')
+
+if __name__ == '__main__':
+    prime_box()
