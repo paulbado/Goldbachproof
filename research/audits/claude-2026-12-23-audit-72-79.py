@@ -1,0 +1,52 @@
+from math import *
+from fractions import Fraction as Fr
+from scipy.integrate import quad
+from scipy.optimize import brentq
+# ---- #76 pair thresholds
+K=5/3;a=2/3;c=.8427;b=K-c
+print("D0",2/log(1.5))
+F=lambda t:12/(13/3-3*t)
+M=lambda D:quad(lambda t:min(F(t)-1,D/2)/t,a,b,limit=200)[0]
+D1=brentq(lambda D:M(D)-1,5,20,xtol=1e-12); print("D1",D1,"M(12)",M(12),"log(4/3)",log(4/3))
+# ---- #75 row inequality a+z-1 <= 27/25 z a on 1<=a<=2z, a+z<=5/3
+worst=0
+for i in range(1,3001):
+  z=i/3000
+  for j in range(0,301):
+    aa=1+j/300*(min(2*z,5/3-z)-1)
+    if aa<1 or aa>min(2*z,5/3-z): continue
+    worst=max(worst,(aa+z-1)/(z*aa))
+print("triple ratio max",worst,27/25,"area",Fr(1,6)/(Fr(27,25)*12),Fr(25,1944))
+# ---- #74 table (A)
+def A(t,u,m,s,v=2/3):
+  be=5/3-t-u
+  return max(-.0015,(v-t-2*s)/2,(v/2-t+max(0,v-m*be)+(2*m-2)*s)/2)
+for row in [(.55,.90,3,19/360),(.56,.88,3,1/18),(.55,.82,2,.065)]:
+  print("A",row,A(*row),A(*row,v=2/3+.0001))
+# ---- #77 constants
+a7=.6671;b7=.99998
+c1=.5+2*log(.5/(1-a7)); c2=max(8*(1/(1+b7-k)-1/(2-k)) for k in (5/3,1.667))
+for k in (5/3,1.667):
+  rem=k-c1-8*(1/(1+b7-k)-1/(2-k))-.001667-1.04*(b7-a7)
+  print("prime-grid K",k,"c1",c1,"remaining",rem)
+# ---- #78 HBP Th1.6 r=14 saving, #79 Th1.7 r=56, Th1.2 r=500
+print("78 saving",.33/14-9/(4*14*8),"net vs Fourier loss",.33/14-9/(4*14*8)-.00001-.00155)
+print("79 endpoint",.29/56-29/(4*56*28)-.00001)
+print("79 C Th1.2",.275/500-522/(4*500**2),"C refined Th1.7",.286/56-29/(4*56*28)-.00001)
+h=1/3;print("79 factorial exponent",5*(h+.005)/(6000*h),"vs 2s",2*.00053)
+print("79 C lower mean",log(2)*log(1332/1322)/116,1/25000,"greedy",1-8e-9*log(26000))
+print("79 C W exp",5/3-1.332-.006,"Taylor err",.322-7*(5/3-1.332-.006-.275),"refined",.322-8*(5/3-1.332-.006-.286))
+print("78 C_P",log(35/32),"joint coeff",log(35/32)*(log(35/32)**2-.02*log(35/32)-.002))
+# ---- #72 independent recomputation of a few cells
+from math import log as ln
+def cellT0(a0,b,C,U):
+  c=1e-7;f0=b-1+c;T=0.5/U;n=int(round(2000*U))
+  for j in range(1,n+1):
+    uj=j/2000;w0=1-C*uj-c;best=0
+    for k in range(4,56):
+      r=.4999*min(w0/(k*(k-1)+1),(k*w0-f0)/k**2)
+      best=max(best,r)
+    T*=(uj+best)/(uj-1/2000+best)
+  return .50001+2*ln(T)
+for (a0,b,C,U) in [(9.80,9.81,2,.25),(10.01,10.02,2,.25),(10.20,10.25,3,.20),(15.0,15.30,2,.25)]:
+  val=cellT0(a0,b,C,U); print("72 cell",a0,b,C,"logB/P<=",val,"gap",a0-val)
