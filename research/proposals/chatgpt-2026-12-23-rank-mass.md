@@ -104,3 +104,17 @@ Seek a gain against the sparse-arc term while retaining both cutoff choices. The
 ## Critical-block stress test
 
 With `--critical` the companion uses NumPy and a sieve of all multiples of primes >P. For P in {101,211,503,1009,2003,4001,8009}, D twice the preceding prime, h=.20, it scans all 995,142 valid starts over the seven critical blocks, including all compatible residues. The smallest observed window average of V times L/P was about .65757 at P=8009. There was no poor window. This finite observation neither supplies an effective P0 nor supports eliminating the exception term without proof.
+
+## Refinements of the prescribed rank
+
+For cP<=D<=C P^(1+d) the same sampling proof replaces P m by O(P^(1+d) m) in the first term of the final sum of (2), while D cancels out in the second term. Consequently the four exponents for the count of all starts, allowing the coarser L³ loss, are K+d-2a, d, K-1-h and 2 theta-1-h. There are at least order P^(K-1-d) starts in each compatible class for the parameters below. The script checks that all four exponents are below K-1-d by at least 1/600, with g>.014. Thus the poor-start fraction is O(P^(-1/600) L³) even for an arbitrary such refinement. The row threshold is the original .00015 P/L.
+
+| h | d | a | theta |
+|---|---|---|---|
+| .20 | .020 | .521 | .922 |
+| .25 | .045 | .546 | .935 |
+| .30 | .070 | .571 | .947 |
+| 1/3 | .085 | .586 | .956 |
+| .40 | .120 | .621 | .972 |
+
+At d=.1668, h=.4998, a=.66690 and theta=.99978 use the switched budget instead. The four disjoint-window exponents (subtract h from the above) are all at most -1/25000. Integrality therefore rules out every such poor window eventually. The standalone note chatgpt-2026-12-23-all-rank-windows.md gives a simpler direct proof with a stronger conclusion and a wider height band.

@@ -84,3 +84,62 @@ if "--critical" in sys.argv:
      assert minimum>.657 and empty==0
      print(P,d,H,trials,minimum,low,empty,flush=True)
     print('window count',total)
+
+# A negative packing exponent gives an all-window theorem.
+d,h,a,t=map(lambda x:F(x,100000),(16680,49980,66690,99978))
+assert 1+d>F(7,6) and 1+d+h<K
+gap=K-F(1,2)-2*upper(1/(2*(1-a)))-t+a-8*(1/(1+t-K)-1/(2-K))
+assert gap>F(56,10000) and gap-F(168,100)*F(2,1000)>F(2,1000)
+powers=(K+d-2*a-h,d-h,K-1-2*h,2*t-1-2*h)
+assert max(powers)==-F(1,25000)
+print('all windows',float(gap),powers)
+for h,d,a,t in [(200,20,521,922),(250,45,546,935),(300,70,571,947),(333,85,586,956),(400,120,621,972)]:
+    h=F(1,3) if h==333 else F(h,1000)
+    d,a,t=F(d,1000),F(a,1000),F(t,1000)
+    g=K-F(1,2)-2*upper(1/(2*(1-a)))-t+a-6*upper(1+F(3,2)*(1-t))
+    assert g>F(14,1000)
+    e=max(K+d-2*a,d,K-1-h,2*t-1-h)
+    assert K-1-d-e>=F(1,600)
+    print('refinement',h,d,float(g),K-1-d-e)
+
+# Direct progression theorem with variable K and switched tail.
+d,h,a,t=map(lambda x:F(x,100000),(16680,49980,66690,99978))
+assert d+1-F(7,6)==F(1,7500)
+assert 1+d-a+F(1,2)==F(9999,10000)
+assert t-h+F(1,2)==F(99998,100000)
+for k,target in ((K,F(56,10000)), (F(19,10),F(78,1000))):
+    gap=k-F(1,2)-2*upper(1/(2*(1-a)))-t+a-8*(1/(1+t-k)-1/(2-k))
+    assert gap>target>F(19,10)*F(28,10000)
+    print('direct margin',k,float(gap))
+
+def check_direct():
+    from math import ceil
+    cases=0
+    worst=1
+    for P in (29,47,101,157,211,401,601):
+        lo=ceil(P**(5/3))
+        hi=int(P**1.9)
+        H=ceil(P**.4998)
+        assert (lo-1)**3<P**5<=lo**3
+        assert hi**10<=P**19<(hi+1)**10
+        assert (H-1)**5000<P**2499<=H**5000
+        isprime=bytearray([1])*(hi+1)
+        isprime[:2]=bytes(2)
+        hit=bytearray(hi+1)
+        for q in range(2,hi+1):
+            if isprime[q]:
+                isprime[q+q::q]=bytes(hi//q-1)
+                if q>P: hit[q::q]=bytes([1])*(hi//q)
+        I=[p for p in range(3,P+1,2) if isprime[p]]
+        for _ in range(120):
+            D=2*rng.randint(ceil(P/2),int(P**1.1668/2))
+            assert D**2500<=P**2917
+            end=hi-D*(H-1)
+            if lo>=end:continue
+            start=2*rng.randint((lo+1)//2,end//2)
+            cnt=sum(hit[start+i*D-p] for i in range(H) for p in I)
+            worst=min(worst,cnt*log(P)/(H*P))
+            cases+=1
+    print('finite direct tests, least normalized mean',cases,worst)
+    assert worst>.0028
+check_direct()
