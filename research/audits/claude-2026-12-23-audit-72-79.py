@@ -78,3 +78,27 @@ for Ms in itertools.product([10,10**2.5,10**4,10**5.5],repeat=3):
   prodM=Ms[0]*Ms[1]*Ms[2]
   assert abs(pref*AB*prodM-1)<1e-9
 print("prefactor*AB = 1/prod M on 64 length triples")
+# ---- Addendum 3: three-giant dichotomy for the large-conductor AP3 step (comment 7982547114)
+d0=.01;K=5/3;rho=d0/100;eta=rho/10;om=eta/100;v=K-1+om/10
+worst={}
+n=0
+for i in range(0,121):
+  t=.5+d0+i*(1/6)/120
+  for j in range(0,121):
+    u=t+j*(1/6)/120
+    for k in range(0,121):
+      z=u+k*(1/6)/120
+      if K-t-u-z<d0: continue
+      n+=1
+      for (p0,a0) in ((t,u),(u,t),(z,t)):
+        L0=v+eta-a0;U0=K-v-eta-a0
+        for name,val in (("L0>0",L0),("2L0<U0",U0-2*L0),("2U0>p0",2*U0-p0),("U0>.005",U0-.005)):
+          worst[name]=min(worst.get(name,9),val)
+      g1=1-u-eta-om/10;g2=1-t-eta-om/10
+      G=g1+2*g2;x=K-G
+      for name,val in (("min g - x",min(g1,g2)-x),("min g-(v+1/6-rho)/2",min(g1,g2)-(v+1/6-rho)/2),
+                       ("repl exp",-(1/3-t+v-(K-t)/2)),("t_j<v",v-u),("t_k+beta<v",v-(K-t-u))):
+        worst[name]=min(worst.get(name,9),val)
+print("AP3 dichotomy: admissible triples",n)
+for kk,vv in worst.items(): print("  min margin",kk,round(vv,5))
+print("  large-conductor exponent w+v-K/2 at w=1/6-rho:",1/6-rho+v-K/2)
