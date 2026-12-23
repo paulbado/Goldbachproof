@@ -67,6 +67,10 @@ The K-shift exception exponent .809 uses the linear sieve input. Independently, 
 
 Its gap below K-.91 exceeds .0017 at both endpoints by the rational checker, hence on the entire K band by concavity. Use H++ on compact cells with upper K endpoints then refine the partition, or use its uniform proof with the actual K. With the same #64 lower-mass tolerance .0004 and the same #71 tail as in K-shift §6, at least .0004 P/log P rows have a factor >P outside O(H0 log²(P)/P + P^.82 log P) exceptions in a progression as defined there. The Selberg option is useful if one withholds the linear sieve input.
 
+## Numerical stress test of the stationary step
+
+The NumPy companion stationary-audit.py compares the original integer q sum directly with its leading dual approximation in D (3)–(4), with a smooth bump on [1,2]. It does not use reciprocity to compute the original sum. For x=q/Q, w(x)=exp(1-1/(1-(2x-3)^2)) inside that interval, the leading amplitude at z=y/J is w(1/sqrt(z))/(sqrt(2) z^(3/4)), with phase correction sign(B)/8 in turns. Across 720 cases of both signs with M in {15,21,35,77,105}, the maximum absolute error divided by sqrt(Q J) went from .03796 or less at Q=100 to .000730 or less at Q=3200. Every sampled error on this scale was below 5/V. This is a finite check of signs, scaling and nonunit handling. The asymptotic proof in D does not use a numerical error constant of 5.
+
 ## First unsupported estimate / gaps
 
 Even the improved combined cost exceeds 7/6 by more than 1.8. The estimates do not exclude any designated bad height. The exception bound can exceed the size of a single critical rank class. Neither numerical P0 nor analytic Lean formalization is supplied.
