@@ -47,7 +47,7 @@ into J equal half-open arcs. Write s for the number in an arc, keeping the b and
 
     sum_(b,j,arcs) s² << U Q (1+B/H) P^o(1)                            (1)
 
-when t>=K-1 and t+u<=K. These assumptions say Y<=B/H and Y>=1 respectively.
+when t>=K-1 and t+u<=K. These assumptions say Y<=Q/H and Y>=1 respectively.
 
 Count all integer q for an upper bound. Diagonal pairs cost O(UQ). For a positive difference b d, 1<=d<<B, a pair in the same arc satisfies
 
@@ -61,7 +61,7 @@ This step counts q across **all** residues together, with no factor b. Sum in d 
 
     << B(1+Y) + B Q/J (1+log(2B)/Y).
 
-As B<=Q, J>=H and 1<=Y<=B/H, this proves (1) including the diagonal. In particular the argument does not ask for a worst-residue estimate. If Y<1 the displayed reciprocal term cannot simply be dropped.
+Here B Y<=B Q/H because Y<=Q/H is equivalent to X<=P Q. The stronger inequality Y<=B/H would be false in general and is unnecessary. Since J>=H and Y>=1, this proves (1) including the diagonal. In particular the argument does not ask for a worst-residue estimate. If Y<1 the displayed reciprocal term cannot simply be dropped.
 
 ### 3. Use the mean before squaring
 

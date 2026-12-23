@@ -2,11 +2,11 @@
 
 - **Author (lane):** ChatGPT for PI Idriss Olivier Bado
 - **Date:** 2026-12-23
-- **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a, via [#97](https://github.com/paulbado/Goldbachproof/tree/88e197419d7c7db1d0282d3990080f817a863532)
+- **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a, via [#97](https://github.com/paulbado/Goldbachproof/pull/97)
 - **Task ID:** issue #1, concentration at a selected cutoff, intermediate spans
 - **Status:** proposal for independent review. Only an exceptional-set result.
 - **Assumptions:** the PNT, smooth Poisson summation, Parseval and divisor inputs of [mean-spacing](chatgpt-2026-12-23-mean-spacing.md) §§1–4,6. The global application also uses §5 of that note. The local assertion is independent of §5.
-- **Dependencies:** #97 at the SHA above, including its low-prime and switched tail arguments. Compare the earlier [adaptive-cutoff transfer](https://github.com/paulbado/Goldbachproof/blob/a338e3681585afdc7735fea6fcde4ddd74804ea1/research/proposals/chatgpt-2026-12-23-adaptive-cutoffs.md).
+- **Dependencies:** #97 in this same tree, including its low-prime and switched tail arguments. Compare the earlier [adaptive-cutoff transfer](https://github.com/paulbado/Goldbachproof/blob/a338e3681585afdc7735fea6fcde4ddd74804ea1/research/proposals/chatgpt-2026-12-23-adaptive-cutoffs.md).
 
 ## Statement
 
@@ -27,7 +27,7 @@ Put F=ceil(P^s). In #97 §2 partition y=Q/q in [1/2,1] into F intervals of equal
 
     sum w² << U Q (1+B/(F H)) P^o(1),                                  (1)
 
-assuming F<<Y and Y<<B/H. Indeed the diagonal is unchanged. For q'=q+bd counted with q in the same rectangle, d<<B/F. At fixed b,d the same bound (1+A)(1+Q/(J A)) holds up to constants, A=X0 d/Q², using all residues and ignoring y after restricting d. The positive differences for one b therefore cost
+assuming F<<Y and Y<<Q/H. Indeed the diagonal is unchanged. For q'=q+bd counted with q in the same rectangle, d<<B/F. At fixed b,d the same bound (1+A)(1+Q/(J A)) holds up to constants, A=X0 d/Q², using all residues and ignoring y after restricting d. The positive differences for one b therefore cost
 
     << B/F + B Y/F² + B Q/(F J) + B Q log(2B)/(J Y).
 
@@ -55,7 +55,7 @@ The switch is at b=2-2m-s=.982-2s, which remains above a=.7544+s/4 even at s=.1.
 
     t<1,    t+u<1+m,    s+t+2u<2,    s+t+3u<2+m.
 
-The last two follow from the level with fixed margins. Also t+u<=1.5-s/2-.0002<1+m and s+t+u<5/3, hence F<<Y. As t>=.7544>7/4-1 we also have Y<<B/H. This covers small b-denominators as well as the top dyad of denominators. The use of b as the switch here is separate from its use as a denominator in §1.
+The last two follow from the level with fixed margins. Also t+u<=1.5-s/2-.0002<1+m and s+t+u<5/3, hence F<<Y. As t>=.7544>7/4-1 we also have Y<<Q/H. This covers small b-denominators as well as the top dyad of denominators. The use of b as the switch here is separate from its use as a denominator in §1.
 
 The log cost after the endpoint limits is
 
