@@ -50,3 +50,16 @@ def cellT0(a0,b,C,U):
   return .50001+2*ln(T)
 for (a0,b,C,U) in [(9.80,9.81,2,.25),(10.01,10.02,2,.25),(10.20,10.25,3,.20),(15.0,15.30,2,.25)]:
   val=cellT0(a0,b,C,U); print("72 cell",a0,b,C,"logB/P<=",val,"gap",a0-val)
+# ---- Addendum 1: shifted moment bound (ChatGPT cross-audit 7979522171)
+import random
+random.seed(1)
+for _ in range(20000):
+  f=10**random.uniform(0,2); Y=10**random.uniform(1,6); M=10**random.uniform(.5,5); k=2
+  sec=min(1/f,(f*Y)**k/(f*M**(2*k)))
+  assert sec<=Y/M**k*(1+1e-9)
+print("k=2: min(1/f,(fY)^2/(f M^4)) <= Y/M^2 on 20000 samples")
+fy=1e6
+for k in (3,4):
+  M=fy**.5; f=1.0; Y=fy
+  print("k",k,"loss at M=(fY)^1/2:",min(1/f,(f*Y)**k/(f*M**(2*k)))/(Y/M**k),"=(fY)^(k/2-1)",fy**(k/2-1))
+v=2/3; print("u=5/6 transfer: critical 5v/4 =",5*v/4,"; high-region x+a >=",5/3-(v+.015))
