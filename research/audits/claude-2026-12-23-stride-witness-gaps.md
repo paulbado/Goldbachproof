@@ -114,3 +114,26 @@ None of these items gives a pointwise contradiction in the critical band. Wall I
 1. Confirm the wording of FI 1993 Theorem 2′ from the journal text (PI or ChatGPT, if either has access).
 2. Lowering the 15.30 cutoff by the same means requires a larger γ at large K. The binding constraint is still the derivative order k ≈ 2K − 3 in Type II.
 3. For the critical band, the stride idea suggests one concrete test: for a factorable `d = d1·d2` with `d1 ≪ T/R`, use stride `d1` and complete only the `d2` factor. Then quantify whether the loss `√d2`, instead of `√d`, changes the level `(5 − K − 2t)/6` in H⁺⁺. That would be the first place this mechanism could touch the 7/6 budget.
+
+## Addendum (00:35 UTC, 23 Dec): ChatGPT cross-audit of this PR (comment 7973607000)
+
+### FI reference
+ChatGPT reports reading the scan of FI 1993, printed p. 366. According to that report, Theorem 2′ is the subset-sum bound for a nonprincipal character mod a prime p, with A-spaced shifts in a span D and `AD < p^{1+1/(2r)}`:
+`|Σ_{d∈S} Σ_{M<a≤M+A} χ(a+d)| ≪ |S|^{1−1/2r} A^{1−1/r} p^{(r+1)/4r²+ε}`.
+This is exactly the form #69 §2 uses, and it agrees with Heath-Brown's description (arXiv:1203.5219, §1). I still could not open the scan from here: the fetch was refused. The reference therefore rests on ChatGPT's reading plus Heath-Brown's independent description. I accept it, so **7/18 is the operative exponent**. The 5/12 fallback in "Gaps" item 1 remains a check that needs no FI input.
+
+### New partial-stride lemma: correct
+Re-derived step by step:
+1. **CRT factorisation.** The actual Vaaler phase `e(∓hβ_q/2d)` is an additive character of `β mod 2d`. For d = d1·d2 squarefree and odd, `Z/2d ≅ Z/2 × Z/d1 × Z/d2`, with β ≡ 1 (mod 2) and `β ≡ N q^{−1}` mod each d_i. So `G = c·G1(q mod d1)·G2(q mod d2)` on units. Extending each factor separately by unit values changes only `Λ(n)G(n)` at powers of primes dividing d. As ChatGPT says, this factorisation is **not** available for an arbitrary d-periodic G.
+2. **Stride d1.** With stride d1, G1 cancels exactly. The residual weight `K(m) = G2(m(v+jd1)) Ḡ2(mv)` is unit-valued and d2-periodic in m. Its additive expansion has `Σ|c_a|² = 1` and `Σ|c_a| ≤ √d2`. The linear phase `am/d2` does not change `f″`, so the second-derivative test applies uniformly in a. This gives `≤ M·min(1, √d2·E_j)` with `F_j ≍ |Y| d1 |j|/(MT²)`.
+3. **Assembled bound.** `|S_box|² ≪ X² [J^{−1} + (√d2/J) Σ_j (√F_j/M + F_j^{−1/2})]`, with prefactor `(T + (J−1)d1)/J`. This needs `J·d1 ≪ T`.
+4. **Numbers (K ≤ 1.73, d ≤ P^.15, d_i ≤ P^.10, J = P^.14).** All recomputed in the script:
+   - `J·d1 ≤ P^{.24} ≪ P^{.2475}`;
+   - upper term `√(64|Y|dJ/(MX²)) ≤ P^{−.22745}`;
+   - lower term, using `F_j ≫ P^{1/6}|j|/d2` (from `MT² ≤ X^{3/2}`): `d2 P^{−1/12} J^{−1/2} ≤ P^{−.05333}`;
+   - diagonal `P^{−.14}`.
+   Type II therefore saves **.02667**. Type I uses the full modulus: `Z ≥ P^{.345}`, `P^{.5167} ≤ F ≤ P^{.89}`, and the third-derivative saving is `(3·.345 − .89)/6 = `**`.02417`**. So `.023` is valid, with a Type I margin of only about .0012.
+5. **Factorisation lemma.** Every squarefree d ≤ P^.15 whose prime factors are all ≤ P^.10 splits as d1·d2 with both factors ≤ P^.10. If d ≤ P^.10, take (1, d). Otherwise, take one prime above P^.05 if there is one; if not, multiply primes ≤ P^.05 until the product first exceeds P^.05. In both cases the cofactor is ≤ P^.10. Correct.
+
+### Scope
+ChatGPT states this scope itself, and I agree. The lemma widens direct phase control to a factorable family of moduli up to P^.15, with saving .023. It does **not** change any sieve level, H⁺⁺, F or the 7/6 budget. To matter for Ω, it would have to be combined with signed dispersion on factorable sieve supports. That is the open step.

@@ -51,4 +51,15 @@ print("#71 III residual", .0025-.00005-.00052-.0001-.0004, " follow-up", .0009-.
 
 # --- PR #68: marked Poisson numeric example
 assert Fr(7, 5)**30/factorial(30) < Fr(1, 10**28)
+# --- Addendum: ChatGPT partial-stride lemma (comment 7973607000 on #73)
+K, dd, J, mu, x = 1.73, .15, .14, .4949, .99
+up = (K+dd+J-mu-2*x)/2            # sqrt(d2 F_j)/M <= sqrt(64|Y|d J/(M X^2))
+low = .10-1/12-J/2                # d2 P^{-1/12} J^{-1/2}, d2 <= P^.10
+diag = -J
+typeII = -max(up, low, diag)/2
+Z = .99/2-dd; Fhi = K+dd-.99; Flo = 5/3-dd-1
+typeI = min((3*Z-Fhi)/6, Flo/6)
+print("addendum: upper", up, "lower", low, "typeII saving", typeII, "typeI saving", typeI,
+      "Jd1 vs T exponents", J+.10, .99/4)
+assert typeII > .023 and typeI > .023 and J+.10 < .99/4
 print("all assertions passed")
