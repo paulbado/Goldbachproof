@@ -51,7 +51,7 @@ After log weighting use PNT and partial summation. For the two omitted bands use
 
 On any clipped dyad Q<q<=2Q above sqrt P, temporarily omit primes q|D. For these omitted primes there are O(1) choices since D<=2X, each of cost O(sqrt(P)L) by integer counting. For the rest, the centered discrepancy in the average log mass equals
 
-    sum_(q,1<=r<q) (log q/q) e(n r/q) A(-r/q) F(D r/q).
+    sum_(q,1<=r<q) (log q/q) e(n r/q) A(r/q) F(D r/q).
 
 The fractions r/q have spacing at least 1/(4Q²). Multiplication by D permutes the nonzero numerators for each q, so the second list has the same spacing. Cauchy and (1) bound this by
 
