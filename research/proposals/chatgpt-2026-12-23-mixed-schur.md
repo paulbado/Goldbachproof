@@ -145,3 +145,13 @@ If X²>=f²Y this gives (F). For the transition Y<X²<f²Y simply use the origin
 ### Revised status and first remaining gap
 
 The proposed (E) removes the residual loss on the specific smooth prime box. No comparable conclusion for arbitrary long coefficients follows. The argument does not establish the required uniform estimate for all mixed boxes, including when the cofactor becomes very short, nor does it control the full SP3 mass. It requires independent review of the decomposition, the use of shifted centered weights and (F). The finite script now also checks all worst-case scalar inequalities in §4. The computational tests do not validate the analytic proof.
+
+### 5. Uniform subregion at K=5/3
+
+In fact (E) holds on the entire closed triangle
+
+    t>=.50,   u>=.90,   beta=5/3-t-u>=.21.
+
+Here .90<=u<=287/300, .21<=beta<=4/15 and t<=5/3-.90-.21. The high-frequency prime power cost is at most P^(-.45+v-.25+o(1)). Modify the subset test to [.08,u-.67]. On success t'>=.58, u'>=.67+O(1/L). Take m=3,s=.05, so the variable numerators are bounded by v-.58-.10 and v/2-.58+(v-.63)+.20. Both are below -.003.
+
+Otherwise the exponents below .08 sum to less than .08, as the first crossing would be below .16. All other factors have exponent >u-.67>=.23 and are smooth since u/5<u-.67. Their sum is at least .82+O(1/L), and four such factors would have sum greater than u by a uniform margin since 3u-4(.67)>=.02. For one or two factors replace .87 by .82 in §4, which still gives a saving greater than .07 in the two-factor estimate. For three the smallest exponent is between .23 and .32, and the remaining R exponent is at least 2u/3+O(1/L)>=.60+O(1/L). The weight proof of §1 extends unchanged up to .32, since only the lower bound for Y enters the sixth derivative test. The grouped Q and cofactor exponent is 5/3-u>=.71>v. Thus every margin is uniform on this triangle. At the edge t=.50 the standalone integral still holds, regardless of whether the pair application uses a strict lower cutoff. This is a small-conductor result only.

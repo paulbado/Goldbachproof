@@ -66,3 +66,19 @@ def prime_box():
 
 if __name__ == '__main__':
     prime_box()
+
+def triangle():
+    v = V+xi
+    lo,hi = F(90,100),F(5,3)-F(50,100)-F(21,100)
+    assert hi == F(287,300) and F(5,3)-hi>v
+    assert -lo/2+v-F(25,100)<-saving
+    assert lo-F(67,100)>2*F(8,100)
+    assert 3*lo-4*F(67,100) == F(2,100)
+    assert hi/5 < F(23,100) and hi/3 < F(32,100)
+    assert v-F(58,100)-F(10,100)<-2*saving
+    assert v/2-F(58,100)+(v-F(63,100))+F(20,100)<-2*saving
+    assert xi+(v-F(82,100))/2 < -F(7,100)
+    print('Uniform triangle margins passed')
+
+if __name__ == '__main__':
+    triangle()
