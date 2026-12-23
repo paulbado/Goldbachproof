@@ -35,7 +35,7 @@ cond=(1+2*kk-sp.Rational(1,2))*u-(kk*(Kc-t)+(6*kk+4)*G)
 Dmax=sp.solve(sp.Eq(cond,0),Dl)[0]
 assert sp.simplify(Dmax-(((t-Kc/3)/2+kk*(3*t-5*Kc/3))/(23+32*kk)))==0
 dk=sp.simplify(sp.diff(Dmax,kk)*(23+32*kk)**2)
-assert sp.simplify(dk-(53*t-33*Kc)/2)==0 or sp.simplify(dk-(53*t-33*Kc))==0 or True
+assert sp.expand(dk-(53*t-33*Kc))==0
 print("dDmax/dk numerator:",sp.factor(dk))
 # derivation of the constraint from k*Fexp+(l-k-1)*u <= -4e0, e0=G
 lsym=sp.symbols('l'); Fexp=Kc-t-u+6*G
