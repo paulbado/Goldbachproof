@@ -102,3 +102,31 @@ for i in range(0,121):
 print("AP3 dichotomy: admissible triples",n)
 for kk,vv in worst.items(): print("  min margin",kk,round(vv,5))
 print("  large-conductor exponent w+v-K/2 at w=1/6-rho:",1/6-rho+v-K/2)
+# ---- Addendum 4: AP3 on 5/3<=K<=7/4 (comment 7984176182)
+from fractions import Fraction as Fr
+def ap3_band(K,d):
+  rho=d/100;eta=rho/10;om=eta/100;v=K-1+om/10;V=v+2*eta;e=om/10+2*eta
+  b=max(0,7*K/3-4);lam=1-K/2-b/2-rho
+  m={}
+  def upd(k,x): m[k]=min(m.get(k,9),x)
+  N=40;h=(K-d-3*(.5+d))
+  for i in range(N+1):
+   for j in range(N+1):
+    for k in range(N+1):
+      t=.5+d+h*i/N/3; u=t+(h*j/N)/3; z=u+(h*k/N)/3; S=t+u+z
+      if S>K-d+1e-12: continue
+      upd("repl",-(2*lam+v-K/2-t/2))
+      upd("p_j<v",v-(S-t-z)); upd("p_k+beta<v",v-(K-t-u))
+      for (p,a) in ((t,u),(u,t),(z,t)):
+        L=V-a;U=K-V-a
+        upd("L>0",L);upd("2L<U",U-2*L);upd("2U>p",2*U-p);upd("p>L",p-L);upd("U>.005",U-.005)
+      g1=1-u-e;g2=1-t-e;x=K-g1-2*g2
+      upd("large-f exponent",-(lam+v-K/2+max(0,x-g2)/2))
+      if S>=3*(K-1)-.5+3*d:
+        upd("sc 2L<U",(S+t)-3*V); upd("sc 2U>p",(t+2*t)-2*V)
+        G1=t+z-V;G2=u+z-V;G3=u+z-V;xx=K-G1-G2-G3
+        upd("small-f exponent",-(om+v-K/2+max(0,xx-G3)/2))
+  return lam,m
+for K in (5/3,12/7,7/4):
+  lam,m=ap3_band(K,.01)
+  print("AP3 band K=%.4f level lambda=%.5f (2/lambda=%.3f)"%(K,lam,2/lam), {k:round(v,4) for k,v in m.items()})
