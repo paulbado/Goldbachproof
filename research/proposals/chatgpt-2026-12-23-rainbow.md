@@ -134,3 +134,48 @@ For a cycle write m_i for its successive colors and l_i for its successive label
     product_even (N-l_i) / product_odd (N-l_i) = product_even m_i / product_odd m_i.
 
 The left side is 1+O_k(P/N). An upper estimate would have to exploit the prime labels, the companions and this near equality together. Dropping the companions or treating the ratio as an exact equality is unjustified.
+
+## Supplement. Forcing uncancelled prime factors on every cofactor
+
+The alternating ratio admits a stronger test at longer lengths. The only extra analytic ingredients are [Akbary–Hambrook, Lemma 3.1(b),(f), equations (3.3) and (3.11)](https://arxiv.org/pdf/1309.2730), namely a logarithmic prime sum and Brun–Titchmarsh. This supplement is independent of the numerical verification of the first table.
+
+For each of the four z, keep the same c and take any fixed integer k with **kz>7.5**. Put y=z/10. Impose these additional restrictions on the clean sum.
+
+* In each m the part supported on primes <=P^y is at most P^(.85z).
+* The complementary parts are squarefree and pairwise coprime across cycle edges. Each such part is at least P^(.15z). The companion of an edge still has the very same m.
+
+The restricted sum still exceeds c^(2k) for sufficiently large P. Thus, for example, z=.005, k=1501 forces 6004 distinct rows. In lowest terms **both** numerator and denominator of the alternating ratio exceed P^1.125. In particular the ratio cannot equal one, although its distance from one is O_k(P/N). Both facts can coexist.
+
+### A. An eighth factorial moment
+
+For p<=P^y put x_p=log p/L. Let U be the sum of x_p over distinct such p dividing m. If U>=8y, the sum of products of x_p over ordered lists of eight distinct such divisors is at least 8! y^8. Indeed after j choices the remaining sum is at least (8-j)y, for j=0,...,7.
+
+For any such list its product d of primes is <=P^(8y), and d|N-l with (d,N)=1. Bound the normalized number of labels by 2/((1-8y) phi(d)) using (3.11). The sum of the eighth moment over normalized rows is at most
+
+    2/(1-8y) (sum_(p<=P^y) x_p/(p-1))^8 <= 2y^8/(1-8y)
+
+by (3.3) for sufficiently large P. Consequently the loss in W from U>=8y is at most
+
+    (7/8) 2/((1-8y) 8!) < .000044.                                 (6)
+
+Repeated prime powers contribute o(1) to the normalized sum of (log m-log rad(m))/L. For powers p^j<=sqrt(P), j>=2, apply (3.11) and sum 4 log p/(L phi(p^j)), a convergent sum times 1/L. Above sqrt(P) use 1+P/p^j. The reciprocal tail with log p converges to zero, and there are O(P^(.375) L) possible powers since m<P^(.75). Thus removing rows with repeated contribution above .05z costs o(1). We may also remove all m divisible by the square of any p>P^y, since this alone contributes at least y>.05z. Each removal here depends only on m.
+
+Subtract .000044 from the W lower bound in (2), absorbing o(1) with the original slack. In table order the resulting spectral lower bounds are strictly above 1.103, 2.64, 4.372 and 4.843 by the same affine calculation. Use the deletion of low d_m/H_m before taking traces as in §5.
+
+### B. Overlapping color classes
+
+Replace the individual matrices A_m in the color-collision test by C_p, the sum of A_m over all m divisible by p, for P^y<p<=sqrt(P). A row occurs at most .75/y times in this system, so sum_p C_p h <= (.75/y) A h. At each prime vertex v the number of rows of C_p there is at most 1+P/(pv) since v>sqrt(P). Hence C_p h <= P^(-y+o(1)) h, giving
+
+    ||sum_p C_p²|| <= P^(-y+o(1)).
+
+The trace sum over p upper bounds the weight of any collision by positivity, even with multiple counting. The earlier vertex test is unchanged. As (4) still holds, the relative collision loss is at most
+
+    P^((K-1-z)/(k-1)-y+o(1)) = o(1)
+
+because ky>.75 and z>=y. Every retained m has a prime above P^y, so this also excludes repeated m. Companion selection works as before. The only repeated large factors allowed in the cofactor slots occur within their prescribed edge-companion pairs.
+
+### C. Consequences and limitation
+
+For any partition of the 2k cycle edges into two sets of k, reduction of the ratio of their cofactor products leaves at least P^(.15zk) on each side. All prime factors above P^y in a given cofactor survive, since the other cofactors avoid them. In particular this holds for the alternating ratio, and .15zk>1.125. Also the 4k integers N-l of the configuration are multiplicatively independent. In an integer exponent relation, a fresh prime on each companion kills its exponent first. Then a prime above P^y in each cycle cofactor kills that cycle exponent since it is <=sqrt(P) and does not divide any other cycle cofactor.
+
+This rules out a reduction based on exact product identities among the rows of such a configuration. The first gap is still an upper bound, now on the restricted sum at one of these longer lengths. The prime factors called fresh here are relative to the selected configuration only. None is asserted private in the full height.

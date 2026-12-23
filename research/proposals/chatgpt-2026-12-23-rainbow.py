@@ -65,3 +65,25 @@ for k in (2,3):
     cnt=sum(len(set(range(n)).union(*fs))==3*n for fs in product(*choices))
     assert cnt==3*2**(n-2)
     print('fresh choices on cycle',n,cnt)
+
+from math import factorial, prod
+from itertools import combinations
+for z,k,a,c in [('.01',751,'1.05','1.103'),('.005',1501,'1.62','2.64'),
+                ('.001',7501,'2.09','4.372'),('.00005',150001,'2.20','4.843')]:
+    z,a,c=map(F,(z,a,c))
+    y=z/10
+    assert k*y>F(3,4) and F('.15')*z*k>F('1.125')
+    assert F(7,8)*2/((1-8*y)*factorial(8))<F('.000044')
+    for J in (F('.09255'),F('.114')):
+        W=F('2.20')*J+F('.000679')-F('10.7')*z-F('.000044')
+        M=J+F('.000002')
+        assert 2*a*W-a*a*M>c*M
+# Exact integer weights in units of y/10, including extremal equality.
+samples=[[10]*8,[8]*10,[10]*7+[2]*5]
+samples.extend(rng.integers(1,11,size=(200,14)).tolist())
+tested=0
+for xs in samples:
+    if sum(xs)>=80:
+        assert sum(prod(s) for s in combinations(xs,8))>=10**8
+        tested+=1
+print('factorial moment checks',tested)
