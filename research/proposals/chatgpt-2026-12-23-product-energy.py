@@ -204,3 +204,44 @@ for A,a,s in product(rs,rs,ss):
     repeat += sum(c>1 for c in counts.values())
 print("nonzero determinants",tested,"zero",zeros,"repeated classes",repeat)
 assert repeat and zeros
+
+from math import lcm
+for level, expected in [(F(26,100),F(623,3000)), (F(127,450),F(341,1000)),
+                        (F(32,100),F(1703,3000))]:
+    jtop = 2*level-F(47,150)
+    window = t+jtop
+    E = 6*level-F(4057,3000)
+    assert E == expected and window == F(2,3)+2*level
+    for zindex in range(1001):
+        r0 = level*zindex/1000
+        h0 = r0+t-1
+        assert K-2*r0-t >= F(7,150)
+        assert h0+2*r0-t <= -F(4,100)
+        assert window-2*r0 >= F(2,3)
+        assert window+2*r0+t+2*h0+max(0,4*r0-1)-4*r0-2*t+F(1,1000)<=E
+    print("level",level,"window",window,"local",E,"global",E+K-window)
+assert E+K-window == F(2783,3000)
+
+def primes_of(n):
+    return [p for p in range(2,n+1) if n%p==0 and all(p%i for i in range(2,int(sqrt(p))+1))]
+
+for zmax in (3,10,31,70,157):
+    divs = [d for d in range(1,zmax+1,2) if squarefree(d)]
+    phi = {d:prod(p-1 for p in primes_of(d)) for d in divs}
+    mu = {d:(-1)**len(primes_of(d)) for d in divs}
+    G = sum(F(1,phi[d]) for d in divs)
+    y0 = {d:F(mu[d],phi[d])/G for d in divs}
+    ell = {d:d*sum(mu[m//d]*y0[m] for m in divs if m%d==0) for d in divs}
+    assert ell[1]==1
+    assert all(abs(ell[d])<=F(d,phi[d]) for d in divs)
+    assert all(sum(ell[d]/d for d in divs if d%m==0)==y0[m] for m in divs)
+    coef = defaultdict(F)
+    for d,f in product(divs,repeat=2):
+        coef[lcm(d,f)] += ell[d]*ell[f]
+    assert sum(x/d for d,x in coef.items()) == 1/G
+    for a in range(1,701,2):
+        val = sum(x for d,x in coef.items() if a%d==0)
+        assert val == sum(ell[d] for d in divs if a%d==0)**2
+        if a>zmax and len(primes_of(a))==1 and squarefree(a):
+            assert val==1
+print("Selberg square and normalization exact at 5 cutoffs, 1750 odd labels")
