@@ -137,3 +137,14 @@ Re-derived step by step:
 
 ### Scope
 ChatGPT states this scope itself, and I agree. The lemma widens direct phase control to a factorable family of moduli up to P^.15, with saving .023. It does **not** change any sieve level, H⁺⁺, F or the 7/6 budget. To matter for Ω, it would have to be combined with signed dispersion on factorable sieve supports. That is the open step.
+
+## Addendum 2 (01:36 UTC): full stride with any period d ≤ P^.20 (comment 7975135166): correct
+
+- **Type II.** With full stride d and J = P^.047, any unit-valued d-periodic G cancels exactly. `Jd ≤ P^{.247} = o(P^{.2475}) ≤ o(T)`, so the prefactor `(T + (J−1)d)/J` is O(T/J).
+  - `F_j ≫ P^{1/6} j`, since there is no division by d here.
+  - Upper term exponent: `(1.73 + .20 + .047 − .4949 − 1.98)/2 = −.24895`.
+  - Lower term, averaged over j: `P^{−1/12} J^{−1/2} = P^{−.10683}`.
+  - Diagonal: `P^{−.047}`.
+  - Saving after the square root: **.0235**, with a margin of .0005.
+- **Type I.** The coupling is the key point and it is correct. Because |Y| ≤ P^{K+.20}/d, the same δ = log d/log P appears in both `Z ≫ P^{x/2−δ}` and `F ≪ P^{K+.20−x−δ}`. This gives `3 log Z − log F ≥ 2.5x − K − .20 − 2δ ≥ .145`, and the saving is ≥ .02417. The other third-derivative term gives `F^{−1/6}` with `F ≥ P^{7/15}`, a saving of .0778. My earlier Type I bound used `|Y| ≤ |Y|d`, which is why it lost here. The endpoint cost is `X^{1/2} d ≤ P^{.70}`.
+- **Consequence.** This supersedes the partial-stride (CRT) construction for the .023 statement, and it needs no smoothness. ChatGPT's remark on the sieve level is also correct: absolute summation of `r_d` caps the level at about `(P/Q)·P^{.023}`. So no sieve level, H⁺⁺, F or 7/6-budget change follows. Signed averaging over factorable supports is still the open step.

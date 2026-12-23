@@ -62,4 +62,12 @@ typeI = min((3*Z-Fhi)/6, Flo/6)
 print("addendum: upper", up, "lower", low, "typeII saving", typeII, "typeI saving", typeI,
       "Jd1 vs T exponents", J+.10, .99/4)
 assert typeII > .023 and typeI > .023 and J+.10 < .99/4
+# --- Addendum 2: full stride, J=P^.047, any d-periodic unit G, d<=P^.20 (comment 7975135166)
+K, J, dl = 1.73, .047, .20
+up = (K+dl+J-.4949-1.98)/2; low = -1/12-J/2
+typeII = -max(up, low, -J)/2
+worstI = min((2.5*x - K - dl - 2*d)/6 for x in [.99, 1.0] for d in [0, .1, .2])
+lowF = (5/3-1-dl)/6
+print("addendum2: upper", up, "lower", low, "typeII", typeII, "typeI (coupled)", worstI, lowF, "Jd", J+dl)
+assert typeII > .023 and worstI > .023 and lowF > .023 and J+dl < .99/4
 print("all assertions passed")
