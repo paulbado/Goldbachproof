@@ -51,6 +51,8 @@ Consequently for each segment all but at most 2 P^(1-kappa) single rows obey the
 
 For ANY list of at most floor(8*10^(-9) log P) such segments (p, j and x may vary, repetitions allowed), one can choose one height from each, all distinct, with at least P^(1-10^(-7)) common prime rows carrying witnesses on every chosen height. The large prime divisors may differ. This concerns actual heights in prescribed segments, without a ratio condition.
 
+**D. Extra congruences.** In A one can additionally require N congruent to any parity-compatible residue k modulo **any** integer d<=L^.1. In C one can take **any d<=P^(.000001)**, even or composite, separately for each prescribed segment. Use the size of the refined J throughout. The interval length Y in heights stays the same. In particular (3) holds at each such refinement, and the common rows can be found despite the extra conditions. This does not extend (2) to composite moduli.
+
 ## Proof or derivation
 
 ### 1. Introduce a small prime divisor of the cofactor
@@ -190,15 +192,45 @@ This proves (3). Starting with I0, at each step restrict the remaining rows to t
 
 eventually, by PNT and log(26000)<11. This proves the common-row assertion.
 
+### 7. Refined ranks without a primitive character estimate at composite conductor
+
+Take J with the extra condition in D, and put b0=lcm(2,d). Then p is coprime to b0, and |J|=Y/(p b0)+O(1). In both cases q,v>d for sufficiently large P. For each l,q,v the integer w must lie in **one** residue modulo b0, obtained by solving
+
+    w = (k-l)/(qv) mod d,    w odd.
+
+For even d the condition k even is sufficient. The residue may be a nonunit, which is allowed. The class modulo p is still handled by the same characters as before. In (5) replace 2 by b0, with the same O(1) rounding error per pair per row before division by p-1, hence relative scale O(b0 D/W). Here D=X/Y throughout this proof. This factor tends to zero in both cases.
+
+To separate the nonprincipal sum, partition q, v and w by residue modulo b0. For each of at most b0³ choices, retain precisely those rows l with l+qvw congruent to k modulo d, and continue to require w odd. The row restriction is now independent of the summation variables within the box. Bounds (6)–(8) remain valid with unchanged right sides by the very same spacing and coefficient arguments, and E|A_chi|² << |I|. The bound on U is still available. Indeed w=b0 n+r gives
+
+    chi(w)=chi(b0) chi(n+c),    c = r/b0 mod p.
+
+Approximate t log(b0 n+r) on blocks of n of length floor(P^beta) with Taylor error O(T(b0 P^beta/W)^(degree+1)). Translate the polynomial by the integer representative of c to use the mixed bound. Both the starting point and polynomial coefficients are unrestricted. The last block still costs O(P^beta) compared with the original W, and the bound on the full blocks may simply be normalized by W. This works also for r=0. No division by the w class modulo d is made.
+
+Thus the only extra loss charged in (10), normalized now relative to |I| Y/(p b0), is at most b0^4. For A we have beta=.29, b0<=2L^.1, so all power margins of §3 survive. The normalized error is O(L^(-1.5+.4))=o(1/(L log L)). This proves the refinement of (1).
+
+For C use the same markers as §6 but the stronger Theorem 1.7 and degree seven as in §3. Set beta=.286. The exponent before including b0 in the Taylor error is
+
+    .322 - 8*(5/3-1.332-.006-.286) < -.019.
+
+Even adding 8*.000001 leaves more than enough saving. With r=56, degree sum 28, epsilon=.00001, one has
+
+    .286/56 - 29/(4*56*28) - .00001 > .00047.
+
+Take s=.00047, m=110 and e=.0000042. Then 2s>222e, so E0 << P^(-e) as in §4. The exponent of the total loss in (10) is at most
+
+    4*.000001 + .0000001/2 < .0000042
+
+before logarithms. This leaves a fixed power after summing boxes and choosing n in (4) sufficiently large. The same marked asymptotic normalized by the refined |J| follows. The multiplicity bound and greedy intersection proof are unchanged since even the refined segments contain a power of P terms. The comparison with #69 is between different parameter ranges. The present refinement uses much smaller additional moduli than P^.01 and permits general factorizations at gamma=.32.
+
 ## First unsupported estimate / gaps
 
-The proof does not control a single prescribed height. In the critical block the present mean bounds need both Q/p and W=X/(QR) at least the frequency cutoff T comparable to X/Y or larger. Their product is X/(pR). At Y=P^(4/3-c) with c>0 the product is smaller than (X/Y)² by a factor of order R P^(2c). Thus merely improving the pointwise mixed character bound on U without treating this simultaneous loss does not extend the bounded-mean regime of §§2–3. This is a limitation of the stated argument. No lower bound on the true maximal gap follows. No claim for arbitrary composite moduli, or for K=3. No numerical P0.
+The proof does not control a single prescribed height. In the critical block the present mean bounds need both Q/p and W=X/(QR) at least the frequency cutoff T comparable to X/Y or larger. Their product is X/(pR). At Y=P^(4/3-c) with c>0 the product is smaller than (X/Y)² by a factor of order R P^(2c). Thus merely improving the pointwise mixed character bound on U without treating this simultaneous loss does not extend the bounded-mean regime of §§2–3. This is a limitation of the stated argument. No lower bound on the true maximal gap follows. No assertion for a general composite rank modulus outside the refinements in D, or for K=3. No numerical P0.
 
 ## Quantitative gain (or quantified obstruction)
 
 The main improvement is the prime rank gap of (1) and the row-uniform interior estimate (2). The extra small prime splits a cofactor polynomial into two factors. The long factor can be treated in squared mean except where the short prime factor is large. Factorial moments make that exceptional set small even for a logarithmic marker size. There is no need to assume prime equidistribution in short intervals.
 
-The companion script checks exponent margins, factorial bounds and incidence identities on 1,967 nonempty rank classes at small primes, along with 120 finite character comparisons. It also tests a deliberately stronger log-free finite variant. At P=17, p=13, j=0 the only even height in (floor(P^(5/3)), floor(P^(5/3))+floor(P^(4/3))] in this class is 130 and no odd prime row has a divisor in (P^(4/3),2P^(4/3)]. This rules out that finite extrapolation only. The small test markers 3,5,7 check the identity, not the asymptotic scale. Lean checks finite exponent arithmetic and inequalities only.
+The companion script checks exponent margins, factorial bounds and incidence identities on 1,967 nonempty rank classes at small primes, along with 120 finite character comparisons. It also tests a deliberately stronger log-free finite variant. At P=17, p=13, j=0 the only even height in (floor(P^(5/3)), floor(P^(5/3))+floor(P^(4/3))] in this class is 130 and no odd prime row has a divisor in (P^(4/3),2P^(4/3)]. This rules out that finite extrapolation only. An additional 480 refined CRT tests include 36 nonunit w incidences. The small test markers 3,5,7 check the identity, not the asymptotic scale. Lean checks finite exponent arithmetic and inequalities only.
 
 ## Next action
 

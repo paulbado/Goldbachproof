@@ -88,3 +88,39 @@ for p in [11,17,19,23,29,31]:
             return z
         assert abs(sum(map(total,range(p-1)))/(p-1)-raw)<1e-7
 print('6 factorial bounds and 120 character comparisons passed')
+
+# Extra congruences, including parity and nonunits. Check each progression
+# vector against an independent enumeration of the w classes using CRT.
+from math import gcd,lcm
+assert F(286,1000)/56-F(29,4*56*28)-F(1,100000)>F(47,100000)
+assert F(322,1000)-8*(zmin-F(286,1000))<-F(19,1000)
+assert 2*4700>222*42 and 42>4*10+F(1,2)
+assert -F(3,2)+4*F(1,10)<-1
+tests=nonunit=0
+for p in [17,23,29]:
+    for d in range(1,17):
+        step=lcm(2,d)
+        for _ in range(10):
+            j=rng.randrange(p)
+            k=rng.randrange(d)
+            rows=[i for i in range(3,p+1) if s[i]]
+            q=rng.choice([31,37,41])
+            v=rng.choice([43,47,53])
+            actual={(l,w) for l in rows for w in range(1,p,2)
+                    if (l+q*v*w-j)%p==0 and (l+q*v*w-k)%d==0}
+            predicted=set()
+            for l in rows:
+                if l%p==j:continue
+                roots=[w for w in range(1,step+1,2) if (l+q*v*w-k)%d==0]
+                assert len(roots)==int(k%gcd(2,d)==0)
+                for w0 in roots:
+                    off=w0*pow(step,-1,p)%p
+                    for n in range((p-1-w0)//step+1):
+                        w=step*n+w0
+                        assert (step*(n+off)-w)%p==0
+                        if (step*(n+off)*q*v+l-j)%p==0:predicted.add((l,w))
+            assert predicted==actual
+            nonunit+=sum(gcd(w,d)>1 for l,w in actual)
+            tests+=1
+assert nonunit
+print(tests,'refined CRT comparisons with',nonunit,'nonunit w incidences')
