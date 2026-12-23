@@ -3,7 +3,7 @@ import Mathlib
 /-! Finite exponent and budget checks. The analytic estimates are separate. -/
 namespace WilliamsonLocalScatter
 
-def cost (a v z : ℝ) : ℝ :=
+noncomputable def cost (a v z : ℝ) : ℝ :=
   let x := 3*(1-v)/2
   a + 2*(v-a)/z + 6*(x - x^2/2 + x^3/3)
 
@@ -40,7 +40,7 @@ theorem sample_bound (T U H M Q X : ℝ) (hu : 0 < U) (hh : 0 < H)
     (1/H)^2 * Q*U * ((X/(U*Q))*(H+Q^2/X)) * (H*(T+U^2)/M) =
     (T+U^2)/M * (Q^2/H + X) := by
   field_simp
-  <;> ring
+  ring
 
 #print axioms window
 #print axioms middle
@@ -48,3 +48,26 @@ theorem sample_bound (T U H M Q X : ℝ) (hu : 0 < U) (hh : 0 < H)
 #print axioms four_terms
 #print axioms sample_bound
 end WilliamsonLocalScatter
+
+namespace WilliamsonRatioPaths
+
+theorem split_exponents (c d j k : ℝ) (hc : d*c < k)
+    (hj : d*j ≤ d*c-c/2) : c + d*j-k < c/2 := by
+  linarith
+
+theorem path_min (x y z t : ℝ) (hz : 0 ≤ z) (ht : 0 ≤ t)
+    (hp : x*y ≤ t^2) : min x (y+z) ≤ t+z := by
+  by_contra h
+  have hlt := lt_of_not_ge h
+  have hx : t < x := by linarith [min_le_left x (y+z)]
+  have hy : t < y := by linarith [min_le_right x (y+z)]
+  nlinarith [mul_pos (sub_pos.mpr hx) (sub_pos.mpr hy),
+    mul_nonneg ht (sub_pos.mpr hx).le, mul_nonneg ht (sub_pos.mpr hy).le]
+
+theorem survivor (C V : ℝ) (hc : C ≤ 1651282/1000000)
+    (hm : 5/3 ≤ C + 1/5000 + 5/3*V) : 9/1000 < V := by linarith
+
+#print axioms split_exponents
+#print axioms path_min
+#print axioms survivor
+end WilliamsonRatioPaths
