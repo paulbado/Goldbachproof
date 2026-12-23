@@ -91,3 +91,36 @@ At the largest relevant cutoff scale X^.6 the local exponent is .3054 for the sa
 ## Next action
 
 Investigate how the rank condition constrains concentration within these longer intervals. A uniform bound on the number of different cutoffs at a single height is a different question.
+
+## Supplement. A diagonal obstruction with the actual Selberg coefficients
+
+This check concerns the local result at s=0. It explains a specific obstacle to replacing .509 by .500. It is a bound for the method of §3 of mean-spacing, not a lower bound for the signed error.
+
+Take R comparable to P^.5 selected half heights in one window. Fix exponents .75<t<1 and .5<z<t. Let D=P^(z/2), U=D²/2, H=UQ/P and use exactly the Selberg square of #92 §2 on all odd squarefree indices up to D. Denote by S1 the sum of squared occupancies over b in [U,2U), residues and J arcs, and by S2 the sum of squared polynomial suprema in #97 §3, **including empty arcs**. Use a full prime dyad [Q,2Q] with Q=P^t. We claim
+
+    S1 S2/(H R)² >= P^(t+3z-.5-o(1)).                                  (3)
+
+This applies also if the denominator dyad is restricted to products of two distinct primes in [.8D,.9D]. In particular an improvement by a power in the unrestricted coefficient mean square of (2) in #97 is impossible in the regime U>R by a fixed power, even after averaging over the modes.
+
+**Proof.** There are order U/L² such semiprimes by PNT. Each b has order Q/L prime samples, all units, so S1 is at least a constant times UQ/L³ by the diagonal alone. Let G be the sum of 1/phi(d) over the odd squarefree support. For a prime p in that interval the only odd multiple of p on the support is p, so inversion gives lambda_p=-p/((p-1)G). For b=p p' the only pairs of support indices of lcm b are (p,p') and its reverse. Since b>D²/2 there is no further multiple in gamma_b. Consequently
+
+    gamma_b = 2 lambda_p lambda_p',   |gamma_b| >= 2/G² >> 1/L².
+
+Here G=O(L) follows from the elementary bound d/phi(d)=sum_(e|d) mu²(e)/phi(e), summing with 1/d and using convergence of sum_e 1/(e phi(e)).
+
+Fix y=3/4 and let 1<=k<=cH for a sufficiently small constant c>0. Then the transform factor is bounded away from zero by continuity at zero and the positive integral of W. Omit primes dividing k, at most O_z(1) of the candidate primes at each k. The remaining b still number >>U/L². With the notation of #97 the unweighted square on the units for each such b is
+
+    sum_(j unit mod b) |G0(-k inv_b(j)/b+k y/(b Q))|²
+      = phi(b) R + sum_(n != n') e((n-n') k y/(b Q)) c_b(n-n'),
+
+where G0 is the offset polynomial and c_b the Ramanujan sum. The identity follows from permutation of units. Since b is squarefree, |c_b(d)|<=gcd(b,d) by the prime factor identity (p-1 if p|d and -1 otherwise) and CRT. For nonzero differences |d|<=P, summing gcd(b,d) over b in the dyad costs at most 2U times the divisor count of |d|, by expanding the gcd over divisors. Hence the unweighted sum over the retained b is at least
+
+    const U² R/L² - O(U R² P^o(1)) >> U² R/L².
+
+This subtraction occurs before the positive lower bounds on squared coefficient factors are applied. It uses U/R growing by a power. Thus the sum over b,j of squared coefficients at each such k is >>U²R/L^6. The squared supremum on each arc is at least J times the integral there of the squared polynomial at this fixed y. Sum over arcs and use Parseval. This gives S2 >> J H U² R/L^6 and proves (3), since J>=H.
+
+**Consequence for the budget.** If one uses only this full-arc Cauchy product for every high dyad and requires a power saving on it, one must have z<=(2.5-t)/3 at m=.5. This ceiling is at least .5, so using smaller z does not evade the cost. Even granting the low range through .75 at unit cost and ignoring endpoint losses, the resulting log budget is at least
+
+    .75+6 log(7/6) > .75+12/13 > 5/3.
+
+This follows from the first term of the positive logarithm series in (x-1)/(x+1). Thus this choice of estimates cannot certify .500 at K=5/3. Keeping only occupied arcs with correlated coefficients, preserving signs, or using different sieve weights is outside this obstruction. In particular (3) says nothing about the impossibility of the desired arithmetic theorem.

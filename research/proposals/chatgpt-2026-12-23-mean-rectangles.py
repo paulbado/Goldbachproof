@@ -52,3 +52,29 @@ for Q in [29,51,73,123,299]:
             cases+=1
             total+=count
 print('rectangle cases and ordered hits',cases,total)
+# Verify the top Selberg slice, and the exact unit sum by two routes.
+from math import isqrt,gcd
+from cmath import exp,pi
+def prime(n):
+    return n>=2 and all(n%i for i in range(2,isqrt(n)+1))
+assert F(3,4)+F(12,13)>F(5,3)
+checks=0
+for D in (50,80,120,170,240,310):
+    ps=[p for p in range(3,D+1) if prime(p) and 8*D<=10*p<=9*D]
+    for p in ps:
+        for q in ps:
+            if p>=q: continue
+            b=p*q
+            assert 2*b>D**2
+            ds=[d for d in range(1,D+1,2) if b%d==0]
+            assert [(d,e) for d in ds for e in ds if d*e//gcd(d,e)==b]==[(p,q),(q,p)]
+            offsets=[0,2,p,q,p+q,2*p]
+            shift=F(1,7*b)
+            lhs=sum(abs(sum(exp(2j*pi*n*(float(shift)-j/b)) for n in offsets))**2
+                    for j in range(b) if gcd(j,b)==1)
+            rhs=sum(exp(2j*pi*float(shift)*(n-r))*
+                    (p-1 if (n-r)%p==0 else -1)*(q-1 if (n-r)%q==0 else -1)
+                    for n in offsets for r in offsets)
+            assert abs(lhs-rhs)<1e-7*lhs
+            checks+=1
+print('top Selberg and unit-sum tests',checks)
