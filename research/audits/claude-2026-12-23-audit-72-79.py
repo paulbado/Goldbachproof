@@ -63,3 +63,18 @@ for k in (3,4):
   M=fy**.5; f=1.0; Y=fy
   print("k",k,"loss at M=(fY)^1/2:",min(1/f,(f*Y)**k/(f*M**(2*k)))/(Y/M**k),"=(fY)^(k/2-1)",fy**(k/2-1))
 v=2/3; print("u=5/6 transfer: critical 5v/4 =",5*v/4,"; high-region x+a >=",5/3-(v+.015))
+# ---- Addendum 2: mixed direct/dual criterion sum_i min(a_i,1-a_i) <= 1 (comment 7980943729)
+for a in [(4/5,1/5,1/2),(1/2,1/2,1/2),(.6,.6,.3)]:
+  print("exps",a,"all-direct",sum(a),"all-dual",sum(1-x for x in a),"mixed",sum(min(x,1-x) for x in a))
+# prefactor bookkeeping: H^{-#dual} prod_direct M^{-2} * A*B == prod M^{-1}
+import itertools
+H=10**6
+for Ms in itertools.product([10,10**2.5,10**4,10**5.5],repeat=3):
+  dual=[M*M>H for M in Ms]
+  pref=1;AB=1
+  for M,d in zip(Ms,dual):
+    if d: pref/=H; AB*=H/M
+    else: pref/=M*M; AB*=M
+  prodM=Ms[0]*Ms[1]*Ms[2]
+  assert abs(pref*AB*prodM-1)<1e-9
+print("prefactor*AB = 1/prod M on 64 length triples")
