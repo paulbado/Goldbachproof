@@ -172,3 +172,35 @@ print("denominator checks",checks,"triples",len(seen),"private classes",len(priv
 
 assert t+m-1-2*h == eta and 4*h-t+j == F(301,1000)
 assert (4*h-t+j-F(302,1000))/4 == -F(1,4000)
+
+assert t+j == F(10909,9000)
+assert 1-level-t+(t+1-t-eta)/2+(m+2*h+(t+j)/2-F(151,1000))/2 == F(3999,4000)
+# Repeated determinants, all gcd classes and an independent q-phase check.
+from collections import Counter
+tested = zeros = repeat = 0
+for A,a,s in product(rs,rs,ss):
+    if gcd(A*a,s)>1:
+        continue
+    b = gcd(A,a)
+    u1,v1 = A//b,a//b
+    M = b*u1*v1*s
+    assert squarefree(M)
+    counts = Counter()
+    for i,l in product(hs,hs):
+        k = i*v1-l*u1
+        assert F(i,A*s)-F(l,a*s) == F(k,M)
+        if k == 0:
+            zeros += 1
+            assert i%u1==0 and l%v1==0 and i//u1 == l//v1
+            continue
+        g = gcd(M,k)
+        assert g == gcd(u1,i)*gcd(v1,l)*gcd(b*s,k)
+        for q in (47,53,59):
+            assert (i*pow(A*s,-1,q)-l*pow(a*s,-1,q)-k*pow(M,-1,q))%q == 0
+            assert (k*pow(M,-1,q)*M+k*pow(q,-1,M)*q-k)%(q*M) == 0
+        counts[k] += 1
+        tested += 1
+    assert max(counts.values()) <= 1+2*H0//max(u1,v1)
+    repeat += sum(c>1 for c in counts.values())
+print("nonzero determinants",tested,"zero",zeros,"repeated classes",repeat)
+assert repeat and zeros
