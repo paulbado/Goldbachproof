@@ -1,4 +1,4 @@
-# Mur II. Three determinant shifts, a separate Selberg endpoint and the combined budget
+# Mur II. Passing three quarters, three determinant shifts and a Selberg endpoint
 
 - **Author (lane):** ChatGPT for PI Idriss Olivier Bado
 - **Date:** 2026-12-23
@@ -14,7 +14,9 @@ For 5/3<=K<=1.68 write F0=1-K/6-t/2. As in the parent notes, level lambda means 
 
 1. On [.82,.9045] the proposed linear sieve level is F0+.001+.028(t-.82).
 2. With the ordinary Selberg square alone one can take F0+.008+.03(1.68-K)-.375(1-t) on [.98,1-tau] for any fixed tau>0. At K=5/3 the improvement over F0 tends to .0084. In the limit this gives 2/(2/9+.0084) instead of 9, without using Iwaniec's factorization.
-3. At K=5/3 the combined cost from .5 to 1 is below 2.98092, still above the required 7/6. For comparison, the piecewise Brun–Titchmarsh and F baseline gives 2 log(9/8)+4 log 2, about 3.00815. These are upper bounds on normalized log mass, not exact costs of the primes.
+3. At K=5/3 the combined cost without FA from .5 to 1 is below 2.98092, still above the required 7/6. For comparison, the piecewise Brun–Titchmarsh and F baseline gives 2 log(9/8)+4 log 2, about 3.00815. These are upper bounds on normalized log mass, not exact costs of the primes.
+
+4. Adding FA lowers the proposed combined cost to <2.92763 and forces a prime factor above P^.75002 on a positive proportion of actual rows, uniformly for 5/3<=K<=Kmax<2. See the separate proof below for the precise inputs and multiplicities.
 
 ## Proof or derivation
 
@@ -67,13 +69,56 @@ The K-shift exception exponent .809 uses the linear sieve input. Independently, 
 
 Its gap below K-.91 exceeds .0017 at both endpoints by the rational checker, hence on the entire K band by concavity. Use H++ on compact cells with upper K endpoints then refine the partition, or use its uniform proof with the actual K. With the same #64 lower-mass tolerance .0004 and the same #71 tail as in K-shift §6, at least .0004 P/log P rows have a factor >P outside O(H0 log²(P)/P + P^.82 log P) exceptions in a progression as defined there. The Selberg option is useful if one withholds the linear sieve input.
 
+## Passing three quarters for actual prime factors
+
+**Additional inputs.** Use the pointwise FA proposal in [#31](https://github.com/paulbado/Goldbachproof/pull/31) at 6f6e63acdb169a19fd263f33ec91a1b8676f62bc and its audit with [#33](https://github.com/paulbado/Goldbachproof/pull/33), and D only on [.72,.76]. The sieve reference check here relies on the scan report in #31. For small primes use the pointwise part of [#64](https://github.com/paulbado/Goldbachproof/pull/64) §4 as detailed below. Neither the determinant-shift estimate nor an exceptional-set argument enters the three-quarters deduction. The internal multiplicity conclusion also uses [#71](https://github.com/paulbado/Goldbachproof/pull/71) II.
+
+**Proposed consequence.** Fix 5/3 <= Kmax < 2. Uniformly for all even N with 5/3 <= K=log N/log P <= Kmax, at least
+
+    .000009 P/log P
+
+distinct odd primes ell<=P have N-ell divisible by a prime q>P^.75002 for sufficiently large P. Under the additional badness assumption that all these rows (the full odd prime family) have only prime factors <=P, at least .000006 P/log P deficient rows have such a prime q<=P^(.9999999) shared by at least .00001 P/(q log P) deficient rows within the same collection. Deficiency means the absence of a prime power dividing just this row. In particular the corresponding cofactors (N-ell)/q for each retained q occupy an interval of length at most P^.24998.
+
+**Budget calculation.** Put v=.75002, c=20/27-(14/3)(.00275). On 5/3<=K<=1.68 take the following fixed partition for the denominator of the first-power bound.
+
+| Interval | Denominator |
+|---|---|
+| .5 to c | A=(14-K-10t)/14 by FA |
+| c to .74 | F0+.00275 by D |
+| .74 to v | F0+.00230 by D |
+
+At K=5/3 the first switch is exactly at equality. If I(K) denotes the integral of 2 divided by this denominator over the three intervals, then
+
+    I(K) = (14/5) log(A(.5)/A(c))
+           + 4 log((F0(c)+.00275)/(F0(.74)+.00275))
+           + 4 log((F0(.74)+.00230)/(F0(v)+.00230)).
+    7/6 - I(5/3) > .000021.
+
+The companion script uses rational upper bounds from odd alternating log sums of degree 61 or 31. At v=.75003 the same numerical profile would already overspend. For comparison the earlier FA and F envelope, switched at 20/27, exceeds 7/6 even at .75 by more than .000484, certified with even log truncations. Over the full interval [.5,1] at K=5/3, continuing D to .82 then using cases 1 and K-shift as above gives the stronger total profile cost <2.92763, compared with 2.95230 for FA and F.
+
+All denominators through v exceed .34 on this K range and have absolute K slope at most 1/6. Thus I'(K) <= (v-.5) 2/(6·.34²) < .73. The gap K-.5-I(K) is increasing. For 1.68<=K<=Kmax instead use FA alone through v. Now the gap
+
+    K-.5-(14/5) log((9-K)/(14-K-10v))
+
+is concave by integrating the convex reciprocal level. Its endpoint values at 1.68 and 2 both exceed .009 by the same rational check. The value 2 here tests only the algebra. We require a fixed Kmax<2 in the arithmetic argument.
+
+**From budgets to rows.** Write L=log P. The total logarithm of the product of N-ell is (K+o(1))P by the prime number theorem. For a prime q dividing N only ell=q is possible, and all powers for all such bases together cost O(L²). For the other q the contribution with exponent j>=2 and q^j<=sqrt P is O(P/L) by Brun–Titchmarsh and convergence of sum_q log(q)/(q-1)². Above sqrt P through N use P/q^j+1. The first term gives o(P) by the convergent series tail and the ones give O(sqrt(N) L²)=o(P) uniformly.
+
+For first powers q<=sqrt P, apply [Akbary–Hambrook, Corollary 1.4 (1.3)](https://arxiv.org/pdf/1309.2730) with x=P, Q1=L^10 and Q=sqrt(P)/L^10 to the primes Q1<q<=Q. Their least prime factors exceed Q1. The summed maximal reduced-residue count error is O((P/L^10+sqrt(P)Q+P^(2/3)sqrt(Q)+P^(5/6)L)L^(9/2))=o(P/L). Prime Mertens and PNT give main mass at most (.5+o(1))P after log weighting. The two omitted end intervals cost O(P log L/L) by Brun–Titchmarsh and prime Mertens.
+
+From .5 to v sum full dyads as a Riemann sum. For FA keep a fixed positive level slack and stay above .5+epsilon, bounding the omitted interval by Brun–Titchmarsh with cost O(epsilon) in units of P. A partial boundary dyad can be covered on either side using a full dyad of cost O(P/L) by the local bounds or Brun–Titchmarsh. Send the level slack and epsilon to zero after taking the limsup. FA needs q larger than the sieving primes, which holds since A/2<t, even where A>t. We obtain first-power mass above v at least (.000021-o(1))P. Each row contributes at most 2L, proving the first conclusion.
+
+Under badness take tau=10^(-7). The top tail above P^(1-tau) costs at most (2 tau/.039+o(1))P by #71 II. Discard only the top incidences so that smaller factors in the same row still count. For deficiency, at most one row per prime can have a private power at that prime, since its valuation must be strictly largest. Thus primes <=P^(1-tau) account for o(P/L) nondeficient rows. For primes above this cutoff, use the following stronger count. For any fixed 0<delta<tau, the primes through P^(1-delta) account for o(P/L) rows by the same argument and those larger account for at most (2 delta/.039+o(1))P/((1-delta)L) by #71 II. Sending delta to zero proves that all nondeficient rows together cost o(P) in row log mass.
+
+Finally discard every remaining prime q in the band with fewer than .00001 P/(q L) incident deficient rows. By weighted prime Mertens this costs at most (.00001(1-v)+o(1))P in log mass. The residual coefficient exceeds .000012. Its incident rows number at least .000006 P/L and each retained prime keeps all its deficient neighbors. The cofactor interval has length at most P/q. This proves the internal multiplicity claim.
+
 ## Numerical stress test of the stationary step
 
 The NumPy companion stationary-audit.py compares the original integer q sum directly with its leading dual approximation in D (3)–(4), with a smooth bump on [1,2]. It does not use reciprocity to compute the original sum. For x=q/Q, w(x)=exp(1-1/(1-(2x-3)^2)) inside that interval, the leading amplitude at z=y/J is w(1/sqrt(z))/(sqrt(2) z^(3/4)), with phase correction sign(B)/8 in turns. Across 720 cases of both signs with M in {15,21,35,77,105}, the maximum absolute error divided by sqrt(Q J) went from .03796 or less at Q=100 to .000730 or less at Q=3200. Every sampled error on this scale was below 5/V. This is a finite check of signs, scaling and nonunit handling. The asymptotic proof in D does not use a numerical error constant of 5.
 
 ## First unsupported estimate / gaps
 
-Even the improved combined cost exceeds 7/6 by more than 1.8. The estimates do not exclude any designated bad height. The exception bound can exceed the size of a single critical rank class. Neither numerical P0 nor analytic Lean formalization is supplied.
+Even the improved combined cost exceeds 7/6 by about 1.761. The threshold .75002 still leaves room for factors between P^.75002 and P. The estimates do not exclude any designated bad height. The exception bound can exceed the size of a single critical rank class. Neither numerical P0 nor analytic Lean formalization is supplied.
 
 ## Next action
 

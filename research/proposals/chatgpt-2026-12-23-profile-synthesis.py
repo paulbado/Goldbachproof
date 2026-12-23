@@ -44,3 +44,32 @@ fac+=F(250,59)*log((base(K0,mid_lo)+middle(mid_lo))/(base(K0,theta)+middle(theta
 fac+=F(40,9)*log((base(K0,theta)+top(theta))/(base(K0,1)+top(1)))
 print('combined upper',float(fac))
 assert fac<F(298092,100000)
+def fa(t):return (14-K0-10*t)/14
+c=F(20,27)-F(14,3)*2750*X
+assert F(72,100)<c<F(74,100) and fa(c)==base(K0,c)+2750*X
+def partial(t):
+    total=F(14,5)*log(fa(F(1,2))/fa(c),61)
+    for lo,hi,d in [(c,F(74,100),2750),(F(74,100),F(76,100),2300),(F(76,100),F(78,100),1850),(F(78,100),F(8,10),1380),(F(8,10),mid_lo,1150)]:
+        if t<=lo:break
+        total+=4*log((base(K0,lo)+d*X)/(base(K0,min(t,hi))+d*X))
+    return total
+full=partial(mid_lo)+F(250,59)*log((base(K0,mid_lo)+middle(mid_lo))/(base(K0,theta)+middle(theta)))+F(40,9)*log((base(K0,theta)+top(theta))/(base(K0,1)+top(1)))
+print('combined with FA',float(full))
+for t in [F(75,100),F(75001,100000),F(75002,100000),F(75003,100000)]:print(float(t),float(F(7,6)-partial(t)))
+v=F(75002,100000)
+assert full<F(292763,100000)
+assert F(7,6)-partial(v)>21*X
+assert base(K1,v)>F(34,100)
+assert (v-F(1,2))*2/(6*F(34,100)**2)<F(73,100)
+for K in (K1,F(2)):
+    gap=K-F(1,2)-F(14,5)*log((9-K)/(14-K-10*v),61)
+    print('FA endpoint gap',float(gap))
+    assert gap>F(9,1000)
+# Lower bound on the cost of the earlier FA+F envelope at 3/4.
+def lowlog(x):
+    return log(x,61)-(x-1)**62/62
+t0=F(20,27)
+excess=F(14,5)*lowlog(fa(F(1,2))/fa(t0))+4*lowlog(base(K0,t0)/base(K0,F(3,4)))-F(7,6)
+assert excess>484*X
+print('old envelope excess',float(excess))
+assert 21*X-2*(X/10)/F(39,1000)-10*X*(1-v)>2*6*X
