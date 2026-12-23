@@ -114,6 +114,8 @@ Finally discard every remaining prime q in the band with fewer than .00001 P/(q 
 
 ## Numerical stress test of the stationary step
 
+With `--rows` the rational checker also exhausts 273,316 pairs with odd prime P<=1024, N even and P^(5/3)<=N<=P^(42/25). Integer powers certify endpoints and the strict factor cutoff. The smallest observed normalized count (number of qualifying rows times log(P)/P) was about .654 at P=11, N=56 with three qualifying rows. No zero count and no bad family occurred. The internal multiplicity implication therefore had no bad instance to test. These finite data give no asymptotic threshold.
+
 The NumPy companion stationary-audit.py compares the original integer q sum directly with its leading dual approximation in D (3)–(4), with a smooth bump on [1,2]. It does not use reciprocity to compute the original sum. For x=q/Q, w(x)=exp(1-1/(1-(2x-3)^2)) inside that interval, the leading amplitude at z=y/J is w(1/sqrt(z))/(sqrt(2) z^(3/4)), with phase correction sign(B)/8 in turns. Across 720 cases of both signs with M in {15,21,35,77,105}, the maximum absolute error divided by sqrt(Q J) went from .03796 or less at Q=100 to .000730 or less at Q=3200. Every sampled error on this scale was below 5/V. This is a finite check of signs, scaling and nonunit handling. The asymptotic proof in D does not use a numerical error constant of 5.
 
 ## First unsupported estimate / gaps

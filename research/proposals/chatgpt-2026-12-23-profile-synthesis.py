@@ -73,3 +73,42 @@ excess=F(14,5)*lowlog(fa(F(1,2))/fa(t0))+4*lowlog(base(K0,t0)/base(K0,F(3,4)))-F
 assert excess>484*X
 print('old envelope excess',float(excess))
 assert 21*X-2*(X/10)/F(39,1000)-10*X*(1-v)>2*6*X
+
+# Optional search over actual rows. All membership decisions use integers.
+def rows():
+    from math import log as ln
+    from bisect import bisect_right
+    n=1024**2
+    lpf=[0]*(n+1)
+    primes=[]
+    for i in range(2,n+1):
+        if not lpf[i]:
+            if i%2: primes.append(i)
+            for j in range(i,n+1,i): lpf[j]=i
+    tested=bad=zero=0
+    least=(2,)
+    for P in primes[:bisect_right(primes,1024)]:
+        labels=primes[:bisect_right(primes,P)]
+        cut=round(P**.75002)
+        threshold=P**37501
+        while (cut-1)**50000>threshold: cut-=1
+        while cut**50000<=threshold: cut+=1
+        lo=round(P**(5/3))-2
+        hi=round(P**1.68)+2
+        a,b=P**5,P**42
+        assert lo**3<a and hi**25>b and hi<=n
+        for N in range(lo+(lo%2),hi+1,2):
+            if N**3<a or N**25>b: continue
+            tested+=1
+            factors=[lpf[N-ell] for ell in labels]
+            z=sum(f>=cut for f in factors)
+            zero+=int(z==0)
+            bad+=int(max(factors)<=P)
+            least=min(least,(z*ln(P)/P,P,N,z))
+    print('tested, zero, bad, smallest normalized count',tested,zero,bad,least)
+    assert (tested,zero,bad)==(273316,0,0)
+    assert least[1:]==(11,56,3)
+
+if __name__=='__main__':
+    import sys
+    if '--rows' in sys.argv: rows()
