@@ -43,3 +43,44 @@ for P in [17,29,47,67,97]:
             assert abs(actual-approx)<1e-8
             tests+=1; hits+=int(D%q==0)
 print('centered block identities and q dividing D',tests,hits)
+
+# Optional numerical test of the entire critical block for selected P.
+import sys
+if "--critical" in sys.argv:
+    from math import log,ceil
+    import numpy as np
+    total=0
+    for P in [101,211,503,1009,2003,4001,8009]:
+     X=round(P**(5/3))
+     while X**3<P**5:X+=1
+     while (X-1)**3>=P**5:X-=1
+     end=2*X-2
+     sieve=np.ones(end+1,dtype=bool)
+     sieve[:2]=False
+     for t in range(2,int(end**.5)+1):
+        if sieve[t]:sieve[t*t::t]=False
+     assert sieve[P]
+     I=np.flatnonzero(sieve[:P+1])[1:]
+     V=np.zeros(end+1,dtype=np.int8)
+     for q in np.flatnonzero(sieve[P+1:])+P+1:
+        V[q::q]=1
+     d=2*I[-2]
+     minimum=1; low=1; empty=0; trials=0
+     H=ceil(P**.2)
+     assert (H-1)**5<P<=H**5
+     # every even height
+     A=np.zeros((end-X)//2+1,dtype=int)
+     for l in I:
+        A+=V[X+(X%2)-l:end+1-l:2]
+     for b in range(d//2):
+        B=A[b::d]
+        if len(B)<2*H:continue
+        z=np.convolve(B,np.ones(2*H,dtype=int),'valid')
+        trials+=len(z)
+        minimum=min(minimum,z.min()*log(P)/(2*H*P))
+        low=min(low,B.min()*log(P)/P)
+        empty+=int(np.sum(B==0))
+     total+=trials
+     assert minimum>.657 and empty==0
+     print(P,d,H,trials,minimum,low,empty,flush=True)
+    print('window count',total)

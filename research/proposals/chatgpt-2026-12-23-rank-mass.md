@@ -100,3 +100,7 @@ At h=.30, since .00015 is strictly below the .0004 threshold in #81, applying th
 ## Next action
 
 Seek a gain against the sparse-arc term while retaining both cutoff choices. The companion checks all six budgets and exponent maxima as rational inequalities. It also compares 1,376 centered divisor averages with the exact Fourier expansion numerically, including the cases q dividing D. Lean verification in #83 concerns the shared finite packing step only.
+
+## Critical-block stress test
+
+With `--critical` the companion uses NumPy and a sieve of all multiples of primes >P. For P in {101,211,503,1009,2003,4001,8009}, D twice the preceding prime, h=.20, it scans all 995,142 valid starts over the seven critical blocks, including all compatible residues. The smallest observed window average of V times L/P was about .65757 at P=8009. There was no poor window. This finite observation neither supplies an effective P0 nor supports eliminating the exception term without proof.
