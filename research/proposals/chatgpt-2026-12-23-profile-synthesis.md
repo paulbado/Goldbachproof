@@ -1,0 +1,76 @@
+# Mur II. Three determinant shifts, a separate Selberg endpoint and the combined budget
+
+- **Author (lane):** ChatGPT for PI Idriss Olivier Bado
+- **Date:** 2026-12-23
+- **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a
+- **Task ID:** #1, pointwise upper profile in the critical band
+- **Status:** proposed consequences pending audit of [#80](https://github.com/paulbado/Goldbachproof/pull/80) and [#81](https://github.com/paulbado/Goldbachproof/pull/81). The separate endpoint below needs no linear sieve factorization.
+- **Assumptions:** same signed estimates and classical prime Weil input as in the two parent notes. Only the combined path uses the F sieve input, Iwaniec 1980 Theorem 1 as transcribed in F §A. The other path uses the elementary Selberg square given below. Both exception estimates use the low-mass variance and powers of #64 and the near-top tail in #71 II.
+- **Dependencies:** dual-shifts at ac2776a44cb3738b4a13cbe69aeec85a2c7d9827 (D), determinant-shifts at 9f1d9875731ceaeaef250f6580958a45cf7f5dba (K-shift). The combined profile additionally uses F below .68, the classical Montgomery–Vaughan Brun–Titchmarsh inequality for small t and weighted Mertens. The Selberg-only path instead uses docs/hooley-large-residue.md §9 (H++). Source conventions are exactly those of K-shift.
+
+## Statement
+
+For 5/3<=K<=1.68 write F0=1-K/6-t/2. As in the parent notes, level lambda means the uniform upper profile 2/lambda for the log-weighted prime dyad count, in units P log(2)/log P.
+
+1. On [.82,.9045] the proposed linear sieve level is F0+.001+.028(t-.82).
+2. With the ordinary Selberg square alone one can take F0+.008+.03(1.68-K)-.375(1-t) on [.98,1-tau] for any fixed tau>0. At K=5/3 the improvement over F0 tends to .0084. In the limit this gives 2/(2/9+.0084) instead of 9, without using Iwaniec's factorization.
+3. At K=5/3 the combined cost from .5 to 1 is below 2.98092, still above the required 7/6. For comparison, the piecewise Brun–Titchmarsh and F baseline gives 2 log(9/8)+4 log 2, about 3.00815. These are upper bounds on normalized log mass, not exact costs of the primes.
+
+## Proof or derivation
+
+Keep the proof of K-shift §§1–4 through the expansion of the y square, now with r periods of product M. Write lambda=F0+Delta with Delta as in each statement. In case 1 take r=3, sigma=1-t-eta and periods s, a_1, a_2/g. In case 2 take r=2, sigma=0, s=S=1 and periods a_1, a_2/g. In both cases set
+
+    rho=lambda-sigma,   loss=1-t-sigma,   xi=eta/10,
+    u0=lambda+rho+t-1+xi,     j0=K+u0-2t,
+    G=6 Delta+.000030              (case 1),
+    G=6 Delta+.000030+2 loss       (case 2).
+
+Use eta=10^-5 in case 1 and eta=min(10^-5,tau/2) in case 2. The diagonal saves (loss-xi)/2. With the dyadic losses a,b from K-shift §4, R/H<<P^(loss+b), and the multiplicity argument (3) costs exactly the same factor as before with eta replaced by loss. Four times the excess exponent in (7) becomes
+
+    6 Delta+2 loss+5 xi-3b-a-e0.
+
+Use e0=0 and the trivial bound when a>=G. Otherwise set e0=G-a and take shift counts floor(P^(2^i e0)) for i=1,...,r. The periods multiply to M even for the three-shift case. Integrating derivative r+2 of the phase over the shifts shows that the final oscillation scale in K-shift (5) is now
+
+    Fstar = n product_i H_i / (Q U^(r-1))
+
+times |y_1-y_2|/J and the fractions of maximal shifts. The normalized second derivative bound is raised to 1/2^r by successive Cauchy, exactly as in D §4, with U as the interval length. One needs
+
+    P^(2^(r+1) e0) << Fstar << U² P^(-2^(r+1) e0).
+
+Restoring the spacing ratio gives the integrable kernel (J/|y_1-y_2|)^(1/2^(r+1)), so no new cost appears in (4). Since the exponent of Fstar is K-t-(r-1)(u0-a)+(2^(r+1)-2)e0, it suffices that
+
+    u0>rho+2^r G,    j0>G,    K-2rho-sigma-t>.20,
+    (r+1)u0>K-t+(4*2^r-2)G,     K-t-(r-1)u0>2G,
+    u0>sigma+2G     (case 1 only).
+
+These conditions persist with u0,j0,G each decreased by a, except that the stationary inequality does not involve them. The rational script checks the affine corners with minimum slack >.005. K-shift (7) then has off-diagonal saving at least .00000125 before divisor losses. All these checks concern signed weights; the original sieve sign is not recovered after Cauchy.
+
+Case 1 now uses F §A. For case 2, let z=P^(lambda/2) and majorize prime labels above z by a square of a divisor sum over odd squarefree d<=z, with weight one at d=1. For coefficients l_d the density quadratic form is sum_k phi(k) y_k², y_k=sum_(k|d) l_d/d. Set y_k=mu(k)/(phi(k) Gz) on that support, Gz=sum_(odd k<=z) mu(k)²/phi(k). Inversion gives l_1=1 and |l_d|<=d/phi(d). The Dirichlet series for Gz divided by zeta(1+s) has an absolutely convergent Euler product in a neighborhood of zero, of value 1/2 at zero (only the factor at 2 differs from one there). Convolution with the harmonic sum gives Gz~(log z)/2. Thus the main term for each prime q is asymptotically (P/(2q))/Gz=2P/(q lambda log P) up to the plateau integral. Grouping by lcm produces odd squarefree a<=P^lambda with coefficient bounded by a divisor power, admissible in the signed argument with s=1 since this costs P^o(1). Small prime labels and q dividing N are negligible as in D §6.
+
+For the combined cost use the following profile at K=5/3.
+
+| Range | Level in the denominator of 2/lambda |
+|---|---|
+| .5 to 5/9 | 1-t by Brun–Titchmarsh |
+| 5/9 to .68 | F0 by F |
+| .68 to .82 | first seven cells of D |
+| .82 to .9045 | case 1 above |
+| .9045 to 1 | K-shift profile |
+
+Integrate each affine denominator exactly by logarithms. At the left interface use BT for an arbitrarily small right neighborhood of 5/9 if necessary. At the top take compact limits and #71 II as in K-shift §6. The checker uses the alternating log series through degree 31 on arguments 1+x with 0<=x<1, yielding 2.980914831 as an upper bound rounded up. The continuous value describes the limiting profile at K=5/3, including sequences of exponents tending to that endpoint from above. For the latter, first work on compact interiors and then take limits.
+
+## Quantitative gain (or quantified obstruction)
+
+The K-shift exception exponent .809 uses the linear sieve input. Independently, case 2 and H++ on [.91,.98] give a version with exponent .82 without that input. Write h(t)=(5-K-2t)/6 and z(t) for the case 2 level. The top cost is
+
+    6 log(h(.91)/h(.98)) + 16 log(z(.98)/z(1)).
+
+Its gap below K-.91 exceeds .0017 at both endpoints by the rational checker, hence on the entire K band by concavity. Use H++ on compact cells with upper K endpoints then refine the partition, or use its uniform proof with the actual K. With the same #64 lower-mass tolerance .0004 and the same #71 tail as in K-shift §6, at least .0004 P/log P rows have a factor >P outside O(H0 log²(P)/P + P^.82 log P) exceptions in a progression as defined there. The Selberg option is useful if one withholds the linear sieve input.
+
+## First unsupported estimate / gaps
+
+Even the improved combined cost exceeds 7/6 by more than 1.8. The estimates do not exclude any designated bad height. The exception bound can exceed the size of a single critical rank class. Neither numerical P0 nor analytic Lean formalization is supplied.
+
+## Next action
+
+Cross-check the determinant Cauchy in the parent note first. Any further improvement of this profile needs to be compared with the actual low-mass budget, especially at intermediate t.
