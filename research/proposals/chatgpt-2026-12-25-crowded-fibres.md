@@ -5,12 +5,12 @@
 - **Base commit:** 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a
 - **Task ID:** issue #1, Mur II, joint deficits and complementary bands
 - **Status:** proposal for independent review. Unconditional inputs, asymptotic exceptional sets. No pointwise exclusion or effective starting threshold.
-- **Assumptions:** ordinary prime number theorem (PNT), Mertens product bound, elementary arithmetic, Fourier orthogonality and Cauchy. All sieve and exponential sum estimates needed for the new range are derived below or identified by section.
+- **Assumptions:** ordinary prime number theorem (PNT), elementary arithmetic, Fourier orthogonality and Cauchy. All sieve and exponential sum estimates needed for the new range are derived below or identified by section.
 - **Dependencies:** [#92 §1](https://github.com/paulbado/Goldbachproof/blob/dadb6151169c6decaa4415fc8854d011bc6a3f75/research/proposals/chatgpt-2026-12-23-local-scatter.md) for sampling and the one-form sieve, [#77 §1 proof of (1)](https://github.com/paulbado/Goldbachproof/blob/638990b3e0fb23d77a4887353e685fc28301f0c3/research/proposals/chatgpt-2026-12-23-prime-grid.md) only for its elementary two-form square, [#99 §2 proof of (2)](https://github.com/paulbado/Goldbachproof/blob/e15e1e9b86955099acd7e415c3ea4723cd3f9d3b/research/proposals/chatgpt-2026-12-25-cubic-band.md) for the elementary second derivative test. No distribution conjecture, height ceiling, API estimate, ratio path or arc spacing theorem is needed for A–C. Only the last extension in §6 uses #99's main estimate and the results of #97.
 
 ## Statement
 
-Use real P tending to infinity, L=log P, I the number of odd prime labels l<=P and V_P(N) the number with a prime divisor >P in N-l. Call a row deficient when every prime power dividing it also divides another row, as in Goldbach/WilliamsonMurII.lean. Write D_P(N) for their number and F=P(log L)^2/L². All heights below are even integers.
+Use real P tending to infinity, L=log P, I the number of odd prime labels l<=P and V_P(N) the number with a prime divisor >P in N-l. Call a row deficient when every prime power dividing it also divides another row, as in Goldbach/WilliamsonMurII.lean. Write D_P(N) for their number and F=P/L². All heights below are even integers.
 
 **A.** On the entire interval P^2.4 <= N <= P^20, fewer than C F heights have V_P(N)<=.005 P/L, for an absolute C. More precisely any selection of at least C F distinct heights has mean V_P >= .01 P/L.
 
@@ -22,7 +22,7 @@ This is an upper bound on the count of deficient rows. It does not rule out two 
 
 **C.** There are at most
 
-    O(X^(1/3) (log log X)^2 / log² X)
+    O(X^(1/3) / log² X)
 
 heights 4<=N<=X for which **some real 5<=p<=N^(1/3)** gives fewer than .001 p/log p odd primes l<=.9998 p with a prime divisor >1.0002 p in N-l. This includes p bounded and p chosen after inspection. There is no restriction of the form N<=p^B.
 
@@ -50,19 +50,27 @@ At these bases higher powers cost o(P). Through q^j<=sqrt P use the same reduced
 
 ### 2. Remove the singleton residues before taking the square
 
-For Q0<q<=P prime, write b(q,a) for the number of labels in residue a, and u(q,a)=b(q,a) if b>=2, zero otherwise. Then
+For Q0<q<=P prime, write b(q,a) for the number of labels in residue a, and u(q,a)=b(q,a) if b>=2, zero otherwise. On each clipped dyad Q<q<=2Q of this strip we claim
 
-    sum_(q,a) u(q,a)^2 << P² (log L)^2 / L³.                            (2)
+    sum_(q,a) u(q,a)^2 << P² / L³.                            (2)
 
-Indeed u²<=2b(b-1). An ordered unequal pair has absolute difference hq<=P, h>=1. For any fixed positive even shift d<=P the number of prime pairs l,l+d up to P is O(P log L/L²). To check the input, sieve x,x+d on [1,P] using the square in #77 §1 with cutoff sqrt(P)/L^20. There is one root at 2, one at odd primes dividing d, two at other odd primes. The reference denominator is of order L² by the convolution there, and changing the roots loses at most the product of (r-1)/(r-2) over odd primes r|d. Through L this is O(log L) by Mertens' product bound, and above L the O(L/log L) factors contribute O(1). The square error is O(P/L^30) and the small prime exceptions O(sqrt P). Odd shifts never occur for the odd labels. Finally sum P/q over this strip, obtaining O(P log L/L) by the PNT upper bound on O(log L) dyads. This proves (2).
+Indeed u²<=2b(b-1). An ordered unequal pair has absolute difference hq<=P, h>=1. For any fixed positive even shift d<=P the number of prime pairs l,l+d up to P is O(S(d) P/L²) with S(d) the product of (r-1)/(r-2) over odd primes r|d. To check the input, sieve x,x+d on [1,P] using the square in #77 §1 with cutoff sqrt(P)/L^20. There is one root at 2, one at odd primes dividing d, two at other odd primes. The reference denominator is of order L² by the convolution there, and changing the roots loses at most the factor S(d) by separating multiples of each changed prime. The square error is O(P/L^30) and the small prime exceptions O(sqrt P). Odd shifts never occur for the odd labels. Now S(hq)<=2S(h) and
+
+    sum_(h<=H) S(h) <= H product_(r odd prime) (1+1/(r(r-2))) << H
+
+by expanding over squarefree divisors. Summing first over h<=P/q and then over the O(Q/L) primes q on this dyad proves (2). Using a uniform worst-case bound on the singular factor here would lose a logarithm of L.
 
 The height counts v(q,a)=M^(-1) sum_(N=a mod q) w_N satisfy
 
-    sum_(q,a) v(q,a)^2 <= pi(P)/M + T L/log Q0
+    sum_(q,a) v(q,a)^2 <= (pi(2Q)-pi(Q))/M + T L/log Q0
 
-by separating equal heights and charging the other pairs to log differences. Consequently the first powers on residues with at least two labels cost at most
+by separating equal heights and charging the other pairs to log differences. Consequently first powers on residues with at least two labels cost on this dyad at most
 
-    L sum u v << P sqrt( (log L)^2/L * (pi(P)/M + 2T) ).                (3)
+    L sum u v << P (sqrt(Q/(M L²)) + sqrt(T/L)).
+
+Sum the diagonal terms geometrically in sqrt(Q) and only pay the number of dyads on the off-diagonal terms. The total cost is
+
+    << P (sqrt(P/(M L²)) + (log L) sqrt(T/L)).                           (3)
 
 For every fixed eta>0 this is <=eta P if M>=C_eta F and P is sufficiently large. The implicit constants here are absolute as T<=20. Keeping the singleton diagonal in (2) would destroy this logarithmic gain.
 
@@ -102,7 +110,7 @@ Every nonwitness consumes (1-o(1)) L after weighting. In particular there are O(
 
 Round p upwards to the first power P of 1.0002 at least 1.0002p. Thus P<=(1.0002)^2 p. As in [#97 rectangles §3](https://github.com/paulbado/Goldbachproof/blob/5874b527c45356df41460a279662ce5d6a94f5c9/research/proposals/chatgpt-2026-12-23-mean-rectangles.md), PNT loses at most (.00060004+o(1))p/log p labels and any failure in C gives V_P<.002 P/L for large p.
 
-For N<=P^20 we have N>=p³>=P^2.4 for large P. Sum A over the geometric anchors up to 1.001 X^(1/3). The sum is O(X^(1/3)(log log X)^2/log² X), by splitting off P<=X^(1/6) and summing the remaining geometric series. For N>P^20 and Y<=N<=2Y dyadic, Y>=P^19 and P<=(2Y)^.05. Sum §4 over these anchors and blocks for O(X^.1).
+For N<=P^20 we have N>=p³>=P^2.4 for large P. Sum A over the geometric anchors up to 1.001 X^(1/3). The sum is O(X^(1/3)/log² X), by splitting off P<=X^(1/6) and summing the remaining geometric series. For N>P^20 and Y<=N<=2Y dyadic, Y>=P^19 and P<=(2Y)^.05. Sum §4 over these anchors and blocks for O(X^.1).
 
 For p below any fixed sufficiently large p0 there must be at least one nonwitness at a failure. For 5<=p<20 use label 3. For p>=20 take m=floor(.9998p/2). The central binomial coefficient is at least 2^m by the product formula, and each prime contributes at most log(2m) to its logarithm by the factorial valuation formula. Hence pi(2m)-1 >= m log 2/log(2m)-1 > .001 p/log p. Some N-l is therefore composed entirely of primes <=1.0002 p0. Counting exponent vectors and the finitely many labels gives O_p0((1+log X)^pi(1.0002 p0)), negligible asymptotically. This finishes C.
 
@@ -116,7 +124,7 @@ Review requested on the removal of singleton residues, the valuation truncation 
 
 ## Quantitative gain (or quantified obstruction)
 
-C treats the cubic endpoint and all smaller cutoffs with a logarithmic saving at the cube root. A counts once across a full bounded range of height exponents. B is uniform even without a height ceiling. In §6 the former lower cutoff N^(1/(3-epsilon)) disappears. The conclusions concern witness counts, not a proof of Goldbach.
+Averaging the shift factor and summing the height diagonal geometrically remove both factors of log L from the earlier whole-strip estimate in commit 6c63e5c01349e6c51bb6dc7ceded419eca2ed61f. C treats the cubic endpoint and all smaller cutoffs with a logarithmic saving at the cube root. A counts once across a full bounded range of height exponents. B is uniform even without a height ceiling. In §6 the former lower cutoff N^(1/(3-epsilon)) disappears. The conclusions concern witness counts, not a proof of Goldbach.
 
 ## Next action
 

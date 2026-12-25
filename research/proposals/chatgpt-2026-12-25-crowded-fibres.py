@@ -127,3 +127,16 @@ for P in (11,17,29,53,101,173,257):
 for key in ("heavy pairs","shared first, private higher","deficient rows"):
     assert counts[key]>0
 print(counts)
+# Check the averaged singular factor on every initial segment through 4096.
+H=4096
+singular=[F(1)]*(H+1)
+bound=F(1)
+for r in prime_list(H):
+    bound*=1+F(1,r*(r-2))
+    for h in range(r,H+1,r):
+        singular[h]*=F(r-1,r-2)
+total=F(0)
+for h in range(1,H+1):
+    total+=singular[h]
+    assert total<=bound*h
+print("singular factor prefix checks",H)
