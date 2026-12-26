@@ -157,3 +157,38 @@ print("Signed double-mark grouping identities:",count)
 # exp(1/8) - 1 < 1/4 by geometric domination of the exponential series.
 assert F(1,1)/(1-F(1,8))-1<F(1,4)
 print("Small-prime contraction constant certified")
+
+# Same C(N), improved conditional upper budget from all admissible moment orders.
+# Integrand log(1+x)/(2+x) is increasing for x in [0,2].
+# Certified cumulative rectangular integrals using fixed-point lower/upper sums.
+def up(x):return -down(-x)
+dx=F(1,1000)
+left=[F(0)];right=[F(0)]
+for i in range(2000):
+    x=i*dx;y=x+dx
+    left.append(left[-1]+down(dx*log_bounds(1+x)[0]/(2+x)))
+    right.append(right[-1]+up(dx*log_bounds(1+y)[1]/(2+y)))
+def linF(s,upper):
+    assert 3<=s<=5 and ((s-3)/dx).denominator==1
+    j=int((s-3)/dx)
+    return 2*(1+(right[j] if upper else left[j]))/s
+f35=linF(F('3.5'),False)
+gain=F(0);used=set()
+for i in range(300):
+    a=a0+i*dt;b=a+dt
+    u=cutoff(a)
+    # Fixed splits at adverse endpoints; sigma=.0005.
+    candidates=[((k-(k+1)*b)/(k-1)-F('.0005')+a/k-F('.0005'),k)
+                for k in range(2,10) if (k-(k+1)*b)/(k-1)>F('.0005')]
+    D,k=max(candidates)
+    s=min(F(5),F((D/u*100).numerator//(D/u*100).denominator,100))
+    if s<=F('3.5'):continue
+    assert D>=s*u and u>=cutoff(b)
+    diff=f35-linF(s,True)
+    if diff>0:
+        gain+=down(dt*diff/u)
+        used.add(k)
+assert gain>F('.026')
+assert F('3.098226')-gain<F('3.073')
+assert F('3.073')-F('1.907')<F(7,6)
+print("Same-cutoff conditional upper budget gain >",float(gain),"orders:", sorted(used))
