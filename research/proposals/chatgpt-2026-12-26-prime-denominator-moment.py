@@ -106,3 +106,33 @@ for q in [31,37,41]:
                 odd=sum(l%(p*d)==0 and l%q==a for l in range(1,X+1,2))
                 assert odd==ct(X,a)-ct(X//2,a*pow(2,-1,q)%q)
 print("Exact odd restriction: passed")
+
+# Uniform upper budget supplement: disjoint least-prime composite correction.
+dt1=F('.001'); dv1=F('.0025')
+gain=F(0); loss=F(0); nc=0; orders=set()
+for i in range(150):
+    a=a0+i*dt1; b=a+dt1
+    aa=1-a-F('.001'); ab=1-b-F('.001')
+    za=aa/3
+    loss+=dt1*(2/ab-2/(1-b))
+    for j in range(1,100):
+        v=j*dv1; V=v+dv1
+        if v<za: continue
+        admissible=[]
+        for k in range(2,21):
+            if V>=a/k: continue
+            D=(k-(k+1)*b)/(k-1)-F('.001')
+            if D>2*V:
+                admissible.append((D,k))
+        if not admissible: continue
+        D,k=max(admissible)
+        assert 2*V<D<3*V
+        assert (k-(k+1)*a)/(k-1)-F('.001')<=aa
+        coeff=floorfrac(2/D*log_bounds(D/V-1)[0]*log_bounds(V/v)[0])
+        gain+=floorfrac(dt1*coeff)
+        nc+=1; orders.add(k)
+assert gain>F('.03613')
+assert loss<F('.001724')
+assert gain-loss>F('.034')
+print("Disjoint mark gain >",float(gain),"upper slack loss <",float(loss),
+      "net >",float(gain-loss),"cells:",nc,"orders:",sorted(orders))
