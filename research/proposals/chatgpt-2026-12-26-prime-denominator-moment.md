@@ -242,3 +242,34 @@ A new prime-only moment proof via exact equality partitions and pointwise row en
 ## Next action
 
 Audit the complementary switch and scale uniformity independently, especially the common-coefficient condition in (MR); then optimize cofactor weights and combine prime-supported marks with the ordinary upper sieve on larger strips. The global BadFamily correction and the general-denominator factorable upper sieve remain the first major missing estimates. Do not apply the prime-only collision argument to composite denominators.
+
+## Supplement: disjoint least-prime subtraction gives a stronger unconditional low-band prime upper estimate
+
+Keep the same actual log-q-weighted large-modulus prime incidence convention, and define S_prime(T;N) as the sum of log q over full prime-modulus dyads with t in T=[.5001,.6501], all odd *prime* labels ell≤P satisfying q|N−ell. We derive, independently of FA/F and any general-denominator moment,
+
+    limsup_(P→∞) sup_N S_prime(T;N)/P
+        ≤ integral_T 2/(1−t) dt − .034.                       (U)
+
+The strict gain is relative to the ordinary Brun–Titchmarsh main coefficient for this band, not the global #120 conditional budget. This uses ALL rough composite labels; some may have more than three factors. It must **not** be added to a separate subtraction of C_2+C_3 on the same band without checking overlap.
+
+**Upper sifted count.** Put a(t)=1−t−.001 and z(t)=a(t)/3. For odd labels ell≤P and q∤N prime, the trivial per-divisor remainder is O(1); summed over d≤P^a and q∼Q with log q weight, it is O(P^(.999) log P). Since primes q exceed P^z, the density for odd d supported on primes below P^z is exactly 1/d. The dimension-one upper sieve with parameter s=3 has e^(−gamma)F(3)=2/3; by Mertens the log-weighted upper coefficient for all rough labels is 2/a(t) per dyad, in units P log 2/log P. Prime labels below the cutoff cost o(P) on this entire compact band (at most O(P^(max z) log P) across all dyads, by the bounded number of prime divisors >P^.5001 of N−ell); q|N likewise cost o(P).
+
+**Disjoint lower composite count.** Use dyadic t mesh cells t_i=.5001+.001i, 0≤i≤150, and a reciprocal-mark grid v_j=.0025j, 0≤j≤100. Keep only cells with v_j≥z(t_i), v_j>0, and choose k among 2,…,20 for which v_(j+1)<t_i/k and δ_k(t_(i+1))>2v_(j+1), where
+
+    δ_k(t)=(k−(k+1)t)/(k−1)−.001
+          = a(t)−(2t−1)/(k−1).
+
+Use the k giving maximum δ_k(t_(i+1)) among those admissible. Then (MR) with σ=.0005 applies on this whole t cell to the prime indicator in the v-cell and gives the full absolute cofactor remainder at level P^δ_k(t), even with divisor multiplicities and parity restriction as in §6. Sieve the cofactor m by odd primes ≤P^v_(j+1), so that for every survivor m>1 the marked prime p is the unique least factor of ell=pm. Every such ell is rough for the initial cutoff on this t cell; boundary equality, if present, is removed at o(P) cost. Thus counts from the distinct v-cells are disjoint, without any division by three. No restriction on Ω(m) is required for this particular prime upper bound. The lower linear sieve at s=δ_k(t)/v_(j+1) has 2<s≤3, since δ_k(t)≤a(t), v_(j+1)>v_j≥z(t_i)≥z(t). The same computation of the odd main mass as §6 yields the lower coefficient
+
+    b_ij = (2/δ)log(δ/v_(j+1)−1) log(v_(j+1)/v_j),
+    δ=δ_k(t_(i+1)),
+
+per dyad in units P log 2/log P. Monotonicity in δ used here follows from the same derivative on 2≤s≤3. Drop m=1 at o(P) cost. Subtract these true composites from the upper sifted count: pointwise in the height N, the difference bounds the actual prime count, without making an independence assertion.
+
+The rational companion certifies, for the displayed grid,
+
+    sum_(i,j) (t_(i+1)−t_i) b_ij > .03613,
+    sum_i (t_(i+1)−t_i)
+          [2/a(t_(i+1))−2/(1−t_(i+1))] < .001724.
+
+The second is an upper rectangle sum for the nonnegative increasing slack loss. Taking full dyads and the uniform asymptotic limsup gives (U), since .03613−.001724>.034. Only finitely many fixed k and cutoff configurations are used. This is another consequence of the prime-supported theorem, not of the still-unverified general factorable upper sieve. It gives a uniform strip budget improvement exceeding .034P, but not the total saving required for Mur II.
