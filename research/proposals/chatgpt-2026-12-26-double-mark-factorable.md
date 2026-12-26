@@ -203,3 +203,23 @@ The exact C label correction is now bounded below by >.007P on a slightly enlarg
 ## Next action
 
 Extend factorable marking by using other orders k and alternative placements of marked variables, or a positive weighted combination of low-degree products across the complementary t band. Audit the upper/lower sieve coefficient interface independently. For the C-based proof the first target is still an all-height global deficit bound, not the existence of a positive low-strip correction.
+
+## Supplement: same-cutoff upper budget, conditional on the remaining FA/F inputs
+
+There is a separate, compatible improvement of #120 A by optimizing the moment order instead of using only k=2. This one **retains** the entire unaltered C(N) of #115; it does not subtract any new composite count twice. On the dyads of a fixed exponent cell [a,b] use the full (MR*) with an order k among 2,…,9, σ=.0005, fixed exponents
+
+    μ_k=(k−(k+1)b)/(k−1)−.0005,   ν_k=a/k−.0005,
+    Dexp=μ_k+ν_k.
+
+Keep positive split exponents only and maximize Dexp. On a cell where Dexp/u(a)>3.5, the unmarked factorable upper sieve at split P^μ_k,P^ν_k, with exactly the original cutoff P^u(t), is available. Let s0=min(5,floor(100 Dexp/u(a))/100). Since u decreases in t, the actual sieve ratio at all t in the cell is at least s0. For s0>3.5 monotonicity of F gives a lower bound on the coefficient gain per unit t of
+
+    [e^(−gamma)F(3.5)−e^(−gamma)F(s0)]/u(a).
+
+For 3.5≤s≤5 use the exact delay formula from #120 §2. On x∈[0,2] the integrand log(1+x)/(2+x) is increasing: derivative numerator (2+x)/(1+x)−log(1+x) is positive there. Left and right rectangle sums with step .001, using the rational logarithm enclosures, thus certify the two required function bounds.
+
+Sum the cellwise gains on t_i=.5001+.0005i, i=0,…,300, retaining only positive certified gains. The companion obtains >.026405320942 (rounded down; active orders precisely 2,3). Thus the previous certified budget <3.098226P, **assuming the same FA/F bounds as #115 on the remaining dyads and its endpoint inputs**, decreases by >.026P. Uniformly in N in the original narrow band this gives the strengthened conditional estimate
+
+    Sigma_large(N) ≤ 3.073P − C(N) + o(P).
+    C(N)≥1.907P on all hypothetical BadFamilies is sufficient,   (B)
+
+since 3.073−1.907=1.166<7/6. At a failure the same log-mass argument as #115 forces C(N)≤(1.906334+o(1))P, a deficit of at least .0557P against the certified generic mean benchmark >1.96206P. The new upper estimate uses the reconstructed analytic moment and Iwaniec's unmarked factorable sieve, but the global baseline still invokes FA/F and endpoint hypotheses; it is not an unconditional wall closure. Compare #120 A's 1.916P sufficient target. The independent .007P strip lower in (A) is a partial lower bound for this same C(N), not an additional upper-budget reduction. All cutoffs stay fixed to the original u(t).
