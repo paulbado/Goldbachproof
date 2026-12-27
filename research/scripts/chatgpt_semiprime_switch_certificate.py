@@ -46,7 +46,7 @@ required=(target-2*C*extra)/cap
 one=(target-C*I)/top
 pop=Q(Fh[18*49999//10],S)
 print("population upper, required total and per direction",float(pop),float(required),float(one))
-assert required>Q(756,1000) and one>Q(29,100) and pop<Q(1006,1000)
+assert required>Q(75685,100000) and one>Q(29,100) and pop<Q(100470,100000)
 # Conditional stronger switched level, retaining slack for the square.
 C2=Q(1782,1000)/(18*Q(28099,100000)-1)
 assert G-2*C2*I>threshold*Q(1,5000)
@@ -103,7 +103,7 @@ def finite():
                 fs=f+g
                 if len(set([ell]+fs))!=1+len(fs) or any(p**18<2*N for p in fs):continue
                 stats["E18"]+=1
-                if min(f)**100<=N**23 and min(g)**100<=N**23:stats["both low"]+=1
+                if min(f)**100<=N**24 and min(g)**100<=N**24:stats["both low"]+=1
                 if len(fs)<=6 or sorted([len(f),len(g)])==[3,4]:stats["A"]+=1
                 # 38 times the score is log_N(num/den).
                 num,den=N**104,1
