@@ -27,7 +27,7 @@ There is an arithmetic constraint that the witness violates. For i=7,18 let J_i=
     D(witness) = 0.098646,
     limsup D(arithmetic) <= 0.027597175.                            (2)
 
-Thus even a pair of disjoint exponent bands with product <=X^.27, well inside the distribution range, detects information lost by all of (1). This proves a separation for this witness only.
+Thus even a pair of disjoint exponent bands with product <=X^.27, well inside the distribution range, detects information lost by all of (1). A second witness, with exactly the same marginal measures, realizes zero occurrences. By convex mixing, even specifying this particular pair count anywhere in the whole arithmetically allowed interval [0,.027597175] does not suffice to force six factors from (1).
 
 ## Proof or derivation
 
@@ -90,9 +90,21 @@ By Mertens the leading forced factor is at most 2 log(8/7) log(19/18)+o(1). The 
 
 This gives a strict separation exceeding .0710488 in units of B. No joint independence assumption is involved.
 
+### 4. An exact change of coupling that preserves all first marginals
+
+Use the integer table named `trade` in the certificate. For each four-tuple T add trade[T]/34,000,000 to its original probability (taking missing entries as zero). The two irrational weights x,y are unchanged. Exact integer and rational checks show
+
+    sum_T trade[T] = 0,
+    sum_T multiplicity(i,T) trade[T] = 0  for every i,
+    w_T + trade[T]/34,000,000 >= 0  for every T.
+
+Every affected tuple has index sum 98 and uses bins 6 through 41 excluding 24. Hence the same uniform-coordinate construction gives valid four-factor lists. The mean bin counts C_i stay unchanged. This preserves the full continuous four-factor marginal, the residual densities defining the triple, and therefore both one-prime marginals even above 1/2. The total mass at tuples containing both 7 and 18 becomes exactly zero. The triple law is unchanged and contributes zero to this statistic.
+
+For any d in [0,.098646], mix the first witness with probability d/.098646 and this second witness with the complementary probability. Its degree is always seven, each side keeps its full first marginal, and the combined pair statistic equals d. Taking d anywhere between 0 and the arithmetic upper bound in (2) proves that adjoining that bound to (1) cannot yield six factors. This includes the exact total of that one pair statistic if it is supplied within the permitted interval. It does not include the entire two-dimensional distribution within those bins. The tables were found by linear programming, with the rounded solution then converted to exact constraints. The verifier does not invoke the optimizer.
+
 ## First unsupported estimate / gaps
 
-One added two-prime inequality excludes this particular witness. Other seven-factor distributions might still satisfy that inequality. To force six factors by this route one needs an incompatible collection of arithmetic constraints for *all* feasible profiles of degree >=7, or a positive dual minorant using additional information. A different roughness threshold, conditioning on the least prime, switching, or additional joint estimates are outside the obstruction. This result supplies no new prime-pair lower bound, effective threshold, or proof of Lemma Ω.
+The added two-prime inequality excludes the first witness. The second witness and their mixtures show explicitly why that one constraint is insufficient. To force six factors by this route one needs an incompatible collection of arithmetic constraints for *all* feasible profiles of degree >=7, or a positive dual minorant using additional information. A different roughness threshold, conditioning on the least prime, switching, or additional joint estimates are outside the obstruction. This result supplies no new prime-pair lower bound, effective threshold, or proof of Lemma Ω.
 
 ## Quantitative gain (or quantified obstruction)
 
