@@ -107,6 +107,53 @@ witness=sum(p*t.count(7)*t.count(18) for t,p in down.items())
 assert upper<Q(27597175,10**9) and witness==Q(98646,10**6)
 print("same-side pair",float(witness),"upper",float(upper),"separation",float(witness-upper))
 
+
+# A second probability law with identical one-prime marginals.
+# Each amount below is a signed change in units of 1/34,000,000.
+trade={
+    (6, 15, 37, 40): -68757,
+    (6, 17, 37, 38): -600654,
+    (7, 13, 38, 40): 600654,
+    (7, 18, 32, 41): -3353964,
+    (7, 20, 31, 40): 475674,
+    (7, 26, 28, 37): 948896,
+    (7, 30, 30, 31): 34054,
+    (8, 10, 40, 40): -703465,
+    (8, 13, 37, 40): -75089,
+    (8, 25, 30, 35): -68108,
+    (11, 11, 36, 40): 474448,
+    (11, 20, 26, 41): -475674,
+    (11, 23, 23, 41): 127432,
+    (11, 27, 27, 33): -600654,
+    (12, 21, 28, 37): -205622,
+    (13, 17, 33, 35): 472573,
+    (13, 21, 28, 36): -743274,
+    (13, 23, 31, 31): -254864,
+    (15, 21, 27, 35): 68757,
+    (16, 21, 26, 35): -473222,
+    (6, 10, 41, 41): 669411,
+    (7, 17, 33, 41): 128081,
+    (7, 25, 25, 41): 34054,
+    (7, 27, 32, 32): 1132551,
+    (8, 8, 41, 41): 423331,
+    (10, 10, 37, 41): 1226,
+    (10, 16, 36, 36): 31602,
+    (12, 18, 32, 36): 205622,
+    (16, 18, 32, 32): 441620,
+    (18, 18, 21, 41): 1353361,
+}
+assert sum(trade.values())==0
+assert all(sum(t.count(i)*x for t,x in trade.items())==0 for i in range(50))
+changed=down.copy()
+for t,x in trade.items():
+    assert len(t)==4 and sum(t)==98 and min(t)>=6 and max(t)<=41
+    assert 24 not in t
+    changed[t]=changed.get(t,Q(0))+Q(x,34000000)
+    assert changed[t]>=0
+assert totals(changed)==Cmin
+assert sum(p*t.count(7)*t.count(18) for t,p in changed.items())==0
+print('trade verified, attainable pair range includes [0, 0.098646]')
+
 # Finite diagnostic on true squarefree rows. Exact primality and factorization
 # via trial primes / sieve. Log-bin comparisons use integer powers.
 from math import isqrt,log
