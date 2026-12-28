@@ -1,5 +1,6 @@
 """Outward-rounded constants and finite controls. Python 3.9+, standard library."""
 from fractions import Fraction as Q
+from math import isqrt, prod
 
 
 def log_bounds(t):
