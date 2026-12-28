@@ -5,31 +5,59 @@ from math import factorial, isqrt, prod
 
 
 def certificate():
-    # sqrt(2) in (1.414,1.415), log(2)>.69 via atanh.
-    assert 1414**2 < 2*1000**2 < 1415**2
-    assert 2*(Q(1,3)+Q(1,81)) > Q(69,100)
-    assert Q(3,2)-Q(1415,1000) > Q(1,12)
-    # Bound exp(x) with the positive Taylor series and geometric tail.
-    def upper(x):
+    # Archimedes' bounds and positive Taylor expansions, all rational.
+    assert Q(223,71)>Q(314,100)
+    assert Q(1414,1000)**2 < 2 < Q(1415,1000)**2
+    assert Q(99,70)**2 > 2
+    assert 2*(Q(1,3)+Q(1,81)+Q(1,1215)) > Q(693,1000)
+    assert Q(3,2)-Q(99,70)==Q(3,35)
+    C=Q(147,40)
+    assert C*C>Q(27,2) # [3 sqrt(3/2)]^2
+    A=Q(111,40)
+    c=Q(61,200)
+    assert Q(7,24)/Q(314,100)<c*c
+    # Corrected V estimate: Taylor bound, then symmetric first negative lobe.
+    assert 4-Q(16,36)==Q(32,9)>2 # Taylor lower counterexample, r=2
+    B=Q(1,10)
+    assert 4*B-Q(4,9)*B**3>2*B*B # marked counterexample, r=2
+    Vsmall=4-Q(16,36)+Q(64,1800)
+    assert Vsmall==Q(808,225)
+    I=Q(2)/Q(314,100)*(Q(4,3)-Q(8,3)/Q(22,7)**2)
+    assert Vsmall+Q(1415,1000)*I<Q(91,20)
+    assert (1+Q(91,20))/2==A
+    def exp_upper(x):
+        assert 0<=x<31
         return (sum(x**i/factorial(i) for i in range(30))
                 + x**30/factorial(30)/(1-x/31))
-    assert upper(Q(1)) < 3 and upper(Q(3)) < 21
-    # pi>3.1 (Archimedes). High band norm < .31.
-    assert Q(7,24)/Q(31,10) < Q(31,100)**2
-    c = Q(283,100)*upper(Q(4500,1414))/(Q(3,2)*Q(69,100))
-    assert c < 68
-    assert Q(16,3)*(1+Q(31,100)*68) < 120
-    # T below the break uses ratio 2^(-11/12), above uses 2^(-1/12).
-    assert Q(53,100)**12 > Q(1,2048) and Q(945,1000)**12 > Q(1,2)
-    assert Q(100,47)+Q(1000,55) < 21
-    high = 8*120*9*Q(8,9)**120
-    assert high < Q(63,10000)
-    b = Q(1,10**7)
-    assert b**12 > Q(480,10**90)
-    edge = 8*Q(16,3)*(3+Q(31,100)*21*21)*b
-    assert edge < Q(6,10000)
-    assert high + edge < Q(7,1000)
-    print("upper bounds (rounded for display)",float(high),float(edge),float(high+edge))
+    assert exp_upper(Q(1))<3
+    assert exp_upper(A)<Q(161,10)
+    assert exp_upper(Q(3,2)*A/Q(1414,1000))<19
+    # Unimodal lattice sum plus Stirling lower bound for m>=201.
+    assert 2*Q(314,100)*201>35**2
+    assert 2*Q(5,9)**201<Q(1,1000) # 2^(1-m) <= lambda^m/1000
+    assert Q(943,1000)**2>Q(8,9)>Q(9,10)**2
+    J=C*(Q(1,1000)+c*19*(1/(Q(3,2)*Q(693,1000))+Q(1,35)))
+    assert J<Q(106,5)
+    K=210; b=Q(K,10**80)
+    high=8*Q(106,5)*9*Q(943,1000)*Q(8,9)**(K//2)
+    assert high<Q(612584,10**8) # 0.00612584
+    # Geometric split with sigma=3/35, not the weaker 1/12.
+    assert Q(531,1000)**35>Q(1,2**32)
+    assert Q(943,1000)**35>Q(1,8)
+    assert Q(1000,469)+Q(1000,57)<20
+    u=Q(234,10**9)
+    assert u**35>(2*b)**3
+    edge=8*C*(3*b+c*Q(161,10)*20*u)
+    assert edge<Q(675646,10**9) # 0.000675646
+    total=high+edge
+    assert total<Q(6801480,10**9)<Q(69,10000)
+    # Full Wakid reference tail beyond 210: use cot(v/2)<=2/v and pi<4.
+    # |b_k|<=4^(k-2)/((k-1)!(k-1)); bound all k>=212 by geometric ratio.
+    tail=2*Q(4**210,factorial(211)*211)
+    assert tail<Q(1,10**6)
+    assert Q(1,2)-total-tail>105*Q(469,100000)
+    print("rational bounds: high, edge, total",float(high),float(edge),float(total))
+    print("margin over 105*0.00469",float(Q(1,2)-total-tail-105*Q(469,100000)))
 
 
 def g(coords, t):
