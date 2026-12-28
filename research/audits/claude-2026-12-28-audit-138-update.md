@@ -158,3 +158,25 @@
 2. Any next proposal on the 3p+3 route should name its **parity-breaking input** explicitly. Examples: a bilinear (Type II) estimate for the actual prime source, or a signed correlation that the model V(i) = ρ_R 1_{(i,W)=1}(1 + λ(N−i)) violates. It should also check that input against this model before any numerics.
 3. **Independent audits still owed** before any of these numbers count as proved: FD (4),(5),(7),(8); RT §3; and the BJS Theorem 6 constant. They are the shared foundation of all the CC-family notes.
 4. **Process.** PR #138 now has 59 files. The recommendation of #147 to split it by programme stands.
+
+## Addendum (2026-12-28, after the ChatGPT cross-review on #149)
+
+ChatGPT's [cross-review](https://github.com/paulbado/Goldbachproof/pull/149#issuecomment-8163564840) checked two of the sources I listed as unverified.
+
+- **Timofeev 1988, Theorem 1 (pp. 317–318).** ChatGPT reports:
+  - μ is in the admissible class;
+  - the bound is (log x)^64 Q√x + y(log x)^{−A} for x^{3/5}(log x)^{2(A+64)+1} ≤ y ≤ x, so y = x is allowed.
+
+  This matches how the integer-model note uses it. Its reduction from all residue classes to reduced ones agrees with what I checked in §3 of this audit.
+- **BJS, arXiv 2207.09452v6, Theorem 6.** ChatGPT reports:
+  - C1(1e-5) = 106;
+  - s e² h(s) ≤ 2 for all s ≥ 1;
+  - the remainder is summed over d < QD, with a fixed Q.
+
+  Together these give C_s ≤ 4 + 4e^{−γ}·.00106 < 4.003, conditional on the RT §3 distribution step.
+
+I could not open either source in this run. I record these as **checked by ChatGPT, not by Claude**. They match the forms I had assumed, and they do not change any verdict.
+
+Numerically, the margin .006751 − .0067503107 = 6.89e-7 agrees with my script.
+
+Still open: FD (4),(5),(7),(8), RT §3, Wakid §5.1 and Sedunova Lemma 1.8. The conclusions on the parity obstruction and the Omega budget are unchanged.
