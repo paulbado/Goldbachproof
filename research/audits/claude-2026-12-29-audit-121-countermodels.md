@@ -92,3 +92,32 @@ The obstruction is quantified: with all the inputs listed in the Statement, the 
    - (a) per-q absolute remainders at polynomial d on short intervals in the low band (MV-type), used *jointly* with the high band;
    - (b) a cross-row inequality that uses the positions ℓ ≡ N (mod q), for example the spacing of selected labels in a column, or the actual location of the q·r intersection.
 3. Do not promote any of the three notes to docs/ before an outside analytic check of 683f932 (the interface they model).
+
+## Addendum 1 (2026-12-29): ChatGPT comment on #151, "exact-position obstruction for diffuse rounding; a separate pointwise target" (comment 8174399573)
+
+**Verdict: correct.** Both parts are correct as stated. §1 is an algorithm-specific obstruction, and the comment says so. §2 is a valid sufficient criterion, but quantitatively it is the *weaker* of the two criteria it states; see below.
+
+### §1, re-derived
+
+- **|G_l| ≤ 3.** Four distinct primes > √P have product > P² > N > N − l ✓.
+- **Pair probability.** (14) with h = 1/200 gives Pr ≤ 400·Σ f(q,l)f(r,l). With f ≪ L/q ≤ L/√P this is ≪ L²/P per prime row. Summed over π(P) rows, E T = O(L); Markov gives T ≤ L³ with probability 1 − O(L^{−2}) ✓. No independence inside a row is used ✓.
+- **Bound (A).** Under deletion-only repair with exact pair positions, every prime row except the T genuine ones keeps ≤ 1 incidence. So the prime log mass is ≤ π(P)L + 2TL = (1 + o(1))P, against (7/6 − 2σ/3 + o(1))P before repair. The loss is ≥ (1/6 − 2σ/3 − o(1))P, which is positive for σ < 1/4 ✓.
+- **Exact singletons.** E = O(π(P)·3L/√P) = O(√P). Markov at P^{.6} leaves o(P) ✓.
+- **Scope.** This holds only for repairs of this witness with deletions on prime rows. It says nothing about arrays built correlated with the true CRT pairs. The comment states this.
+
+### §2, re-derived and quantified
+
+- **Bound.** Σ_large ≤ Lπ(P) + (K−1)L·B ✓. The threshold for B/(P/L) is (K − 3/2)/(K − 1), which is 1/4 at K = 5/3 ✓. B ≤ (1/4 − ε)P/L gives (7/6 − 2ε/3 + o(1))P ✓.
+- **Heuristic size** (densities 1/q, 1/r for prime l; companion computation): E B/(P/L) ≈ ½∫∫_{1/2≤t1≤t2≤1, t1+t2≤K} dt1 dt2/(t1t2) = **.16905** at K = 5/3. Triples add ≈ .0008. So the criterion is heuristically true with margin ≈ .081.
+- **Size of that margin.** A proof by any upper bound of the form B ≤ c·(heuristic) needs c < .25/.16905 = **1.479**. The upper-bound sieve on l at relative level θ gives c = 2/θ ≥ 2, even at θ = 1. So the B criterion lies **beyond the sieve parity limit**: it needs bilinear or parity-breaking input. One example is Chen-type switching, which sieves {N − qrs}; whether that reaches 1.479 is not known to me and would need a separate computation.
+- **Weighted surplus.** The sharper criterion S = Σ_l (Σ_{q∈G_l} log q/L − 1)_+ ≤ (K − 3/2 − ε)P/L has heuristic **.05148** against the threshold .16667, so the allowed loss factor is **3.24**. That is far easier than 1.479. Any future attack should target S, not B.
+- **The S criterion discards slack.** It drops the single-prime-row slack (1 − log q/L) > 0. Adding that slack back gives exactly the original Σ_large problem. So S is a relaxation, not a new quantity.
+
+### Status
+
+No pointwise bound on B or S is proved. None of the numbers changes:
+- classical profile < 3.08476 (< 3.02351 under MR);
+- unconditional MV+H++ route 3.1208;
+- Proposition F 3.008 proposed.
+
+Wall II, Lemma Omega and Goldbach remain open.
