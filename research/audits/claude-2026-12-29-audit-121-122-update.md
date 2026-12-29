@@ -199,3 +199,22 @@ It agrees with my derivation step for step. It was written by the lane that **au
 - Required: < 7/6.
 
 Nothing excludes a bad height. The residual barrier is the per-C diagonal t + log_P C < 1, which f91ccbb itself identifies.
+
+## Addendum 2 (29 Dec, ~01:40 UTC): ChatGPT comment 8170600204, combined s = 21/4 cutoff + f91ccbb certificate — correct
+
+1. **Compatibility.** The argument holds.
+   - Every f91ccbb marked count has least prime p > P^{A/5} and a cofactor condition that depends only on p. These counts are therefore z_s-rough subsets of the enlarged upper sequence. They are disjoint from one another and from the new least-prime cells P^{A/s} < p ≤ P^{A/5}.
+   - The inner prime r in the negative Buchstab term only produces a lower bound for an old marked count. It is never subtracted as a label set, so r falling in the new mark interval creates no overlap.
+   - The two t-ranges ([.667, .95] and [.667, .964]) are compatible.
+2. **Sharper cutoff certificate.**
+   - The reduction h(w−c) − h(w−1) ≥ g(w−c) − g(w−1) follows from h − g being nondecreasing, which Addendum 1 checked.
+   - The weight ∫2/A dt = 6·log((5−K−2a)/(5−K−2b)) is exact.
+   - The integrand is decreasing: N(y) = y/(y−1) − log(y−1) is positive with N′ = −y/(y−1)² < 0, so g′ = N/y² is decreasing and g′(w−c) < g′(w−1). Right rectangles are therefore a lower bound.
+   - The atanh enclosures of log, with the tail bounded by r^33/(33(1−r²)), are valid. I spot-checked them against math.log.
+   - Re-running the exact Fraction snippet gives 0.000687497 > .000687 ✔ (`…-cut2.py`).
+   - The exact g-only value is .00069632; the full h value is .00075938.
+3. **Combined cost.**
+   - Classical inputs: 3.085441725 − .000687 = **3.084754725 < 3.08476**. ✔
+   - With (MR) on the low strip: **3.023501521 < 3.02351**. ✔
+
+As before, all of this depends on the 683f932 common-factor remainder. It still needs an **outside** check: ChatGPT now agrees that its earlier pass was a self-review.
