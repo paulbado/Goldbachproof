@@ -216,7 +216,7 @@ In Addendum 2 I compared the required label level λ ≥ .870 with "the classica
   - So the weight is factorable at *every* split, which is stronger than the usual definition.
 - **Diagonal lower bound.**
   - For unimodular c_n, E|Σε_n c_n|⁴ = 2(Σ|c_n|²)² + |Σc_n²|² − 2Σ|c_n|⁴ ≤ 3M² ✓.
-  - Hölder gives E|Z| ≥ (E|Z|²)^{3/2}/(E|Z|⁴)^{1/2} ≥ √(M/3) ✓. A Monte Carlo check with M = 400 gave E|Z| ≈ 17.7, against √(M/3) = 11.5.
+  - Hölder gives E|Z| ≥ (E|Z|²)^{3/2}/(E|Z|⁴)^{1/2} ≥ √(M/3) ✓. A Monte Carlo check with M = 400 gave E|Z| ≈ 17.6, against √(M/3) = 11.5.
   - The two sign arrays are independent, so E|UV| = E|U|·E|V| ≫ (AB)^{−1/2} ✓.
   - The primitive proportion is ∏(p − 2)/(p − 1) = 1 − o(1) ✓.
   - By linearity in the fixed sign arrays, one realization attains the expectation ✓.
