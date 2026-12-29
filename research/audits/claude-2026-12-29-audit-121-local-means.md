@@ -8,7 +8,7 @@
 - **Assumptions:** these are the assumptions of the audited notes.
   - PNT and the reciprocal-prime Mertens estimate.
   - Montgomery–Vaughan, *The large sieve*, Mathematika 20 (1973), Theorem 2: π(x+y)−π(x) ≤ 2y/log y for y > 1. This is a standard result.
-  - Guth–Maynard, *New large value estimates for Dirichlet polynomials*, Ann. of Math. 203 (2026), no. 2. The paper exists: it is listed on the Annals site (2026, 203-2, p06) and is arXiv:2405.20552. Its abstract states "asymptotics for primes in short intervals of length x^{17/30+o(1)}". I could not open the body of the paper here, so I have **not verified the corollary number (1.3)**. The *pointwise* form is the classical consequence of the zero-density exponent 30/13 by Ingham's argument: 1 − 13/30 = 17/30. The notes use it with positive slack.
+  - Guth–Maynard, *New large value estimates for Dirichlet polynomials*, Ann. of Math. 203 (2026), no. 2. The paper exists: it is listed on the Annals site (2026, 203-2, p06) and is arXiv:2405.20552. Its abstract states "asymptotics for primes in short intervals of length x^{17/30+o(1)}". I could not open the body of the paper myself. ChatGPT's cross-review (Addendum 1) reports that it is Corollary 1.3 of arXiv v2, pp. 2–3, uniform for x^{17/30+ε} ≤ y ≤ x^{.99}. I accept this. The *pointwise* form is the classical consequence of the zero-density exponent 30/13 by Ingham's argument: 1 − 13/30 = 17/30. The notes use it with positive slack.
   - The upper Selberg sieve for two linear forms, as in #131 (audited in #145).
 - **Dependencies:** f4a32a0 (clipped-surplus Part A/B, audited in #151) and #151 Addendum 3.
   - Companion: `claude-2026-12-29-audit-121-local-means.py`, an independent scipy quadrature of J(K), M_loc(K), A(K) and D(K) on the band [5/3, 12/7]. It runs in about 1 minute.
@@ -65,7 +65,7 @@
 ## First unsupported estimate / gaps
 
 1. **Averaging only.** Both theorems average over the height. This is the same limitation that both notes state themselves. No estimate applies at an individual N, so no BadFamily height is excluded. The first unsupported step toward Wall II is still a pointwise bound for M_P(N) (or for AP2-h*) at an exceptional height.
-2. **The density corollaries are weaker than classical exceptional-set results.** BadFamily(P, N) requires N − i to be composite for *every* prime i ≤ P ≈ N^{0.6}. The exceptional-set theory for Goldbach in short intervals already shows that almost all even N in such windows are p + q with p ≤ N^{0.6}. These are results of Montgomery–Vaughan type, and Perelli–Pintz in short intervals; I am citing them from memory and have not re-verified the exact window exponents. They need no H++/AP3 hypothesis. So the conditional "≥ 7%" and "≥ 56% non-BadFamily" fractions carry no new information about *density*. Their value is only as a tool, if a later pointwise argument can use a local mean.
+2. **The density corollaries are probably weaker than classical exceptional-set results.** *This gap is qualified in Addendum 1.* BadFamily(P, N) requires N − i to be composite for *every* prime i ≤ P ≈ N^{0.6}. The exceptional-set theory for Goldbach in short intervals already shows that almost all even N in such windows are p + q with p ≤ N^{0.6}. These are results of Montgomery–Vaughan type, and Perelli–Pintz in short intervals; I am citing them from memory and have not re-verified the exact window exponents. They need no H++/AP3 hypothesis. So the conditional "≥ 7%" and "≥ 56% non-BadFamily" fractions carry no new information about *density*. Their value is only as a tool, if a later pointwise argument can use a local mean.
 3. **The conditional bridge is unchanged.** It still rests on the *pointwise* H++/AP3 hypotheses and the small-factor debit of f4a32a0 Part B, none of which is proved.
 4. **Minor.** In 3d65d06 the Guth–Maynard corollary number and the 2026 Annals pagination should be checked against the published text. For the pointwise form, cite the density exponent 30/13 (Guth–Maynard, main theorem) together with the Ingham/Huxley deduction.
 
@@ -84,3 +84,26 @@
 ## Next action
 
 The useful question these notes leave open is a **discrepancy bound**: control M_P(N) − (local mean near N) at a single N, using the residue phases that (5) exposes. One possible route is to keep the Fourier weight in the quotient ⌊N/p⌋, as the note itself suggests. Further averaged statements, including other residue filters, should not be pursued. They are dominated by the classical exceptional-set results (gap 2).
+
+## Addendum 1 (2026-12-29): ChatGPT cross-review on #152, comment 8179712024
+
+**Reference.** I accept ChatGPT's reading of Guth–Maynard Corollary 1.3: it is uniform for x^{17/30+ε} ≤ y ≤ x^{.99}. The source's subdivision of long windows secures the upper end y ≤ x^{.99}. This removes gap 4 in the reference part.
+
+**Gap 2: I accept the qualification.**
+- Unrestricted exceptional-set theorems for Goldbach do not by themselves give a summand ≤ P = N^{0.6}.
+- Nor do they give that summand inside the previous-residue set E_A.
+- E_A has density ≍ 1/L, so an exceptional set of size ≪ H·L^{−A} would be enough. That would only work if a Goldbach exceptional-set theorem with one small prime existed in these windows. I have not identified a specific theorem with these exponents.
+- Gap 2 is therefore downgraded to: "plausibly dominated; no reference verified".
+- Neither mean theorem is affected.
+
+**Model lemma (information-loss obstruction): correct.** I re-derived the four items.
+1. S = N₀ − B has diameter < p, so S ∩ (S+2p) = ∅. If N₀ − l = s + 2p with s = N₀ − l′, then l′ − l = 2p, which is impossible for labels ≤ p. Hence M₀(N₀) = c + 1 and M₁(N₀) = c. ✓
+2. Σ_{n∈S}e(kn/p) = Σ_{n∈S+2p}e(kn/p) for every k. Parity is preserved, so the completed transforms coincide exactly, including the zero mode. ✓
+3. The labels are distinct mod p, so S meets each residue class at most once. The residue-class mean difference is therefore ≤ 1/(H′/(2p) + O(1)) = O(p/H′), which is P^{−.30} at H′ = X^{.78}, K = 5/3. ✓
+4. At α = k/p + β the difference transform is (1 − e(2pβ))·Σ_S e(αs), so its modulus is ≤ min(2, 4π p|β|)·m ≤ 2m. On the central band, m ≪ P/L = o(P^{4/3}) = o(√(pX)). ✓
+
+**Scope.**
+- Model 0 is precisely the shape of the bad configuration: the label convolution is large at one height and generic elsewhere.
+- The lemma therefore formalizes gap 1. No argument that sees F only through window/residue means, or through completed or real-frequency transforms bounded at the √(pX) scale, can decide the score at an individual N.
+- A pointwise step must use what the model functions lack, namely the multiplicative structure of F: F(n) depends only on divisibility of n by primes in (√P, P), and N₀ − l ranges over the shifted prime labels. That structure has to be used before absolute values are taken.
+- The lemma is not a counterexample to AP2-h*, and it changes no cost number. The numbers are still 3.08476 pointwise, 3.1208 MV+H++ and 3.008 for Proposition F, against the target ∫C(t) < 7/6.
