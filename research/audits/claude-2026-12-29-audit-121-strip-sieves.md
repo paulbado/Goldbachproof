@@ -449,6 +449,6 @@ All ✓. The companion runs and reproduces its outputs.
 
 **Consequence.**
 - Combining every interface currently in the record still does not force the relaxed mass below 7/6: per-box caps (≥ 26 on this support), BV slab density, marginal envelopes, low strip, height means and prior residues.
-- The excess .0185 is small, so an aggregate-only improvement might suffice. For example, a BV-type slab density below about 7.45 at s ≈ 1.41, or a sharper aggregate on s ∈ [1.30, 1.41], could exclude this family. But no such argument exists in the record, and I do not claim one.
+- The excess .0185 is small, so an aggregate-only improvement on s ∈ [1.30, 1.41] might exclude this particular family. For this geometry, f must exceed (7/6)/1.3545 = .8614, so the relaxed density at β is at least .8614/B + (genuine) ≈ 7.24 + ρ. A slab density below that, uniformly in N, would exclude it. Other geometries were not optimized here, and no such argument exists in the record.
 - The threshold for per-box caps is now "≲ 26" on s ∈ [1.295, 1.414].
 - Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.
