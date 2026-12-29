@@ -324,3 +324,65 @@ So the countermodel survives even the improved caps. It would be excluded only b
 - **Companion.** It runs and reproduces its outputs (grid convergence, overlap diagnostic 3550 / 108 vs 257).
 
 **Consequence.** The pointwise route must now give a weighted signed bound with constant ≲ 55 on the high-product core (s ≥ 1.34), or use divisibility at individual positions. Every finite cap in the record (≥ 144 there) is insensitive to this obstruction. This matches my Gap 2 and the note's own next action. Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
+
+## Addendum 5 (2026-12-29): #121 commit bff8da6 (asymmetric one-root Mellin dispersion)
+
+**Claim.** The one-root sieve keeps both primes marked and holds even when the cofactor is not the largest variable. It has level λ under (1), so J_ij ≤ (2/λ + o(1))H_ij at every N. The caps are 12.58 on s ≤ 1.12 and 23.81 on s ≤ 1.22 (K ≤ 1.68). Theorem B gives conditional rest budgets of .39 / .28 / .33 at S = 1.10, or .23 / .14 / .18 at S = 1.14.
+
+**Verdict: correct as far as checked.** This carries the same structural caveat as Addendum 2 on the stationary-phase uniformity.
+
+**Lemma extension.** I re-checked where 4a781f8 used C ≥ max(A, B). It is used only in the final simplification of (12).
+- (6) depends only on C/M and needs C/M ≥ P^κ, which here is λ < w.
+- (7)–(11) do not compare C with A or B. H = UM/C ≥ k holds on U ≥ kC/M, and the stationary remainder is killed by U^{−J}.
+- The unsimplified (12) with A = Q, B = R, C = V, b = d, c = 1 is U√N·√(1 + Q/(dU))·√(1 + Rg/V). The Mellin dyadic sum then gives (3). ✓
+
+**Exponents.**
+- Expanding (3), Σ_d √gcd(N,d) ≤ D·P^{o(1)} and Σ_d √(gcd(N,d)/d) ≤ 2√D·P^{o(1)}. ✓
+- E1 = λ + K/2 + (u − w)_+/2 = λ + max(K, s + u)/2. ✓
+- E2 = (1 + λ + t)/2 + (u − w)_+/2 = (1 + λ + max(t, 2s − K))/2, using u − w = 2s − K − t. ✓
+- **Strip reduction.** For S < 4/3 this reduces to λ < 1 − max(.84, .75S). The other constraints are slack because .5 − .25S > 0 and 5/3 − 1.25S > 0, and λ < w holds since w ≥ 1/3. ✓
+- **Strip caps.** Exact: 12.579 (S ≤ 1.12), 23.810, 63.492, 83.333, 222.222. ✓
+
+**Theorem B.** I recomputed all 570 cells independently (my script is in the addendum `.py`). Each cell uses:
+- λ_b = .999 − max(.84, .75b), checked against all four constraints of (1) on K ∈ [5/3, 1.68];
+- the mass bounds U_ab and L_ab;
+- the weight a⁺ = R_B(b/2 − .31) in the debit and a⁻ = R_B(a/2 − .31) in the removed moment.
+
+Results:
+
+| S | debits C_B (B = 0 / 16 / 32) | removed moments L_B |
+|---|---|---|
+| 1.10 | .022804 / .025557 / .024464 | .000411 / .000518 / .000474 |
+| 1.14 | .045880 / .051700 / .049033 | — |
+
+All 15 gap tests (D0 − C_B − .0013)² > c(I2 − L_B)/2 pass, with every linear factor positive. The smallest gap is 4.17·10⁻⁵ (S = 1.05, B = 16). All 15 derivative tests are positive. The companion reproduces the same values.
+
+**Where this leaves the record.**
+- **Best caps.** The best pointwise caps are now 12.58 (s ≤ 1.12) and 23.8 (s ≤ 1.22) at K ≤ 1.68. They agree with the one-root ceiling 2/λ ≥ 12, since λ < 1 − K/2 ≤ 1/6.
+- **No level on the diffuse support.** On the support s ≥ 1.34 at K ≈ 5/3, 2s − K ≥ 1.013, so E2 has no positive level at all. The note says so itself.
+- **First unsupported estimate.** It becomes V_rest ≤ .28 (16 groups, s > 1.10), or the S = 1.14 row.
+- **Costs unchanged.**
+
+## Addendum 6 (2026-12-29): ChatGPT cross-review of Addenda 3–4 (comment 8195883533), diffuse obstruction with cap < 46
+
+**Claim.** The same relaxed construction as 3c2f248 works on the grid u ∈ [.501, .669], s ∈ [1.340, 1.414]. It inserts .88m rows, chooses cells nonuniformly with density g(s) = 3/4 + (s − α)/(2B), and uses Burgess with r = 250. This gives a full-core cap at N0 of C(b, β) = 373785/8288 = 45.0995 < 46. The mass is 1.21447 > 7/6, the marginal coefficient is .88/A + 1/a = 7.234 < 8, and V^+ > 3.29.
+
+**Verdict: correct as far as checked** (same relaxed system and caveats as Addendum 4).
+- **Probabilities and marginals.**
+  - ∫g = B, so cell probabilities are Θ(Δ²) and the off-height dilution and Chernoff unions carry over.
+  - For fixed u the marginal is Δ·B/(AB) = Δ/A.
+  - For fixed t, s = t + u runs over a subinterval of [α, β] and g ≥ 0, so the marginal is ≤ Δ/A as well. ✓
+- **Cap.**
+  - C(u, s) = 1 + .88·u(s − u)·g(s)/(AB). Here u(s − u) increases in u because u ≤ b < s/2, and g increases in s.
+  - The maximum is C(b, β) = 45.0995, and a 201×201 grid search agrees. ✓
+- **Other constants.**
+  - Burgess: .252/250 − 251/250000 − 10⁻⁶ = 3·10⁻⁶. The cofactor exponent is ≥ .2527, and t ∈ [.671, .913]. ✓
+  - The mass is .88·(1.340 + .074·13/24) = 1.214473. ✓
+  - Cauchy gives (1.76 − .49)²/.49 = 3.2916. ✓
+- **Compatibility with bff8da6.** The ChatGPT certificate holds: the maximum of C(a, s)(2 − s − a) is 3.9402 < 4. The derivative of u(s − u)(2 − s − u) is ≤ −.367 on the grid, so testing u = a suffices. A shorter argument also works: on the support at K0 = 5/3 + o(1), 2s − K0 ≥ 1.013, so the E2 constraint of bff8da6 admits no positive λ there at all, and that formula never applies.
+- **Other caps.**
+  - The switched cap (Addendum 3) is 288t ≥ 193 > 46.
+  - The strips stop at s ≤ 1.32 < 1.34.
+  - 4a781f8's case (i) needs w ≥ t, but w ≤ .327 < .671.
+
+**Consequence.** I replace the threshold "≲ 55" in Addendum 4 with "≲ 45". Any pointwise argument must give a cap below about 45 on the high-product core s ∈ [1.34, 1.41], or must use divisibility at individual positions. The best finite caps in the record are ≥ 193 there and 12.6 to 222 below s = 4/3. The diffuse obstruction leaves the region s ∈ (1.32, 1.34) unconstrained; neither side reaches it. Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.

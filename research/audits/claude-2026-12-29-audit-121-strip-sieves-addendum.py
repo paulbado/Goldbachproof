@@ -44,3 +44,43 @@ for K,l0,l,wc in [('1.68','.155','.104','.107'),('1.75','.120','.080','.085'),('
     K,l0,l,wc=map(F,(K,l0,l,wc))
     m=[1-K/2-l0, 1-K/2-F(3,2)*l, wc-l, 1-K/2-wc/2-l]
     print(float(K),[float(x) for x in m], float(max(2/l0,8/l**2)))
+
+# ---- Addendum 5 check (bff8da6) ----
+from fractions import Fraction as F
+from math import ceil, sqrt
+D0={0:F('.12078'),16:F('.11428'),32:F('.11759')}; I2={0:F('.04742'),16:F('.05364'),32:F('.05042')}
+R=lambda B,x: x if B==0 else F(ceil(B*x),B)
+rows={'1.05':('.54','.42','.48'),'1.10':('.39','.28','.33'),'1.12':('.31','.22','.26'),'1.14':('.23','.14','.18'),'1.16':('.13','.06','.09')}
+for S,cs in rows.items():
+    n=int(round((F(S)-1)*1000)); out=[]
+    for B,c in zip((0,16,32),map(F,cs)):
+        C=F(0);Lm=F(0)
+        for j in range(n):
+            a=1+F(j,1000); b=a+F(1,1000); x,y=a-1,b-1
+            lam=F('.999')-max(F('.84'),F(3,4)*b)
+            # check margins (1) at K in [5/3,1.68], u<=s/2, t<=s-.5
+            assert lam<F(1,6) and lam < 1-max(F('1.68'),F(3,2)*b)/2 and lam < 1-max(b-F(1,2),2*b-F(5,3)) and lam<F(5,3)-b
+            U=(y*y-x*x)*(1-x+F(4,3)*x*x)/a; Lab=(y*y-x*x)/((2*b-1)*b)
+            C+=(2/lam-1)*R(B,b/2-F('.31'))*U; Lm+=R(B,a/2-F('.31'))**2*Lab
+        q=D0[B]-C-F('.0013'); g=q*q-c*(I2[B]-Lm)/2
+        der=F('.699')-c/(16*F(sqrt(float(c*(I2[B]-Lm)/2))))
+        out.append((round(float(C),6),round(float(Lm),6),q>0 and g>0, round(float(g),7), der>0))
+    print(S,out)
+
+# ---- Addendum 6 check (cap-46 obstruction) ----
+from fractions import Fraction as F
+a,b,al,be,f,c=map(F,['.501','.669','1.340','1.414','.88','.25'])
+A=b-a; B=be-al
+U=lambda s:1+f*a*(s-a)/(A*B)*(1-c+2*c*(s-al)/B)
+M=max(U(al+B*F(j+1,100))*(2-al-B*F(j,100)-a) for j in range(100))
+C=1+f*b*(be-b)/(A*B)*(1+c)
+print('M',float(M),'cap',float(C),C)
+print('mass',float(f*(al+B*(F(1,2)+c/6))),'marg',float(f/A+1/a),'burg',float(F('.252')/250-F(251,4*250**2)-F('.000001')),'cauchy',float((2*f-F('.49'))**2/F('.49')))
+print('t range',float(al-b),float(be-a),'cofactor exp',float(F(5,3)-be))
+# brute max of C(u,s) over grid and integral of g
+import itertools
+g=lambda s:(1-c)+2*c*(s-al)/B
+print('max C grid',max(float(1+f*u*(s-u)*g(s)/(A*B)) for u in [a+A*F(i,200) for i in range(201)] for s in [al+B*F(j,200) for j in range(201)]))
+print('2s-K at s=al,K=5/3:',float(2*al-F(5,3)),'-> bff8da6 E2 level 1-max(t,2s-K) <=',float(1-(2*al-F(5,3))))
+# derivative check of u(s-u)(2-s-u) negative on grid
+print('max deriv',max(float((s-2*u)*(2-s-u)-u*(s-u)) for u in [a+A*F(i,100) for i in range(101)] for s in [al+B*F(j,100) for j in range(101)]))
