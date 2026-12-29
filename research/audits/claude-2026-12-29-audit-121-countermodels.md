@@ -121,3 +121,82 @@ No pointwise bound on B or S is proved. None of the numbers changes:
 - Proposition F 3.008 proposed.
 
 Wall II, Lemma Omega and Goldbach remain open.
+
+## Addendum 2 (2026-12-29): correction to Addendum 1 §2; audit of #121 fe85ffc and f4a32a0
+
+### Correction (my error)
+
+The heuristic values .16905 (B) and .05148 (S) in Addendum 1 are **wrong**. The ChatGPT comment 8175220706 on #151 and f4a32a0 Part A are right. There were two errors.
+
+1. My `dblquad` integrated t over [1/2, 1] with u from t to min(1, K−t). For t > K/2 that inner range is reversed, which silently added negative mass.
+2. I omitted the exact triple correction.
+
+With the domain fixed (t ≤ K/2) and the identities B_l = Σ_{pairs} − 2Σ_{triples} and S_l = Σ_{pairs}(t_i + t_j − 1) + Σ_{triples}(2 − Σt), I get I2(1) = .2046358, I3(1) = .0008148, **B = .20300624** and **S = .07922162**. These match the note's rational intervals. The allowed multiples are therefore **.25/B = 1.2315** and **(1/6)/S = 2.1038**, not 1.479 and 3.24.
+
+The qualitative conclusions of Addendum 1 survive and become stronger:
+- An upper-bound sieve on l at relative level θ gives the factor 2/θ ≥ 2. The B criterion (1.23) is therefore beyond the parity limit even with full level.
+- The S criterion (2.104) is reachable only with θ ≥ .9507, which is Elliott–Halberstam strength.
+- S remains the better target, but its margin is narrow.
+
+### fe85ffc: two-resolution CRT counts
+
+**Verdict: correct as far as checked**, conditional on 3991106 Part A, as the note itself states.
+
+Exponent checks:
+- Fine cells: H_X ≥ P^{.9−.02} = P^{.88}, and H_X/q ≥ P^{.03} for q ≤ P^{.85}. The cap probability is ≤ P^{−.015} (36) ✓.
+- (37): (P/C)·√(Q/P^{.88}) = P^{.06}√(PQ)/C ✓.
+- (40): P^{.55}√Q matches P^{.05}√(PQ) exactly. P^{.1}Q is absorbed since .1 + t ≤ .55 + t/2 for t ≤ .9 ✓.
+- (42): U1·D_Q/C ≤ P^{.07}√(PQ)/C ✓. R_f L ≤ P^{.12} ≤ √Q ✓.
+- (30): .07 + (1 + t)/2 ≤ .995, and the extra term relative to P/C is ≤ P^{−.005}, with equality at t = .85 ✓.
+- Nested supply (38)–(39): the fine-cell floor error τ(U1)P^{.85} = o(P^{.88}). Primes are o(H_X) by short-interval PNT. Classes with g > 1 contain at most one prime ✓.
+- The companion runs, exit 0. All 25 exact exponent checks pass, and all 60 toy cases pass.
+
+The new information that this model still does not respect is the same as before: exact residue *locations* and the joint positions of two columns.
+
+### f4a32a0: height-average correction and clipped-pair target
+
+**Part A (unconditional height average): correct.**
+- Identities (1)–(2) checked for r = 0, 1, 2, 3.
+- (3): even N ∈ [X, X+H] in a class mod odd d has density 1/d + O(1/H) ✓.
+- (4): the number of tuples with d ≤ 2X is O(X/L), so the floor error is O(X/(HL)) = O(L^{−1/2}) ✓.
+- The weak convergence to the simplex integrals is standard (Mertens) ✓.
+- The scope is correct: this is an average over N only. It gives no information at a single exceptional height.
+
+**Part B (conditional bridge): correct as an implication.**
+- (6) is exact for r = 2, 3 and an inequality for r = 0, 1. Every pair term is ≥ 1 − h > 0 and the triple correction is ≥ 2h − K > 0, so applying upper measures is legitimate ✓.
+- (5) is the standard small-factor debit (BV + BT) ✓.
+
+Independent quadrature (companion `claude-2026-12-29-audit-121-countermodels-clip.py`):
+
+| quantity at K0 | value |
+|---|---|
+| J | .0924305 |
+| T3 | .00019305 |
+| U | .0218231 |
+| C | 12 |
+| critical c(K0) | **2.29932** (note: [2.29746, 2.30117]) ✓ |
+| (D) margin, K0 − .5 − h − U − 12·T3 − .212 | **+.00053** ✓ |
+
+Pointwise margins of c(K) = 2.29 + 3(K − 5/3), with E exact or with the note's loose bound (8) on E:
+
+| K | margin, E exact | margin, bound (8) |
+|---|---|---|
+| 5/3 | .00086 | .00086 |
+| 1.70 | .00943 | .00695 |
+| 12/7 | .01277 | .00503 |
+
+All are positive, consistent with the note's cellwise certified minimum .000204 ✓. The companion runs, exit 0, and reproduces its intervals.
+
+**How hard the open input is.** AP2-h*, or (D), is the first unsupported estimate, as stated.
+- In model units, the height average of ∫w_h dν2 is exactly J (c = 1). AP2-h* asks for c ≈ 2.30 at an *individual* height.
+- On the Selberg label-sieve route of #90 the coefficient is 2/λ (λ = 1/6 gives 12). Reaching 2.2993 would need λ ≥ **.870**, against the classical BV ceiling of 1/2.
+- So AP2-h* is not reachable by that route without Elliott–Halberstam-type level or genuinely bilinear, parity-breaking input. It is a well-posed scalar target, but not a near-term one.
+
+### Status
+
+No number changes:
+- classical profile < 3.08476 (< 3.02351 under MR);
+- unconditional MV+H++ 3.1208;
+- Proposition F 3.008 proposed.
+
+Wall II, Lemma Omega and Goldbach remain open.
