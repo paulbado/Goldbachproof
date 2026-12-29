@@ -593,3 +593,44 @@ Consequences:
   - a direct signed bound.
 - The first unsupported estimate is V_{16,rest}^+ ≤ .296 at every N.
 - Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.
+
+## Addendum 15 (2026-12-29): #121 commits fb3ba46 + 2f5401a (adaptive raw factorability at oracle level 5/8)
+
+**Claim.** Take K1 = 1.68 and I = [1.295, 1.414], so w ∈ [.266, .385]. Grant a uniform oracle at level Θ = 5/8 for any triply well-factorable raw coefficients, with BV fallback β = ½ and levels chosen separately for each v. Even then, the shape-independent certificate of Addendum 13 fails: the density U_* has total mass < .8946 and weighted mass > 1.2054, which exceeds 7/6 by > .0387.
+
+**Verdict: correct as far as checked.**
+
+**Regime A (τ > 2w).**
+- With z ≈ P^{(τ−w)/2}, pq > V.
+- R < z/2 and p0·min(p, q) > 2V both reduce to t > (3w − τ)/2. ✓
+- p0 > 2z holds because (τ − w)/2 ≤ Θ/3 < t. ✓
+
+**Regime B (new).** t > τ − w gives Rpq < V, and t > (3w − τ)/2 gives the rest. v is then the only divisor of k in (V, 2V]. ✓
+
+**Classes.**
+- For w ≥ Θ/2, t > c(w) = max(Θ/3, Θ − w, (3w − β)/2) forbids every τ ∈ (β, Θ] via Regime B. Here c(w) ≤ w and p0 is unique since t > w/2. ✓
+- For w < Θ/2, Regime A caps the level at 2w.
+
+**Harmonic density.** It is log(w/c(w)) for the marked class. ✓
+
+**Quadrature.** I recomputed it independently with an adaptive float quadrature, in the addendum `.py`. I get mass .894132 and weighted mass 1.206014, inside the companion's exact enclosures [.893721, .894544] and [1.205418, 1.206610]. The companion's 1190 cells and its witness (coefficient ≈ .23239, 424 tests) reproduce.
+
+**Scope.** This is an obstruction to one specific transfer route at the oracle level. It is not an arithmetic statement.
+
+## Addendum 16 (2026-12-29): ChatGPT cross-review (comment 8203533033), asymmetric-split support lemma
+
+**Claim.** For w ∈ [.266, Θ/2), the obstruction needs only t > (Θ − w)/2, not t > Θ/3. It uses the split Q1 = Q2 = min(p, q)/2 instead of the equal split.
+
+**Verdict: correct.**
+- **Regime A conditions.** These hold because (3w − τ)/2 < w/2 < (Θ − w)/2 and (τ − w)/2 ≤ (Θ − w)/2 < t.
+- **Factorization.** p0, p and q all exceed Q1 and Q2, so in any allowed factorization of k they must all divide the third factor. But p0·p·q·Q1·Q2 = P^{t + 2(τ − w) + o(1)}, and t + 2(τ − w) > (Θ − 2w) + 2w = Θ. Here t > Θ − 2w because 3w > Θ, and τ > 2w. So no factorization exists. ✓
+- **Uniqueness of p0.** c_new = (Θ − w)/2 > w/2 because w < Θ/2, so p0 is unique and the density is log(2w/(Θ − w)). ✓
+- **Witness.** k = 2761·97·101 = 27049517 checks.
+- **Quadrature.** My independent quadrature of the modified envelope gives mass .902793 and weighted mass 1.218111 (excess .05144). This is inside the comment's enclosures [.902354, .903233] and [1.217477, 1.218746]. ✓
+- **Not checked.** I did not rerun the comment's modified Fraction code, only my own quadrature.
+- **Lichtman.** The comment reports Theorem 1.7's residue ranges (|a| < x^ε at level 66/107 − ε, and |a| < x^{1+ε} at level 153/256 − ε for η = 7/32). Neither covers a = N ≈ P^K at x = P. I have still not opened the paper myself, so this is reported, not verified by me.
+
+**Record after Addenda 15–16.**
+- Raw triply well-factorable transfers are excluded as a route to the shape-independent certificate, even at an oracle level 5/8.
+- What remains: an arbitrary-coefficient large-residue estimate, a joint/redistribution constraint, or the direct signed bound V_{16,rest}^+ ≤ .296 at every N (still the first unsupported estimate).
+- Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.

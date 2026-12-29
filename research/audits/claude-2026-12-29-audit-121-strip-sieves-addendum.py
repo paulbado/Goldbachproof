@@ -200,3 +200,19 @@ def calc(th):
 l,h,ml,mh=calc(F('.59188')); assert h<1 and ml>F(7,6)
 l,h,ml,mh=calc(F('.59189')); assert h<1 and mh<F(7,6)
 print('ok')
+
+# ---- Addenda 15-16: independent quadrature of the adaptive-5/8 envelope (old and asymmetric-split versions) ----
+from math import log
+from scipy.integrate import quad
+Th,be,K1=5/8,.5,1.68
+def Ustar(w,new):
+    D=2/(Th-w)
+    if w<Th/2:
+        c=(Th-w)/2 if new else Th/3; Fv=2/w
+    else:
+        c=max(Th/3,Th-w,(3*w-be)/2); Fv=2/(be-w)
+    return D+log(w/c)*(Fv-D)
+for new in (0,1):
+    m=quad(lambda w:Ustar(w,new),.266,.385,points=[.3125,.35],limit=200)[0]
+    t=quad(lambda w:(K1-w)*Ustar(w,new),.266,.385,points=[.3125,.35],limit=200)[0]
+    print('asym' if new else 'old', m, t, t-7/6)
