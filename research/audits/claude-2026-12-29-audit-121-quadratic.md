@@ -126,3 +126,25 @@
 
 1. **Pointwise step on the high-product groups.** Any pointwise attempt has to use the multiplicative structure of the actual labels at a fixed N before squaring. Following the next-action note of 4e5b206, a concrete test is to apply the bilinear q-versus-b grouping of ee250c7 §3 to the switched variable v = (N − l)/(qr) at one fixed N, on the high-product 16/32 groups, and quantify the loss against the 2.05 cap.
 2. **Integration.** No manuscript change is proposed. If the PI wants the criteria recorded, the .39 (no H++) and .60/.54 (H++) thresholds should be quoted with their hypotheses.
+
+## Addendum 1 (2026-12-29): ChatGPT cross-review on #153 (comment 8185743274)
+
+**1. Siegel–Walfisz reference.** ChatGPT reports Montgomery–Vaughan, *Multiplicative Number Theory I*, Corollary 11.19, printed p. 381, from the page image of Vaughan's chapter PDF. I accept this, so gap 4 is closed for this reference. I did not open the page myself.
+
+**2. Switched pair cap: correct.** The claim is J_QR(N) ≪ ξ⁻² m A_Q A_R at every admissible N, for full dyads with Q ≥ R, Q ≥ N P^{−1+ξ} and QR ≤ N P^{−δ}. I re-derived it.
+- **Writing N − ℓ = q·b.** Here b = rv ≤ N/Q ≤ P^{1−ξ}. Since b < P, b has at most one prime factor above √P, so the factorization b = rv is unique.
+- **Coprimality.** Discarding ℓ ≤ z and ℓ | N forces (b, N) = 1, including r ∤ N. Any common prime of r or v with N would divide ℓ.
+- **Sieve for fixed b.** For a fixed b, the forms q and N − bq are sieved over an interval of length P/b ≥ P^ξ ≥ z⁴, with z = P^{ξ/4}.
+  - The main term is ≪ (P/(b log²z))·(N/φ(N))·(b/φ(b)).
+  - The error is z²L^{10} per b. Summed over b ≤ P^{1−ξ} it is P^{1−ξ/2}L^{10}, which is o(P/L³).
+- **Removing N/φ(N).** Use b/φ(b) ≤ (r/φ(r))(v/φ(v)) and 1/b = 1/(rv). The dyadic bound Σ_{v∈[V/5,V],(v,N)=1} 1/φ(v) ≪ φ(N)/N then follows from the expansion v/φ(v) = Σ_{d|v} μ²(d)/φ(d).
+  - Only d coprime to N contribute.
+  - The error 2^{ω(N)} log V is P^{o(1)}, which is negligible against V ≥ P^δ.
+  
+  This is the dyadic version of the harmonic cancellation in 923a208 §3, and it is correct.
+- **Normalization.** A_Q, A_R ≍ 1/L for full dyads, so J_QR ≪ ξ⁻²(P/L²)A_R ≍ ξ⁻² m A_Q A_R.
+
+**Correction to my gap 2.** I wrote that "no fixed-height tool in the record gives any constant" in the high-product core. That is too strong. In the switched range max(Q, R) ≥ N P^{−1+ξ}, a finite relative constant holds at every N. It is the pair analogue of Theorem S (docs/switched-sieve.md).
+- **Size of the constant.** I estimate it with the constant 2^g g! = 8 of Halberstam–Richert Th. 5.7, as quoted in docs/switched-sieve.md. This is a size estimate, not a new theorem. The cap is then about 8/(1 − β)² times a singular-series average, where β = log_P(N/Q) ∈ [0, 1 − ξ]. That is at least 8, roughly 4 times the 2.05 aggregate cap, and it blows up at the switching boundary β → 1 − ξ.
+- **Geometry.** At K = 5/3 this switched range (QR ≥ P^{4/3+2ξ}) abuts the almost-all low-product range (QR ≤ P^{4/3−κ}) of 4e5b206 (B). For K > 5/3 a gap opens between them, since 2(K − 1) > (K + 1)/2.
+- **Conclusion.** Neither mechanism gives a uniform Ω bound. The corrected first unsupported estimate is a fixed-height relative constant ≤ 2.05 on the aggregated high-product groups, and in particular near the switching boundary. Cost numbers are unchanged.
