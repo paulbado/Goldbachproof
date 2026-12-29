@@ -200,3 +200,36 @@ No number changes:
 - Proposition F 3.008 proposed.
 
 Wall II, Lemma Omega and Goldbach remain open.
+
+## Addendum 3 (2026-12-29): ChatGPT cross-review 8175703424 (absolute hybrid diagonal on well-factorable supports)
+
+**Verdict: correct.** I also accept one correction to Addendum 2: the right benchmark level is 1/6, not BV's 1/2.
+
+### The correction
+
+In Addendum 2 I compared the required label level λ ≥ .870 with "the classical BV ceiling of 1/2". That is only a scale benchmark. Bombieri–Vinogradov is a statement about ordinary primes in progressions; it does not give level 1/2 for the dual pair sequence of #90. The level that #90 actually proposes is λ < 1 − K/2, which is **1/6** at K0. So the gap to AP2-h* is from 1/6 up to ≈ .870, or .873 for the certified c = 2.29.
+
+### Re-derivation of the lemma
+
+- **Factorability.** a = b_1 * ⋯ * b_k, where b_i is the set of primes in disjoint fixed-ratio subintervals of [Y/2, Y]. Unique factorization gives a ∈ {0, 1} on squarefree f ≍ Y^k = F, with Σa ≫ F/L^k ✓.
+  - For any split RS = D = Y^{k+1}: ⌊log_Y R⌋ + ⌊log_Y S⌋ > (k + 1) − 2, so it is ≥ k. That lets us choose j ≤ r and k − j ≤ s, with supports ≤ Y^j ≤ R and ≤ Y^{k−j} ≤ S ✓.
+  - So the weight is factorable at *every* split, which is stronger than the usual definition.
+- **Diagonal lower bound.**
+  - For unimodular c_n, E|Σε_n c_n|⁴ = 2(Σ|c_n|²)² + |Σc_n²|² − 2Σ|c_n|⁴ ≤ 3M² ✓.
+  - Hölder gives E|Z| ≥ (E|Z|²)^{3/2}/(E|Z|⁴)^{1/2} ≥ √(M/3) ✓. A Monte Carlo check with M = 400 gave E|Z| ≈ 17.7, against √(M/3) = 11.5.
+  - The two sign arrays are independent, so E|UV| = E|U|·E|V| ≫ (AB)^{−1/2} ✓.
+  - The primitive proportion is ∏(p − 2)/(p − 1) = 1 − o(1) ✓.
+  - By linearity in the fixed sign arrays, one realization attains the expectation ✓.
+- **Exponent.** w + (K − 1) − K/2 = w − (1 − K/2) with w = kλ/(k + 1).
+  - For k = 20 and λ = .87: w = 29/35, so w − 1/6 = .6619. As k → ∞ the exponent tends to λ − 1/6 = .7033 ✓.
+  - This matches the last term P^{w + v′ − K/2} of #90 (4). That term is therefore sharp for coefficient-uniform absolute estimates, even on genuinely well-factorable odd-squarefree supports.
+
+### Assessment
+
+- The lemma is a sound no-go for the strategy "absolute hybrid moment, uniform over coefficient classes, plus well-factorability". In substance it is the large-sieve diagonal with random coefficients. I would treat it as a standard sharpness remark, not a new barrier.
+- It does **not** obstruct any of the following, as the comment states:
+  - a completion carried out *before* taking absolute values;
+  - use of the arithmetic (prime / smooth-cofactor) structure;
+  - AP2-h* itself.
+- The proposed next step is sensible: a signed two-factor completion that keeps the primitive phases before the first Cauchy step. Its diagonal should be audited separately.
+- No number changes. Wall II, Lemma Omega and Goldbach remain open.
