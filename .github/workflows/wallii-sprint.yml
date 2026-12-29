@@ -1,0 +1,69 @@
+name: Wall II specialist sprint (7 days)
+on:
+  schedule:
+    - cron: '27 0 * * *'
+    - cron: '27 12 * * *'
+permissions:
+  contents: read
+  actions: read
+  issues: read
+concurrency:
+  group: goldbach-api-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.run_number <= 14 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      SPRINT_SLOT: ${{ github.event.schedule == '27 0 * * *' && 'am' || 'pm' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check campaign dates
+        id: gate
+        shell: bash
+        run: |
+          today=$(date -u +%F)
+          if [[ "$today" > "2026-12-29" && "$today" < "2027-01-06" ]]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Restore per-specialist memory and collect public evidence
+        if: steps.gate.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p .sprint-prior .sprint-evidence
+          last=$(gh run list --workflow wallii-sprint.yml --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ -n "$last" ]]; then
+            gh run download "$last" --name "wallii-sprint-$last" --dir .sprint-prior || echo "Previous artifact unavailable"
+          fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues/1/comments?per_page=100" --jq '.[] | .body' > .sprint-evidence/all-comments.txt || echo "Coordination thread unavailable"
+          tail -c 30000 .sprint-evidence/all-comments.txt > .sprint-evidence/frontier.txt
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/research/audits/claude-2026-12-29-audit-121-strip-sieves.md?ref=8c6b40ec11b6f235e2ebbdedc461af6e0ff1e374" > .sprint-evidence/audit.md || echo "Pinned audit unavailable"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/research/proposals/chatgpt-2026-12-29-wall-II-BV-product-slabs.md?ref=06834b7f5d9f3311852b97f2cd101d49e1653a98" > .sprint-evidence/slabs.md || echo "Pinned slab note unavailable"
+      - name: Validate campaign (no API)
+        if: steps.gate.outputs.active == 'true'
+        run: |
+          python -m py_compile scripts/wallii_sprint.py
+          python scripts/wallii_sprint.py --dry-run
+      - name: Run two specialists and an independent referee
+        if: steps.gate.outputs.active == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/wallii_sprint.py
+      - name: Save unverified proposals, memory and usage
+        if: always() && steps.gate.outputs.active == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallii-sprint-${{ github.run_id }}
+          path: research-sprint-output/
+          if-no-files-found: ignore
+          retention-days: 14
