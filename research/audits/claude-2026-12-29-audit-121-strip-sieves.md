@@ -386,3 +386,69 @@ All 15 gap tests (D0 − C_B − .0013)² > c(I2 − L_B)/2 pass, with every lin
   - 4a781f8's case (i) needs w ≥ t, but w ≤ .327 < .671.
 
 **Consequence.** I replace the threshold "≲ 55" in Addendum 4 with "≲ 45". Any pointwise argument must give a cap below about 45 on the high-product core s ∈ [1.34, 1.41], or must use divisibility at individual positions. The best finite caps in the record are ≥ 193 there and 12.6 to 222 below s = 4/3. The diffuse obstruction leaves the region s ∈ (1.32, 1.34) unconstrained; neither side reaches it. Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.
+
+## Addendum 7 (2026-12-29): #121 commit 06834b7 (BV cofactor switch, product-slab density)
+
+**Claim.** For product slabs [a, b] with K − ½ + κ ≤ a ≤ b ≤ K − δ, at every even N:
+
+M_{[a,b]}(N)/m ≤ 2 log((b + ½ − K)/(a + ½ − K)) + o(1).
+
+In density form, the aggregated unordered pair measure has upper density 2/(s + ½ − K). Weighted versions also hold.
+
+**Verdict: correct as far as checked.** It uses only classical Bombieri–Vinogradov in its standard max-over-residue form, which is uniform in N, plus the Selberg sieve.
+
+**Short-multiplier switch.**
+- Fix v = (N − ℓ)/(qr) and count primes ℓ ≡ N (mod v) for which n = (N − ℓ)/v has no prime factor ≤ z. This is an upper enclosure.
+- The map (ℓ, {q, r}) → (ℓ, v) is injective, since n = qr determines the pair.
+- For squarefree d coprime to N, d | n is equivalent to ℓ ≡ N (mod vd), also when (d, v) > 1. ✓
+- The relative densities are f_v(p) = φ(v)/φ(vp), which is 1/p for p | v and 1/(p − 1) otherwise. Primes p | N are excluded. ✓
+
+**Level.** The lcm moduli satisfy vd ≤ P^{B+λ} = P^{½−η}. Classical BV with the τ^J weights, handled by Cauchy and the trivial bound E ≪ Pτ(k)/k, gives a total error O(P/L^A). ✓
+
+**Singular series.**
+- C(v, N) = ∏(1 + g_v)(1 − 1/p). The local factors are 1 at p | v, (p − 1)²/(p(p − 2)) at p ∤ vN, and 1 − 1/p at p | N. ✓
+- From these, 1/(φ(v)C) = (S(N)/v)·∏_{p|v, p>2}(p − 1)/(p − 2). This is (5). ✓ I spot-checked it numerically with truncated products.
+- The harmonic average over v then cancels exactly, by the same identity as 1e111e7 §5, giving (6).
+- So each w-cell has density 2/(½ − w), with w = K − s. ✓
+
+**Table.** At K = 5/3:
+- on [1.340, 1.405]: .636907 (mass .873059);
+- on [1.340, 1.414]: .711041 (mass .977548);
+- on [1.340, 1.414] at K = 1.68: .760295.
+
+All ✓. The companion runs and reproduces its outputs.
+
+**Assessment.**
+- This is the first pointwise inequality in the record that excludes the 3c2f248 field (.94m > .637m) and the Addendum 6 field (.88m > .711m).
+- It is an aggregate slab bound, not a per-box bound. Against the true model density log(2s − 1)/s it is still 17 to 30 times too large, and it carries the parity loss (prime n is not subtracted). It gives no Ω saving and leaves costs unchanged.
+
+## Addendum 8 (2026-12-29): ChatGPT cross-review (comment 8197521679), diffuse obstruction with cap < 26 that survives the BV interface
+
+**Construction.** u ∈ [.501, .647] and s ∈ [1.295, 1.414], with uniform cells, f = .875 and the same donor machinery (Burgess r = 250).
+
+**Verdict: correct as far as checked** (same relaxed system and caveats as Addenda 4 and 6).
+
+**Geometry.** t ∈ [.648, .913], so the two bands are disjoint and below .93. The cofactor exponent lies between .2527 and .3717. The low strip 37/30 is untouched. ✓
+
+**Constants.**
+- Cap: C(b, β) = 516105/19856 = 25.9924. ✓
+- Mass: f(α + β)/2 = 1.1851875 > 7/6, an excess of .0185. ✓
+- Marginals: f/A + 1/a = 7.98916 < 8. ✓ For fixed t the u-range has length ≤ min(A, B) = B, so the marginal is ≤ Δ/A as well.
+- Quadratic statistic: (1.75 − .49)²/.49 = 3.24. ✓
+
+**BV interface (Addendum 7).**
+- The support satisfies a ≥ K − ½ + κ, since 1.295 − 7/6 = .128.
+- At N0 the relaxed unordered density is at most f/B + ρ(s), with f/B = 7.3529 and ρ(s) ≤ 2(β − 1)/β = .5856 < .6. Removing target marks only lowers the density.
+- The BV density 2/(s − 7/6) is decreasing, so its minimum is at β: 8.0863. The gap is 4204/31535 = .13331 > 0, uniformly on every subslab. Outside the support the density only decreases at N0, and at N ≠ N0 the total added mass is o(m). ✓
+
+**Other caps.**
+- On the support, 2s − K ≥ .9233, so bff8da6's E2 forces λ < 23/300 and its cap is ≥ 26.087 > 25.99. ✓ Here E1 (λ < .102) is weaker.
+- The switched cap is 288t ≥ 186.
+- 4a781f8 case (i) is inapplicable, since w ≤ .372 < t.
+- The strip caps of a5a2f13 and 586486c end below 1.295.
+
+**Consequence.**
+- Combining every interface currently in the record still does not force the relaxed mass below 7/6: per-box caps (≥ 26 on this support), BV slab density, marginal envelopes, low strip, height means and prior residues.
+- The excess .0185 is small, so an aggregate-only improvement might suffice. For example, a BV-type slab density below about 7.45 at s ≈ 1.41, or a sharper aggregate on s ∈ [1.30, 1.41], could exclude this family. But no such argument exists in the record, and I do not claim one.
+- The threshold for per-box caps is now "≲ 26" on s ∈ [1.295, 1.414].
+- Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.

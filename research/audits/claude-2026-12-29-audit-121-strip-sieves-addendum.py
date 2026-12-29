@@ -84,3 +84,59 @@ print('max C grid',max(float(1+f*u*(s-u)*g(s)/(A*B)) for u in [a+A*F(i,200) for 
 print('2s-K at s=al,K=5/3:',float(2*al-F(5,3)),'-> bff8da6 E2 level 1-max(t,2s-K) <=',float(1-(2*al-F(5,3))))
 # derivative check of u(s-u)(2-s-u) negative on grid
 print('max deriv',max(float((s-2*u)*(2-s-u)-u*(s-u)) for u in [a+A*F(i,100) for i in range(101)] for s in [al+B*F(j,100) for j in range(101)]))
+
+# ---- Addenda 7-8 checks (06834b7 BV slabs; cap-26 obstruction) ----
+from fractions import Fraction as F
+from math import log
+K=F(5,3)
+dens=lambda s,K=K: 2/(s+F(1,2)-K)
+for a,b in [(1.340,1.405),(1.340,1.414)]:
+    x=(b+.5-5/3)/(a+.5-5/3); print('BV count',a,b,2*log(x),'mass',2*(b-a)+2*(5/3-.5)*log(x),'K=1.68 count',2*log((b+.5-1.68)/(a+.5-1.68)))
+# local density identity (5) check
+def phi(n):
+    r=n;p=2;m=n
+    while p*p<=m:
+        if m%p==0:
+            r-=r//p
+            while m%p==0:m//=p
+        p+=1
+    if m>1:r-=r//m
+    return r
+def primes(n): 
+    s=[];p=2;m=n
+    while p*p<=m:
+        if m%p==0: s.append(p)
+        while m%p==0: m//=p
+        p+=1
+    if m>1: s.append(m)
+    return s
+ok=0
+for N in [30,210,2*3*5*7*11*13,1000006]:
+    for v in range(1,400,2):
+        from math import gcd
+        if gcd(v,N)>1: continue
+        # C over primes up to 10^4 (truncated), compare ratio
+        lhs=1.0; rhs=1.0
+        for p in [q for q in range(2,20000) if all(q%r for r in range(2,int(q**.5)+1))]:
+            if N%p==0: g=0
+            elif v%p==0: g=1/(p-1)
+            else: g=1/(p-2)
+            lhs*= (1+g)*(1-1/p)
+        val=1/(phi(v)*lhs)
+        S=2; C2=1
+        for p in range(3,20000):
+            if all(p%r for r in range(2,int(p**.5)+1)):
+                C2*=1-1/(p-1)**2
+        S*=C2
+        for p in primes(N):
+            if p>2: S*=(p-1)/(p-2)
+        Fv=1
+        for p in primes(v):
+            if p>2: Fv*=(p-1)/(p-2)
+        r=val/(S/v*Fv); ok+= abs(r-1)<1e-3
+        break
+print('identity (5) checks ok',ok)
+a,b,al,be,f=map(F,['.501','.647','1.295','1.414','.875']); A=b-a;B=be-al
+C=1+f*b*(be-b)/(A*B)
+print('cap',C,float(C),'mass',float(f*(al+be)/2),'marg',float(f/A+1/a),'BVgap',float(dens(be)-f/B-F(3,5)),'rho bound',float(2*(be-1)/be),'bff8da6 cap',float(2/(1+K-2*al)),'cauchy',float((2*f-F('.49'))**2/F('.49')))
+print('t range',float(al-b),float(be-a),'V exp max',float(K-al),'BV a cond',float(al-(K-F(1,2))))
