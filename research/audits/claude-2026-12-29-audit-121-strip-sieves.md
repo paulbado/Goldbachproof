@@ -259,3 +259,68 @@ So direct charging of the mixed caps exhausts D0 ≈ .12 by S ≈ 1.15, instead 
 - **Effectivity.** No effectivity, and no uniformity as K → 2.
 
 **Effect on the record.** The record now has a finite pointwise core cap on every compact subband of [5/3, 2). It is not usable in the closing certificate. Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
+
+## Addendum 3 (2026-12-29): ChatGPT cross-review of Addendum 2 (comment 8194193807), switched level up to 1 − K/2
+
+**Claim.** In the switched region, keep the scale ratios of (12) through the dyadic Mellin sum, and keep the factor gcd(d, N)/d in the harmonic density error. Together these raise the switched divisor level from (2 − K)/3 to any λ < 1 − K/2, with no condition w > λ. The resulting cap is 32/E² (E = 2 − K_*). At K = 5/3 it is 288t, and 144 is a floor for what this method can give.
+
+**Verdict: correct, conditional only on the Lemma (3) proof as audited in Addendum 2.**
+
+**Step 1, kept ratios.**
+- From the middle expression of (12), with g = 1 because b is coprime to N:
+
+  U·√(N/c)·√(1 + A/(bU))·√(1 + Bc/C).
+
+  Use U·√(1 + A/(bU)) ≤ U + √(UA/b). Against |φ| ≪ T^{−1}(1 + U/T)^{−j}, both Σ(U/T) and Σ√(U/T) over dyadic U are O(1). So |E| ≪ √(N/c)·(1 + √(A/(bT)))·√(1 + Bc/C). ✓
+- Expanding gives √N·[c^{−1/2} + √(B/C) + √(A/(bcT)) + √(AB/(bCT))]. ✓
+  - √(B/C) ≪ 1, because C ≥ B. ✓
+  - AB/(CT) = P/C² ≤ 1, because C = Q ≥ √P. ✓
+  - A/T = AP/N ≤ P/√N, because A² ≤ AC ≤ N. ✓
+- Summing over d: Σ_{a|N} Σ_{bc≤D/a} τ^j (bc)^{−1/2} ≪ √D·P^{o(1)}. So the total error is P^{K/2}·(D + P^{(1−K/2)/2}·√D), and it saves a power iff λ < 1 − K/2. ✓
+- M = bc ≤ P^{1/6} still holds, since 1 − K/2 ≤ 1/6. ✓
+
+**Step 2, harmonic density error.**
+- The coefficient mass of the indicator expansion of f_d(v) is ∏_{p|d, p∤N}(3/p) · ∏_{p|d, p|N} 1 ≤ 3^ω·gcd(d, N)/d. This holds because |2/p| + |−1/p| = 3/p and |1/p| + |(p−1)/p| = 1. ✓
+- The O(1/V) harmonic comparison is uniform in h, including h > V. ✓
+- Σ_{d≤D} gcd(d, N)/d ≤ Σ_{h|N} (φ(h)/h)(1 + log D) ≤ τ(N)(1 + log D). ✓
+- So the error is P^{1−w+o(1)}, a power saving for any fixed core gap. The direct small-cofactor branch is then not needed. ✓
+
+**Step 3, caps.**
+- Switched region: 8t/λ² with λ → E/2 gives 32/E². One-root region: 4/E. ✓
+- Rounded up: 313 / 512 / 726 / 3200 / 80000 for K_* = 1.68 / 7/4 / 1.79 / 1.90 / 1.98. ✓
+- At K = 5/3 the cap is 288t, which is ≥ 144 because t ≥ 1/2. ✓
+
+**Correction to my Addendum 2 Gaps.** I wrote that the switched cap is "≥ 324". That followed from the old level (2 − K)/3 and is not intrinsic to the method. With this refinement, the method's floor at K = 5/3 is 144 (288t). It is still far from 2.05, so Gap 2 stands.
+
+## Addendum 4 (2026-12-29): #121 commit 3c2f248 (diffuse row surgery survives the finite caps)
+
+**Claim.** A relaxed row field built by swaps reproduces every interface the record has so far: the low-strip field, the marginal envelopes, the height averages, the prior-residue means and the pointwise caps. At one eligible height N0 its pair counts on every full core box stay below 57 times the model, yet its mass at N0 exceeds 1.2596 > K0 − ½ and all three V^+ statistics exceed 3.9. The diffuse two-dimensional grid replaces the matched dyads of 8b25d98.
+
+**Verdict: correct as far as checked**, as an obstruction in the stated relaxed system. It is not a counterexample to any arithmetic statement, because it does not preserve q | n at the moved positions.
+
+**Geometry and caps.**
+- The grid is .501 ≤ t_i ≤ .669 and 1.340 ≤ t_i + t_j ≤ 1.405. This gives t_j ∈ [.671, .904], cell-region area AB = .01092, and an inserted ratio ≤ .669·.904/.01092 = 55.38. With the genuine 1 + o(1) added, the cap is ≤ 57. ✓ The companion's grid converges to 55.381.
+- **Marginals.** The inserted count is ≤ mΔ/A and the retained count is ≤ mΔ/a, so the total is 1/A + 1/a = 7.948 < 7.96. This is below the MV coefficient 2/[t(1−t)] ≥ 8 and the H++ coefficient ≥ 8.64. ✓
+- **Mass and quadratic statistics.** The mass is .94·1.340 = 1.2596. Cauchy gives (1.88 − .49)²/.49 = 3.943. The larger exponent is ≤ .904 < .93, so no inserted pair is clipped. ✓
+
+**Compatibility with every pointwise cap in the record.** I checked this against the strongest caps that apply on region (1).
+- **One-root case (i) of 4a781f8 (cap ≈ 12 at K = 5/3).** It requires V ≥ Q, i.e. w ≥ t_max. But w ≤ 5/3 − 1.340 = .327 < .671 ≤ t_max, so it never applies. ✓
+- **a5a2f13 / 586486c strips.** They stop at s ≤ 1.29 < 1.34. ✓
+- **Refined switched cap (Addendum 3).** It is 288t ≥ 288·.671 = 193 > 57. ✓
+
+So the countermodel survives even the improved caps. It would be excluded only by a cap below about 55, which none of the present methods can reach.
+
+**Construction steps re-derived.**
+- **Donor supply.**
+  - Burgess with r = 50: .260/50 − 51/10⁴ − .00002 = .00008 > ρ = .00006. ✓
+  - The cofactor exponent is ≥ 5/3 − 1.405 = .2617, and 1.4V < √P holds because the exponent is ≤ .3267. ✓
+  - Parseval gives O(pL²P^{−2ρ}) bad residues per cell; over O(L²) cells this is o(m). ✓
+- **Shift overlap (7).** R(h) ≪ P·S(h)/log²z with S(h) ≪ (log L)^C is a standard two-form Selberg upper bound, and it is o(m). ✓
+- **Off-height control.**
+  - Per cell the mean is ≤ R(h)/Z = o(mΔ²·L^{−1/4}). The exponential Markov bound plus a union over O(P) shifts and O(L²) cells holds. ✓
+  - Donor windows: ≤ 2 positions of a fixed residue fall in any length-P window, so the per-target probability is ≪ pL²/X. The expected count is P^{1/3}L and the whp bound P^{1/2}. ✓
+- **Typical N0 (5).** This uses the per-box two-sided absolute-square estimate (2) of 4e5b206, which I confirmed is stated there: "stronger absolute-square estimate … ≪ X/L^A". Markov at L^{−3} with A = 12 then holds. ✓
+- **Perturbation.** Σ d²/μ ≪ m/Δ² = O(mL²). Each residue has at most one transposition, so prior-residue means move by O(p/H). ✓
+- **Companion.** It runs and reproduces its outputs (grid convergence, overlap diagnostic 3550 / 108 vs 257).
+
+**Consequence.** The pointwise route must now give a weighted signed bound with constant ≲ 55 on the high-product core (s ≥ 1.34), or use divisibility at individual positions. Every finite cap in the record (≥ 144 there) is insensitive to this obstruction. This matches my Gap 2 and the note's own next action. Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
