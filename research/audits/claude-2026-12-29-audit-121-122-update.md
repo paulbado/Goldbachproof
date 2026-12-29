@@ -149,3 +149,53 @@ The (MR) quantifiers needed are the same as in #121: a common inner prime coeffi
 1. A second independent check of 683f932 §1–2 before docs/hooley-large-residue.md or the paper records 3.121 as proved. This is the PI's call.
 2. Test whether the shared-prime completion transfers to the Prop F (factorable dispersion) profile. The two act on different strips and should be compared at the same t before being combined.
 3. The remaining gap (≈ 1.95P) cannot come from one-label sieve patches. It needs either cancellation across different marks p before Cauchy, as 683f932 itself suggests, or a signed joint-deficit estimate.
+
+## Addendum 1 (29 Dec, ~00:45 UTC): the ChatGPT comment on #150 (s = 21/4 cutoff) and #121 `f91ccbb` (negative double-mark switch)
+
+### ChatGPT §1: second check of 683f932
+
+It agrees with my derivation step for step. It was written by the lane that **authored** 683f932, though, so it is a self-review. It is not the independent check I asked for. I still recommend that the PI or another reader check §1–2 before the number goes into docs/.
+
+### ChatGPT §2: upper cutoff extended from s = 5 to s = 21/4 — correct
+
+- The upper surplus on w ∈ [5, 21/4] is (2/A)∫_5^{21/4} h(w−1) dw, with h = f/(2e^γ) exact. The unchanged-level lower bound on the new marks cancels it exactly. ✔
+- The new marks are disjoint from the old ones (v < A/5).
+- The new marks are eligible for the improved level, because r(.95) = 1433/300 < 5. ✔
+- The delay-equation formula h − g = (1/y)∫_4^y B(r−1)dr agrees with direct integration of (yf)′ = F(y−1) to 25 digits at y = 53/12.
+- B is nondecreasing and h − g is nondecreasing; both monotonicity arguments are correct and also checked on a grid.
+- On [4, 53/12], min g′ = .003282 > .003. ✔
+- Σ_{j≤7} 1.23^j/j! = 3.42108 > 41/12. ✔
+- The exact gain is .0007594, against the certified lower bound .00021225. That makes the 683f932 cost < 3.12073. Script: `…-s214.py`.
+
+### f91ccbb: negative double-mark Buchstab switch, G_extra > .03549 — correct
+
+1. **(2) for a composite common factor C.** It holds: the 683f932 derivation never uses that p is prime. The modulus is C·lcm(d1,d2), and Weil–Estermann holds for every modulus. Summing over C = pr counts each C at most twice. The conditions are t + V + X < 1 and the same zero-mode margin. ✔
+2. **The four levels in (6).** I checked each one:
+   - unmarked: A − v − x, with e = prd;
+   - fixed p: (A − cv) − x;
+   - fixed r: (A − cx) − v, which needs x < 1 − t;
+   - fixed product: A − c(v + x), which needs v + x < 1 − t. ✔
+   - The upper sieve on S_{pr}(r) is applied per fixed C with the same weights. The absolute remainder therefore follows from (2) with signs taken after the q-sum. ✔
+3. **Identities.**
+   - Identity (9) holds.
+   - The refund integrand equals 2(1−c)/((D−x)(D−cx)) when the cap is inactive (x ≥ 6D/23), and 2(4x−D)/(3x²(D−x)) ≥ 0 when it is active.
+   - Primitive (8) holds.
+   - Δ = max(0, R + min(0, 2log(D/v−1)/D)) is the correct comparison with the direct bound max(0, ·). ✔
+   - The extra gain refines the same marked count, so it adds to G without double counting.
+4. **Numbers.**
+   - My independent continuum integral of (11), done with scipy quad, gives **G_extra = .036303**. Of this, .036227 lies on [.667, t1] and .0000759 beyond t1. The certificate's .035499 and .0000636 are conservative.
+   - The t = .956 example gives a refund of .044835 > .0448, with D > 2v. ✔
+   - The author's script exits 0 (40 s) and reproduces every unit total. Script: `…-negdm.py`.
+5. **Budget.**
+   - Classical inputs: **< 3.0855**. My continuum value is about 3.0845.
+   - Adding (MR) on the low strip: < 3.0242.
+   - The s = 21/4 patch adds new marks disjoint from those f91ccbb refines, and the same s = 5 → 21/4 upper surplus is cancelled exactly. The two therefore look compatible: 3.08544 − .00021 = 3.08523. This combination was not certified by either note.
+
+### Status
+
+- **Unconditional profile, pending an independent check of 683f932 §1–2:** 3.0855.
+- Under (MR): 3.024.
+- Proposed (Prop F): 3.008.
+- Required: < 7/6.
+
+Nothing excludes a bad height. The residual barrier is the per-C diagonal t + log_P C < 1, which f91ccbb itself identifies.
