@@ -141,6 +141,9 @@ def main():
         if not 1 <= int(os.environ["GITHUB_RUN_NUMBER"]) <= MAX_CYCLES or int(os.environ["GITHUB_RUN_ATTEMPT"]) != 1:
             print("Lifetime cycle limit or retry guard: no API calls.")
             return
+    if dt.date(2026, 12, 30) <= dt.datetime.now(dt.timezone.utc).date() < dt.date(2027, 1, 6):
+        print("Specialist sprint is active: legacy pilot paused, no API calls.")
+        return
     key = os.environ.get("OPENAI_API_KEY")
     if not key:
         raise SystemExit("Missing OPENAI_API_KEY GitHub Actions secret.")
