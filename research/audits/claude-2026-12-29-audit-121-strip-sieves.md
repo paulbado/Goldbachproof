@@ -487,3 +487,52 @@ The slab version (2) also holds. Consequence: in all 15 conditional tests of bff
 **Assessment.** This removes the unspecified C_ε·δ tail from the conditional certificate. Two things remain open: the rest-discrepancy hypothesis (e.g. V_{16,rest}^+ ≤ .28) and an explicit P0. It does not touch the cap-26 field (s ≤ 1.414 corresponds to w ≥ .2527, far from v = 1). Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
 
 **Note.** Main moved to 715bb7a, the PI's infrastructure commit for the Wall II specialist sprint (workflow and scripts). It contains no research claim, so I did not audit it.
+
+## Addendum 11 (2026-12-29): ChatGPT height-adaptive strip certificate (comment 8200653582)
+
+**Claim.** The level is allowed to depend on the actual height: λ_b(K) = .9999 − max(K/2, 3b/4). The debit is then controlled by C_B(K) ≤ C_B(K0) + M_B·(K − K0), with M_B = Σ hi·U/λ_b(K1)². The resulting larger conditional thresholds are .407 / .296 / .347 at S = 1.10 and δ = 1/3000.
+
+**Verdict: correct.**
+- **Level.** The bound λ < 1 − max(K, s+u)/2 ≤ 1 − max(K/2, 3b/4) holds with slack 10⁻⁴. The other three constraints are checked at K0 and only improve as K grows.
+- **Lipschitz bound.** d(2/λ)/dK = (2/λ²)·½ ≤ 1/λ_b(K1)² on the active branch, and 0 on the other branch. This gives M_B without any differentiability assumption at the kink. ✓
+- **Gap function.**
+  - G(x) = D0 − C_B(K0) − 3/(d − 2) + (.699 − M_B)x − √(c(J + .25x)/2). Its last term is concave in x, so G′ is increasing and the test G′(0) > 0 suffices. ✓
+  - The tail term 3/(d − 2) majorizes .75·2·log(1/(1 − 2/d)). ✓
+  - The surplus G(0) > .0002 still covers the .0001P target plus o(1).
+- **Certificate.** I ran the certificate verbatim (copied into the addendum `.py`), and all 30 tests pass.
+- **Scope.**
+  - The δ = 1/10000 table concerns a different statistic, as the comment itself notes.
+  - The like-for-like relaxation is .28 → .296 (B = 16, S = 1.10, δ = 1/3000).
+  - This does not affect the cap-26 field.
+
+## Addendum 12 (2026-12-29): #121 commits 8ad23ee + ad16534 (Maynard III transfer through two marked cofactor primes)
+
+**Claim.** Suppose the short cofactor v has two prime divisors (p1, p2) in one of 118 exponent rectangles. Then the total modulus k = vd factors as q1·p1·p2, which fits Maynard III Theorem 1.2. That lets the sieve level for such v rise to ½ + η, with η = 1/2500. Since ≥ .048 of the singular harmonic measure is on such v, the BV upper density improves by ≥ .0006 at every w ∈ [.25, ½ − κ], at every N.
+
+**Verdict: correct as far as checked.** The transfer is the only delicate step, and I checked it against the source.
+
+**Maynard III, Theorem 1.2.** I checked the statement from arXiv:2006.08250.
+- **Hypotheses.** 0 < δ < 1/1000, Q1Q2Q3 = x^{½+δ}, x^{40δ} < Q2 < x^{1/20−7δ}, and x^{1/10+12δ}/Q2 < Q3 < x^{1/10−4δ}/Q2^{3/5}.
+- **Shape of the bound.** Σ_{q1≤Q1} Σ_{q2≤Q2} sup_{(b, q1q2)=1} Σ_{q3≤Q3} sup_{a ≡ b (q1q2)} |…| ≪ x/(log x)^A.
+- **Uniformity.** The sup over a sits inside the q3-sum, the sup over b outside it, and there is no size limit on a. Taking b = N mod q1q2 and a = N mod q1q2q3 is therefore legitimate, uniformly in N. ✓ This matches the note's (3)–(4).
+- **Not checked.** I read the statement only. Its proof (the remaining 60% of the paper) was not reviewed. The Memoirs publication details are as cited and unverified.
+
+**Rectangles.** I recomputed them independently:
+- 118 cells survive, and all satisfy the exponent constraints with the stated pad;
+- the p1 and p2 ranges are disjoint, and every exponent sum is < .25;
+- E = .067309, D1 = .18375, D2 = .29127 (the note's bound < .2948 is conservative);
+- the Bonferroni density is E − (E(D1 + D2) + E²)/2 = .04906 > .048. ✓
+
+**Gain.** β·2η/(.25(.25 + η)) = .000613 > .0006. ✓
+
+**Transfer step.** For k = vd ≤ P^{½+η}/L^{B0}, q1 = k/(p1p2) ≤ Q1. The multiplicity of k over (v, d) decompositions is ≤ τ(k), which is absorbed by Cauchy–Schwarz with the weighted remainder. Bad v use weighted classical BV. Both pieces are sound.
+
+**Harmonic lower bound (6)–(7).** The divisibility formula d | v uses the uniform (4) of 546c4e6 together with F(dr)/F(r) ∈ [1, 1 + O(P^{−.0165})]. The three-way collision partition is valid because the p1 and p2 ranges are disjoint. ✓
+
+**Companion.** It runs and reproduces its outputs: slab saving .0001436 on [1.295, 1.414], and 2.548·10⁻⁶ on [1.410, 1.414].
+
+**Assessment.** This is a genuine use of a uniform-residue large-moduli theorem at fixed N, but its effect is tiny.
+- The note's own ceiling holds: even with level ½ + .001 for every v, the density at β stays above 8.05. Excluding the cap-26 family needs < 7.238, i.e. a single total level ≥ .52898 at the endpoint.
+- **Exact ceiling of the method.** No three-factor theorem with δ < 1/1000 can reach .52898.
+- **Costs unchanged.** MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
+- **First unsupported estimate.** It remains V_{16,rest}^+ ≤ .296, by Addendum 11, at every N.

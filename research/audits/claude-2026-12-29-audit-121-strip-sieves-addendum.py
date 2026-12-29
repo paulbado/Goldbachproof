@@ -140,3 +140,37 @@ a,b,al,be,f=map(F,['.501','.647','1.295','1.414','.875']); A=b-a;B=be-al
 C=1+f*b*(be-b)/(A*B)
 print('cap',C,float(C),'mass',float(f*(al+be)/2),'marg',float(f/A+1/a),'BVgap',float(dens(be)-f/B-F(3,5)),'rho bound',float(2*(be-1)/be),'bff8da6 cap',float(2/(1+K-2*al)),'cauchy',float((2*f-F('.49'))**2/F('.49')))
 print('t range',float(al-b),float(be-a),'V exp max',float(K-al),'BV a cond',float(al-(K-F(1,2))))
+
+# ---- Addendum 11: ChatGPT height-adaptive certificate (comment 8200653582), run verbatim ----
+from fractions import Fraction as F
+from math import ceil
+D=[F(12078,100000),F(11428,100000),F(11759,100000)]
+I=[F(4742,100000),F(5364,100000),F(5042,100000)]
+T={105:(551,425,487),110:(407,296,347),112:(331,234,277),
+   114:(243,151,192),116:(148,72,107)}
+T2={105:(558,430,493),110:(413,301,352),112:(336,238,282),
+    114:(247,155,196),116:(152,75,110)}
+for S in T:
+    C=[F(0)]*3; Ls=[F(0)]*3; M=[F(0)]*3
+    for k in range((S-100)*10):
+        a=1+F(k,1000); b=a+F(1,1000); x=a-1; y=b-1
+        l0=F(9999,10000)-max(F(5,6),3*b/4)
+        l1=F(9999,10000)-max(F(84,100),3*b/4)
+        assert 0<l1<=l0<F(1,6)
+        assert l0<F(5,3)-b
+        assert l0<1-max(b-F(1,2),2*b-F(5,3))
+        U=(y*y-x*x)*(1-x+F(4,3)*x*x)/a
+        L=(y*y-x*x)/((2*b-1)*b)
+        for i,B in enumerate([0,16,32]):
+            R=lambda v:F(ceil(B*v),B) if B else v
+            hi=R(b/2-F(31,100)); lo=R(a/2-F(31,100))
+            C[i]+=(2/l0-1)*hi*U
+            Ls[i]+=lo**2*L; M[i]+=hi*U/l1**2
+    for d,table in [(3000,T),(10000,T2)]:
+        for i,k in enumerate(table[S]):
+            c=F(k,1000); J=I[i]-Ls[i]
+            g=D[i]-C[i]-F(3,d-2)-F(2,10000)
+            slope=F(699,1000)-M[i]
+            assert g>0 and J>0 and g*g>c*J/2
+            assert slope>0 and slope*slope*c*J/2>(c/16)**2
+print('all asserts passed')
