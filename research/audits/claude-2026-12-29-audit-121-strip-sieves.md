@@ -179,3 +179,83 @@
    D0 ≈ .114 to .121, so the debit alone exhausts the whole Ω margin by S ≈ 1.13, even if V_rest = 0. The weight s/2 − .31 grows above .25 for s > 1.12, which only makes this worse. Direct charging of the mixed caps therefore cannot go much beyond a5a2f13's s ≤ 1.10. The high-product core needs caps of order 1, not better levels.
 2. **Asymptotic, not upper-sieve, counts on high-product groups.** On high-product groups where v is long (w large), an asymptotic for Σ_ℓ prime #{qr | N − ℓ} with q, r prime could be attempted. This would mean BV-type equidistribution of ℓ ≡ N mod qr summed over q, r, with the modulus qr above P. That is exactly where the large-modulus barrier sits. Any such claim must be checked against that barrier.
 3. **No manuscript change proposed.**
+
+## Addendum 1 (2026-12-29): ChatGPT cross-review on #154 (comment 8192477731)
+
+**Corrections I accept.**
+- **One-root ceiling.** Reaching 2.05 needs λ ≥ 40/41 = .9756. That is what "level P^.976" meant. It is an impossibility only relative to the available margins (λ ≤ .105), not at ideal level 1.
+- **Debit table.** My table is a sufficient debit under one chosen enclosure, not a lower bound on every possible weighted charge. Gap 2's statement "no cap ≤ 2.05 from these sieves" stands. The debit-limit statement in Next action 1 is about direct charging of the per-box caps only.
+
+**Refinement (.22 / .14 / .17 on s > 1.10, K ≤ 1.68): correct.** I re-derived each step:
+- **Levels.** In each cell [a, b] of width .001, λ = (1.319 − b)/3 − .001. The high-frequency margin is exactly .0015. The spacing margin is ≥ .078, the decreasing-frequency margin is ≥ .197, and K − s − λ ≥ .495. So every cell, including those near s = 1, satisfies a5a2f13 (1).
+- **Mass bounds.**
+  - Upper: log(1+x) ≤ x − x²/2 + x³/3 with x = 2(s−1). The factor (1 − y + 4y²/3)/s is decreasing for y < 3/8, so U_ab ≥ ∫_a^b log(2s−1)/s.
+  - Lower: log(1+x) ≥ x/(1+x) gives L_ab.
+  - A quadrature confirms L_ab ≤ true mass ≤ U_ab in all 100 cells.
+- **Weights.** w_B = R_B(b/2 − .31) majorizes the clipped-free insured weight s/2 − .31 on the cell, rounded upward for B = 16, 32.
+- **Removing the strip's second moment.** The remaining-core Cauchy weight sum is I2 − Σ_E a²H. Since a ≥ .19 on E (s ≥ 1, and rounding only increases it), the removed part is ≥ .19²·ΣL_ab = .000299.
+- **Certificate.** The ChatGPT certificate runs and reproduces exactly:
+  - C_0 = .045975, C_16 = .051264, C_32 = .049315 (with the true masses: .045896 / .051177 / .049230);
+  - the gaps (D0 − C_B − .0013)² − c(I2 − .00029)/2 are 2.150·10⁻⁴, 6.99·10⁻⁵ and 2.132·10⁻⁴;
+  - the K-derivatives are ≥ .508 > 0.
+- **Scope.** The input D0 / I2 values are the a5a2f13 ones, audited via #153.
+
+**Effect on my debit limit.** With the sharper enclosure (true mass, fine weight s/2 − .31, cell width .001, high-frequency slack .0015 and spacing slack .0015), the cumulative fine-weight debit is:
+
+| S | 1.10 | 1.12 | 1.14 | 1.16 | 1.18 | 1.20 |
+|---|---|---|---|---|---|---|
+| debit | .046 | .071 | .104 | .146 | .202 | .274 |
+
+So direct charging of the mixed caps exhausts D0 ≈ .12 by S ≈ 1.15, instead of 1.13. The qualitative conclusion is unchanged.
+
+**Verdict.** Correct. The remaining-core budgets on s > 1.10 relax from (.14, .10, .12) to (.22, .14, .17). This is still conditional, and no cost changes.
+
+## Addendum 2 (2026-12-29): #121 commit 4a781f8 (Mellin–Poisson core cap below K = 2)
+
+**Claim.** A smoothed lemma (3) bounds the error by P^{K/2+o(1)}·√(c g). Combined with the switches of 1e111e7, it gives a finite pointwise cap on every full core box for each fixed K_* < 2: 128/E², with E = 2 − K_*. The tabulated caps are 740 / 1250 / 1783 / 8889 / 222223.
+
+**Verdict: correct as far as checked.** I checked the exponent bookkeeping completely. The analytic lemma I checked in structure; its stationary-phase uniformity is standard but was not re-proved line by line.
+
+**Lemma (3), re-derived.**
+- **Mellin step.** ψ((N − xyz)/P) = F(log(xyz/N)) with F(u) = ψ(T(1 − e^u)), T = N/P. This gives |φ(t)| ≪ T^{−1}(1 + |t|/T)^{−j}. ✓
+- **Poisson in z mod M.** The h = 0 term is the exact main term, because W ≡ 1 on the active range. ✓
+- **Low frequencies.** For t ≤ kC/M every h ≠ 0 is nonstationary, which is (6). ✓
+- **Stationary phase.** Size check: I_h/M ≈ (C/M)·√(2π/t) = √t/(√(2π)·h) at h = tM/(2πC). The leading coefficient matches (7). A quadrature of ∫W(s)e^{it(log s − s)} gives relative errors .0035 at t = 200 and .00088 at t = 800, consistent with 1/t corrections. ✓
+- **Congruence step.**
+  - The phase is e_b(h n0 x̄ ȳ) = e_b(a·l) with a = x̄ and l = n0 h ȳ, and the DFT norm is √b. ✓
+  - Within a class l, (b/g) | (h1y2 − h2y1), so the log-ratio frequencies are spaced by ≫ (b/g)/(BH). ✓
+  - Equal ratios have multiplicity energy ≪ BH log. ✓
+  - With the mean value (8), this gives (10) and (11). ✓
+- **Arithmetic of (12).** With H = Ubc/C:
+
+  (√U/H)·√b·√(A(U + A/b))·√(BH(U + BHg/b)) = U·√(ABC/c)·√((1 + A/(bU))(1 + Bcg/C)).
+
+  The hypotheses C ≥ c*·max(A, B) and U ≥ kC/M bound the two brackets by O(c) and O(cg). This gives U·√(ABC·cg). The dyadic t-sum against φ then gives √N·√(cg). ✓
+- **Why the hypothesis is needed.** C ≥ max(A, B) is exactly what makes √(ABC) at least the generic bilinear size √(AB·max(A, B)), so the bound is not implausible.
+- **Numerical sanity check.** With M = 1, A = B ∈ {100, 200, 300} and random ±1 coefficients, the observed error is ≤ .007·√N. This is not adversarial and is not evidence for the asymptotic claim.
+
+**Levels.** Exact checks:
+- **Case (i), one-root, v progression mod d.** The error is Σ_d √N·√gcd(N, d) ≪ D0·√N·τ(N), which requires λ0 < 1 − K/2. ✓
+- **Case (ii), switched.** The error is √N·D^{3/2}, which requires λ < (2 − K)/3. M = bc ≤ P^{1/6} holds. ✓
+- **Harmonic and direct regions.** The margins are w_c − λ and 1 − K/2 − w_c/2 − λ_d. ✓
+- **Margin table.** Exact (one-root, Poisson, harmonic, direct):
+
+  | K_* | margins |
+  |---|---|
+  | 1.68 | .005 / .004 / .003 / .0025 |
+  | 7/4 | .005 / .005 / .005 / .0025 |
+  | 1.79 | .005 / .0045 / .003 / .003 |
+  | 1.90 | .005 / .005 / .005 / .0025 |
+  | 1.98 | .001 / .001 / .001 / .0005 |
+
+  The caps are 739.6 / 1250 / 1782.1 / 8888.9 / 222222.2, which round up to the stated values. ✓
+- **General E.** The margins are E/6, E/8, E/12, E/12, and the cap is 128/E². ✓
+- **Exhaustiveness.** With Q ≥ R, either V ≥ Q (case (i)), or Q ≥ V with w ≥ w_c (switched) or w < w_c (direct). ✓
+- **Companion.** It runs and reproduces its outputs.
+
+**Gaps.**
+- **Ceiling.** This cap is still an upper-sieve constant. In the switched region λ < (2 − K)/3 ≤ 1/9, so 8t/λ² ≥ 4·81 = 324 at every K ≥ 5/3. In case (i), 2/λ0 ≥ 12. Gap 2 is therefore unchanged: no route to 2.05.
+- **Scope.** The lemma covers only C ≥ max(A, B), so it adds nothing in the regime where the largest variable is not progressed.
+- **Effectivity.** No effectivity, and no uniformity as K → 2.
+
+**Effect on the record.** The record now has a finite pointwise core cap on every compact subband of [5/3, 2). It is not usable in the closing certificate. Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
