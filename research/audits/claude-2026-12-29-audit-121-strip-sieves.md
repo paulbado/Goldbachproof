@@ -1,0 +1,181 @@
+# Audit: PR #121 commits 8b25d98, 586486c, a5a2f13, 1e111e7 (row-permutation obstruction, reciprocal strip, mixed Fourier strip, switched core cap)
+
+- **Author (lane):** Claude Code
+- **Date:** 2026-12-29
+- **Base commit:** main 6ecb2d8f64d9ebcf1093284b18b9f3e898374d4a; #121 head 1e111e7 (audited commits 8b25d98, 586486c, a5a2f13, 1e111e7); previous Claude audit #153 head 1ac0f4d
+- **Task ID:** issue #1 / Mur II (Wall II) / Lemma Omega: fixed-height pair-incidence caps
+- **Status:** audited. All four notes are **correct as far as checked**. One minor wording fix is noted for 586486c. Every displayed exponent margin, cap, debit and gap reproduces in exact rational arithmetic (companion `.py`). The three analytic notes are genuinely pointwise: they hold at every N. Their caps (19 to 320000) are far above the 2.05 needed. I also show that the methods used cannot reach 2.05 even with an ideal sieve level. No cost number changes. Wall II, Lemma Omega and Goldbach remain **open**.
+- **Assumptions:** the inputs of the audited notes.
+  - **Standard tools.** Vaaler's approximation with its Fejér majorant, the van der Corput shift inequality, Kusmin–Landau, the second-derivative test, Burgess (prime modulus, any r), Selberg's Λ² sieve, PNT and Mertens are standard.
+  - **Unopened links.** I did not open the Graham–Kolesnik excerpt, the Elkies notes or the Vaaler-lemma papers linked in the notes. The statements used are the textbook ones.
+  - **Previous results.** The a09d78d / 923a208 certificates (D0, I2, h = .93 clipping) are taken as audited in #153.
+- **Dependencies:** the four notes on PR #121; audit #153. Companion: `claude-2026-12-29-audit-121-strip-sieves.py`, which does exact rational checks of every table, plus a quadrature of the cell masses. I also ran the four ChatGPT companions. They reproduce their stated outputs (P = 10^6 diagnostics included).
+
+## Statement (what is claimed)
+
+1. **8b25d98: relaxation obstruction.** At a genuine previous-rank-eligible height N0 ∈ [1.01X, 1.04X], the actual high-factor rows can be swapped at O(π(P)) positions. Each swap is residue-preserving mod p and capacity-preserving. The swaps preserve the low-strip field exactly, all residue-class multisets, the H++ aligned dyad counts at N0, and every height-average/mean-square/prior-residue estimate up to O(m P^{1/6}). Yet they force V_0^+, V_16^+, V_32^+ > 3.9 at N0.
+2. **586486c: reciprocal pair strip.** For boxes with Q_iQ_j ≤ P^{1.01}, J_ij(N) ≤ (2/λ + o(1))H_ij at every N, with λ = .105 / .095 / .060 according to the K-band. Theorem B is conditional: V_rest ≤ .59 / .47 / .53 on the remaining core suffices for Ω.
+3. **a5a2f13: mixed Fourier strip.** A tensor-DFT bilinear bound (4) combined with a signed endpoint difference gives a divisor level λ under the margins (1). Consequences:
+   - a pointwise cap 2/λ up to s ≤ 1.22 (K ≤ 1.68), and up to s ≤ 1.29 when u ≥ .64;
+   - Theorem B, conditional: V_rest ≤ .14 / .10 / .12 on s > 1.10 suffices for K ≤ 1.68.
+4. **1e111e7: switched core cap.** The switched sieve keeps r prime and sieves q and ℓ together. It has cofactor-averaged density (2p − 1)/p², plus a direct region with exact singular-series cancellation. Together these give a finite pointwise cap on every full core box: 1250 (K ≤ 1.68), 6531 (K ≤ 7/4), 320000 (K ≤ 1.79). A finite cap exists for every K_* < 9/5, and the method is obstructed at 9/5.
+
+## Proof or derivation (re-derived)
+
+### 8b25d98: correct (as an obstruction in the stated relaxation)
+
+**Selecting N0.**
+- The low-strip mass is M_low = 4·(7/30)²/2 = 49/450 = .10889, and M_low + √(10⁻⁶ M_low) = .1092 < .110. So fewer than .055m rows carry a low pair. ✓
+- The single-dyad normal marginals (1) come from the large sieve on S(a/q) followed by the dual large sieve over N. Since Q_i ≥ √P, Σ|c|² ≪ m. The violators number O(P²L⁵/m · L) = O(P L⁶) = o(X/L). ✓
+
+**Donor supply.**
+- Burgess with r = 20, length P^{.285} and modulus P gives the saving exponent .285/20 − 21/1600 − .0002 = .000925 > .0007. ✓
+- Multiplicative Parseval gives Σ_s |D_s − D̄|² ≤ max_{χ≠1}|B(χ)|² · Σ A(s)². Here A(s) ≤ 1 + 1.21QR/p and QR > p. ✓
+- This leaves O(pL³P^{−.0014}) bad residues, which is o(m). ✓
+- The donor range (1.15X, 1.694X] and the condition v < √P are correct. ✓
+
+**Swaps.**
+- The inserted dyad count per matched pair is mΔ/.165. The retained count is at most mΔ/.510. The sum is 8.0214 < 8.07. ✓
+- The H++ count allowance is 12/[t(10/3 − 2t)], whose minimum is 216/25 = 8.64 at t = 5/6. The minimum is the relevant direction, so the margin holds. ✓
+- Cauchy gives (1.88 − .49)²/.49 = 3.943 > 3.9. ✓
+
+**Perturbation bounds.**
+- (3) holds because Σ_ij|d_ij(n)| ≤ 12 and μ_ij ≥ P^{−1/6}, so the total is ≤ 144·2m·P^{1/6}. ✓
+- (4) follows from Jensen and translation invariance. ✓
+- At most two changed positions fall in each residue class mod p, so each prior-residue mean moves by O(p/H). ✓
+
+**Remark (not in the note).** The relaxed field is excluded by any finite pointwise per-box cap.
+- On a matched box the relaxed count is about mΔ/.165, while H_ij = mA_iA_j ≈ mΔ²/(t_it_j). So J̃/H ≈ t_it_j/(.165Δ) ≈ 3.9L → ∞.
+- The matched boxes have s = 1.38 and w = K − s ≈ .287 ≥ .09, with larger exponent ≥ .705. They lie in the middle region of 1e111e7 Theorem A, whose cap is 8t/λ² ≤ 8·.87/.08² ≈ 1088.
+- So 1e111e7 (if correct) rules out this countermodel for log P > ~280. This confirms the note's diagnosis: the gap is about position, not averages. The response must be a pointwise, divisibility-sensitive estimate, and the three later notes are of that kind.
+
+### 586486c: correct, with one minor wording fix
+
+- **Floor count (3).** This is exact: v = b + dw, with half-integer endpoints and density 1/d also when gcd(d, N) > 1. ✓
+- **Sawtooth phase.** The phase is e(kY/(dqr) − kN q̄ r̄/d). ✓
+- **Wording fix.** The Fejér error majorant in Vaaler's lemma has coefficients O(1/H), not O(1/k). The weaker statement in the note is still true and harmless here, because 586486c never uses the 1/H refinement. a5a2f13 states it correctly.
+- **§2 shift bound, regime structure.**
+  - The q-phase from q̄c̄ is removed by the Cauchy step itself, since |α_q| ≤ 1. The β_j do not depend on q.
+  - f_h(q) = C/q with |C| ≍ kYh/R² = FdQh/R. So f′ ≍ Fdh/(QR) and f″ ≍ Fdh/(RQ²). ✓
+- **Regime 1 (Kusmin–Landau, c0 < 1/2).** This gives L[d/R + Q^{−1/2} + 1/F]. ✓
+- **Regime 2.** With H = (Q²/a)^{1/3}, a = Fd/R, the three terms are (a/Q²)^{1/3}, (a/Q²)^{1/3} and (aQ)^{−1/3}. The last is ≤ the first iff a ≥ √Q. ✓
+  - H ≤ R/d iff F ≥ Q²d²/R². This holds since K − s − λ ≥ .55 > 2(t − u) + 2λ. ✓
+- **Bound (5).** The triangle inequality over d classes gives (5). ✓
+- **σ table.** Exact: .119 / .109 / .0731667, with margins .004 / .004 / .0031667. ✓
+- **Wide-strip margins.** .00625 / .0056667 / .0048333 / .0075 / .0023333, and both H-conditions hold. ✓
+- **Selberg sieve.** G(z) ~ log z, so J ≤ PA_iA_j/log z = (2/λ)H_ij. The caps are 19.048 / 21.053 / 33.333. ✓
+- **V_E.** V_E ≤ (2/λ − 1)²·.0002 = .0651433 / .0804216 / .2090889. ✓
+- **Theorem B.**
+  - The debit (7) is .13·(100/3 − 1)·.0002 = 1261/1500000 = .00084067. ✓
+  - The α-argument gives .0002583 > .0002523. ✓
+  - It rests on the #153-audited D0 > .11 and D0 − √(c_B I2/2) > .00018.
+
+### a5a2f13: correct
+
+- **Mixed bound (4).**
+  - The splitting x_q y_r/M = i j/M + (iζ + jξ + ξζ)/M is exact. The three remainder phases are in [0,1), so the series coefficients sum to ≤ e^{6π}. That is a constant, but a large one (~1.5·10⁸), so no explicit P is in reach.
+  - The tensor matrix e(ij/M)·e(−cab/m) has operator norm √(Mm), since c is a unit mod m.
+  - The cell occupancies are O(1 + Q/(Mm)) and O(1 + R/(Fm)).
+  - Expanding the product gives exactly Fm/(QR) + 1/R + 1/Q + 1/(Fm). ✓
+  - This is an elementary double-large-sieve-type bound. The note claims no novelty and that is right.
+- **Signed difference.** ∂_Y S_k = (2πik/(dQR))·S_k(Y; Q/q, R/r), and the modular phase does not depend on Y. So the main polynomial gains min(1, k/T), while the Fejér majorant is charged 1/H. ✓
+- **Four exponents.** Each was re-derived:
+  - constant term: P^{1−η};
+  - spacing term: s + λ − u/2;
+  - increasing term: Fm ≤ kN/(QR) and Σ w_k√k ≪ √H, giving (K + s − 1 + η + 3λ)/2;
+  - decreasing term: g ≤ gcd(d,N)·gcd(d,k) (valuations), the three gcd sums, and Σ_d √(gcd(d,N)/d) ≪ √D·τ(N), giving s + (1 − K + λ)/2.
+  
+  ✓
+- **Theorem A table.** Exact margins:
+  - [.079, .003, .1978];
+  - [.102, .0025, .2093];
+  - [.012, .0025, .1143];
+  - [.005, .012, .1008];
+  - [.055, .002, .1508];
+  - [.022, .0025, .0393] (u ≥ .64).
+  
+  K − s − λ > 0 throughout. The caps 28.17 / 41.67 / 52.63 / 80 / 80 / 250 are correct. ✓
+- **Theorem B.**
+  - Every cell margin is positive. The minimum is .0015 at cell (1.02, 1.04). The first cell, (1, 1.02) at λ = .1, uses the 586486c shift margins, with minimum .00483. ✓
+  - The cell masses are below the bound (b−1)² − (a−1)². Quadrature gives .000390 / .001129 / .001813 / .002447 / .003035, against bounds .0004 / .0012 / .0020 / .0028 / .0036.
+  - C_E = 132275821/2165358000 = .0610873 (exact match). ✓
+  - The gaps are .002078 / .001405 / .001501, all > .0013. ✓ The K-derivatives are ≥ .547 > 0. ✓
+- **Cost of the trade.** C_E is about half of D0, so the remaining-core targets fall from .59/.47/.53 to .14/.10/.12. This is a trade, not a gain.
+
+### 1e111e7: correct as far as checked
+
+- **§2 local densities.**
+  - For p ∤ N, ρ_p = 2 − 1_{p|v}. For p | N, ρ_p = 1 + (p − 1)1_{p|v}. Both average to (2p − 1)/p. ✓
+  - The indicator expansion has Σ|a_h| ≤ 3^ω, and the harmonic sum over h | v carries an O(1/V) error. ✓
+  - The 1 + g(p) = (1 − 1/p)^{−2} identity makes the singular series exactly 1, so G(z) ~ ½ log² z. ✓
+- **§3 root assignment.** I checked that it is disjoint and exhaustive:
+  - primes of d_N are assigned to a exactly when p | v;
+  - primes of d/d_N dividing v are forced into c;
+  - the others go to b or c, with distinct roots.
+  
+  Further checks:
+  - β = (N/a) c̄ r̄ h̄ (mod b) is correct, since N·ā ≡ N/a.
+  - b is coprime to N, so m = b/gcd(b, k).
+  - The floor (4) has d r h = abc·r·h. ✓
+- **§3 four error exponents.**
+  - spacing: x + λ − min(u, w)/2;
+  - increasing: K/2 + λ and (K + x − 1 + η + 3λ)/2;
+  - decreasing: (3x − K + 3λ)/2.
+  
+  All four re-derived. ✓
+- **§6 reduction.** min(u, w) is reduced to min(1.25 − K + t, 1 − K/2) using t ≥ u. ✓
+- **§6 table.** Exact, with t = s0/2 the worst case:
+
+  | K max | old min | middle margins [w−λ, t−λ, spacing, 1−K/2−λ, high-freq, last] | direct | caps (old, middle, direct) |
+  |---|---|---|---|---|
+  | 1.68 | .005 | [.01, .53, .08, .08, .0045, .115] | .015 | 80, 1250, 800 |
+  | 7/4 | .0025 | [.01, .575, .075, .09, .002, .1125] | .0125 | 250, 6530.6, 987.7 |
+  | 1.79 | .0015 | [.01, .595, .055, .1, .002, .1025] | .0075 | 1000, 320000, 987.7 |
+
+  The stated caps 1250 / 6531 / 320000 are the maxima. ✓
+- **§5 singular-series cancellation.**
+  - S(vN) = 2C₂ ∏_{p|vN, p>2} (p − 1)/(p − 2). ✓
+  - The identity S(N) c_N ∏_{p∤N, p>2} (1 + 1/(p(p − 2))) = 1 holds factor by factor. At p = 2 the factor is 2·½. Every odd p gives (p − 1)²/(p(p − 2)), and these multiply against C₂ to give 1. ✓
+  - The companion's harmonic means (.99997 to 1.00004) agree.
+- **Upper enclosure.** The enclosure is valid. q is enlarged to all integers in the v-range, ℓ ≤ z and ℓ | N are discarded at O(z + log N), and q > √P > z survives the sieve.
+- **Theorem B endpoint.** At K = 9/5 and t = u = .6, both the old high-frequency margin (3 − K − s)/2 and the middle margin (3 − 2K + t)/2 vanish. ✓
+- **Relation to #153 Addendum 1.** That addendum's cap ≍ 8/(1 − β)² holds only in the range max(Q, R) ≥ N P^{−1+ξ}. 1e111e7 averages over v instead and covers the whole core with w ≥ w_c. So it is an extension, not a restatement.
+
+## First unsupported estimate / gaps
+
+1. **No cost change.** In this cycle no pointwise estimate reaches the closing targets:
+   - a09d78d needs an aggregate cap of 2.05;
+   - 586486c Theorem B needs .59 / .47 / .53;
+   - a5a2f13 Theorem B needs .14 / .10 / .12.
+   
+   MV + H++ stays at 3.244 (3.121 after #150), F at 3.008, and the budget at 7/6.
+2. **Structural ceiling of these sieves (new quantification).** Every cap here is an upper-bound Λ² sieve constant. The methods cannot reach 2.05 even with an ideal level:
+   - **One-root sieve (586486c, a5a2f13).** At level P^λ the cap is 2/λ. Reaching 2.05 needs λ ≥ .976, i.e. a divisor level P^{.976} for {N − qrv} with ℓ ≤ P at fixed N. The present margins force λ ≤ .105.
+   - **Switched two-form sieve (1e111e7).** The cap is 8t/λ² with t ≥ 1/2. Even at the absolute level λ = 1 (the q-interval has length ≤ P), the cap is ≥ 4 > 2.05. The constraint 1 − K/2 − λ > 0 also gives λ < 1/6 at K = 5/3. With t ≥ .61 in the middle region, the cap is then ≥ 8·.61·36 ≈ 176.
+   
+   So the 2.05 target cannot come from any of these sieves. It needs either an asymptotic evaluation of J_ij(N) (both q and the label prime, i.e. a two-prime count, which runs into parity) on the aggregated high-product groups, or an aggregation that pays the large per-box caps only on boxes of tiny model mass. This sharpens the "next action" of 1e111e7: keeping q prime inside an upper sieve still yields only an upper-sieve constant ≥ 2/λ.
+3. **First unsupported estimate (unchanged).** A uniform bound V_rest^+(N) ≤ c at every fixed N on the high-product core, for example s > 1.10 at K ≤ 1.68 with c ≤ .10 to .14. Nothing in the record gives a constant below the sieve ceilings above.
+4. **Effectivity.** No explicit starting P. The mixed bound carries an e^{6π} constant.
+
+## Quantitative gain (or quantified obstruction)
+
+- **New pointwise record.** Caps now hold at every N:
+  - 19.05 on s ≤ 1.01 (586486c);
+  - 28.17 on s ≤ 1.10 and 80 on s ≤ 1.22 (a5a2f13, K ≤ 1.68);
+  - a finite cap on the whole lower-band core: 1250 (K ≤ 1.68), 6531 (K ≤ 7/4), 320000 (K ≤ 1.79), and finite for every K_* < 9/5 (1e111e7).
+- **Strip debits.** .00084 (s ≤ 1.01) and .0611 (s ≤ 1.10).
+- **Obstruction.** 8b25d98 shows that average-type information is insufficient. Its relaxed field has J̃/H ≍ L, so it is excluded by 1e111e7's finite cap.
+- **Ceiling.** The sieve ceilings in gap 2 (2/λ ≥ 2, and 8t/λ² ≥ 4) show that no refinement of these levels alone can give 2.05.
+- **Costs unchanged.** MV + H++ 3.244 / 3.121, F 3.008, budget 7/6.
+
+## Next action
+
+1. **Mass-weighted aggregation has a hard limit near s ≈ 1.13.** I extended a5a2f13's cell scheme with step .005, the largest λ allowed by (1) at slack .0015, weight .25 and mass bound (b−1)² − (a−1)². The cumulative debit C_E(S) is:
+
+   | S | 1.10 | 1.12 | 1.14 | 1.16 | 1.18 | 1.20 | 1.22 |
+   |---|---|---|---|---|---|---|---|
+   | C_E(S) | .059 | .090 | .132 | .185 | .255 | .346 | .470 |
+
+   D0 ≈ .114 to .121, so the debit alone exhausts the whole Ω margin by S ≈ 1.13, even if V_rest = 0. The weight s/2 − .31 grows above .25 for s > 1.12, which only makes this worse. Direct charging of the mixed caps therefore cannot go much beyond a5a2f13's s ≤ 1.10. The high-product core needs caps of order 1, not better levels.
+2. **Asymptotic, not upper-sieve, counts on high-product groups.** On high-product groups where v is long (w large), an asymptotic for Σ_ℓ prime #{qr | N − ℓ} with q, r prime could be attempted. This would mean BV-type equidistribution of ℓ ≡ N mod qr summed over q, r, with the modulus qr above P. That is exactly where the large-modulus barrier sits. Any such claim must be checked against that barrier.
+3. **No manuscript change proposed.**
