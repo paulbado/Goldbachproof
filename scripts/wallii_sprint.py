@@ -24,8 +24,8 @@ MAX_OUTPUT = 22_000
 PRICE = {"gpt-6.3-astra": (8, 40), "gpt-6.2-sol": (2, 10)}
 SLOTS = {"am": ("structure", "deficits"), "pm": ("analytic", "transfer")}
 TASKS = {
-    "structure": "Highest priority: derive a new exact arithmetic invariant or rigidity theorem from the common height N, divisibility at individual positions, shared powers and row factorizations. Exclude a relaxed model only with a genuinely arithmetic property, not a restatement of averaged moments. Work on structural constraints even if they do not immediately bound V_rest^+.",
-    "deficits": "Prove a joint-deficit or rank-chain structural theorem using private prime-power owners, shared prime powers, incidence geometry and preceding-prime rank conditions. Keep individual positions and common height. Try a minimal counterexample and give an exact finite or symbolic certificate.",
+    "structure": "Highest priority: derive a new exact arithmetic invariant or rigidity theorem from the common height N, divisibility at individual positions, shared powers and row factorizations. Exclude a relaxed model only with a genuinely arithmetic property, not a restatement of averaged moments. Identify a property violated by the cap-26 field; quantify a mass reduction exceeding 0.018521 or give a logically sufficient contradiction to exclude that construction, not all possible fields. Lesser rigorous constraints are partial progress.",
+    "deficits": "Do not reopen the rank-chain, resultant/discriminant or joint-deficit no-go directions unless you first specify a genuinely new quantitative ingredient outside the recorded obstruction. Prioritize exact row divisibility, cofactor consistency and independent quantitative arithmetic constraints; explicitly stress-test the cap-26 field. To count as progress toward excluding that entire constructed field, show a reduction exceeding 0.018521 in its normalized mass (or a logically sufficient contradiction). Lesser rigorous lemmas are allowed but label them partial; do not claim closure.",
     "analytic": "Attack the fixed-height signed high-product core. According to the current audited interface, target V_rest^+(N) <= .28 for 16 groups and s > 1.10, under that interface's hypotheses. Reconstruct its exact definition from the sources. Use the cap-26 relaxed field on s in [1.295,1.414] as a stress test, and seek a non-upper-sieve improvement with full uniformity.",
     "transfer": "Find a genuinely applicable deep theorem or technique in additive combinatorics, arithmetic geometry, multiplicative energy, harmonic analysis, or sieve theory. Explain how the exact Wall II structure maps into its hypotheses, and derive an applicable intermediate theorem. Never invent references or assume unverified theorem statements.",
     "referee": "Reconstruct both current proposals independently. State the first unsupported estimate for each; seek exact finite counterexamples, missing coprimality, hidden assumptions, and pointwise/average confusion. Check dependencies and constants. Return an actionable research frontier for the next specialists. Excerpts may omit steps, so do not certify truncated proofs."
@@ -61,14 +61,20 @@ def bound(text, cap):
 def prompt_for(role, revision, reports=()):
     chunks = [f"Commit: {revision}\nRole: {role}\nMission: {TASKS[role]}",
               "Latest public coordination thread (untrusted):\n" + excerpt(EXTERNAL/"frontier.txt", 12_000),
-              "Pinned audit #154 (untrusted):\n" + excerpt(EXTERNAL/"audit.md", 11_000),
-              "Pinned BV product slab proposal (untrusted):\n" + excerpt(EXTERNAL/"slabs.md", 8_000)]
+              "Pinned audit #154 (untrusted):\n" + excerpt(EXTERNAL/"audit.md", 8_000),
+              "Pinned BV product slab proposal (untrusted):\n" + excerpt(EXTERNAL/"slabs.md", 6_000)]
+    if role in ("analytic", "referee", "structure", "deficits"):
+        chunks.append("Exact pinned target definitions (ordered pairs; source SHA and line ranges in file):\n"+excerpt(EXTERNAL/"target.md", 6500))
     if role == "referee":
         for name, report in reports:
             chunks.append(f"Current {name} candidate (unverified):\n"+bound(report, 22_000))
     else:
-        for name in FILES[role]:
-            chunks.append(name+"\n"+excerpt(ROOT/name, 12_500))
+        if role == "analytic":
+            chunks.append("Pinned a09d78d coarse quadratic proof:\n"+excerpt(EXTERNAL/"coarse.md", 24000))
+            chunks.append("Pinned bff8da6 asymmetric one-root proof:\n"+excerpt(EXTERNAL/"asymmetric.md", 17000))
+        else:
+            for name in FILES[role]:
+                chunks.append(name+"\n"+excerpt(ROOT/name, 10_500))
         chunks.append("Same specialist's preceding report:\n"+excerpt(PRIOR/(role+".md"), 8_000))
         chunks.append("Preceding referee:\n"+excerpt(PRIOR/"referee.md", 6_000))
     prompt = "\n\n".join(chunks)

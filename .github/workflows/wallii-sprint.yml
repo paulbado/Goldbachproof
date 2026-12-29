@@ -8,7 +8,7 @@ permissions:
   actions: read
   issues: read
 concurrency:
-  group: goldbach-api-research
+  group: wallii-specialist-sprint
   cancel-in-progress: false
 jobs:
   research:
@@ -40,15 +40,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          set -euo pipefail
           mkdir -p .sprint-prior .sprint-evidence
-          last=$(gh run list --workflow wallii-sprint.yml --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-          if [[ -n "$last" ]]; then
-            gh run download "$last" --name "wallii-sprint-$last" --dir .sprint-prior || echo "Previous artifact unavailable"
-          fi
+          mkdir -p .sprint-prior/memory
+          while IFS= read -r last; do
+            [[ -n "$last" ]] || continue
+            tmp=$(mktemp -d)
+            if gh run download "$last" --name "wallii-sprint-$last" --dir "$tmp"; then
+              for role in structure deficits analytic transfer referee; do
+                if [[ ! -s ".sprint-prior/memory/$role.md" && -s "$tmp/memory/$role.md" ]]; then
+                  cp "$tmp/memory/$role.md" ".sprint-prior/memory/$role.md"
+                fi
+              done
+            fi
+            rm -rf "$tmp"
+          done < <(gh run list --workflow wallii-sprint.yml --branch main --status completed --limit 5 --json databaseId --jq '.[].databaseId')
+          for role in structure deficits analytic transfer referee; do
+            [[ -s ".sprint-prior/memory/$role.md" ]] || echo "No previous report for $role"
+          done
           gh api --paginate "repos/$GITHUB_REPOSITORY/issues/1/comments?per_page=100" --jq '.[] | .body' > .sprint-evidence/all-comments.txt || echo "Coordination thread unavailable"
-          tail -c 30000 .sprint-evidence/all-comments.txt > .sprint-evidence/frontier.txt
+          tail -c 12000 .sprint-evidence/all-comments.txt > .sprint-evidence/frontier.txt
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/research/audits/claude-2026-12-29-audit-121-strip-sieves.md?ref=8c6b40ec11b6f235e2ebbdedc461af6e0ff1e374" > .sprint-evidence/audit.md || echo "Pinned audit unavailable"
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/research/proposals/chatgpt-2026-12-29-wall-II-BV-product-slabs.md?ref=06834b7f5d9f3311852b97f2cd101d49e1653a98" > .sprint-evidence/slabs.md || echo "Pinned slab note unavailable"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/research/proposals/chatgpt-2026-12-29-wall-II-coarse-quadratic.md?ref=06834b7f5d9f3311852b97f2cd101d49e1653a98" > .sprint-evidence/coarse.md
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/research/proposals/chatgpt-2026-12-29-wall-II-asymmetric-one-root.md?ref=06834b7f5d9f3311852b97f2cd101d49e1653a98" > .sprint-evidence/asymmetric.md
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/research/proposals/chatgpt-2026-12-29-wall-II-BV-short-cofactor-tail.md?ref=546c4e6da441d5abd3f2254544c60acfcf23e1c7" > .sprint-evidence/endpoint.md
+          {
+            echo "a09d78da9426a62b25f0212d32ae35d73a8247c4: coarse-quadratic lines 14-41:"
+            sed -n '14,41p' .sprint-evidence/coarse.md
+            echo "bff8da6a9f93b6e170eae223ba3598f4745a7c9d: asymmetric-one-root lines 43-57:"
+            sed -n '43,57p' .sprint-evidence/asymmetric.md
+            echo "546c4e6da441d5abd3f2254544c60acfcf23e1c7: proposed cutoff delta=1/3000; independent review pending, no claim central hypothesis is proved."
+          } > .sprint-evidence/target.md
+          grep -q 'V_B\^+' .sprint-evidence/target.md
+          grep -q 'V_(B,rest)' .sprint-evidence/target.md
       - name: Validate campaign (no API)
         if: steps.gate.outputs.active == 'true'
         run: |
