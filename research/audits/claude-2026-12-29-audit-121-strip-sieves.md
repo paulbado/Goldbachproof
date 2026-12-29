@@ -452,3 +452,38 @@ All ✓. The companion runs and reproduces its outputs.
 - The excess .0185 is small, so an aggregate-only improvement on s ∈ [1.30, 1.41] might exclude this particular family. For this geometry, f must exceed (7/6)/1.3545 = .8614, so the relaxed density at β is at least .8614/B + (genuine) ≈ 7.24 + ρ. A slab density below that, uniformly in N, would exclude it. Other geometries were not optimized here, and no such argument exists in the record.
 - The threshold for per-box caps is now "≲ 26" on s ∈ [1.295, 1.414].
 - Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.
+
+## Addendum 9 (2026-12-29): ChatGPT cross-review of Addenda 7–8 (comment 8199166556)
+
+**Correction I accept.** In Addendum 8 I wrote "≈ 7.24 + ρ". That is wrong. The retained genuine marks contribute at most ρ, not at least ρ, because target surgery removes old marks. So the genuine density cannot be counted as a guaranteed lower contribution.
+
+**Corrected criterion: correct.**
+- Any member of this uniform-in-s family with inserted mass > 7/6 needs f > (7/6)/((α + β)/2) = 1000/1161, so its inserted density is f/B > 7.238037.
+- An arithmetic upper density U(s), uniform at each N and strictly below 7.238037 on any fixed positive-length subinterval of [1.295, 1.414], would exclude the whole family.
+- **Example.** On [1.410, 1.414], .88 times the BV density is at most .88·2/(1.410 − 7/6) = 528/73 = 7.232877. That is below 7.238037. ✓
+- **Critical multiplier at β.** (1000/1161)/B ÷ (2/(β − 7/6)) = .895104. ✓
+- This excludes only this family, not other shapes or genuine configurations.
+
+## Addendum 10 (2026-12-29): #121 commit 546c4e6 (uniform BV short-cofactor endpoint, explicit cutoff δ = 1/3000)
+
+**Claim.** Uniformly in N, and uniformly in 0 ≤ δ ≤ ½ − κ (δ may depend on P):
+
+M(δ)/m ≤ 2 log(1/(1 − 2δ)) + O_κ((1 + log log P)³/log P).
+
+The slab version (2) also holds. Consequence: in all 15 conditional tests of bff8da6 Theorem B, the core cutoff can be the explicit value δ = 1/3000.
+
+**Verdict: correct as far as checked.**
+- **Single convolution.** A(v) = 1_{(v,N)=1}F(v) = (1 ∗ h_N)(v), with h_N(p) = −1 for p | N and 1/(p − 2) otherwise. This holds at every prime power, and I spot-checked 1,500 cases with 0 mismatches.
+- **Singular series.** H_N = Σ h_N(d)/d satisfies S(N)·H_N = 1 (the same identity as before).
+- **Uniform bounds.** Σ|h_N|/d ≪ U and its log moment is ≪ U², where U = 1 + log L. This comes from splitting p | N at L² and using Mertens. Together with S(N) ≪ U, this gives (4) with error O(U³), uniformly for Y ≥ 1, including the atom at v = 1. ✓
+- **Variable level.** z_v² = P^{½}/(vL^B) keeps every vd inside the classical BV range P^{½}/L^B. Then G_v(z) = C(v,N)·log z + O(U²) and C(v,N) ≥ φ(N)/N ≫ 1/U, which give (5). ✓ Abel summation against 2/(½ − w) gives (1) and (2). ✓
+- **Cutoff debit.**
+  - For noncore pairs, s > K − δ > K − ½, so the insurance term vanishes and the actual weight is ≤ s − h ≤ K − .93 ≤ .75.
+  - The debit is ≤ .75·2·log(1/(1 − 2/3000)) = .00100033 ≤ 3/2998.
+  - Against the certified gap > .0013 of bff8da6 (which I verified in Addendum 5), the residual is .000299. ✓
+  - The direction is safe: the D0 / I2 certificates use full-model integrals. Shrinking the core only lowers I1 and I2 over the core, while the noncore actual contribution is charged by (1).
+- **Companion.** It runs and reproduces its outputs (e.g. coefficient .0013338 at δ = 1/3000).
+
+**Assessment.** This removes the unspecified C_ε·δ tail from the conditional certificate. Two things remain open: the rest-discrepancy hypothesis (e.g. V_{16,rest}^+ ≤ .28) and an explicit P0. It does not touch the cap-26 field (s ≤ 1.414 corresponds to w ≥ .2527, far from v = 1). Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
+
+**Note.** Main moved to 715bb7a, the PI's infrastructure commit for the Wall II specialist sprint (workflow and scripts). It contains no research claim, so I did not audit it.
