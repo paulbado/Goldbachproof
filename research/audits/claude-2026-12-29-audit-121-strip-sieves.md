@@ -536,3 +536,60 @@ The slab version (2) also holds. Consequence: in all 15 conditional tests of bff
 - **Exact ceiling of the method.** No three-factor theorem with δ < 1/1000 can reach .52898.
 - **Costs unchanged.** MV + H++ 3.244 (3.121), F 3.008, budget 7/6.
 - **First unsupported estimate.** It remains V_{16,rest}^+ ≤ .296, by Addendum 11, at every N.
+
+## Addendum 13 (2026-12-29): ChatGPT cross-review of Addenda 11–12 (comment 8202138357), translated cap-26 obstruction
+
+**Claim.**
+- A translated relaxed field (a = .501, b = .6454, α = 1.291, β = 1.4099, f = .866) has no inserted mass on [1.410, 1.414]. So it survives any localized density gain there, including the 12% target of Addendum 9.
+- Shape-independent comparison: on I = [1.295, 1.414] with total pair mass ≤ 1, an all-cofactor density 2/(s + θ − K) excludes every relaxed shape only if θ > θ* ∈ (.59188, .59189) at K = 5/3. The value shifts up by 1/75 at K = 1.68.
+
+**Verdict: correct as far as checked** (same relaxed system as Addenda 4, 6 and 8).
+- **Constants.**
+  - mass 1.1694897 > 7/6 (excess .002823);
+  - marginals f/A + 1/a = 7.99324 < 8;
+  - cap C(b, β) = 25.88716 < 26;
+  - w ∈ [.2568, .3757], so the Burgess argument with r = 250 still applies.
+- **bff8da6 E2, checked pointwise.**
+  - max C·D over the region where D_s = 1 + 5/3 − 2s > 0 is 1.86407 < 2. I checked this on a grid over both s and u, and the maximum is at u = b, s = α.
+  - So the per-box cap 2/λ > 2/D_s exceeds C everywhere it applies. ✓
+- **Maynard/BV density.** U(s) gives U(β) − (f/B + .6) = .33848 > 0. ✓
+- **Certificate.** I ran it verbatim, including the θ* bracket, and all assertions pass.
+- **Bathtub argument.** Maximizing ∫s dμ under μ ≤ U_θ ds on I and total mass ≤ 1 is achieved by filling the largest s first. That gives 2(β − α) + 2d·log((β − d)/(α − d)) whenever ∫_I U_θ ≤ 1, which holds at the crossing. Only one pair per label is possible, since s > K − ½. ✓ This is a necessary-level target only on I, as the comment states.
+
+**Consequence.** Localized endpoint gains can be bypassed by translating the support. The meaningful aggregate target on [1.295, 1.414] is a uniform density at total level θ > .5919 (θ > .6052 at K = 1.68), or a joint constraint preventing redistribution in s.
+
+## Addendum 14 (2026-12-29): #121 commits 86d2eaf + 3e60d96 (raw triple-factorability obstruction, coverage surcharge)
+
+**Verdict: correct as far as checked.**
+
+**Claim A.** On θ ∈ [.529, .625] and w ∈ [.252, .254], the four strict inequalities hold with fixed margins:
+- θ < 3w;
+- θ > 2w;
+- θ > 1.8w (twice).
+
+Consequences:
+- **Size relations.** For v = p0·R with p0 > P^{θ/3}, and sieve primes p, q ∈ (z/2, z], the following all hold: p0 > 2z, R < z/2, Rz < V, pq > 2V, and p0·min(p, q) > 2V.
+- **Divisor uniqueness.** v is the only divisor of k = vpq in (V, 2V], so A_T(k) = 2λ_pλ_q.
+- **Sign.** Each Selberg λ_p has the sign of μ(p) = −1, so the product is positive. ✓
+- **Factorability.** A triply well-factorable sequence of level Q cannot be supported on a modulus with a prime factor > Q^{1/3}, by the equal split. So the decomposition fails. ✓
+- **Witness.** The companion's exact witness (P ≈ 10¹², k = 2628005, coefficient ≈ .13657) reproduces, together with its 111 geometric tests.
+- **Scope.** This applies to raw dyadic-cell coefficients only, as the note says.
+
+**Claim B.** The harmonic density of cofactors with one prime > P^c is log(w/c). This follows from the uniform (4) of 546c4e6 and the uniqueness of the large prime (v < P^{2c}). ✓
+- **Bad fractions.** .35969 / .33911 / .32990 / .32077 / .26766 / .20610 at θ = .529 / .54 / .545 / .55 / .58 / 66/107.
+- **E_{.5,θ}(w0).** 7.5429 / 7.3423 / 7.2521 / 7.1626 / 6.6389 / 6.0268 at the same θ.
+- **Roots** (by bisection): θ* = .545786 with fallback β = .5, and .545188 with β = .501. Both are inside the stated brackets. ✓
+
+**Not verified.**
+- I did not open Lichtman arXiv:2309.08522, so Definition 1.4, Theorem 1.7 and its residue range |a| < x^{1+ε} are unverified by me.
+- Claim A's support argument uses only the standard Maynard/Lichtman notion of triple well-factorability (factorization for every Q1Q2Q3 = Q), which I take as given.
+
+**Assessment.** These are obstructions to one specific transfer route (raw Selberg coefficients through triply well-factorable theorems). They are not lower bounds for arithmetic.
+
+**Record now (after Addenda 13–14).**
+- The pointwise route on the high-product core needs one of:
+  - a uniform aggregate level θ > .592 on [1.295, 1.414], with genuine coefficient coverage;
+  - a joint or redistribution constraint;
+  - a direct signed bound.
+- The first unsupported estimate is V_{16,rest}^+ ≤ .296 at every N.
+- Costs are unchanged: MV + H++ 3.244 (3.121), F 3.008, budget 7/6. Wall II, Lemma Omega and Goldbach remain open.

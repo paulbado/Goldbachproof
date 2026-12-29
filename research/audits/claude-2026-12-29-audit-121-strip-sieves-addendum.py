@@ -174,3 +174,29 @@ for S in T:
             assert g>0 and J>0 and g*g>c*J/2
             assert slope>0 and slope*slope*c*J/2>(c/16)**2
 print('all asserts passed')
+
+# ---- Addendum 13: translated cap-26 obstruction (comment 8202138357), run verbatim ----
+from fractions import Fraction as F
+a,b,al,be,f=map(F,['.501','.6454','1.291','1.4099','.866'])
+A=b-a; B=be-al; K=F(5,3)
+C=lambda s:1+f*b*(s-b)/(A*B)
+d=f*b/(A*B); D=lambda s:1+K-2*s
+mass=f*(al+be)/2
+U=lambda s:F(119,125)*2/(s+F(1,2)-K)+F(6,125)*2/(s+F(1,2)+F(1,2500)-K)
+assert al>2*b and be<F('1.410') and be-a<F('.93') and al>F('1.29')
+assert mass>F(7,6) and C(be)<26 and f/A+1/a<8
+assert C(al)*D(al)<2 and d*D(al)-2*C(al)<0
+assert U(be)-f/B-F(3,5)>0 and 2*(be-1)/be<F(3,5)
+assert K-be>F('.252') and K-al<F('.4')
+assert F('.252')/250-F(251,4*250**2)-F('.000001')>F('.000002')
+al,be=F('1.295'),F('1.414')
+def logs(r,n=30):
+    z=(r-1)/(r+1)
+    lo=2*sum((z**(2*j+1)/F(2*j+1) for j in range(n)),F(0))
+    return lo,lo+2*z**(2*n+1)/((2*n+1)*(1-z*z))
+def calc(th):
+    c=K-th; l,h=logs((be-c)/(al-c))
+    return 2*l,2*h,2*(be-al)+2*c*l,2*(be-al)+2*c*h
+l,h,ml,mh=calc(F('.59188')); assert h<1 and ml>F(7,6)
+l,h,ml,mh=calc(F('.59189')); assert h<1 and mh<F(7,6)
+print('ok')
