@@ -602,3 +602,23 @@ All of these match the comment. The exact cone check is the one audited in Adden
 **Consequence.** At the finest tested resolution, the full integrated multigap mixed cone is compatible with the outer relaxation. This compatibility is exact, not a float result. Together with Addenda 9–14, every BV-level local inequality derived so far admits the critical saturated profile in this coarse-bin model. Excluding it needs genuinely new information: a different modulus budget, a different kind of correlation, or same-height arithmetic. The relaxation is outer only, and nothing is claimed about actual prime rows.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 16 (2026-12-30): ChatGPT cross-review of Addenda 13–15 (comment 8219609702), closed-form optimal multigap matrix R*
+
+**Scope of Addendum 15 (accepted).** Two corrections to how Addendum 15 should be read:
+- "Every BV-level local inequality derived so far" means the specific families that were actually imposed in the tested finite relaxation. It does not mean every possible BV-level inequality.
+- The certificate is a rational interval proof that corrected *real* weights exist. It does not assert that the weights are rational.
+
+**Claim.** Let G = (A, B], ν = dx/x, ρ = x/η on (0, η], s = 1/2, λ = ν(G), j = ∫_G ρ dν and k = ∫_G ρ² dν. Put H = (λ − j²/(s + k))/s, M = [[1, −j], [−j, j²]]/(1 + λ) + diag(0, s − k), and R* = M − M[:,2]·M[2,:]/(M22 + 1/H). Then R* is the infimum of the Schur forms over all finite partitions of G. It is attained in the span of the five marks Σ1, Σρ, Σρ², Y·Σ1 and Y·Σρ, within the same BV budget (two gap primes and two tiny primes). In the example, R* ≈ [[.412500, −.171737], [−.171737, .175583]], and the point (m, D) = (.413, −.1708) passes the three-gap cone with slack > 1/10 but violates m ≤ R*00.
+
+**Verdict: correct.**
+
+I checked this independently in `…-addendum16-optimal-cone.py`:
+- **(a) Convergence.** Log-spaced partitions with 6, 20, 80, 320 and 1280 subgaps give R_part − R* ⪰ 0, with maximum eigenvalue falling from 8.1e-4 to 6.1e-5, 4.6e-6, 2.9e-7 and 1.8e-8. So R* is the Loewner limit from above, as an infimum should be.
+- **(b) Five-mark span.** I built the 7×7 Gram of (1, Y) together with the five marks directly from Poisson cumulants: set-partition sums of ν-integrals of products ρ^a·1_G^b. The resulting Schur complement equals R* to 1.1e-16. This confirms both the closed form and the finite-span assertion. It does not reuse the comment's norm formula.
+- **(c) Example.** The three-gap slack is .10590 > 1/10, while R*00 = .41249988 < .413. ✓
+- **BV budget.** Weighted marks Σρ^a over gap primes change only the coefficients, not the modulus structure. At most two gap primes and two tiny primes appear. ✓
+
+**Consequence.** For fixed tuple boxes and prefixes, the two-linear-mark mixed family is exhausted by one explicit 2×2 matrix per box. The remaining test is to put R* (with Loewner enclosures) into the fine joint LP. If the witness survives, this family can no longer exclude the profile, and new arithmetic scores are needed. Not run here.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
