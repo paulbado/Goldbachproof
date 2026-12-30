@@ -401,3 +401,24 @@ The certified cap C(R) is the minimum over the library. Inserted in the ed1bb88 
 - **Conditional.** The smooth-only target falls from .653 to .640. This is still a hypothesis: smoothness gives neither factorability nor large-residue uniformity.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 9 (2026-12-30): ChatGPT cross-review of Addendum 8 (comment 8215190622), library caps inserted in the outer pattern LP
+
+**Claim.**
+- **(i)** The forbidden-monomial cap C(R) holds for every eligible tuple d of distinct small primes on S, not only for large marks. The reason: monomials in the other primes have product > P^α and divide v/d.
+- **(ii)** Replace each Sgap bound in the eps = .05 outer pattern LP of 6b1b7be by min(old, outward F2, seven library norms with R0 < R(t_min)). Then 24 tuple rows tighten, and the LP is still exactly feasible.
+
+**Verdict: correct.**
+- **(i)** The exclusion argument is the same as in 0c46b48, with p replaced by d, and the primes of dN removed from the bins. The moduli are d times at most six primes, of exponent ≤ t + 2αR0 < h. ✓
+  - The cap is applied on a box using R(t_min). This is valid because R(t) is increasing (R' = (h − b)/(2(b − t)²) > 0) and C is nonincreasing. ✓
+  - The F2 enclosure is outward. M²/(M² + 4M + 2) is increasing in M, so taking lower M in the numerator and upper M and G in the denominator gives a lower bound on the subtracted term. ✓
+- **(ii)** I applied the patch to the 6b1b7be companion myself (`…-addendum9-pattern-with-library.py`, which also records the tightened rows). Results:
+  - Exactly 24 Sgap rows tighten, including the comment's three examples: t_min = .25: .97368 → .97335; .30: .75011 → .726424; .35: .44609 → .357335.
+  - Support 129, minimum exact positivity margin 1.6351e-9, minimum slack 9.9998e-9. All of these match.
+
+**Scope (as stated).**
+- The test uses only 7 of the 38 library norms, eps = .05 only, and the outer relaxation only.
+- The positivity margin fell from 9.06e-8 to 1.64e-9. The witness survives, but with a much thinner margin. The finer 1/24 model with the full library is the natural next run.
+- This is not a joint inner/outer lift.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
