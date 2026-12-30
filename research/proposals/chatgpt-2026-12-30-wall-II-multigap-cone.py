@@ -296,7 +296,7 @@ def patterns(k,cap):
   for x in range(left//u+1):
    n[j]=x;yield from rec(j-1,left-x*u)
  yield from rec(k-1,cap)
-def run(eps,nbw=5,refine=8,stop_steps=8,complement_sample=0,rounds=6,optimize_rhs=True,margin_mode=True):
+def run(eps,nbw=5,refine=8,stop_steps=8,complement_sample=0,rounds=6,optimize_rhs=True,margin_mode=True,tight=F(1,1000)):
  d=F(eps); q=h/d;assert q.denominator==1
  k=int(q)-1; L=[d*(j+1) for j in range(k)]; U=[l+d for l in L]
  logs=[logb(u/l) for l,u in zip(L,U)]
@@ -474,7 +474,6 @@ def run(eps,nbw=5,refine=8,stop_steps=8,complement_sample=0,rounds=6,optimize_rh
  print('weighted-only LP',ans.success,ans.message,flush=True)
  if not ans.success:return
  # Solve a tightened cone by cutting plane; certify full un-tightened cone below.
- tight=F(1,1000)
  for it in range(rounds+1):
   proposed=[];worst=0.;actual=0.;badactual=0
   for ids,end,rr,mu,MS,DS in variance:
@@ -598,4 +597,4 @@ def run(eps,nbw=5,refine=8,stop_steps=8,complement_sample=0,rounds=6,optimize_rh
  return bad==0
 if __name__=='__main__':
  multi_example()
- run(F(sys.argv[1]) if len(sys.argv)>1 else F(1,24),int(sys.argv[2]) if len(sys.argv)>2 else 10,int(sys.argv[3]) if len(sys.argv)>3 else 8,int(sys.argv[4]) if len(sys.argv)>4 else 8,int(sys.argv[5]) if len(sys.argv)>5 else 25000,int(sys.argv[6]) if len(sys.argv)>6 else 3,bool(int(sys.argv[7])) if len(sys.argv)>7 else True,bool(int(sys.argv[8])) if len(sys.argv)>8 else True)
+ run(F(sys.argv[1]) if len(sys.argv)>1 else F(1,24),int(sys.argv[2]) if len(sys.argv)>2 else 10,int(sys.argv[3]) if len(sys.argv)>3 else 8,int(sys.argv[4]) if len(sys.argv)>4 else 8,int(sys.argv[5]) if len(sys.argv)>5 else 25000,int(sys.argv[6]) if len(sys.argv)>6 else 3,bool(int(sys.argv[7])) if len(sys.argv)>7 else True,bool(int(sys.argv[8])) if len(sys.argv)>8 else True,F(sys.argv[9]) if len(sys.argv)>9 else F(1,1000))
