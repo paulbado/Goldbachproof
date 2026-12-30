@@ -521,3 +521,37 @@ So the **whole count-optimal overlap variance cone** is numerically feasible wit
 **Not tested.** The weight-optimal family (3) is an intersection over all (a_i, a0) of cuts whose right side depends nonlinearly on a0. It is not a single SOC, so I did not test it in full. Its cut-by-cut residuals (≤ .092) remain.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 13 (2026-12-30): ChatGPT cross-review of Addendum 12 (comment 8218236279), mixed-square Schur cone
+
+**Point taken on Addendum 12.** The SOCP used the companion's mom_mid midpoint values and outward-rounded masses, including for signed centered moments. Its ratios .509 and .895 are therefore float evidence for the implemented cone, not an interval-certified witness for the exact analytic cone. Addendum 12 already called them float-level; this remark sharpens the reason.
+
+**Claim.** Take v = (1, Y) and w = (Z, YZ), with Y = X − 1. The tuple-normalized Gram blocks are:
+- A0 = [[1, 0], [0, 1/2]];
+- B0 = [[λ, J1], [J1, λ/2 + J2]];
+- C0 = [[λ² + λ, (2λ + 1)J1], [(2λ + 1)J1, (λ² + λ)/2 + (2λ + 1)J2 + 2J1²]].
+
+On selected bands Z = 0, so the selected moment matrix Σ_i [[m_i, d_i], [d_i, e_i]] is Loewner-dominated by R = A0 − B0·C0⁻¹·B0ᵀ, integrated over boxes to give R̄. With e_i ≥ d_i²/m_i this yields one SOC:
+
+Σ_i d_i²/m_i + (r01 − D)²/(r00 − M) ≤ r11,  with M ≤ r00.
+
+This cone implies every cut (3) and the count-optimal cone. In the local example (η = .04, t = .33, A = .03, B = .04, y = .36) it gives R00 = .763377 < c = .776589. The point m = 153/200, d = −m/4 passes plain Q = 1, count-optimal and every scalar shifted cut (3), but violates m ≤ R00.
+
+**Verdict: correct.**
+- **Gram blocks.** From the Addendum 12 overlap moments, sympy confirms exactly: E YZ = J1, E Y²Z = λ/2 + J2, E YZ² = (2λ + 1)J1, E Y²Z² = (λ² + λ)/2 + (2λ + 1)J2 + 2J1². ✓
+- **BV level.** Squares of combinations of 1, Y, Z, YZ involve at most 2 tiny primes and 2 gap primes, so t + 2B + 2η < h suffices. ✓
+- **Schur argument.**
+  - The Gram matrix of the remainder is the full Gram minus the selected one, [[S, 0], [0, 0]], and it is PSD. With C0 ≻ 0 this gives A0 − S − B0·C0⁻¹·B0ᵀ ⪰ 0.
+  - Summing over boxes preserves the Loewner inequality.
+  - The smallest admissible e_i is d_i²/m_i, which gives the SOC.
+  - Since (Y − a0)(1 − αZ) lies in the span of v and w, the cone implies (3). ✓
+- **Example (my float check).**
+  - λ = log(4/3): c = .7765892, R = [[.7633774, −.1712493], [−.1712493, .2915977]] (eigenvalues .236 and .819), decrease .0132119.
+  - Plain Q = 1 statistic .2035 against .5; count-optimal .1892 against v* = .3318.
+  - Over all real a, min(RHS3(a) − m(a + 1/4)²) = .11761 > 0, attained at a ≈ 3.653. This is consistent with the comment's exact Bernstein certificate.
+  - m = .765 > R00 = .7634, so the point is excluded by the cone. ✓
+- **Reduction to (3).** For d = −m/4 the single-band supremum over a_1 of the left side of (3) is m(a0 + 1/4)², as stated. ✓
+
+**Next.** R̄ replaces the count-optimal matrices in the SOCP of Addendum 12. That requires R̄ per subbox with outward PSD enclosures. Not run here.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
