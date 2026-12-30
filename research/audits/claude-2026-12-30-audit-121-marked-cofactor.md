@@ -139,3 +139,66 @@ The comment also says that Part 3 is a grid LP, not a continuum certificate.
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
 
 **BV reference.** I note the comment's alternative citations (Pascadi 2025 eq. (1.1); Vaughan's notes p. 1). I have not opened them myself.
+
+## Addendum 2 (2026-12-30): #121 6453df3 + 83496d5 (largest-prime stratification, third Dickman band) and 902a47c + 03e06fa (joint continuum lift), with comment 8210879780
+
+### 6453df3: largest-prime stratification
+
+**Claim.** Split the smooth class (largest prime ≤ P^{5/24}) into two parts:
+- "very smooth": largest prime ≤ P^{.13};
+- "middle": largest prime p = P^t with t ∈ (.13, 5/24].
+
+On the middle class, every prime j > p is forbidden. So the gap threshold becomes α = min(t, b − t), and the count cap is F_K(t) together with the K − .5 debit. The very smooth class uses the exact third-band density ρ(w/.13). The new uniform smooth cap is .822408, down from .890711. There is also a hypothetical smooth-only level .653 for the I-band.
+
+**Verdict: correct as far as checked.**
+- **Dickman third band.** ρ on [2, 3] is 1 − log z + ∫_2^z log(u − 1)/u du. The second-order term has z-derivative log(z − 1)/z, which I re-derived. Inclusion–exclusion terminates at order 2 because w ≤ .385 < 3·.13. ✓
+- **Middle class.** e = v/p ≤ p² holds because w < 3t. The density is ρ((w − t)/t). ✓
+- **Forbidden gap.** j | e and P⁺(e) ≤ p force j ≤ p. Also p·j ≤ v. So α = min(t, b − t). ✓
+- **BV moduli.** p, pj and pjj' have at most three primes, hence at most six presentations, and lie within the BV level because β = (.5 − t)/2. ✓
+- **Companion.** It reproduces in 7 s. The bottom-K cell gives .540243 + .282164 = .822408.
+- **Independent check.** My float bathtub quadrature at K = 5/3 gives .53943 + .28013 = .81956, consistent with the certified upper bound.
+- **Conditional part.** θ = .653 gives 1.16532 < 7/6. This is an untested and unproved transfer.
+
+### 902a47c: joint continuum lift
+
+**Claim.** At K = 5/3 there is a single labelled nonnegative measure with w-density ≥ 7.6507 that satisfies simultaneously:
+- the largest-prime, middle, very-smooth and extended-canonical-tuple envelopes, as a disjoint partition;
+- the per-prime count and debit caps for p > P^c and for P^{.13} < p ≤ P^c;
+- the per-tuple count and debit caps.
+
+Both inserted cap-26 profiles (125/17 and 8660/1189) therefore lift. A constant density 10⁶/138159 has count .8613 and weighted mass exactly 7/6. So the local constraints plus the scalar global count and log budget do not force a strict saving.
+
+**Verdict: correct as far as checked.** I audited the code line by line.
+
+**Capacities** are valid lower bounds of the true densities on each box:
+- E(w) is taken at the cell's low end; 1/t at the high end.
+- ρ is evaluated at its largest argument: (wh − tl)/tl, wh/c0, (wh − tl − ul)/ul.
+- The canonical fraction C is bounded above: ρ at its smallest argument, dt2/t2 ≤ (h − l)/l. The t2 range is a superset of [max(ε, c − t1, (w − t1)/3), min(t1, w − t1, c)].
+- The canonical box conditions match the support exactly: t2 < t1, t1 + t2 > c, t1 + t2 ≤ w, w ≤ t1 + 3t2.
+
+**Marginal rows:**
+- F is computed with the lower α and the upper β on each cell.
+- The cell budgets are F·Δt/t_high, which is pointwise valid for constant Lebesgue cell densities.
+- Middle rows include both noncanonical and canonical variables. The weight coefficient K − (wl + wh)/2 is exact.
+- The integer verification covers every positive row.
+
+**Sanity check (mine).** Patching run() to compare, on each w-cell, the sum of box capacities with E(w_high): the maximum ratio is .9579 ≤ 1. So the partition never over-allocates the envelope.
+
+**Reproduced.**
+- Mesh .0015: 246,725 boxes, exact minimum 1873639191/250000000 = 7.494557, in 7 s.
+- Mesh .001: 814,203 boxes, exact minimum 1912694561/250000000 = 7.650778, in 24 s.
+- No repairs were needed in either run.
+- f_crit = (7/6)/∫_I s ds = 10⁶/138159, with count .119·f_crit = 1000/1161. ✓
+
+**Constraints proved but not imposed:**
+- *Dominant k ≥ 3 classes of a655750.* These are proved for every fixed k. I estimated the k = 3 per-tuple count cut at K = 5/3: .00158 of a switched count mass .0564. The available count slack is (7.6508 − 7.3529)·.119 = .0354. The cut binds only for t3 near .1, a tiny region. So it should not change the verdict. This is not certified.
+- *Tuples with t2 < ε = .02.* These are non-binding asymptotically. The envelope mass is about 3t2·E, while F ~ 1/log(1/t2), so the envelope mass is the smaller one.
+- *Smaller per-prime marks.* No per-prime caps exist below P^{.13}. None have been derived, so nothing is missing.
+
+**Consequence.**
+- I agree with the note's conclusion. All local cofactor constraints of 539a996 through 6453df3, even imposed jointly, admit the inserted cap-26 profile at the exceptional height.
+- Combined with the scalar count and log budget, they cannot force a strict saving below 7/6.
+- What could still exclude the field: residual-prime incidence budgets for primes not used as marks, coupling of the I-band to the complementary bands and rows, or a signed large-residue estimate.
+- The retained genuine density (≤ .6, against .297 spare) is not certified to lift.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296. Wall II, Lemma Omega and Goldbach remain open.
