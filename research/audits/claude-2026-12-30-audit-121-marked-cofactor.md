@@ -1,0 +1,95 @@
+# Audit: PR #121 commits 539a996 + ed8f161, ed1bb88 + 7ce13d8, a655750 + 64eea15, 969ce7f + 9569f4f (conditional cofactor debit, forbidden-gap square, dominant and non-dominant composite marks)
+
+- **Author (lane):** Claude Code
+- **Date:** 2026-12-30
+- **Base commit:** main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; #121 head 9569f4f; previous Claude audit #154 head abb1df4 (Addenda 13–16)
+- **Task ID:** issue #1 / Mur II (Wall II): I-band [1.295, 1.414] weighted pair mass, joint deficits
+- **Status:** audited. All four notes are **correct as far as checked**: every inequality chain, the quadratic-majorant algebra, the bathtub, the Dickman band density and the convexity / monotonicity certificates re-derive, and every table number reproduces (their companions rerun; my independent quadrature agrees with every interval). Two cosmetic fixes are listed. **Quantified limitation:** under the simplest joint relaxation (one pair per row, so total normalized count ≤ 1, plus the switched envelope) the new caps lower the maximal weighted I-mass by < 0.001 (1.3613 → 1.3611 at K = 5/3). The extremal configuration fills the low-w end, where none of the new caps binds. So the notes do not by themselves move the 7/6 benchmark. No cost number changes. Wall II, Lemma Omega and Goldbach remain **open**.
+- **Assumptions:** the inputs of the audited notes.
+  - Classical Bombieri–Vinogradov, prime-count form, maximum over reduced residues, level √P/(log P)^B. This is standard (e.g. Davenport, *Multiplicative Number Theory*, Ch. 28). I did not open the Evertse chapter linked as "Theorem 11.4.4", so that theorem number is unverified by me. The statement used is the textbook one.
+  - PNT, Mertens, log-weighted Mertens, and the Dickman function on [1, 2] (ρ(u) = 1 − log u).
+  - Previous results: the switched upper square (06834b7) and the uniform singular harmonic normalization (546c4e6) are taken as audited earlier (#154 and predecessors). That includes summing the absolute progression error over an arbitrary subset of cofactors v.
+- **Dependencies:** the four notes and companions on PR #121. Companion: `claude-2026-12-30-audit-121-marked-cofactor.py`. It has three parts: (1) independent adaptive float quadrature of every cap and gain; (2) a scalar-class LP; (3) a t-resolved LP for the marked class. I also ran the four ChatGPT companions. They reproduce their stated outputs, except for one finite-check count (Fix 1).
+
+## Statement (what is claimed)
+
+Notation: K = log_P N ∈ [5/3, 1.68], I = [s0, s1] = [1.295, 1.414], a = K − s1, b = K − s0, c = 5/24. The "marked" class is cofactors v = n/(qr) with a prime p > P^c. The "smooth" class is the rest. All quantities are leading coefficients of (1/m)·Σ s over actual I-pairs, uniform in even N.
+
+| Note | Claim | Old upper coefficient | New upper coefficient |
+|---|---|---|---|
+| 539a996 | marked: per-stratum log debit ≤ (K − .5) dt/t, combined with the switched envelope H_K | .7360 (5/3), .8797 (1.68) | .56428, .62684 |
+| ed1bb88 | marked: forbidden gap (P^{b−t}, P^{(.5−t)/2}] gives count ≤ F_K(t) dt/t; three-constraint bathtub | .56428, .62684 | .54980, .61341 |
+| a655750 | smooth: dominant two-prime composite marks d = p1·p2 with v/d < p2 | S0 = 1.03305 (5/3), 1.03539 (1.68) | ≤ .97925, .96206; uniform ≤ .98769 |
+| 969ce7f | smooth: extend to p2 ≤ v/d ≤ p2² with P⁺(v/d) ≤ p2 (Dickman band); same gap | as above | ≤ .87493, .84704; uniform ≤ .89071 |
+
+There are also conditional statements, explicitly flagged: a hypothetical smooth-only level θ = .67 (539a996), or θ = .662 (ed1bb88), would put the I-band below 7/6.
+
+## Proof or derivation (re-derivation and checks)
+
+### 539a996: conditional log debit
+
+- **Product inequality (3).** The primes p ≤ P^{.385}, the small primes r0 ≤ √P/p (with r0 ≠ p) and q, r > √P are pairwise distinct and all divide n < N. So t + X_p + s·1 ≤ K. On rows with p | n but no pair, K − t − X_p ≥ 0, so dropping those rows is valid. ✓
+- **BV step.** The moduli p and p·r0 are ≤ √P/L^B. They are reduced because p, r0 ∤ N. Each has multiplicity ≤ 2, and the coefficients are bounded. Conditional on p | n, the main term is (K − t) − (.5 − t) = K − .5. Mertens gives ∫_J dt/t. ✓
+- **Count version.** Count ≤ weighted/s0. ✓
+- **Envelope.** ∫_x^b 2(K − w)/(.5 − w) dw = 2(b − x) + 2(K − .5)·log((.5 − x)/(.5 − b)) = H_K. ✓
+- **Cellwise minimum.** Both bounds hold on every cell, so the cellwise minimum is valid. ✓
+- **Numbers.** My quadrature gives .736168 → .564275 (5/3) and .879449 → .626841 (1.68), inside the stated intervals. The pure log-debit (K − .5)·log(b/c) is .6753 / .7246, so the minimum with H_K matters. ✓
+
+### ed1bb88: forbidden gap and quadratic majorant
+
+- **Exclusion.** v < N/P^{s0} = P^b exactly. Any prime r0 < √P with r0 | n and r0 ≠ p divides v, so p·r0 ≤ v and r0 < P^{b−t}. The upper cutoff Z_p = P^{(.5−t)/2}/L^B keeps p·j·k inside BV. Also j < p, because (.5 − t)/2 < 5/24 ≤ t. That makes p the largest prime of the modulus, so representations are unique. ✓
+- **Algebra.** Conditional on p | n, j has density a_j = 1/(j − 1). The expectation is E = (1 − Σλa)² + Σλ²a(1 − a). Minimizing over λ gives λ_j = 1/((1 − a_j)G). That makes Σλa = (G − 1)/G and E = 1/G, with G = 1 + Σ 1/(j − 2) ≈ 1 + log₊(β/α). I re-derived this by the Lagrange condition. ✓
+- **Bathtub.** Maximize ∫(K − w)g subject to g ≤ 2/(.5 − w), ∫g ≤ u, with weight decreasing in w. The maximum fills from x up to z = .5 − (.5 − x)e^{−u/2}, which gives (K − .5)u + 2(.5 − x)(1 − e^{−u/2}). Then take the minimum with K − .5. ✓
+- **Numbers.** .549799 (5/3) and .613409 (1.68), inside the intervals. ✓
+- **Monotonicity in K, conditional part.** In s-coordinates the factor (1 − log(w/c))/(θ − w) has derivative numerator 2 − θ/w − log(w/c). That numerator increases for w < θ and equals −.334 at w = .385 for θ = .662. So S_θ decreases in K. The endpoint combination D(1.68) + S_.662(5/3) = 1.164659 < 7/6 reproduces. ✓ This part is **conditional** on an unproved smooth-v transfer at level .662.
+
+### a655750: dominant composite marks
+
+- **Uniqueness.** Take the conditions t > c, t − t_k ≤ c, v/d < p_k. Then p1, …, pk are the k largest prime factors with multiplicity, and k is the first crossing index. So the classes are disjoint across k, and disjoint from the prime-mark class (all t_i ≤ c). ✓
+- **Gap.** A prime j ∤ d with j | n and j < √P must divide e = v/d < p_k. Also d·j ≤ v < P^b. So j ≤ P^{min(t_k, b−t)} = P^{B−t}. ✓
+- **Harmonic measure (4).** This is 1_{x ≤ w ≤ B} dw·Π dt_i/t_i, using μ_N(de) = μ_N(e)/d·(1 + O(P^{−ε})). ✓
+- **Old coefficient of the class.** It is H = (K − .5)A + 2(B − x), so H − D ≥ 0. ✓
+- **Convexity of S0.** f''(w) has numerator 1/(4w²) − 2/w + 5 − 2log(w/c). Its derivative is −(1 − 2w)²/(2w³) = −2(w − .5)²/w³ (re-derived). The numerator equals .26361 > 0 at w = .385. ✓
+- **Numbers.** My full-region midpoint G2 is .0639 (5/3) and .0831 (1.68). These lie above the certified lower bounds .0538 / .0733, as they should, because the certificate drops boundary cells and rounds outward. ✓
+
+### 969ce7f: non-dominant extension
+
+- **Smoothness indicator.** For e ≤ p2², at most one prime j > p2 divides e, and only once. So 1_{P⁺(e) ≤ p2} = 1 − Σ_{p2<j≤p2²} 1_{j|e}. ✓
+- **Density.** The cumulative is u − ∫_{t2}^u (u − z)dz/z, with derivative ρ(u/t2) = 1 − log(u/t2) on [t2, 2t2]. ✓
+- **Gap.** The gap threshold stays at α = min(b − t, t2) because j | e forces j ≤ p2 by smoothness. ✓
+- **Canonicity.** p2 | e is allowed. The prefix (p1, p2) is still canonical because p1 ∤ e. ✓
+- **Gain (\*).** max(0, H0 − D(B0), H0 + H1 − D(B)) correctly avoids adding nested reductions.
+- **D(B) and H1.**
+  - D(B) uses the larger envelope 2/(.5 − w) (ρ ≤ 1), which is safe.
+  - The lower bound for H1 is also valid. (K − w)/(.5 − w) is increasing in w, with derivative (K − .5)/(.5 − w)² > 0, so the panel's left end gives a lower bound.
+  - In 1 − log((w − t)/t2), replacing (t, t2) by (t_min, t2_min) decreases the value.
+  - Jensen's inequality applies at the midpoint because 1 − log z is convex.
+- **Numbers.** My midpoint G is .1947 (5/3) and .2274 (1.68), above the certified .1581 / .1883. ✓
+
+### Fixes
+
+1. **539a996 finite-check count.** The note says "4,882 checks, 255 high-pair". Its companion, rerun here under Python 3.13 with the stated seed 20261230, prints 5043 / 277. The assertions still pass. Likely cause: differences in `Random.randrange` across Python versions. Record the Python version, or quote the printed numbers.
+2. **ed1bb88 and 969ce7f, BV reference.** These cite "Evertse Ch. 11, Theorem 11.4.4". I have not verified that numbering. A textbook citation (e.g. Davenport Ch. 28, or Iwaniec–Kowalski Thm 17.1) would be safer. This is not mathematical.
+
+## First unsupported estimate / gaps
+
+Unchanged: the pointwise V_{16,rest}^+ ≤ .296 at every N (S = 1.10, δ = 1/3000). The notes do not address it, and they say so.
+
+## Quantitative gain (or quantified obstruction)
+
+- **Separate certified caps at K = 5/3:** marked .54994 and smooth .87493. The sum, 1.42487, exceeds both 7/6 and the trivial bound s1·(count ≤ 1) = 1.414. Uniformly in K the sum is .61355 + .89071 = 1.50426. So adding the class caps is not informative by itself, as the notes acknowledge.
+- **Joint test (companion Part 2).** Maximize the weighted I-mass subject to:
+  - total count ≤ 1;
+  - the class envelopes 2·log(w/c)/(.5 − w) and 2(1 − log(w/c))/(.5 − w);
+  - the new marked count cap (.440 / .496), marked weighted cap and smooth weighted cap.
+
+  The maximum is 1.36130 (5/3) and 1.36414 (1.68). These values are **identical** to the maximum with the old envelope alone.
+- **t-resolved test (Part 3).** Imposing the per-t count cap F_K(t)dt/t and weighted cap (K − .5)dt/t on the marked class gives 1.36107 / 1.36388. That is a change of < 3·10⁻⁴, at grid resolution. The smooth weighted cap is active at 5/3 (.8749), but the optimizer moves the mass to the marked class without loss.
+- **Reason.** Under count ≤ 1, the extremal measure fills w ∈ [a, w*] (high s) with 2·log((.5 − a)/(.5 − w*)) = 1. In that region the per-class caps are slack. The new constraints remove mass at large w, which the extremal measure does not use.
+- **Consequence.** The four notes are valid new joint constraints. Their value for exclusion depends entirely on whether they bind against the specific cap-26 / translated relaxed fields (mass 1.1695, Addendum 13). Those fields contain constraints my LP omits. This test is the notes' own stated next action, and it is not done yet.
+- **Costs unchanged:** MV + H++ 3.244 (3.121 with #122), Proposition F 3.008, budget 7/6.
+
+## Next action
+
+1. Add cofactor labels (marked t, or the composite tuple) to the translated cap-26 field. Impose F_K and the K − .5 debit per stratum, and solve the resulting LP. Report whether 1.1695 > 7/6 survives. If it survives, the field itself is a countermodel to this family of constraints.
+2. Any constraint that binds at the extremal fill must act on the **low-w / high-s** end (w near a, s near 1.414). The new gap and debit constraints act at the opposite end.
