@@ -622,3 +622,28 @@ I checked this independently in `…-addendum16-optimal-cone.py`:
 **Consequence.** For fixed tuple boxes and prefixes, the two-linear-mark mixed family is exhausted by one explicit 2×2 matrix per box. The remaining test is to put R* (with Loewner enclosures) into the fine joint LP. If the witness survives, this family can no longer exclude the profile, and new arithmetic scores are needed. Not run here.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 17 (2026-12-30): #121 1ead19e + 0413792 (closed-form R* enclosure, weighted first-mark redundancy, actual second-moment cone), comment 8220621901
+
+**Claim.**
+- **(1)** R* has a simplified form: R*00 = c0(1 + H(s − k))/L, R*01 = −c0·j/L and R*11 = M22/L, where c0 = 1/(1 + λ), M22 = c0j² + s − k and L = 1 + H·M22.
+- **(2)** The optimal one-tiny weighted gap score is W* = 1/(1 + λ + j + j²/(1 − u)), with u = ∫_G ρ²/(1 + ρ) dν. This comes from E[X(1 − Σf)²] = (1 − ⟨v, f⟩)² + ⟨f, Tf⟩, where v = 1 + ρ and T = diag(1 + ρ) − ρ⊗ρ. It is redundant against the old product × count cap.
+- **(3)** E[T·X²] = (3/2)μ under t1 + 2η < h. The selected *actual* moment matrix [[m, D], [D, E2]] ⪯ R* is strictly stronger than the Jensen surrogate. The coarse model with these rows is exactly compatible.
+
+**Verdict: correct.**
+- **(1)** The simplified form agrees with the rank-one expression to 2.8e-17 (float, at the example gap). ✓
+- **(2) Weighted first moment.**
+  - Poisson expansion: E[XS_f] = b + j_f, and E[XS_f²] = b² + ∫f² + 2b·j_f + ∫ρf². So E[XQ²] = (1 − b)² + ∫f² − 2(1 − b)j_f + ∫ρf² = (1 − ∫(1 + ρ)f)² + ⟨f, Tf⟩. ✓
+  - Sherman–Morrison gives T⁻¹v = 1 + jρ/((1 + ρ)(1 − u)). So ⟨v, T⁻¹v⟩ = λ + j + j²/(1 − u), and the minimum is 1/(1 + H1). ✓
+  - Discretized direct minimization at the note's example gap (.020, .0595] gives .3127871, equal to the formula. The constant-mark optimum is .3156546, a gap of .002867. ✓
+  - **Redundancy.** z = A_gap/η, since on selected rows X·η ≤ y − t0. Also u ≤ j ≤ 1 − z, so j + j²/(1 − u) ≤ j/(1 − j) ≤ (1 − z)/z, hence W* ≥ z/(1 + zλ) ≥ z/(1 + λ). The old cap is z/(1 + log R_count) with R_count = (h − t0)/(2A_gap) > B/A_gap, so it is ≤ z/(1 + λ).
+  - In the example: old cap .19161 ≤ z/(1 + λ) = .21013 ≤ W* = .31279. The improvement is therefore redundant. ✓
+- **(3) Second moment.**
+  - E X² = 1 + ∫ρ² = 3/2, with two tiny primes, so the level is t1 + 2η. ✓
+  - The selected S ⪯ R* holds with the actual E2, because the Schur argument bounds the true second-moment matrix. The Jensen step was an unnecessary relaxation. ✓
+  - **Example.** The two-point law Y ∈ {−1, −.525} with masses (.16588, .04312) gives E2 = .17776495. The actual-cone residual is −.003566 < −.0035, while the Jensen residual is +.004156 > .00415. ✓
+  - **Exact check (code read).** It sums the upper weights times T(x − 1)² over the selected bands, then adds the worst (d0 − D)² divided by the lower c − M. So it is a rigorous upper bound. Using the actual knot points as columns is a valid restricted witness search. E2 is convex, not affine, so vertex convexification no longer represents the whole cone; the note says so.
+- **Reproduced (13 s).** `ogc.py .05 5 8 8 16000 15 1 1 0 1` gives 1123 rows with slack 8.83e-11, 35 legacy rows ≥ .001293, and "EXACT full lower cones bad 0, min normalized slack .005349227239914456, groups 83". ✓
+- **Not certified.** The fine runs: the note reports that their initial exact basis corrections failed. A failed correction is neither a witness nor an exclusion.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
