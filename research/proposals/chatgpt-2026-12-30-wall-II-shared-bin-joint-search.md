@@ -40,7 +40,7 @@ On each row of the exact factor model, multiply the actual x_j by Q_j and sum. T
 
 The greedy rule follows by an exchange: if a bin of larger score has spare capacity and a lower-score bin has positive x, transfer the minimum of spare capacity and that positive allocation to the former. This weakly improves the objective, and in finitely many such transfers gives the lexicographic greedy allocation, including ties and negative scores.
 
-For a fixed finite coarse profile { (atom i, mass p_i) }, one common slack allocation simultaneously realizing all m_cj exists if and only if (*) holds for every β. Indeed, the Cartesian product of the bounded simplices at each atom is a nonempty compact convex polytope (provided 0≤A_i≤Σ Δ_j n_ij). The linear map x↦(Σ_i p_i T_c(n_i)x_ij) has a compact convex image C. The support function of C is Σ_i p_i H_β(n_i,A_i) because each atom's allocation may be optimized separately. By strict finite-dimensional separation, a target lies in C iff it satisfies all its support inequalities. This is a consistency criterion only for *first-moment within-bin sums* at the finite coarse level. It does not imply a compatible tuple exponent distribution, joint PSD, selected harmonic domination, prime arithmetic realizability, or a closed global budget.
+For a fixed finite coarse profile { (atom i, mass p_i) }, one common slack allocation simultaneously realizing all m_cj exists if and only if (*) holds for every β. Indeed, the Cartesian product of the bounded simplices at each atom is a nonempty compact convex polytope (provided 0≤A_i≤Σ Δ_j n_ij). The linear map x↦(Σ_i p_i T_c(n_i)x_ij) has a compact convex image C. The support function of C is Σ_i p_i H_β(n_i,A_i) because each atom's allocation may be optimized separately. For completeness, if a target m is not in C, choose its closest point y∈C. Convexity and minimality give (m-y)·(z-y)≤0 for every z∈C; β=m-y then has β·m- sup_(z∈C)β·z≥||m-y||²>0. Thus a target lies in C iff it satisfies all its support inequalities. This is a consistency criterion only for *first-moment within-bin sums* at the finite coarse level. It does not imply a compatible tuple exponent distribution, joint PSD, selected harmonic domination, prime arithmetic realizability, or a closed global budget.
 
 For rigorous arithmetic outward cuts, use the enclosing intervals m_cj∈[m^-_cj,m^+_cj] from positive rational bounds for μ and λ. The target lower bound for signed β is Σ β_cj m^- for β>=0 and Σ β_cj m^+ otherwise. The greedy row coefficient uses only rational n,A,Δ when the column is rational; its validity is universal on the coarse polygon, not restricted to a sampled grid.
 
@@ -93,7 +93,25 @@ In research/proposals (same directory as the inherited scripts), using Python/sc
 
 A direct independent mathematical check can also use the stored exact witness as the raw path to all-cuts-verify.py (it only reads the point weights, rebuilds the basis, and checks all rows), so the floating search is unnecessary to audit the central separation. The tool's extra `shared-bin-flow.py` mode obtains an approximate separating dual by minimizing common relative target error with one shared allocation over all 45 eligible (c,j) moments. That dual must be exact-checked by proofrow() to support a rigorous rejection.
 
-The additional joint-flow-search driver incorporates these new support-function cuts in the all-static cutting-plane solve and then the continuum split/projected PSD iterations. It is a finite search, not a source of global dual bounds. The old direct full 7692-by-17881 static solve was stopped after several minutes; it had no conclusion. A 9393-column active row solve succeeded as reported. The new witness violates many not-yet-imposed continuum PSD matrices (floating first pass worst -18.2042, 989 negative). No PSD compatibility is asserted for it. No assertion is made for optional discretized strengthened Htail, arbitrary t-window Hall cuts, or full marked joint distribution; these remain separate refinements to include.
+The additional joint-flow-search driver incorporates these new support-function cuts in the all-static cutting-plane solve and then the continuum split/projected PSD iterations. In the actual run (22:21 UTC), after ten LP iterations its shared-allocation residual decreased from .296410676 to .006943563 on a 304-atom candidate passing the entire static matrix to floating tolerance (margin .026241191); this triggered its PSD phase. No combined feasible outcome or exclusion was established. The driver is a finite search, not a source of global dual bounds. The old direct full 7692-by-17881 static solve was stopped after several minutes; it had no conclusion. A 9393-column active row solve succeeded as reported. The new witness violates many not-yet-imposed continuum PSD matrices (floating first pass worst -18.2042, 989 negative). No PSD compatibility is asserted for it. No assertion is made for optional discretized strengthened Htail, arbitrary t-window Hall cuts, or full marked joint distribution; these remain separate refinements to include.
+
+## Coupling to the selected transport family (proved extension, not tested this cycle)
+
+For any fixed tuple c with c_j>0 and any selected w-stratum J, average the selected exponents of bin j over all T_c distinct choices in a row. Each of the n_j factors belongs to the fraction c_j/n_j of the choices. Thus the sum of selected-bin slack over choices is exactly T_c(c_j/n_j)x_j (taken as zero when T_c=0). The harmonic domination already used in 42d7b2b gives
+
+    E[1_J T_c(c_j/n_j)x_j] <= U_(c,j,J),
+
+where U_(c,j,J)=∫ (Σ_{k=1}^{c_j}(α_jk-L_j)) H_J(t) dμ_c(α), t=Σ α_jk, and dμ_c is the product of dα/α divided by the bin factorials. This follows by integrating the nonnegative selected-bin slack score against the dominating joint measure (before projecting away the individual marks). It can be enclosed by the same rational subboxes: on each subbox use the upper endpoints in Σ(α_jk-L_j), the lower endpoint of t in decreasing H_J(t), and outward reciprocal masses. The weighted average does not require knowing which particular factor realizes the hidden exponent.
+
+For fixed signed β on all-row moments and nonnegative γ_(c,j,J) on these selected caps, define
+
+    Q_j(n,g;β,γ) = Σ_c β_cj T_c(n) - Σ_(c,J) γ_(c,j,J) 1_J(g) T_c(n)c_j/n_j.
+
+Then the stronger necessary inequality is
+
+    Σ β_cj m_cj - Σ γ_(c,j,J) U_(c,j,J) <= E[ max_{bounded simplex} Σ_j Q_j(n,g;β,γ)x_j ].
+
+The same greedy proof applies, since the left-hand side is no larger than the corresponding actual arithmetic expectation. This connects the all-row within-bin budget and selected marked harmonic domination at the level of a single shared allocation, rather than separate independent capacities. Its efficacy in the full solve has not yet been tested; it must not be counted as a numerical improvement already obtained.
 
 ## First remaining unsupported estimate
 
