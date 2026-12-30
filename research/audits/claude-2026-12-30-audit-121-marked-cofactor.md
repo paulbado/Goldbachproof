@@ -555,3 +555,34 @@ This cone implies every cut (3) and the count-optimal cone. In the local example
 **Next.** R̄ replaces the count-optimal matrices in the SOCP of Addendum 12. That requires R̄ per subbox with outward PSD enclosures. Not run here.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 14 (2026-12-30): #121 f87f72b + 69c3d3e (disjoint-subgap mixed cone, exact coarse conic feasibility), comment 8219118896
+
+**Claim.** Split the forbidden gap into disjoint intervals I_i, with marks Z_i and YZ_i. The Gram blocks are B_i = [[λ_i, J1_i], [J1_i, λ_i/2 + J2_i]] and
+
+C_ij = [[λ_iλ_j, J1_iλ_j + λ_iJ1_j], [J1_iλ_j + λ_iJ1_j, λ_iλ_j/2 + J2_iλ_j + λ_iJ2_j + 2J1_iJ1_j]] + 1_{i=j}·B_i.
+
+Then R = A0 − B·C⁻¹·Bᵀ decreases (Loewner order) under refinement of the partition, and the BV budget stays t1 + 2B + 2η < h. In the local example (η = .04, t ∈ [.300, .301], y = .320, gap (.02, .05946] split at .03 and .04), the point (m, D) = (.194, −.18885147) passes the single-gap cone with slack > .01177 but fails the 3-gap cone by > .00871. Finally, an exact certificate shows that all 83 integrated lower cones hold at .05/5.
+
+**Verdict: correct.**
+- **Off-diagonal terms.** Cumulant expansion of E[Y²Z_iZ_j] for i ≠ j uses κ(YY) = 1/2, κ(YZ_i) = J1_i, κ(YYZ_i) = J2_i and κ(Z_i) = λ_i. Mixed cumulants vanish between disjoint gaps, and κ(Y) = 0. The result is λ_iλ_j/2 + J2_iλ_j + λ_iJ2_j + 2J1_iJ1_j. ✓
+  - On the diagonal, Z_i² = Z_i(Z_i − 1) + Z_i adds B_i. ✓
+  - Monte Carlo check (mine): a Poisson process with intensity dx/x on [10⁻⁶, .06], η = .04, two gaps (.02, .035] and (.035, .06], 4·10⁶ samples. All 36 entries of the 6×6 Gram agree to within .28% relative.
+- **Refinement monotonicity.** Z_total = Σ Z_i and YZ_total = Σ YZ_i lie in the refined span. Since u^T R u is a minimum over that span, R can only decrease. ✓
+- **BV budget.** There are still at most two gap primes and two tiny primes. ✓
+- **Example (my float Schur computation).**
+  - Single gap: R1 = [[.439065, −.152815], [−.152815, .200918]], slack .011780.
+  - Three gaps: R3 = [[.413379, −.170943], [−.170943, .176588]], slack −.008713.
+  - The eigenvalues of R1 − R3 are .00687 and .04315, so R3 ⪯ R1. ✓
+- **PSD integration direction.** The true box matrix R_true is a Schur complement of a PSD Gram, hence PSD.
+  - From G_lo ⪯ G and the monotonicity of the min-over-β form, R_lo ⪯ R_true. The code checks the C-block pivots before forming the Schur complement.
+  - With 0 ≤ μ_lo ≤ μ_true this gives μ_lo·R_lo ⪯ μ_lo·R_true ⪯ μ_true·R_true.
+  - The constraint actually imposed is therefore stricter than the true one, which is the right direction for a feasibility certificate. As the note says, infeasibility of this shrunk system would exclude nothing. ✓
+  - The entrywise-to-Loewner step H ± nε·I is valid. ✓
+- **Exact cone check.** I read the code. Each band takes m at its interval lower bound and D² at the maximum of the squared endpoints, over the interval-corrected weights. The rest-term uses c − M at its lower end. So the check is a rigorous upper bound on the conic left side. ✓
+- **Reproduced** (12 s): margin-objective rounds reach 0 tight cuts at round 4, support 140, positivity margin 2.94e-8, 1215 rows with slack ≥ 1.58e-12, 35 legacy rows ≥ .00125, and "EXACT full lower cones bad 0, min normalized slack .0077039, groups 83". ✓
+- **Not re-run.** The fine 1/24/10 restricted search, which failed. As the note says, it certifies nothing either way.
+
+**Status of this line.** This is the first exact check of entire conic groups rather than finite tangent cuts, at the coarse resolution. The fine-resolution compatibility of the mixed and multigap cones is open. It remains an outer relaxation and says nothing about actual prime rows.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
