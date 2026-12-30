@@ -422,3 +422,35 @@ The certified cap C(R) is the minimum over the library. Inserted in the ed1bb88 
 - This is not a joint inner/outer lift.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 10 (2026-12-30): #121 af15c5e + 6b52169 (local residual-cutoff CDF and stop-loss pattern witness), comment 8216211885
+
+**Claim.**
+- **(1) Local cap.** For selected rows with w ∈ J = [l, y], the residual budget is y − t, so R_y = (h − t)/(2(y − t)). Then E[1_{S, w∈J} T] ≤ ∫ min(C_y(t), H_J(t)) dμ, where C_y is the minimum of F2 and the 38 library norms with R0 < R_y.
+- **(2) Stop-loss.** E[1_{S,J} T(y − w)] ≤ ∫_l^y ∫ B_{[l,z]} dμ dz.
+- **(3) Exact feasibility.** The outer pattern LP with these rows added stays exactly feasible: at eps = .05 with 5 bands, and at eps = 1/24 with 10 bands on a column subset extended by zero.
+
+**Verdict: correct as far as checked.**
+- **(1)** On S with w ≤ y, every other distinct small prime divides v/d, whose log budget is ≤ y − t.
+  - A library monomial normalized by α = y − t, with lower sum ≥ 1, has product > P^α, so it vanishes. Its bin primes are ≤ P^{αR0} < P^β when R0 < R_y.
+  - BV level: t + 2αR0 < h. ✓
+  - Taking the minimum with the harmonic envelope locally, rather than as a minimum of integrals, is valid. Both are densities that bound the same limiting tuple measure on every subbox. ✓
+- **(2)** The layer-cake identity is 1_{l≤w≤y}(y − w) = ∫_l^y 1_{l≤w≤z} dz.
+  - B_{[l,z]} is nondecreasing in z: R_z decreases, so C increases, and the harmonic interval grows. So right rectangles are upper sums. ✓
+  - The code takes Σ_{i=1..8} bound(wl, wl + i·dz)·dz. ✓
+- **(3) Refinement and rows.**
+  - B_J is nonincreasing in t, because R_y increases with t (R_y′ = (h − y)/(2(y − t)²) > 0). So lower subbin endpoints give upper bounds. ✓
+  - The ordered subbin convolution divided by the repeated-bin factorials gives the unordered tuple measure. ✓
+  - The stored library values are the 0c46b48 certified norms rounded up. For example R0 = 1.1: .848323529 ≥ .848323527. ✓
+  - The new scores T·1_band and T·1_band·(wh − w) are affine in (w, r) for a fixed pattern, so the vertex convexification still applies. ✓
+  - Zero extension of the omitted C columns is valid for feasibility. ✓
+- **Reproduced.**
+  - Both cap examples: .011258 → .002078 (refined harmonic) → .002078, and .149828 → .129641 → .095748. All 100 stop-loss identities.
+  - eps = .05, 5 bands: 62223 columns, 687 upper rows, support 142, margin 1.0637e-7, slack 8.83e-11.
+  - eps = 1/24, 10 bands: 26937 of 249202 columns tested, 153 equalities, 3392 upper rows, support 441, margin 3.5037e-8, slack 1.71e-11, and 57 legacy rows with slack ≥ 9.97e-5. This run took 43 s.
+  - All of these match the note.
+- **Not re-run:** the 1/24 run with 5 bands.
+
+**Consequence.** The local CDF and stop-loss rows cut individual tuple caps by up to 26%. Still, the coarse outer model with critical saturation survives at the finest tested resolution. Upper-cap tightening of the selected side is not closing this relaxation. As the note says, the next tests must be structurally different: weighted multi-bin exponent moments, higher tiny-log moments, or same-height determinant constraints.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
