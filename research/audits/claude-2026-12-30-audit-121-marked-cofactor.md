@@ -488,3 +488,36 @@ with m_j = E_T 1_{S_j}, d_j = E_T 1_{S_j}(X − 1), M = Σ m_j and D = Σ d_j. T
 **Consequence.** The Q = 1 tiny-log variance cuts remove the old witnesses but, numerically, not the coarse outer relaxation. Q = polynomial versions (c < 1) are not tested; they need the extra 2η margin, which restricts them to fewer tuples.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 12 (2026-12-30): #121 a06bf8a + 5d296b0 (weighted forbidden-gap overlap moments, optimized affine variance cuts), comment 8217673612
+
+**Claim.** Let the tiny range (0, η] overlap the gap (A, B]. Put λ = log(B/A) and J_j = ∫_overlap (x/η)^j dx/x. Then:
+- E[XZ] = λ + J1 and E[XZ²] = λ² + λ + (2λ + 1)J1;
+- the first-moment cap (1) is 1 − (λ + J1)²/E[XZ²];
+- with count-optimal α = c = 1/(1 + λ): d* = −J1c² and v* = c/2 + (2J1² − J2)c², which gives the variance cone (2);
+- the weight-specific affine cut (3) has right side u0 − (u0λ + J)²/[u0(λ² + λ) + (2λ + 1)J + 2J1²], with u0 = 1/2 + a0² and J = J2 − 2a0J1.
+
+The finite outer LP stays exactly feasible with 2742 weighted rows and finitely many inserted cuts. A residual check still finds 25 violated cuts.
+
+**Verdict: correct.**
+- **Overlap moments.** I re-derived them independently from the cumulants of the formal Poisson functionals: κ(X) = 1, κ(XX) = 1/2, κ(Z) = κ(ZZ) = λ, κ(XZ) = κ(XZZ) = J1, κ(XXZ) = κ(XXZZ) = J2, summing over all set partitions.
+  - Sympy confirms every identity exactly: E Q²(c) = c, E XQ²(c) = c − J1c², E X²Q²(c) = (3/2)c − (J2 + 2J1(1 − J1))c², E U = u0, E UZ = u0λ + J, E UZ², and cap (1) (`…-addendum12-overlap-identities.py`).
+  - A Monte Carlo Poisson simulation, with η = 1 and (A, B) = (.6, 2), agrees to within truncation error: E XZ is 1.6007 against 1.6040 predicted, E XZ² 3.997 against 4.017, E X²Q² .5125 against .5159.
+- **BV budget.** X^kQ² involves at most 2 gap primes and k tiny primes, so the exponent is ≤ t1 + 2B + kη < h by the choice of B. Overlapping primes collapse, and the primes of dN are excluded. ✓
+- **(3).** The pointwise bound U ≥ 2(a_i − a0)(X − 1) + a0² − a_i² follows from (X − 1 − a_i)² ≥ 0. Minimizing E UQ² over α gives the right side. This is necessarily ≤ the count-optimal value. ✓
+- **Aggregating over subboxes.** This is valid because Σ_subbox Q_s² is a single nonnegative measure. ✓
+- **Reproduced.**
+  - All examples: cap 1 → .7480303; separation 1.28 against .893229 (gap .38677); count-optimal .234373 against weight-optimal .105745; overlap identity check.
+  - .05/5 count-optimal: margin 5.402e-7, slack 3.04e-11, residual 6 cuts (max .0446).
+  - 1/24/10 weight-optimal: 6185 rows, support 488, margin 1.741e-11, slack 3.92e-12, residual 25 cuts (max .0924), 57 legacy rows ≥ 1.03e-4.
+  - These match the note. I did not re-run 1/24/10 count-optimal.
+
+**Full cone versus finite LP (mine, float level).** For each group, (2) is a single convex constraint (sum of quad-over-lin terms ≤ v*). I imposed all of them simultaneously as an SOCP (cvxpy + Clarabel) on top of every LP row, for all moving-gap prefix groups and the plain Q = 1 groups (`…-addendum12-overlap-cone-socp.py`).
+- .05/5: optimal, maximum group ratio .509, equality residual 2e-14, no upper-row violation.
+- 1/24/10: optimal, ratio .895, residual 4e-13, no violation.
+
+So the **whole count-optimal overlap variance cone** is numerically feasible with the outer relaxation. The residual violated cuts in the note are an artifact of finite cutting, not of the cone.
+
+**Not tested.** The weight-optimal family (3) is an intersection over all (a_i, a0) of cuts whose right side depends nonlinearly on a0. It is not a single SOC, so I did not test it in full. Its cut-by-cut residuals (≤ .092) remain.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
