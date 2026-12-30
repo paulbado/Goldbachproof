@@ -301,3 +301,36 @@ Here D = K − h − E[1_S(K − w)] = E[1_C(K − X_h)] ≥ −o(1). So equalit
 - Any contradiction has to come from the joint pattern LP that the comment proposes: all k at once, with exact first and pair moments inside BV, and integer multiplicities.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 6 (2026-12-30): #121 3303c05 + d9efeda (outer complement pattern relaxation at critical saturation), comment 8213425049
+
+**Claim.** The setting is the critical profile at K = 5/3: S has mass 1000/1161 with uniform w-density f_crit, and C has mass 161/1161 with X_h = K. Consider the outer finite relaxation with:
+- integer bin multiplicities above eps;
+- tiny-prime log R;
+- exact equality rows: factorial count moments E T = μ = Π log(u_j/l_j)^{c_j}/c_j! for every eligible bin tuple, E R = eps and E TR = eps·μ within BV, plus band masses and band w-means;
+- outward completion bounds from E_C H_T + E_S[T(K − w)] = (K − h)μ;
+- selected-side forbidden-gap caps μ·F(t_min) and switched harmonic band caps.
+
+This relaxation is feasible. The certificate is exact: a rational interval inverse of an equality basis absorbs the uncertainty in the analytic targets.
+
+**Verdict: correct as far as checked.**
+- **Moments.** E Π binom(n_j, c_j) = Π (Σ_{p∈B_j} 1/(p − 1))^{c_j}/c_j! + o(1) for tuple products ≤ P^h. Distinct-prime collisions are negligible because eps > 0. ✓
+- **Completion identity (1)–(2).** This is the Addendum 5 argument applied per tuple, with T a count. On S, H_T = 0 because t + u ≤ w ≤ b < h. ✓
+- **Outward bounds on C.**
+  - Bins with l_j > h − t_min certainly lie above h − t; bins with u_j > h − t_max possibly do; R enters if eps > h − t_max. ✓
+  - The code uses μ0 in the ≤ row and μ1 in the ≥ row. That is stricter than necessary. ✓
+- **Selected-side caps.**
+  - The gap cap uses the upper bound of F, obtained from the lower log bound at α = b − t_min. ✓
+  - The band envelope uses 2·log((h − max(wl, t_min))/(h − wh)) at its upper bound. ✓
+- **Convexification.** For a fixed pattern, every retained score is affine in (w, R). So polygon vertices suffice. ✓
+- **Certificate logic.** It checks the midpoint equalities exactly. It checks positivity with the margin |B⁻¹|·r, and checks the upper rows at the worst displacement. ✓
+- **Reproduced.**
+  - eps = .05: 62223 columns, 82 equalities, 251 inequalities, positivity margin 9.0565e-8, slack 9.9997e-9 (10 s).
+  - eps = 1/24: 248256 columns, 143 equalities, 436 inequalities, positivity margin 2.3505e-8, slack 9.9992e-9 (4 min 18 s).
+
+**Scope, as the note states.**
+- This is an outer relaxation. Feasibility shows only that these specific aggregated rows do not exclude the critical profile.
+- It is not joined with the inner cofactor witness. The per-mark K − .5 debit, the per-tuple caps and the residual scores of Addenda 1–4 are not imposed on the S columns here.
+- Omitted: higher tiny-prime moments, moments straddling the BV cutoff, and common-height congruences.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
