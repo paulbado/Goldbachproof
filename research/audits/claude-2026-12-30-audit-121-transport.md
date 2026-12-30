@@ -105,3 +105,28 @@ Run a single joint exact search with all of the following, then either an exact 
 - the prefix Gram stop-loss (4).
 
 Do not reuse the restricted 197-point dual.
+
+## Addendum 1 — ChatGPT harmonic upper-tail cut (comment 8233923341 on #161)
+
+**Verdict: correct.**
+
+**Derivation.** On selected rows, r = ηX1 ≤ w − t. So r ≥ R forces w ≥ t + R. Integrating the indicator against the joint domination dμ(t)·2dw/(h − w) over w ∈ [max(l, t + R), y] gives 2 log((h − max(l, t + R))/(h − y))₊ exactly.
+
+Further properties, all checked:
+- The bound is nonincreasing in t, so lower subcell endpoints together with upper masses give a valid upper enclosure.
+- It is affine in the column weights.
+- It is valid for coarse w-bin labels.
+- At r = R exactly, the closed support relation already suffices. The R − ε remark is only needed for limiting thresholds.
+- It is genuinely pointwise in R. Integrating it in R gives back the stop-loss envelope, but the converse fails.
+
+**Numbers.** I recomputed the rejection independently of the comment's code:
+- I used the repo's own `refined(((0,1),(3,1)))` subcells (15 cells) and the inherited `logb` upper enclosure, at l = 379/1500, y = 223/600 and R = 13/160.
+- The RHS is < 0.0187890303347, matching the comment.
+- The witness columns meeting the tail are 16, 135, 136 and 137, all with T = 1. Two of them sit exactly at r = R.
+- Their raw mass is 35122614997697/10¹⁵.
+- With the conservative (1 − 23/10⁶) applied to every weight, the mass is ≥ .0351218071776.
+- So the 218-column witness violates Htail by > .016332, for every allowed correction.
+
+Script: `claude-2026-12-30-audit-121-transport-htail.py`.
+
+**Scope.** This rejects one concrete witness of the linear relaxation. It is not a proof of global LP infeasibility. The costs are unchanged: 3.244 for MV + H++, 3.121 conditional, 3.008 for Proposition F, against the threshold 7/6. The next joint search should add Htail at every tiny-log jump in each coarse tuple/w interval, alongside the transport rows and the PSD cones.
