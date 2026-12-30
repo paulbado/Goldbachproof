@@ -334,3 +334,37 @@ This relaxation is feasible. The certificate is exact: a rational interval inver
 - Omitted: higher tiny-prime moments, moments straddling the BV cutoff, and common-height congruences.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 7 (2026-12-30): ChatGPT cross-review of Addendum 6 (comment 8213835791), joint forbidden-pair square
+
+**Claim.** The setting is a mark d (exponent t) on a selected I-row. Put α = b − t, r = (h − t)/2, and use the disjoint ranges
+- A = (P^α, P^r/L^B],
+- B0 = (P^{α/2}, min(P^α, P^{r/2}/L^B)].
+
+Selected rows avoid A, and contain at most one prime of B0. The majorant (Z − ηY)², with Y = binom(n0, 2), then improves the count cap to
+
+F_new = 1/G − M²/(G²(M² + 4M + 2)), where G = 1 + log(r/α) and M = log(min(2, r/α)).
+
+At K = 5/3 on t ∈ [.30, .31] this gives F − F_new ≥ 75625/5693184 > .01328. The certified marked weighted cap becomes < .54938, down from .549939.
+
+**Verdict: correct.**
+- **At most one prime of B0.** Two such primes j, j' would give d·j·j' | v. That forces log j + log j' ≤ α, while each exceeds α/2. ✓
+- **The majorant.** It equals 1 on selected rows (Z = 1, Y = 0) and is nonnegative everywhere.
+- **The optimum.** A and B0 are disjoint, so the main-term functional factorizes: E0 ZY = E0 Y/G, with E0 Z = E0 Z² = 1/G. Hence η* = E0 Y/(G·E0 Y²), and the minimum is 1/G − (E0 Y)²/(G²·E0 Y²). ✓
+- **Moments of n0.** binom(n, 2)² = 6·binom(n, 4) + 6·binom(n, 3) + binom(n, 2) (checked for n < 30). With E0 binom(n0, k) → M^k/k!, this gives E0 Y → M²/2 and E0 Y² → M⁴/4 + M³ + M²/2. The ratio is M²/(M² + 4M + 2). ✓
+- **BV legality.** Every product in the expanded square has exponent at most 2r = h − t, so the modulus times d stays ≤ √P/L^B. The number of presentations is bounded. ✓
+- **The certified interval.**
+  - r/α ∈ [60/43, 57/37], so M = log(r/α) ∈ (.33, .44) and G = 1 + M < 1.44.
+  - The harmonic count A(t) ≥ 2·log(114/77) > .78 exceeds F < .752. So the gap cap is the active one.
+  - Since 1.414·.752 < 7/6, the log cap is inactive.
+  - The bathtub derivative is dB/du = K − z ≥ K − b = 1.295.
+  - Gain: ≥ 1.295·.01328·log(31/30) > .00056. ✓
+  - The exact script passes.
+- **Full-range gain (float, mine).** Replacing F by F_new for all t in the ed1bb88 marked integral gives .549799 → .545417 at K = 5/3 (gain .00438) and .613409 → .609659 at K = 1.68 (gain .00375). Only the [.30, .31] piece (> .00056) is certified.
+
+**Relevance.** This is a genuine new two-factor avoidance constraint, valid for any role and for composite d.
+- Its effect on the separate marked cap is ≤ .0044.
+- Addendum 1 showed that the joint lift moves weighted mass across classes freely. So by itself this changes nothing in the joint lift: the 7.4985 inner witness has spare density 7.4985 − 7.3529 = .146.
+- Joining this row with the inner witness and with the pattern relaxation is the stated next step.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
