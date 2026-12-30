@@ -368,3 +368,36 @@ At K = 5/3 on t ∈ [.30, .31] this gives F − F_new ≥ 75625/5693184 > .01328
 - Joining this row with the inner witness and with the pattern relaxation is the stated next step.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 8 (2026-12-30): #121 0c46b48 + 70d0cf1 (forbidden factorial-monomial squares), comment 8214796900
+
+**Claim.** Work in normalized exponent bins (l_i, u_i] ⊂ (0, R0], where R0 < R = β/α. Take the products F_d = Π binom(N_i, d_i) of degree 1–3 with Σ d_i l_i ≥ 1 and Σ d_i u_i ≤ R0. Each such product vanishes on marked rows. For any rational λ, the square of T = 1 − Σ λ_d F_d is a BV-legal majorant, with Charlier-diagonal main term (1).
+
+The certified cap C(R) is the minimum over the library. Inserted in the ed1bb88 bathtub, it gives marked weighted upper coefficients .520990758334 (K = 5/3) and .588740779743 (K = 1.68). The F2-only values are .545557 / .609801. A hypothetical smooth-only level .640 would then suffice for the I-band (1.161995 < 7/6).
+
+**Verdict: correct as far as checked.**
+- **Exclusion.** If F_d > 0, there are |d| distinct small primes j (not p, q or r) whose product exceeds P^{α·Σ d_i l_i} ≥ P^α, the left endpoints being open. They all divide v/p, which contradicts p·Π j ≤ v ≤ P^b. ✓
+- **Level.** The two tuples together have exponent at most 2α·R0 < 2β = h − t, so p times them stays within BV. A modulus has at most seven prime factors, so presentations are bounded. ✓
+- **Main term.**
+  - Formal Bernoulli weights 1/(j − 1) summed over a bin tend to μ_i = log(u_i/l_i). The factorial moments of degree ≤ 6 tend to Poisson moments as the maximal weight tends to 0. ✓
+  - Charlier: from (1 + z)^X = e^{μz}·Σ C_j z^j we get binom(X, d) = Σ_j C_j μ^{d−j}/(d − j)! and E C_j C_k = δ_{jk} μ^j/j!. Tensoring gives (1). ✓
+  - Every λ gives a valid upper bound, so optimizer accuracy is irrelevant. ✓
+- **Independent build.** I rebuilt the library from the note's description (my own code, `…-addendum8-charlier.py`) and minimized by weighted least squares in the Charlier basis. The monomial and coordinate counts match exactly, and the minimal norms match the certified ones:
+
+| R0 | Monomials | Coordinates | My float minimum | Certified |
+|---|---:|---:|---:|---:|
+| 1.1 | 10 | 28 | .848324 | .848323527 |
+| 2 | 1027 | 1118 | .479139 | .479139236 |
+| 3 | 2732 | 2823 | .357335 | .357334868 |
+
+  For comparison, the single gap at R0 = 2 gives .590616.
+- **Companion.** It reproduces everything in 40 s: all 38 certified norms, the marked uppers .520990758334 / .588740779741, the refined conditional table (θ = .640 gives 1.161995202829), 50 Charlier/overlap checks, and 627 finite rows.
+  - The last digits differ by 2·10⁻¹² from the note: .588740779743 in the note, .588740779741 in the run. That is harmless.
+  - The bathtub and monotonicity arguments are as in ed1bb88. C(R) is nonincreasing because the library is nested.
+
+**Relevance.**
+- **Unconditional.** The separate marked cap drops by .0246 / .0211.
+- **Joint lift.** As with Addendum 7, this matters only if it binds in the joint lift. Addenda 1–4 show the field can move weighted mass across classes. The current inner witness has spare density .146 above 125/17. The effect of C(R) inside the joint inner LP and the complement pattern LP is not tested. That is the stated next step.
+- **Conditional.** The smooth-only target falls from .653 to .640. This is still a hypothesis: smoothness gives neither factorability nor large-residue uniformity.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
