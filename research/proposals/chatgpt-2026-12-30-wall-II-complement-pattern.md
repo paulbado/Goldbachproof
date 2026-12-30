@@ -97,3 +97,7 @@ The exact target test survives even after enforcing the complement's total small
 ## Next action
 
 Tighten the within-bin enclosures and add higher tiny-log moments; their fixed-order cumulants are eps^j/j under BV whenever the tuple and all tiny-prime factors fit under h. Directly seek a dual certificate excluding saturation when adding more refined equality rows. Preserve the distinction between outward infeasibility certificates and inward realization. Also compare against common-height affine/determinant constraints from the first specialist sprint, which the pattern model does not capture. No paid call or rerun; no modification of main.
+
+### Finer rerun (same proof, recorded after the first commit)
+
+Run `OPENBLAS_NUM_THREADS=1 python chatgpt-2026-12-30-wall-II-complement-pattern.py 1/24`. Exact witness again succeeds: 248256 columns, 76 eligible tuple boxes, 143 analytic equality rows, 436 inequality rows, 198 support columns, minimum exact positivity margin 2.3504671887790044e-08 and minimum slack 9.999219170914346e-09. All assertions of the rational correction pass. Hence the same coarse outer obstruction persists at eps=1/24 (11 positive exponent bins). This establishes only this refined finite relaxation, not continuum or arithmetic feasibility.
