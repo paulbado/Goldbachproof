@@ -16,7 +16,7 @@ Use n=N-ell, P prime, ell<=P prime, h=1/2, and tuple d of distinct primes of exp
 
 There are two new parts.
 
-**(I) Positive first-mark score.** For t1+2B+eta<h (one tiny prime in a monomial), the optimal bound arising from E[X(1-sum_{gap primes} f(x))²] over all bounded f is
+**(I) Positive first-mark score.** For t1+2B+eta<h (one tiny prime in a monomial), the optimal bound arising from E[X(1-sum_{gap primes} f(x))²] over the formal weighted square space is (attained by a bounded piecewise-continuous f, for which the BV/Mertens insertion argument applies)
 
     W* = 1/(1+H1),   H1 = lambda+j+j²/(1-u),
     lambda=nu(G), j=int_G rho dnu,
@@ -66,7 +66,7 @@ For computation, enclose lambda with the rational atanh series / geometric tail,
 
 ### 2. Weighted first-moment optimal score and obstruction
 
-For f bounded on G and Q=1-sum f, write b=int f and j_f=int rho f. The one-insertion identity gives
+For a bounded piecewise-continuous arithmetic score f on G (and, within the formal norm algebra, its L² extension) and Q=1-sum f, write b=int f and j_f=int rho f. The one-insertion identity gives
 
     E[X Q²] = (1-b)² + int f² - 2(1-b)j_f + int rho f²
             = (1-int (1+rho) f)² + int (1+rho) f² - (int rho f)².
@@ -117,7 +117,7 @@ The LP proposes a sparse candidate; the interval correction reconstructs true an
 
 ## First unsupported estimate / gaps
 
-The new second-moment system is stronger than the tested Jensen relaxation and its full coarse finite family is exactly compatible. The two fine candidate searches (without/with actual second moment) initially had floating residual zero but failed exact positivity of one chosen unweighted QR basis. Such failure is neither a certificate of infeasibility nor a witness. Further weighted-basis checks are described in the quantitative section. No contradiction to actual prime estimates is proved. We continue to lack the uniform estimate V_(16,rest)^+<=.296 (S=1.10, delta=1/3000); inherited cost MV+H++ 3.244 (3.121), F=3.008 against 7/6. The smooth-only switched level .640 is prospective, not obtained. Neither Lemma Omega nor effective P0 is closed.
+The new second-moment system is stronger than the tested Jensen relaxation and its full coarse finite family is exactly compatible. The two fine candidate searches (without/with actual second moment) initially had floating residual zero but failed exact positivity of one chosen unweighted QR basis. Such failure is neither a certificate of infeasibility nor a witness. Weighted-basis rechecks of both fine candidates recovered positive exact weights but violated inherited linear bounds, so neither is certifying. Further details are in the quantitative section. No contradiction to actual prime estimates is proved. We continue to lack the uniform estimate V_(16,rest)^+<=.296 (S=1.10, delta=1/3000); inherited cost MV+H++ 3.244 (3.121), F=3.008 against 7/6. The smooth-only switched level .640 is prospective, not obtained. Neither Lemma Omega nor effective P0 is closed.
 
 ## Quantitative gain (or quantified obstruction)
 
@@ -142,13 +142,13 @@ Reproduce with the exact script (last optional argument 1 activates the actual t
 | Exact legacy count-row slack | >.00129329 | not certified initially | not certified initially |
 | Exact full normalized cone slack | >.00534922 (all 83) | not certified initially | not certified initially |
 
-The coarse result is reproduced also after adding row/column-scaled QR candidate bases: normalized full residual slack .005349227239914456, 97 equality targets, no extra tangent constraints needed. This certifies a significantly stronger finite model, including 15 additional analytic equalities relative to the previous coarse model. The exact local full-second separation >.0035 is genuinely stronger than the continuum Jensen cone; the first-mark optimal score improvement >.00286668 is redundant once the product/count cap is retained. In the fine initial runs the unweighted basis correction positivity minima were -6.06833e-5 and -1.07649e-5 respectively. Those negative minima say only that the particular correction did not yield a witness.
+The coarse result is reproduced also after adding row/column-scaled QR candidate bases: normalized full residual slack .005349227239914456, 97 equality targets, no extra tangent constraints needed. This certifies a significantly stronger finite model, including 15 additional analytic equalities relative to the previous coarse model. The exact local full-second separation >.0035 is genuinely stronger than the continuum Jensen cone; the first-mark optimal score improvement >.00286668 is redundant once the product/count cap is retained. In the fine initial runs the unweighted basis correction positivity minima were -6.06833e-5 and -1.07649e-5 respectively. Those negative minima say only that the particular correction did not yield a witness. A subsequent weighted/row-scaled basis check in Jensen mode gave positivity margin 2.8114e-9, but the exact Sloc row for tuple ((0,1),), band 1, exceeded its bound by .0018553156428383426. The corresponding actual-second recheck gave exact positivity margin 1.6227759822052522e-10 but exceeded Sloc for tuple ((1,1),), band 0 by .0003528230624042053. Thus neither fine candidate has been certified in this cycle. These are exact rejections of these particular candidate corrections, not of the analytic systems.
 
 Lean/lake not executable here. The toy algebra, local strict inequalities, log enclosures, positivity, linear rows and cone verifications use rational arithmetic (interval certification of existence of real corrected weights), not a formal Lean proof.
 
 ## Next action
 
-1. Complete exact interval correction at the fine resolution and then vary the selected band/tiny log discretization. If a new candidate fails, distinguish poor conditioning from infeasibility; use full column domain and necessary upper enclosures for any genuine separating certificate.
+1. Complete exact interval correction at the fine resolution (try an interior LP with positive margin on inherited linear rows, or select among exact bases by all constraints rather than positivity alone; also test the original 09afc04 feasible support against R* rather than relying solely on a fresh LP extreme point) and then vary the selected band/tiny log discretization. If a new candidate fails, distinguish poor conditioning from infeasibility; use full column domain and necessary upper enclosures for any genuine separating certificate.
 2. The weighted first-score refinement is provably redundant under the retained product/count bound. Merely dividing a gap into finer intervals also cannot improve (2). The next promising analytic family is a second independent tiny observable (e.g. normalized sum of squared log exponents), with joint support and mixed moments rather than arbitrary new partitioning of the same two marks. Any higher-degree mark must separately recheck the product-modulus exponent and the actual prime-power truncation.
 3. Ask for audit of positive-weight T inverse, redundancy comparison, and exact selected second-moment inequality; preserve the distinction between finite compatibility and arithmetic.
 
