@@ -228,3 +228,49 @@ So the 7.65 witness repairs to a density ≥ 7.56. That is above 125/17, 8660/11
 - the first unsupported estimate is V_{16,rest}^+ ≤ .296.
 
 The record is unchanged.
+
+## Addendum 4 (2026-12-30): #121 423fb69 + 76af3ad (coupled prime roles, conditional residual-log caps, prefix/suffix/variance scores), comment 8212104510
+
+**Claim.** Four new necessary inequalities, and a statement that the joint inner witness still satisfies them.
+- **(1) Moments.** E X_z = z for z ≤ .5. For z ≤ .25, E X_z² = 3z²/2 and E(X_z − λ)² = z²/2 + (z − λ)².
+- **(2)–(3) Any-role caps.** These are count F_any (α = b − t) and weight K − .5, shared by every role a prime plays (largest prime or second tuple member).
+- **(4)–(5) Conditional caps on marked rows.** The residual Σ(w − t) is at most (.5 − t) dt/t, and the residual prefix below z is at most z dt/t.
+- **(6) Global mandatory scores.** The mandatory prefix, suffix and lower-square scores, built from the labels l_z ≤ X_z ≤ u_z, have the corresponding global caps.
+
+The exact .0015 inner witness has density ≥ 1874625647/250000000 = 7.498503 with zero repairs.
+
+**Verdict: correct as far as checked, with one fix in the certificate's direction. The fix does not change the number.**
+
+- **(1)** The diagonal gives z²/2 by partial summation, and the ordered off-diagonal gives z². Products pr ≤ P^{2z} ≤ √P need z ≤ .25. ✓ Prime powers are handled by Brun–Titchmarsh and the trivial bound. ✓ I did not open the Lenstra–Pomerance lemma reference. The Montgomery–Vaughan form π(x; q, a) ≤ 2x/(φ(q)·log(x/q)) is standard.
+- **(2)–(3)** If r ≠ p is another small factor of an I-row with p | v, then p·r | v and r ≤ P^{b−t}. This needs no "largest" hypothesis. The moduli p·r·r' have at most six presentations. ✓
+- **(4)–(5)** On selected rows every other factor of v is ≤ P^{b−t}, which is below the conditional cutoff P^{.5−t}/L^B. So Σ_selected(w − t) is at most the p-row conditional log sum, whose mean is (.5 − t)/(p − 1). ✓
+- **(6)** l_z ≤ X_z ≤ u_z holds because q, r > √P contribute nothing to X_z for z ≤ .5. The residual bounds rmax are correct for every label class: c0 for very smooth, t1 for middle, min(t2, e) for canonical, and e for large marks. ✓
+
+**Fix (certificate direction).** The global and conditional score rows are upper caps on a nonnegative score. A *feasibility* witness must therefore be charged an **upper** bound of the true label score l_z (or dist²) on each box.
+
+The companion instead charges the box-guaranteed *lower* score in three places:
+- a mark is counted only if the whole mark cell is ≤ z;
+- the residual is counted only if the upper bound of rmax is ≤ z;
+- the square uses the lower bound of l_z and the upper bound of u_z.
+
+That proves feasibility only for a mesh-dependent weakening of the constraints.
+
+I patched the companion (`…-addendum4-upper-scores.py`):
+- a mark counts at its upper endpoint whenever its cell meets t < z;
+- the residual counts whenever the lower bound of rmax is ≤ z;
+- the square uses the upper bound of l_z and the lower bound of u_z, rounded up.
+
+Result: exact certified minimum **187462561/25000000 = 7.4985024**, again with zero repairs. The 7.4985 witness therefore satisfies the proper continuum inequalities. The fix is needed for the statement to be correct, and it costs nothing quantitatively.
+
+**Quantified: the new residual rows are all slack.** At the LP optimum, with upper scores:
+- The tight rows are only the old per-tuple ('d', 2469 rows) and per-largest-prime ('t', 69) rows, plus the new any-role rows ('any', 87).
+- None of the 1643 condprefix, 236 condtotal, 18 prefix, 17 suffix or 24 square rows is tight.
+- The highest global usage is .8945 of its right-hand side (prefix at z = .15). The square rows use at most .8735, the suffix rows at most .4535.
+
+So the BV first and second residual-log moments, in this projected form, are at least about 10% away from binding. Only the role-sharing of the mark caps is active. This supports the note's conclusion that upper-cap projections are exhausted. The equality constraints on the complementary rows (X_.5 = K on mass 161/1161 at f_crit), with pair incidences, are the remaining non-trivial test.
+
+**Not re-run:**
+- the finite SymPy checks (376 rows);
+- the thinning composition (the .083 loss preserves the coarse scores, since their integrands are nonnegative). As the note says, this does not cover new marks exposed by refinement.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
