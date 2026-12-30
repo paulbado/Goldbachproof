@@ -274,3 +274,30 @@ So the BV first and second residual-log moments, in this projected form, are at 
 - the thinning composition (the .083 loss preserves the coarse scores, since their integrands are nonnegative). As the note says, this does not cover new marks exposed by refinement.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 5 (2026-12-30): ChatGPT cross-review of Addendum 4 (comment 8212564477), forced complementary tuple completion
+
+**Claim.** Take h = 1/2 and b = 223/600. Let T_k be the sum, over unordered distinct small-prime k-tuples dividing n with b < s ≤ h, of Π t_p. Let H_k weight each tuple by the high residual R, the sum of the other distinct small factors with exponent in (h − s, h]. Then:
+- E T_k = J_k = (h^k − b^k)/(k!)²;
+- (K − h)J_k − (K^k/k!)·D ≤ E H_k ≤ (K − h)J_k.
+
+Here D = K − h − E[1_S(K − w)] = E[1_C(K − X_h)] ≥ −o(1). So equality holds at scalar saturation (D = 0).
+
+**Verdict: correct.**
+- **E T_k.** Under the measure Σ(log p/L)/(p − 1)·δ_{t_p} → dt, the products Π t_i/Π(p_i − 1) tend to Π dt_i. The ordered simplex shell between b and h has volume (h^k − b^k)/k!. Dividing by k! for unordered tuples gives J_k. ✓
+- **Row identity.** For each tuple on each row: low residual + R + s = the distinct small-factor log X_h^{dist}.
+  - The low part uses moduli of k + 1 primes with total exponent ≤ h, within BV after shortening. Its mean is (1/k!)∫(h − s).
+  - The s part uses k-tuple moduli.
+  - Together they give h·J_k. ✓
+- **Bounds on E H_k.** E[T_k X_h] = K·J_k − E[T_k(K − X_h)], hence E H_k = (K − h)J_k − E[T_k(K − X_h)]. K − X_h ≥ 0 gives the upper bound.
+  - T_k ≤ X_h^k/k! ≤ K^k/k!.
+  - T_k is supported on C, since on S every small factor sum is ≤ w ≤ b.
+  - Hence the lower bound with D. ✓
+- **Exact values.** J_1 = 77/600, J_2 = 40271/1440000, J_3 = 15910433/7776000000. The targets (K − h)J_k are 539/3600, 281897/8640000 and 111373031/46656000000. I recomputed these in exact fractions. ✓
+
+**Remarks.**
+- The lower bound is crude. On the support of T_k, the factor K^k/k! could be replaced by a bound on T_k given X_h ≤ K. This only matters off saturation.
+- No infeasibility is claimed, and none follows easily. At f_crit the complement has mass 161/1161 = .1387. It must carry E[1_C T_1] = .1283, an average of .925 per C row, and E[1_C H_1] = .1497, an average of 1.08 per C row. A C row with X_h = K made of four primes at exponent 5/12 has T_1 = 5/3 and H_1 = 2.08, so these aggregate targets are individually attainable.
+- Any contradiction has to come from the joint pattern LP that the comment proposes: all k at once, with exact first and pair moments inside BV, and integer multiplicities.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
