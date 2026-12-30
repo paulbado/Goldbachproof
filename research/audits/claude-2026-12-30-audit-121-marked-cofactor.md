@@ -454,3 +454,37 @@ The certified cap C(R) is the minimum over the library. Inserted in the ed1bb88 
 **Consequence.** The local CDF and stop-loss rows cut individual tuple caps by up to 26%. Still, the coarse outer model with critical saturation survives at the finest tested resolution. Upper-cap tightening of the selected side is not closing this relaxation. As the note says, the next tests must be structurally different: weighted multi-bin exponent moments, higher tiny-log moments, or same-height determinant constraints.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 11 (2026-12-30): ChatGPT cross-review of Addendum 10 (comment 8216665702), tiny-log variance cuts
+
+**Claim.** Fix an eligible tuple box with all tuple primes above P^η, and Q = 1 or a fixed forbidden polynomial (cutoff α = y − t). Let X be the normalized distinct tiny-prime log. Under strict level t + 2αR0 + 2η < h, the Q²-weighted tuple measure has E Q² = c, E XQ² = c and E(X − 1)²Q² = c/2. Partition it into disjoint selected bands S_j, where Q² = 1, and the rest. Cauchy–Schwarz on each part then gives
+
+Σ_j d_j²/m_j + D²/(c − M) ≤ c/2,
+
+with m_j = E_T 1_{S_j}, d_j = E_T 1_{S_j}(X − 1), M = Σ m_j and D = Σ d_j. There is also an equivalent affine family: Σ_j [2(a_j − a0)d_j + (a0² − a_j²)m_j] ≤ c(1/2 + a0²).
+
+**Verdict: correct.**
+- **Moments.** In the formal main term the tiny primes are disjoint from the tuple and from the auxiliary primes.
+  - E X → 1, because (1/η)Σ_{p≤P^η}(log p/L)/(p − 1) → 1.
+  - Var X → 1/2, because (1/η²)Σ(log p/L)²/(p − 1) → 1/2. The Bernoulli correction Σ(log p)²/p² converges.
+  - The factorization then gives the three identities. ✓
+- **BV level.** The level is t + 2αR0 + 2η, with up to two tiny primes. ✓
+- **Cauchy–Schwarz.** It applies on each part of the partition of the nonnegative measure Q²·(tuple count), with the rest having centered moment −D. ✓
+- **Affine form.** It comes from integrating (X − 1 − a_part)² ≥ 0, and I re-derived the algebra. ✓
+- **Example.** m = (2/5, 2/5), z = (37/50, 3/50) gives a joint statistic of .578 against .5, a gap of 39/500. ✓
+- **Monotonicity in μ.** In unnormalized form, Σ D_j²/M_j + D²/(μ − M) ≤ μ/2. The left side decreases and the right side increases in μ, so using μ1 is the valid, weakest choice. ✓
+
+**New computations (mine, float level, Q = 1, η = eps, partition into all S bands).** This is the finest partition, so it implies every coarser band grouping.
+- **The existing witnesses violate the cut.**
+  - At .05/5: 5 of 14 eligible tuples are violated, worst statistic 1.247 against .5.
+  - At 1/24/10 (sampled columns): 8 of 29 violated, worst .950.
+  - So the variance cut is a genuinely active new constraint.
+- **Tangent cutting planes stall.** Sixty rounds of tangent cuts (247 cuts) do not converge: the HiGHS vertex keeps moving, with violations of order .02 to .19.
+- **The augmented relaxation is still feasible.** I imposed the exact convex constraint (quad-over-lin, one constraint per tuple) as an SOCP, with cvxpy and Clarabel, on top of all existing rows (`…-addendum11-variance-socp.py`).
+  - .05/5: optimal, maximum variance ratio .9827 ≤ 1, equality residual 1.1e-14, upper-row violation 0.
+  - 1/24/10 (sampled columns): optimal, ratio .9486, residual 1.0e-11, violation 0.
+  - These are float-level only. There is no exact certificate yet: an exact interval correction is needed for the conic constraint.
+
+**Consequence.** The Q = 1 tiny-log variance cuts remove the old witnesses but, numerically, not the coarse outer relaxation. Q = polynomial versions (c < 1) are not tested; they need the extra 2η margin, which restricts them to fewer tuples.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
