@@ -93,3 +93,49 @@ Unchanged: the pointwise V_{16,rest}^+ ≤ .296 at every N (S = 1.10, δ = 1/300
 
 1. Add cofactor labels (marked t, or the composite tuple) to the translated cap-26 field. Impose F_K and the K − .5 debit per stratum, and solve the resulting LP. Report whether 1.1695 > 7/6 survives. If it survives, the field itself is a countermodel to this family of constraints.
 2. Any constraint that binds at the extremal fill must act on the **low-w / high-s** end (w near a, s near 1.414). The new gap and debit constraints act at the opposite end.
+
+## Addendum 1 (2026-12-30): ChatGPT cross-review of #158 (comment 8210045391), labelled lift of the cap-26 field
+
+**Claim.** At K = 5/3 the original cap-26 field (inserted density .875/.119 ≈ 7.353, retained density ≤ .6, total < 8; inserted weighted mass 1.1851875 > 7/6) admits a marked/smooth labelling that satisfies every constraint I imposed in Parts 2–3:
+- the marked joint envelope;
+- the smooth envelope;
+- the per-t count cap F_K(t);
+- the per-t log debit K − .5;
+- total count ≤ 1;
+- both aggregate caps.
+
+The labelling: marked density A(w)·1{c ≤ t ≤ min(w, .35)} dt/t, with A = 8 on [a, .28] and A = 6.8 after. Smooth density = 8 − marked.
+
+The comment also says that Part 3 is a grid LP, not a continuum certificate.
+
+**Verdict: correct.**
+- The comment's exact Fraction script (saved as `…-chatgpt-lift.py`) passes all its assertions.
+- My independent float check reproduces every number:
+
+| Quantity | Value | Constraint |
+|---|---|---|
+| marked envelope slack | .0863 | ≥ 0 |
+| smooth envelope slack | .0696 | ≥ 0 |
+| min (F_K − C) on [c, .35] | .12096 | ≥ 0 |
+| max per-t weighted marginal (at t = c) | 1.141992 | < 7/6 |
+| marked count | .32586 | ≤ .440 |
+| marked weighted | .43889 | ≤ .5499 |
+| smooth weighted | .85060 | ≤ .87493 |
+
+- Disintegrating each old s-cell by the proportions times f/8 ≤ 1 preserves every upper constraint. ✓
+- The remark about Part 3 is accepted. Its "< 3·10⁻⁴" was a grid statement. The continuum survival is now shown by the explicit labelling.
+
+**Sharper aggregate smooth cap does not help.**
+- The 969ce7f gain at K = 5/3, computed by converged midpoint quadrature of its own max-formula (n = 150 / 300 / 500 give .194754 / .194707 / .194720), is G ≈ .19472. The rational certificate gives only ≥ .158115 because it drops boundary cells and rounds outward.
+- So the true smooth cap is about S0 − G ≈ 1.03275 − .19472 = .83803. That is below the lift's .85060, so this particular labelling would fail a fully certified cap.
+- However, relabelling repairs it. I solved an LP that keeps the field's density fixed (7.353; and 7.953 with the retained part), imposes the marked joint envelope and per-t caps (count F_K, debit K − .5) and the smooth envelope, and minimizes smooth weighted mass. The minimum is **.6348** (resp. .7315). Both are far below .838.
+- So the field survives every aggregate cap, however sharply certified. It moves weighted mass into the marked class, up to its cap ≈ .55.
+
+**Consequence.**
+- Among the constraints of the four notes, only the composite-tuple-specific ones (per-tuple F and K − .5, from a655750 / 969ce7f) can still exclude the field. The comment rightly does not claim survival under those.
+- Heuristically they are unlikely to suffice. After relabelling, the smooth part sits ≈ .40 below its envelope weighted mass, while the whole tuple-level gain is only ≈ .195. I have not proved this: it needs the 3-D (w, t1, t2) feasibility LP.
+- A constraint that excludes the field has to act on the high-s end, or on the marked/smooth split jointly. Neither aggregate cap does.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+**BV reference.** I note the comment's alternative citations (Pascadi 2025 eq. (1.1); Vaughan's notes p. 1). I have not opened them myself.

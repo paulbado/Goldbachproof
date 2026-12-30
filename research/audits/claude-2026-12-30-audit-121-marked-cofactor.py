@@ -106,3 +106,59 @@ for K,Ws in ((5/3,.874932724835),(1.68,.847042088504)):
     res=linprog(-np.array(obj),A_ub=A.tocsr(),b_ub=bu,bounds=[(0,x) for x in caps],method='highs')
     x=res.x; cm=x[:nm].sum(); cs=x[nm:].sum()
     print(f"K={K:.4f} t-resolved marked + smooth scalar: max weighted={-res.fun:.5f} (marked count {cm:.4f}, smooth count {cs:.4f}, smooth weighted {(x[nm:]*np.array(obj[nm:])).sum():.4f})")
+
+# ---- Addendum 1 (#158 ChatGPT cross-review 8210045391): float re-check of the labelled lift, sharp G, relabelling LP ----
+def addendum1():
+    import numpy as np
+    from scipy import integrate
+    K=5/3;c=5/24;a=K-1.414;b=K-1.295;x=.28;d=.35
+    A=lambda w:8 if w<=x else 6.8
+    w=np.linspace(a,b,200001)
+    Aw=np.array([A(v) for v in w]); m=Aw*np.log(np.minimum(w,d)/c); R=8-m
+    print("marked env slack",(2/(.5-w)-Aw).min(),"smooth env slack",(2*(1-np.log(w/c))/(.5-w)-R).min(), "R>=0",R.min())
+    def F(t):
+        al=b-t;be=(.5-t)/2
+        return 0 if al<=0 else (1 if al>=be else 1/(1+np.log(be/al)))
+    C=lambda t:8*max(0,x-max(a,t))+6.8*max(0,b-max(x,t))
+    ts=np.linspace(c,d,20001); print("min F-C on [c,d]",min(F(t)-C(t) for t in ts))
+    Wt=lambda t:integrate.quad(lambda v:A(v)*(K-v),max(a,t),b,points=[x])[0]
+    print("max weighted marginal",max(Wt(t) for t in np.linspace(c,d,200)),"K-.5",K-.5)
+    q=lambda f:integrate.quad(f,a,b,points=[x,d],limit=200)[0]
+    mc=q(lambda v:A(v)*np.log(min(v,d)/c)); mw=q(lambda v:(K-v)*A(v)*np.log(min(v,d)/c)); sw=q(lambda v:(K-v)*(8-A(v)*np.log(min(v,d)/c)))
+    print("marked count",mc,"marked weighted",mw,"smooth weighted",sw,"total weighted",mw+sw, "count",8*(b-a))
+    # note-2 per-t bathtub D_K(t) vs actual marked weighted per t
+    import numpy as np
+    from scipy.optimize import linprog
+    from scipy.sparse import lil_matrix
+    K=5/3;c=5/24;a=K-1.414;b=K-1.295
+    def F(t):
+        al=b-t;be=(.5-t)/2
+        return 0 if al<=0 else (1 if al>=be else 1/(1+np.log(be/al)))
+    def run(f,nw=240,nt=160):
+        w=np.linspace(a,b,nw+1); wm=(w[:-1]+w[1:])/2; hw=w[1]-w[0]
+        t=np.linspace(c,b,nt+1); tl,th=t[:-1],t[1:]; tm=(tl+th)/2
+        vars=[];caps=[]
+        for i in range(nt):
+            for j in range(nw):
+                if wm[j]>tl[i]:
+                    # generous: harmonic mass of t-cell intersect t<=w
+                    hi=min(th[i],wm[j]); vars.append((i,j)); caps.append(2/(.5-wm[j])*hw*np.log(hi/tl[i]))
+        nm=len(vars)
+        for j in range(nw): caps.append(2*(1-np.log(wm[j]/c))/(.5-wm[j])*hw)
+        nv=len(caps)
+        obj=np.zeros(nv); obj[nm:]=K-wm
+        Aeq=lil_matrix((nw,nv)); beq=np.full(nw,f*hw)
+        for k,(i,j) in enumerate(vars): Aeq[j,k]=1
+        for j in range(nw): Aeq[j,nm+j]=1
+        Aub=lil_matrix((2*nt,nv)); bub=[]
+        for k,(i,j) in enumerate(vars): Aub[2*i,k]=1; Aub[2*i+1,k]=K-wm[j]
+        for i in range(nt):
+            # generous per-t caps: use F at left end (F nonincreasing) and ln(th/tl)
+            r=np.log(th[i]/tl[i]); bub+=[F(tl[i])*r,(K-.5)*r]
+        res=linprog(obj,A_ub=Aub.tocsr(),b_ub=bub,A_eq=Aeq.tocsr(),b_eq=beq,bounds=[(0,x) for x in caps],method='highs')
+        return res.status, (res.fun if res.status==0 else None)
+    for f in (.875/.119, .875/.119+.6):
+        print(f"field density {f:.4f}: weighted {f*(b-a)*(K-(a+b)/2):.5f}; min smooth weighted (LP, generous caps) =",run(f))
+    print("aggregate smooth cap S0-G_true =",1.032746-0.19472, " certified #969ce7f cap .874933")
+    # G_true(5/3) by midpoint quadrature of the 969ce7f max-formula (n=150,300,500): .194754, .194707, .194720
+addendum1()
