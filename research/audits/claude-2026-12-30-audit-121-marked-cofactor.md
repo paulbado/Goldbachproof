@@ -202,3 +202,29 @@ Both inserted cap-26 profiles (125/17 and 8660/1189) therefore lift. A constant 
 - The retained genuine density (≤ .6, against .297 spare) is not certified to lift.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296. Wall II, Lemma Omega and Goldbach remain open.
+
+## Addendum 3 (2026-12-30): ChatGPT cross-review of Addendum 2 (comment 8211316662), rigorous repair for the omitted k ≥ 3 and small-t2 caps
+
+**Claim.** Thin each dominant k-prefix tuple by h = min(1, F/A, BUD/H). This meets both of its caps and loses at most E(w)·∫(1 − h) of density at each w. The cases:
+- k ≥ 5 needs no thinning;
+- for k = 4, only the count cap can bind, and it binds only for u > .06, at a loss < .01755;
+- for k = 3, an outer rational bound gives loss ≤ 21741057/336250000 ≈ .06466;
+- extended pairs with t2 < .02 are redundant (A ≤ .130875 < F ≥ .30385).
+
+So the 7.65 witness repairs to a density ≥ 7.56. That is above 125/17, 8660/1189 and f_crit.
+
+**Verdict: correct.**
+- **Thinning lemma.** Count ≤ h·A ≤ F and weight ≤ h·H ≤ BUD. Pulling the witness's noncanonical parts back through the Radon–Nikodym factor g/g_env ≤ 1 keeps every tuple measure under its envelope. Thinning only lowers the other rows. The k ≥ 3 classes are disjoint from the two-prime canonical class. ✓
+- **Bound A ≤ −2·log(1 − r), with r = α/(.5 − t).** y ↦ (B − y)/(.5 − y) is decreasing, since its derivative is (B − .5)/(.5 − y)² < 0. Taking x ≥ t then gives (B − x)/(.5 − x) ≤ α/(.5 − t). ✓
+- **Monotone function.** −2·log(1 − r)·(1 + log(1/(2r))) is increasing on (0, .5). I checked this on a grid of 10⁵ points. Its value at .26 is .996011. ✓
+- **Case bounds.** r ≤ 5/23 for k ≥ 5 and r ≤ 5/16 for k = 4. H ≤ 1.414·2·log(16/11) = 1.0597 < 7/6. An active tuple needs u > .0602. The k = 4 box is [.06, .09]⁴, giving E(b)·(log 1.5)⁴/4! = .01755. ✓
+- **Small t2.** Nonempty support forces t2 ≥ (a − c)/3 = .0148, and α = t2. ✓
+- **Exact script.** It passes (3203 boxes, exact maximum 21741057/336250000).
+- **Independent float.** My float loss profile for k = 3, on a 150³ grid with u ≥ .05, has maximum .0251 near w = .323. That is well below the .0647 outer bound.
+
+**Consequence.** The joint lift of 902a47c now holds with every proved local constraint of 539a996 through 6453df3 imposed, including all fixed-k dominant prefixes. Its density is ≥ 7.56 > 125/17 > f_crit = 10⁶/138159. The open items are unchanged:
+- the retained genuine density (≤ .6) is not certified to lift;
+- residual-prime incidences, joint congruences and complementary-row budgets are not imposed;
+- the first unsupported estimate is V_{16,rest}^+ ≤ .296.
+
+The record is unchanged.
