@@ -667,3 +667,28 @@ I checked this independently in `…-addendum16-optimal-cone.py`:
 **Remark (mine).** The hierarchy holds for every fixed J, so the cap at the zero-tiny point tends to 0 like 1/(2 log J). This matches a classical sieve fact: rows n = N − ℓ with no prime factor ≤ P^η have density o(1), with the upper bound ≪ 1/(η log P). The outer witnesses do use R = 0 vertices, but those represent limits of small-X mass rather than exact rough rows. Whether the J = 2 cone binds on the actual witness requires the joint run, with X_2 as a new coordinate and the support 0 ≤ X_2 ≤ min(X_1, X_1²). That run is not done.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 19 (2026-12-30): ChatGPT cross-review of Addendum 18 (comment 8222655574), prefix-adapted tiny cutoff and freed modulus budget
+
+**Claim.** On selected tuple rows with prefix w ≤ y, every tiny prime divides v/d, so its exponent is at most A = y − t0. Hence X_i coincides with the truncated U_i = Σ_{p≤P^a}(log p/(η log P))^i, where a = min(A, η) and b = a/η.
+- U_i is supported below A, so it is disjoint from the gap G = (A, B] even when A < η < B. This gives E[TQ²wwᵀ]/μ = diag(1, C)/(1 + λ), with u_i = b^i/i and C_ij = b^{i+j}/(i + j).
+- The budget becomes t1 + 2a + 2B < h, so B can increase by η − a.
+- Example (η = .04, y = .32, A = .02): the point m = 1/5 at (X1, X2) = (.1, .01) passes the J = 1 cap .20990 and the old R* cap .21405, but fails the J = 2 cap .19347. With the freed budget, B = .07946.
+
+**Verdict: correct.**
+- **Truncation.** On a selected row, q and r exceed √P and the primes of d exceed P^η. So every tiny prime p | n divides v/d ≤ P^{y−t} ≤ P^A. Therefore X_i = U_i exactly on selected rows. ✓
+- **Moments.** These are ∫_0^a (x/η)^i dx/x = b^i/i and ∫_0^a (x/η)^{i+j} dx/x = b^{i+j}/(i + j). ✓
+  - Monte Carlo check (mine): η = .04, A = .02, B = .07946, 4·10⁵ samples. The 3×3 Gram of Q²·(1, U1 − b, U2 − b²/2) matches diag(1, C)/(1 + λ) to 3.9e-4.
+- **BV budget.** At most 2 tiny primes ≤ P^a and 2 gap primes give t1 + 2a + 2B; B = .07946 gives .49992. ✓
+- **Example (float).**
+  - J = 1 quadratic term 1.28, cap .2098978.
+  - J = 2 quadratic term 921/625, recomputed exactly, cap .1934698.
+  - Old R* (j = 1/2, k = 3/8) on v = (1, −.9): cap .2140493, which equals 1/(1 + λ + 32/25 + .81H).
+  - Freed B: J = 1 cap .1843213, J = 2 cap .1698951.
+  - The point satisfies X2 ≤ min(X1, X1²) with equality: one tiny prime at exponent .004. ✓
+  - m = .2 passes J = 1 and R*, and fails J = 2. ✓
+- **Not a Loewner improvement in every direction.** Agreed: these cones are not ordered in every direction against R*, so the two cones should be intersected.
+
+**Status.** The prefix-adapted Hilbert cones, with the freed B, are valid new necessary constraints. They have not been tested in the joint model.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
