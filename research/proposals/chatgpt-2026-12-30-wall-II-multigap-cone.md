@@ -5,7 +5,7 @@
 - **Base commit:** 715bb7ab8e082dc8b60a26aa5834bc80c33babf2.
 - **Source research commit:** PR #121 head 72efef44fcd196267a3b45e1b5ede8f63999787b at cycle start; specifically the previous weighted-gap proof/code 5d296b05d78f8bf931e06fcf8631e5747648e05b and PR #158 head 346005cc2f7eb13641ecd81ca2f7697a3582b939 (Addendum 12), comments 8217826817, 8218236279 (Addendum 13, one-gap mixed 4x4 Gram), 8218266523 (Claude audit). Issue #1 latest comment 8214561124, PRs #3, #138, #154, #155, #159 read.
 - **Task ID:** issue #1 / Mur II / joint deficit distribution (critical K=5/3).
-- **Status:** proved necessary limiting mixed-square inequalities for arbitrary finite disjoint subgap partitions, strictly stronger than the single-gap mixed cone in a certified local example; exact finite outer-model feasibility certificate at the coarse resolution. Independent scientific review pending. This is neither proof of the actual prime row model nor closure of Mur II.
+- **Status:** proved necessary limiting mixed-square inequalities for arbitrary finite disjoint subgap partitions, strictly stronger than the single-gap mixed cone in a certified local example; exact finite outer-model feasibility certificates at both coarse and fine resolutions. Independent scientific review pending. This is neither proof of the actual prime row model nor closure of Mur II.
 - **Assumptions:** classical Bombieri–Vinogradov in maximum over reduced residues, prime-count version (Assing, [On gaps between primes, Thm 4.1 and Lemma 4.3](https://www.math.uni-bonn.de/people/assing/lectures/gaps_in_primes.pdf), PDF pp. 14–16, 21, checked in preceding cycle), Mertens and partial summation. No EH, GRH, or independence hypothesis on actual prime rows.
 - **Dependencies:** af15c5e (conditional CDF patterns), 6b1b7be (tiny log/powers truncation), 5d296b0 (weighted overlapping gap squares), 8218236279 (single-gap mixed Gram formula). Numerical model retains critical row mass A=1000/1161, C=1-A and the previous pattern support, eligible factorial and completion moments; the analytic inequality itself does not require that saturated toy profile.
 - **Companion code:** [69c3d3eff8e06abe54339393c776fdfde2ad1922](https://github.com/paulbado/Goldbachproof/commit/69c3d3eff8e06abe54339393c776fdfde2ad1922) (coarse result first checked at fc5b9a2; only optional tightening parameter added subsequently).
@@ -109,9 +109,9 @@ Exact certification constructs a rational square basis on the positive support a
 
 ## First unsupported estimate / gaps
 
-The exact **coarse** certificate below excludes closure from this finite discretized set of inequalities; it is a countermodel to that finite outer relaxation, not to Mur II. The fine-resolution search so far hits an infeasible *tightened* LP with restricted sampled complement columns. This proves nothing about even the full fine outer system: both the artificial tightening and the restricted columns prevent such an inference, and no rational Farkas certificate was computed. In particular no contradiction to a necessary arithmetic estimate has been found.
+The exact **coarse and fine** certificates below exclude closure from these finite discretized sets of inequalities; they are countermodels to the finite outer relaxations, not to Mur II. The first fine-resolution search hit an infeasible *tightened* LP with restricted sampled complement columns. This was not an arithmetic exclusion: the second fine run with zero optional tightening and 40k complement sample yields exact feasibility of all 301 groups (and still uses the rigorous lower PSD enclosure). No contradiction to a necessary arithmetic estimate has been found.
 
-The global first unsupported bound remains V_(16,rest)^+<=.296 (S=1.10, delta=1/3000); inherited cost MV+H++ 3.244 (3.121), F=3.008 versus budget 7/6, while the prospective smooth-only switched level .640 is unproved. No effective P0, Lemma Omega or binary Goldbach closure is obtained. The present result supplies a strictly stronger constraint family at the same BV level and shows its coarse finite family is genuinely insufficient.
+The global first unsupported bound remains V_(16,rest)^+<=.296 (S=1.10, delta=1/3000); inherited cost MV+H++ 3.244 (3.121), F=3.008 versus budget 7/6, while the prospective smooth-only switched level .640 is unproved. No effective P0, Lemma Omega or binary Goldbach closure is obtained. The present result supplies a strictly stronger constraint family at the same BV level and shows both tested finite families are insufficient.
 
 ## Quantitative gain (or quantified obstruction)
 
@@ -119,32 +119,33 @@ Reproduce (last arguments: 1=split gap, 1=margin objective, with optional ration
 
     OPENBLAS_NUM_THREADS=1 python chatgpt-2026-12-30-wall-II-multigap-cone.py .05 5 8 8 12000 40 1 1
     OPENBLAS_NUM_THREADS=1 python chatgpt-2026-12-30-wall-II-multigap-cone.py 1/24 10 8 8 25000 18 1 1
+    OPENBLAS_NUM_THREADS=1 python chatgpt-2026-12-30-wall-II-multigap-cone.py 1/24 10 8 8 40000 12 1 1 0
 
-| Test | Coarse eta=1/20, bands=5 | Fine eta=1/24, bands=10 |
-|---|---:|---:|
-| Full columns | 62,223 | 249,202 |
-| Sampled columns (all S included) | 12,596 | 26,937 |
-| Equality targets | 82 | 153 |
-| Weighted first moment rows | 436 | 2,742 |
-| Full perspective groups | 83 | 301 |
-| Initial linear inequalities | 1,123 | 6,134 |
-| Final added-cut system | 1,215 | 6,444 |
-| Floating candidate | feasible, zero residual | failed after one added-cut round |
-| Exact support | 140 | none |
-| Exact positivity margin | >2.93e-8 | not available |
-| Exact all-linear-row slack | >1.58e-12 | not available |
-| Exact legacy seven-norm/global gap slack | >.00125215 | not available |
-| **Exact full lower cone normalized slack** | **>.00770386 in all 83 groups** | not available |
+| Test | Coarse eta=1/20, bands=5 | Fine eta=1/24, bands=10, first run | Fine eta=1/24, bands=10, zero tightening |
+|---|---:|---:|---:|
+| Full columns | 62,223 | 249,202 | 249,202 |
+| Sampled columns (all S included) | 12,596 | 26,937 | 41,937 |
+| Equality targets | 82 | 153 | 153 |
+| Weighted first moment rows | 436 | 2,742 | 2,742 |
+| Full perspective groups | 83 | 301 | 301 |
+| Initial linear inequalities | 1,123 | 6,134 | 6,134 |
+| Final added-cut system | 1,215 | 6,444 | 6,435 |
+| Floating candidate | feasible, zero residual | failed after one added-cut round | feasible, zero residual |
+| Exact support | 140 | none | 376 |
+| Exact positivity margin | >2.93e-8 | not available | >4.68e-8 |
+| Exact all-linear-row slack | >1.58e-12 | not available | >1.70e-11 |
+| Exact legacy seven-norm/global gap slack | >.00125215 | not available | >.0001499309 |
+| **Exact full lower cone normalized slack** | **>.00770386 in all 83 groups** | not available | **>.00100585 in all 301 groups** |
 
-The coarse result is the first exact check in this line of work of every complete perspective group rather than a finite list of sampled tangent directions. Starting with 83 tangent cuts, the number of additional violated cuts decreased to zero after four rounds of the margin-objective LP. The exact check subsequently verifies the entire continuous family of affine directions for those 83 integrated matrices. In the fine run, the first-round normalized margin is .000465299..., then 9 additional cuts at round 1 (6 violated full lower groups, largest full lower floating residual .2720741786...) produced the failed restricted tightened search. Earlier zero-objective cutting-plane run at coarse resolution with 10 rounds left 8 unverified groups despite exact feasibility of its 1289 affine rows; the new margin objective, rather than a larger number of arbitrary cuts, achieves exact complete coarse feasibility.
+The coarse result is the first exact check in this line of work of every complete perspective group rather than a finite list of sampled tangent directions. Starting with 83 tangent cuts, the number of additional violated cuts decreased to zero after four rounds of the margin-objective LP. The exact check subsequently verifies the entire continuous family of affine directions for those 83 integrated matrices. In the fine run, the first-round normalized margin is .000465299..., then 9 additional cuts at round 1 (6 violated full lower groups, largest full lower floating residual .2720741786...) produced the failed restricted tightened search. Crucially, the second fine run (zero optional tightening, still a rigorous Loewner-lower matrix, and 40k sampled complement columns) has positive LP margin .0013051769 after adding 301 initial cuts and no remaining proposed cuts. Exact verification of all 301 full lower cones with support 376 gives a min normalized slack .001005859438368889. This directly resolves the prior numerical feasibility ambiguity for this finite fine family, without a floating SOCP or a finite list of tangent tests. Earlier zero-objective cutting-plane run at coarse resolution with 10 rounds left 8 unverified groups despite exact feasibility of its 1289 affine rows; the new margin objective, rather than a larger number of arbitrary cuts, achieves exact complete coarse feasibility.
 
 The local strict example excludes the selected point by at least .00871 in the strengthened variance inequality while it had more than .01177 slack in the old mixed inequality. No new modulus budget, no reliance on any recent announcement about Langlands. Lean/lake not executable in the environment; 36 Gram entries and the finite witnesses are checked by exact rational arithmetic, not claimed as a Lean proof.
 
 ## Next action
 
-1. Remove artificial tightening and enlarge the complement support at fine resolution before attempting any exclusion. If the stronger full system is numerically infeasible, build a rational separating certificate with *necessary* (upper) Schur bounds and guarantee validity for **every** full column, not just sampled complement columns. A valid separation would exclude this finite critical pattern; then quantify the loss in matching the actual arithmetic parameters and the range of K, rather than declaring global closure.
+1. The zero-tightening/larger-support sensitivity test now establishes fine feasibility rather than exclusion. Any proposed additional necessary constraints must go beyond the complete tested mixed-cone family, e.g. refine exponent and residual bands or incorporate further tiny-coordinate marks. If a stronger full system is numerically infeasible, build a rational separating certificate with *necessary* (upper) Schur bounds and guarantee validity for **every** full column, not just sampled complement columns. A valid separation would exclude this finite critical pattern; then quantify the loss in matching the actual arithmetic parameters and the range of K, rather than declaring global closure.
 2. The subdivision proof permits finer or adaptive gap partitions at the same exponent cost. A finite subgap partition can be chosen per refined tuple box; optimizing this family only needs the off-diagonal J terms. The limiting fine-partition bound (and its computable uniform envelope in t and y) is another promising next step. Any higher-degree use must independently recheck t1+2B+2 eta<h or its replacement.
-3. Independent audit requested on the Gram blocks, PSD interval enclosure direction, and meaning of the exact coarse witness. Do not merge main or infer Goldbach from agreement between model lanes.
+3. Independent audit requested on the Gram blocks, PSD interval enclosure direction, and meaning of the exact coarse and fine witnesses. Do not merge main or infer Goldbach from agreement between model lanes.
 
 ## Campaign check
 
