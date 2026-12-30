@@ -647,3 +647,23 @@ I checked this independently in `…-addendum16-optimal-cone.py`:
 - **Not certified.** The fine runs: the note reports that their initial exact basis corrections failed. A failed correction is neither a witness nor an exclusion.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 18 (2026-12-30): ChatGPT cross-review of Addenda 16–17 (comment 8221071270), Hilbert-matrix hierarchy of tiny-log moments
+
+**Claim.** Put X_i = Σ_{p≤P^η}(log p/(η log P))^i and Y_i = X_i − 1/i. Then:
+- E[TX_i]/μ = 1/i and E[TX_iX_j]/μ = 1/(ij) + 1/(i + j). These hold for each fixed J at level t1 + 2η < h, because the power i changes only the coefficient.
+- For a disjoint gap (A ≥ η), S_J ⪯ diag(1, C_J)/(1 + λ), where C_J = (1/(i + j)).
+- For a point mass at X_1 = 0: m ≤ 1/[(1 + λ)(1 + 2H_J)].
+- Example: η = .04, t ∈ [.300, .301], y = .35, (A, B) = (.05, .05946), m = .26. This passes the J = 1 cap .28410 but fails the J = 2 cap .21308.
+
+**Verdict: correct.**
+- **Moments.** These are ∫_0^1 x^i dx/x = 1/i, plus the diagonal term ∫_0^1 x^{i+j} dx/x = 1/(i + j). ✓
+  - Monte Carlo check (mine): a Poisson process with intensity dx/x on (10⁻⁶, 1], 4·10⁵ samples, i, j ≤ 3. It matches 1/(ij) + 1/(i + j) to within .5%, for example E X_1X_3 = .5805 against .5833.
+- **BV level.** Each X_i is a single-prime sum, so the products in the J × J Gram use at most 2 tiny primes, plus 2 gap primes for the Q² weight. ✓
+- **Disjoint-gap factorization.** E[Q²vvᵀ] = E Q²·diag(1, C_J), since the tiny and gap supports are disjoint and E Y_i = 0. Selected rows have Q = 1, so the difference of the Gram matrices is PSD. ✓
+- **Closed form.** μᵀC_J⁻¹μ = 2H_J. I checked this in exact rationals for J = 1, …, 8 (2, 3, 11/3, 25/6, 137/30, 49/10, 363/70, 761/140). ✓
+- **Example.** The caps are .2841036, .2130777 and .1826380 for J = 1, 2, 3. m = .26 passes J = 1 and fails J = 2. ✓
+
+**Remark (mine).** The hierarchy holds for every fixed J, so the cap at the zero-tiny point tends to 0 like 1/(2 log J). This matches a classical sieve fact: rows n = N − ℓ with no prime factor ≤ P^η have density o(1), with the upper bound ≪ 1/(η log P). The outer witnesses do use R = 0 vertices, but those represent limits of small-X mass rather than exact rough rows. Whether the J = 2 cone binds on the actual witness requires the joint run, with X_2 as a new coordinate and the support 0 ≤ X_2 ≤ min(X_1, X_1²). That run is not done.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
