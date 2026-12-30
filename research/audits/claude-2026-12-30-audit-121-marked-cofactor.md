@@ -586,3 +586,19 @@ Then R = A0 − B·C⁻¹·Bᵀ decreases (Loewner order) under refinement of th
 **Status of this line.** This is the first exact check of entire conic groups rather than finite tangent cuts, at the coarse resolution. The fine-resolution compatibility of the mixed and multigap cones is open. It remains an outer relaxation and says nothing about actual prime rows.
 
 **Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
+
+## Addendum 15 (2026-12-30): comment 8219154412 / 09afc04, exact fine multigap-cone witness
+
+**Claim.** Without the optional tightening, and with 40k sampled complement columns, the 1/24/10 outer model has an exact rational witness that satisfies all 301 integrated lower multigap cones. The witness has 41,937 columns, 153 equalities, 6,435 linear rows and 376 support points.
+
+**Verdict: reproduced exactly.** I ran `mg.py 1/24 10 8 8 40000 12 1 1 0` in 81 s:
+- positivity margin 4.68602e-8;
+- 6435 linear rows with minimum slack 1.7078e-11;
+- 57 legacy rows with slack ≥ 1.4993e-4;
+- "EXACT full lower cones bad 0, min normalized slack .001005859438368889, groups 301".
+
+All of these match the comment. The exact cone check is the one audited in Addendum 14: rigorous lower masses, maximal D², and the Loewner-lower R̄ integrated with lower masses. Zero extension to the remaining columns is valid.
+
+**Consequence.** At the finest tested resolution, the full integrated multigap mixed cone is compatible with the outer relaxation. This compatibility is exact, not a float result. Together with Addenda 9–14, every BV-level local inequality derived so far admits the critical saturated profile in this coarse-bin model. Excluding it needs genuinely new information: a different modulus budget, a different kind of correlation, or same-height arithmetic. The relaxation is outer only, and nothing is claimed about actual prime rows.
+
+**Record:** unchanged. MV + H++ 3.244 (3.121), F 3.008, budget 7/6. First unsupported estimate: V_{16,rest}^+ ≤ .296.
