@@ -147,3 +147,23 @@ Since 2theta−1=.8152>0 and .8152*(3/5)=.48912, and logs are at most O(log X), 
 ## First unsupported estimate / gaps and next action
 
 The first unsupported estimate is now the pointwise R_.9076<=.4086P uniformly at *every* admissible N,P, or an arithmetic argument proving that potential Mur II bad heights cannot belong to E_X(I). The new common exceptional set is substantially stronger in quantifier order than one-P-at-a-time almost-all estimates, but it can contain isolated heights for all X. No reasoning from low density, finite verification, or agreement of model lanes can remove them.
+
+## Addendum: every prescribed polynomial-step progression, and prior-prime residue progressions
+
+Source for this extension: `50f1a73faffbf99a466d36d3f79d3fd2c6f79220` (same cycle). The preceding dual-LS estimates extend to every prescribed progression N=N0+2bn, n in an interval of M consecutive integers, with b positive and <=P^C for fixed C in the fixed-P theorem, or <=X^C for fixed C in (B). They are uniform in b and N0 with those restrictions; there is no union across all progressions.
+
+Indeed first remove prime q dividing b. Their total contribution to either R_theta or a grid-enlarged T_j is bounded, pointwise independently of N0, by
+
+    sum_(q|b, q>sqrt(P_j)) log q (P'_j/q+1)
+       <= (P'_j/sqrt(P_j)+1) log b
+       <<_C sqrt(P'_j) log P'_j = o(P'_j).
+
+The fixed-P version takes P'_j=P_j=P. Their removed constant mode is also o(P'_j) by the same bound. For all remaining q, the Fourier frequencies 2b a/q are still reduced and distinct modulo 1 (because q is odd and q does not divide b), so retain the very same circular spacing lower bound. Constant factors e(aN0/q) in the coefficient do not affect its energy. The proof of (3) now applies, with the removed terms absorbed in the fixed positive threshold margin (2). For fixed-P R_theta use its original margin .001 before the tail transfer. Summing the identical geometric series in (B) gives that bound for M consecutive **progression terms** inside [X,2X]; no factor b appears on the right. The common exception set remains common to all eligible P on that prescribed progression.
+
+For a concrete application, fix a prime p comparable to P (in particular the preceding prime, when P is prime). Every residue a mod p selects one progression of even N with step 2p, and on an interval of physical length comparable to P^K it contains Theta(P^(K−1)) terms. Suppose its height range is wholly in an eligible K band (or in a fixed-ratio interval with limiting height exponent in the interior of that band). Fixed-P adaptive bound from the table makes its exceptional fraction
+
+    O( log² P (P^(-1) + P^(2theta−K)) ),
+
+uniformly in the choice of a. In the third band theta=.9021, K>1.8042 by a fixed margin suffices; all later bands satisfy K>2theta as well. The smaller-K bands have no such guarantee from this calculation. For each fixed K0>1.8042 and K1<=2−epsilon, confinement to K in [K0,K1] yields some uniform power saving (using the table's finitely many bands; if a fixed-ratio interval straddles a band boundary, split it into the band subintervals, sum their exceptional counts, and use the global K0 margin). This supplies an actual-prime Ω almost-all statement in **every** specified preceding-prime residue at high height; it still does not eliminate any particular exceptional height. In the common-set version, arbitrary b<=X^C is allowed, but the theorem is about simultaneous cutoffs for one prescribed progression, not simultaneous progressions.
+
+Exact frequency-spacing test in companion revision `2e6003c9af8157b77050f6be8ea95b94894ef6c8` passed for several nontrivial composite steps and prime denominator blocks, including steps divisible by denominators (removed before the test). The proof above is deterministic, not the finite test.
