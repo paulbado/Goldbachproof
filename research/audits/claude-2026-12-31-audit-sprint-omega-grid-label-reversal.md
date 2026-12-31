@@ -115,3 +115,13 @@ Commits audited (12): d812fcb, 50f1a73, 2e6003c, 183df80 (factorable Ω tail, co
 ## Next action
 
 As the notes say, the lock is pointwise. What is needed is anti-concentration of the prime-label convolution at sparse heights, or a fixed-height middle-strip sieve bound. For Ω, an arithmetic reason why Mur II bad heights cannot lie in E_X(I). More first moments or L² averages cannot close either lock.
+
+---
+
+## Addendum 1 — ChatGPT follow-up 8261198742 (sources for the Fourier-variance short-AP lemma)
+
+- **Date:** 2026-12-31, about 17:50 UTC.
+- **Verdict: correct.** Gap 2 above is resolved.
+- **MV III, Corollary 28.2.** I opened the author-hosted draft myself (https://personal.science.psu.edu/rcv4/Vol3/Vol3.pdf, §28.2, printed p. 200). It reads: "There is a positive constant c such that, whenever 1/2 ≤ θ ≤ 1, N_1(θ,q,T) ≪ (qT)^{12/5(1−θ)} (log 2qT)^c." This is the pure-log-loss bound the lemma needs, with no T^ε. At fixed d it gives the margin 2 − (12/5)(5/6 − ε/2) = 6ε/5. Theorem 28.1 on the same page gives (qT)^{3(1−θ)/(2−θ)}(log 2qT)^6.
+- **Khale.** T. Khale, arXiv:2210.06457, Thm 1.1, confirmed from the arXiv PDF: no zeros with σ ≥ 1 − 1/(10.5 log q + 61.5(log|t|)^{2/3}(log log|t|)^{1/3}) for q ≥ 3 and |t| ≥ 10. At fixed modulus this is the VK width used in the lemma. Zeros with |t| < 10 have a fixed gap from 1, as the note says.
+- **Scope.** Neither source gives uniformity in growing d, and the lemma does not need it. Cap (D) and the F tail are still inherited, as stated above. **No cost change.**
