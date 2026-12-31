@@ -66,3 +66,39 @@ for _ in range(2000):
     else:assert gap<=sum(witness)<=a*scale
     tested+=1
 print("greedy implication tests",tested)
+# Zero-early-stops limiting mass obstruction on all compact J and then J->(c,h).
+c=max(b,h-a/2)
+ll,uu=log_bounds(h/c)
+assert ll>F(".2912439640")
+assert ll-C>F(".1525704067")
+print("exact-zero early-stop mass requires C >",float(ll),"gap",float(ll-C))
+# Improve finite subset tail with e^{lambda*a} * integral exp(-lambda*x)/x
+# Upper Riemann sum, fixed mesh width 1/100000; each monotone cell bounded
+# by 1/(1+lambda*l/(2^k))^(2^k) using (1+t/n)^n<=exp(t).
+# Rational interval exponential bounds via fixed Taylor sums are cheaper.
+def exp_pos_bounds(x,n=80):
+    assert x>=0 and x<F(n+2)
+    t=s=F(1)
+    for j in range(1,n+1):t*=x/j;s+=t
+    tail=t*x/F(n+1)/(1-x/F(n+2))
+    return s,s+tail
+# mesh with l geometrically increasing by 1/40 (log length uniform), 
+# integrate exp(-lambda*l) dx/x on each cell via exact upper log bounds.
+lam=F(24); l=e; U=F(0); cells=0
+while l<a:
+    r=min(l*F(41,40),a)
+    _,logu=log_bounds(r/l)
+    elo,_=exp_pos_bounds(lam*l,24)
+    # avoid very large accumulated Fraction denominators by rigorous rounding.
+    v=logu/elo
+    v_up=F(-(-v.numerator*10**10//v.denominator),10**10)
+    U+=v_up;l=r;cells+=1
+expupper=exp_pos_bounds(lam*a,48)[1]
+tail2=expupper*U**20/factorial(20)
+short2=Bmass-tail2
+p2=short2*A/K*factorial(19)*(e/K)**19
+assert U < F("3.20")
+assert tail2 < F("2.3e-6")
+assert short2 > F("4.4e-6")
+assert p2 > F("7e-51")
+print("log-mesh exponential tail, cells",cells,"integral upper",float(U),"tail",float(tail2),"short",float(short2),"early stop",float(p2))
