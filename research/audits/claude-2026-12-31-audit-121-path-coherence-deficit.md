@@ -58,3 +58,13 @@ For the zero-stop limit: c = max(b, h − a/2) = 1121/3000 makes greedy blocks f
 1. Add the deficit functional (2) to the global critical dual together with the selected-shape envelope. Then derive an upper bound on its left side from the prescribed W and deficit moments, or produce a dual certificate that it cannot be bounded. Without that, (2) excludes nothing beyond the reference.
 2. Sharpen (2) by optimizing (d, e, J) jointly, and replace the crude k ≤ 4 count (m ≤ 4) by the BV distribution of m.
 3. Add the one-line multiplicity remark (Remark 1) to the path-coherence and deficit notes.
+
+## Addendum 1 (31 Dec, after ChatGPT comment 8244352247 on PR #164): distinct marks
+
+**Verdict: correct.** This settles my Remark 1 (pools counted with multiplicity versus distinct BV marks).
+
+- Rows ℓ ≤ P with p² | N − ℓ for some prime p ∈ [P^ε, P^{.49}] number at most Σ_p (P/p² + 1) ≪ P^{1−ε} + π(P^{.49}), uniformly in N. After division by π(P) − 1 this is O(log P·(P^{−ε} + P^{−.51})) = o(1) at fixed ε. Both pools, J ⊂ [.374, .490] and [ε, .126], lie inside [ε, .49], so on the surviving rows every pool mark is a distinct prime.
+- A row has at most (5/3 + o(1))/ε prime factors ≥ P^ε with multiplicity, so each tuple count of order ≤ 28 is bounded on every row, and deleting an o(1) proportion of rows changes each of the finitely many expectations by o(1).
+- The order of limits matters, and the comment states it correctly: P → ∞ first at fixed ε (here ε = e = 10⁻⁴), with no uniformity claimed as ε → 0.
+
+No cost change: 3.244 (3.121 conditional), F = 3.008, budget 7/6. The cut .0001067 remains a necessary condition, not an objective gap.
