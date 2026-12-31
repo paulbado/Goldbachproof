@@ -127,3 +127,13 @@ for T in [10000,20000,10**5,10**6,10**12,10**100]:
 print(f"graph and packing cases: {graph_checks}, compatible rectangles removed: {packed_rects}")
 print(f"arithmetic conflict cases: {conf_checks}, exact root cases: {root_checks}, abstract cluster cases: {cluster_checks}")
 print("PASS: no finite counterexamples to tested identities/bounds; these are diagnostics, not proof")
+
+# Uniform large-sieve divisor-sum bound (6): the elementary inequalities
+# used for x=2(d+1), sigma=1/log T, on a range of T.
+for T in [10000,20000,10**5,10**6,10**12,10**100]:
+    lam=log(T); d=floor(T/(100*lam)); u=log(2*(d+1))
+    assert u/lam >= .25
+    assert 3/u + 12/log(2)<20
+    assert 46*(d+1)<=T/lam
+    assert 2*(d+1)+1 <= 2*T/lam
+print("PASS: explicit uniform divisor-sum constant checks")
