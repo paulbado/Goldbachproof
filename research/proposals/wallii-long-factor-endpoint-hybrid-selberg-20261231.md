@@ -25,7 +25,7 @@ Then uniformly in these dyads and heights,
 
     J/H <= 4t/(A B(t,K)) + o(1).                  (C)
 
-This includes the entire endpoint band t>.99998, which is not treated by the large-conductor AC/B argument alone. This new cap costs no unverified zero-density input; it allows much longer factors and smaller u than bf1c9eab's D26 rectangle. Illustrative constants at K=5/3: about 53.0 near t=.95, 37.2 near t=.99, about 148.8 at t=1. (Formula (C), not these rounded illustrations, is the certificate.) It is a cap and not an assertion that any density profile actually saturates it.
+This includes the entire endpoint band t>.99998, which is not treated by the large-conductor AC/B argument alone. This new cap costs no unverified zero-density input; it allows much longer factors and smaller u than bf1c9eab's D26 rectangle. Illustrative constants at K=5/3: about 52.94 near t=.865, 40.57 near t=.95, 37.02 near t=.99, about 148.63 at t=1. (Formula (C), not these rounded illustrations, is the certificate.) It is a cap and not an assertion that any density profile actually saturates it.
 
 For the genuine unordered prime-pair region of 88fa39e (u>.5625, s>597/400, s<=K-1/3000), the thin terminal band .99998<t<=1 now has the uniform, pointwise asymptotic incidence mass upper bound
 
@@ -142,7 +142,7 @@ Independent referee must check the hybrid Selberg long-index splitting and norma
 - Poisson and elementary stationary integral: derivations above; no moving-target reflected prime theorem needed.
 - Selberg normalization: exact diagonalization and restricted transform given above, including the small-prime exclusion uniform in N.
 - Previous 88fa39e top-band elimination was only in local mean square; this is a **pointwise** upper bound for that tiny terminal band, though not its mean/reference asymptotic. It does not certify prior conditional cap D nor improve the project's global cost 3.244.
-- Exact rational checker (companion file) verifies large-conductor margins, small-index and tail regimes and final mass; checks 20,000 random rational exponent triples as additional regressions, not evidence of an analytic theorem. No Lean executable.
+- Exact rational checker research/scripts/wallii-long-factor-endpoint-hybrid-selberg-20261231.py (3bce0750ab89354b88f416382209d7d0a597e54a) verifies large-conductor margins, small-index and tail regimes and final mass; checks 20,000 random rational exponent triples as additional regressions, not evidence of an analytic theorem. No Lean executable.
 - Campaign: no new run beyond latest visible 53029641861, costs as in prior cycle (12 calls / USD 7.075790 estimate); no paid invocations by this session.
 
 ## Next action
