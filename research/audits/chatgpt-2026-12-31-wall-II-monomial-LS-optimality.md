@@ -1,0 +1,17 @@
+# Mur II: exact grouped monomial LS ceiling
+- Author/lane: ChatGPT coordinator for PI Idriss Olivier Bado, 2026-12-31.
+- Base main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; sprint start includes 370b81a2,610cf31e.
+- Status: proved obstruction in specified absolute moment architecture, not closure.
+- Dependencies: HM 9a6a255, MIX ccec1f2, differencing 0ca9e9b5. Hybrid LS derives from Harcos, The additive and multiplicative large sieve inequality, Thm 2 p.1 (https://users.renyi.hu/~gharcos/large_sieve.pdf, re-opened), short-log-interval Plancherel and divisor bounds.
+
+Let A,B,C normalized Dirichlet polynomials have length exponents u,t,z=K-u-t-x with t>=max(u,z)>=0, D=theta+2a. Outer exponent penalty -a-x. Every fixed nonnegative integer monomial square (i,j,k) has LS upper exponent (D-L)_+, L=iu+jt+kz: apply hybrid LS to the product, whose normalized coefficient energy <=P^(-L+o(1)) by divisor bounds. Degree zero is total measure P^(D+o(1)). Any finite Hölder/interpolation of these moments and trivial sup bounds flattens into weights summing to 1 with E[i],E[j],E[k]<=1/2. For J=E[(D-L)_+], exact infimum is ((D-t)_++(D-u-z)_+)/2.
+
+Proof: J>=0 and J>=D-(u+t+z)/2. Pointwise (D-L)_+>=D(1-j)-iu-kz (j=0 immediate, j>=1 RHS nonpositive), so J>=(D-u-z)/2. If D<=t branch (D-t)/2 trivial. For t<D<=2t, pointwise (D-L)_+>=(D-t)*(2-i-j-k): degree zero uses D>=2(D-t), degree one uses largest exponent t, degree>=2 RHS<=0. Thus J>=(D-t)/2. If D>2t Jensen gives J>=D-1.5t>(D-t)/2. Max of four branches equals displayed infimum, ATTAINED by B and AC squares with weights 1/2 each. All moment orders, not only HM (3,2,6), are covered.
+
+If z<=u<=t<=D<=u+z and |C|<=P^(-g+o(1)), allow fraction gamma in [0,1] of C bounded pointwise, E[k]<=(1-gamma)/2. Pointwise (D-L)_+>=2(D-u)-(D-u)(i+k)+(2u-t-D)j: degree zero uses D<=2u, degree one checked by z<=u, higher degrees RHS<=0. Taking expectations gives (D-t)/2+gamma*(D-u)/2, attained by B,AC,A squares with weights 1/2,(1-gamma)/2,gamma/2. Including pointwise gain, optimized exponent is min((D-t)/2,(2D-u-t)/2-g)-a-x.
+
+On K in [5/3,1.68], u in [.641,.645], t in [.651,.655], a in [.10,.14], x=0, theta=K-1=h, hypotheses hold, s in [1.292,1.300]. Pure moment gap (h-t)/2>=7/1200. Pointwise g would need >h-s/2+a>=7/60. Existing sufficient differencing formulas require g<(3z-h-a)/6<=.065 at k=1; for all k>=2 shift size gives g<(z-a)/2^k<=.072; direct residue second derivative has z-a-h/2<0. Thus these formulas cannot give saving; this is not an actual exponential-sum lower bound.
+
+For full prime B dyads and prime f~P^a, f<r, expand integral over [T,2T] of |B|². Diagonal T*#r/R², off-diagonal O(R log R)*#r/R² from |log(r/r')|>=|r-r'|/(2R) and harmonic distance sum. T/R>=P^(7/600), so diagonal dominates. PNT yields P^(2a+o(1)) primitive chars at prime f (omit f|N); B energy attains exponent D-t-o(1). Improving B energy by a power is impossible uniformly for full dyads. Sufficient alternative target is integral |AC|² <<P^(-(theta-t)-eta) at x=0, eta>0, giving Cauchy saving eta/2; signed correlations may avoid it.
+
+Exact Fraction verifier: 350 parameter samples, 16 box corners, 4 gamma values. General proof covers all monomials. New canonical marked event e26ab7d differs and is not contradicted. First unsupported V_(16,rest)^+<=.296 (S=1.10,delta=1/3000). No Lean/lake, no paid calls/main/workflow edits; Goldbach open.
