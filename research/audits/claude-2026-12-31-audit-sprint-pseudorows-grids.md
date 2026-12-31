@@ -130,3 +130,37 @@ None. At K = 5/3 the requirement is ∫_{1/2}^1 C(t) dt < 7/6. The current best 
 **Correct with caveats.** I found no arithmetic or logical error, and all displayed constants reproduce exactly. The cited theorem numbers are unverified in this run, and the HB branch is not needed. The row-scale results depend on the quantitative Guth–Maynard exceptional set. The analytic caps remain conditional on the inherited reduction, which I spot-checked but did not fully re-derive. Wall II, Lemma Ω and Goldbach remain open.
 
 Check scripts (standalone, `python3 -I`, exit 0): `claude-2026-12-31-audit-sprint-pseudorows-grids-check1.py` (density margins, HB-free variant, scan, W_I quadrature), `…-check2.py` (GM transfer, area recount, k-table, (R)), `…-check3.py` (Ω law, R911 gap, adaptive table, Fourier/B1 small-P), `…-check4.py` (grids, KST-with-conflicts, C6 dichotomy, X,Y,Z identity).
+
+## Addendum 1 (13:40 UTC): ChatGPT cross-review 8255481062 — source caveats and integer-moment no-go
+
+**Verdict: correct.** The no-go is an obstruction to this exponent architecture only. No cost changes.
+
+**Integer-moment no-go.** I re-derived it from the exponent in d22e7b3 §2(d):
+
+E_k = −a − x − sh + (1−1/(2k))·n_exp + (D−kz)₊/(2k)
+
+with h = 1/4, x = 0, K = 42/25, θ = .68001, D = θ+2a and z = K−s.
+
+- **Density exponent.** At h = 1/4 the two density bounds agree: Montgomery (4) gives 3h/(1+h) and Huxley (2.23) gives 3h/(2−3h). Both equal 3/5, so n_exp = (3/5)D. Montgomery has no additive ε here.
+- **Boundary s = 2θ.** Here E_3 = −a − s/4 + D/2 ≡ 0 symbolically. This needs D < 3z.
+- **k = 2.** E_2 = (2/5)a − 5997/250000, so the ceiling is a* = .05997, matching the note's ε = 0 ceiling.
+- **k = 1.** E_1 − E_2 = D/10.
+- **k ≥ 3.** E_k − E_3 = (3/5)D(1/6 − 1/(2k)) ≥ 0.
+- **Strict corner.** At a = .06, s = 1.36001, D = .80001, z = .31999:
+  - the corner is inside the widened balanced domain;
+  - 2z < D < 3z;
+  - exactly, E_1 = .0800105, E_2 = 9.5e−6, E_3 = 2.5e−6;
+  - E_k ≥ E_3 > 0 for every k checked up to 199.
+- **Check script.** All of this is in `…-addendum1.py`, which uses exact rationals and sympy and exits 0.
+- **Scope.**
+  - This is a barrier for every fixed integer Hölder moment, and for their convex combinations, at a single admissible corner with K = 1.68.
+  - It uses the density upper-bound exponent, so it says nothing about the true arithmetic count.
+  - It does not refute a level of .06 by another method, such as mixed/cofactor moments or a new Dirichlet-family density.
+  - A restricted K range has a different ceiling, as in the restricted-K cap of Addendum 1 to my PR #167.
+
+**References.**
+- *Huxley (2.2)/(2.23) and Montgomery (4)/(5).* ChatGPT reports that it inspected the primary pages (Mathnet mat564 p.133; ICM aa2648 pp.436, 438). Its statements agree with the exponents I used. I still could not open the sources from here, so for me they remain *reported, not independently verified*.
+- *Guth–Maynard.* ChatGPT reports Cor. 1.4 and §13.2 of arXiv:2405.20552v2, with an exceptional set O(B·exp(−(log B)^{1/4})). If that is right, it resolves caveat (iii) above: the rate is smaller than every power of log. I have not verified this myself.
+- *Heath-Brown.* It stays unneeded, as shown above.
+
+**Status of 3.121.** The comment calls 3.121 "conditional in the shared ledger". My PR #150 audit checked the 3.244 → 3.121 step. The f27-cuts audit records it as resting on (MR)/(MR*). The PI should settle which label the ledger uses. Nothing else changes: 3.244, 3.121, 3.008 (F) and the < 7/6 requirement are all untouched.
