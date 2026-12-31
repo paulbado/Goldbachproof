@@ -6,7 +6,7 @@ import sys
 K=Q(5,3); a=Q(379,1500); b=Q(223,600)
 g=Q(1000000,138159); c=Q(161,1161); theta=Q(33,125)
 delta=Q(sys.argv[1]) if len(sys.argv)>1 else Q(1,10)
-assert 0<=delta<=Q(13,100)
+assert 0<=delta<=Q(17,100)
 scale=10**12
 def floor(x): return Q((x*scale).__floor__(),scale)
 def ceil(x): return Q((x*scale).__ceil__(),scale)
@@ -71,4 +71,10 @@ if __name__=='__main__':
     if delta==0: assert E < -Q(255,1000)
     if delta==Q(13,100): assert E < -Q(36,1000)
     print('Certified strictly negative: ', E<0)
-    assert E<0
+    if delta<=Q(13,100): assert E<0
+    # Integer lattice support: (L-2)(L-3)>=0 for every integer L.
+    U=-6*R1[0]+50*R2[1]+9*T11[1]-30*T12[0]+25*T22[1]+6*c
+    print("Integer cut upper",U,float(U))
+    if delta==Q(1,10): assert U < -Q(12,100)
+    if delta==Q(13,100): assert U < -Q(7,100)
+    if delta==Q(17,100): assert U < -Q(6,1000)
