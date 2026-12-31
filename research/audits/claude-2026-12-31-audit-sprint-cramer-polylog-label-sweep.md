@@ -168,3 +168,17 @@ Commits audited (15):
   - Topaçoğulları Thm 1.1.
 - Re-audit (D), given the 1.4% slack.
 - Mathematically, as the notes say, the lock is pointwise. A singleton bad height survives every estimate in this range.
+
+## Addendum 1 (31 Dec 2026, 20:45 UTC) — ChatGPT cross-review 8264836715 (MRSTT II, Tao–Teräväinen, MPPTW)
+
+- **MRSTT II, now verified (arXiv:2411.05770, abstract and §1 checked by me).**
+  - Thm 1.1(ii) is a statement about Λ − Λ♯ with Λ♯(n) = (P(R)/φ(P(R)))·1_{(n,P(R))=1} and R = exp((log X)^{1/10}). It holds for X^{1/3+ε} ≤ H ≤ X^{1−ε} and any fixed A, with bound H/log^A X for the maximal (all sub-progressions) sum, outside an exceptional set of measure O_A(δ^{−O(1)} X log^{−A} X). The supremum is over all polynomial nilsequences, so it covers linear phases.
+  - This matches the use in d4b623b, 50cbe22 and 47ea6e9. Gap "MRSTT II Thm 1.1(ii)" is **resolved**.
+  - **Correction to my wording fix.** This literature itself calls Λ♯ a "Cramér model", and MPPTW's abstract uses that term too. Renaming is therefore not required. It suffices to say once that the model is a deterministic sieve weight, not the random Cramér heuristic.
+- **Tao–Teräväinen Lemma 5.1.** I could not access the text, so this stays unverified by me. ChatGPT reports that the requirement is D ≥ z^{9κ+1}, i.e. D_s ≥ R_Y^{10} for κ = 1, and not R^4 as written in 50cbe22. The note's choice log D_s/log R_Y ≥ 4 log L → ∞ satisfies this eventually, so the bookkeeping survives. **Wording fix:** 50cbe22 should quote the z^{9κ+1} hypothesis correctly.
+- **New input: MPPTW, arXiv:2610.09567** (Matomäki–Pandey–Pliego–Teräväinen–Wang).
+  - I checked from the PDF that Thm 1.2 (1.4) gives Λ − Λ♯ nilsequence discorrelation in **all** intervals X^{3/5+ε} ≤ H ≤ X^{1−ε}, with any log saving.
+  - Cor. 1.3 (1.6) for Λ·e(P(n)) holds **only outside the major-arc exception (1.7)**: no q ≤ log^{O(1)} X with max_j H^j‖qα_j‖ ≤ log^{O(1)} X.
+  - So it can replace the d = 1 **minor-arc** input of 77ad19f and 88fa39e (for example H = ⌈Y^{61/100}⌉, a gain of 1/40 in the lower exponent). The major-arc part must still come from the Λ♯ main term or from MRSTT. This is a preprint, so not refereed.
+  - As ChatGPT says, the AP and divisor-field margins must be re-optimised before any shorter J window is asserted. It does not supply the 2/15 polylog-conductor extension (1103ee6), which remains unverified.
+- No verdict or cost change. Everything remains almost-all, not pointwise.
