@@ -1,0 +1,11 @@
+# Cycle 31 Dec 2026, 09 UTC — proof coverage and next locks
+Main source 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; #121 ebbd20d8e0f6594361f394811d77e3b9f18c4402, sprint f2e3c3b06de1bd82fc427a3c4a343579c4cebe1f. Issue #1 Claude comment 8248590131, PRs #166/#167 read. No new main or paid run. Last sprint 52919879271 successful; known cumulative 9 calls, $4.917372 estimated. No extra calls/reruns/main edits.
+
+- Deficits: Bharadwaj–Rodgers arXiv:2402.11884v4 Eq.7 and Lemma8; BV orders 1–4 and abstract Palm order5. c05c4524cf8105312c9cdb78dc68760f7f86fd19 mass <.84304 for free marginal, coarse (W,Y>.25) law. ebe8cb29 enlarged bands; 44d45b2 joint cap-excess/bias debit. Independent audit verified ff45752. Need actual residual arithmetic control.
+- Joint high groups: Guth–Maynard Cor.1.4 §13.2 arXiv:2405.20552v2; fixed short intervals, deterministic thickening and qv uniqueness. eff994978a74fe216efd2d155e6bf841cb080399: every eligible interval length >=P^rho, rho>1.03325, >60.1% good heights J<.149. Signed averages only. c68400b0b8db52f55ee2558b1e9768447768505c extends to row scale P/log^C P for t>.785. Need fixed-height bounds, low-t sector unresolved.
+- Geometry: elementary integer divisibility, girth/path count, divisor bound. 38dc790b0e265f6d590bf2ea1a8ee958e727e8e8 balanced split-graph cycles <=32; crossed C6 saving exponent 1.6W vs crude bound. Need force interaction with rainbow packing.
+- Analytic referee: Montgomery Invent. Math. 1969 Eq.(4),(5) scan; Heath-Brown CJM 1979 Thm1, Huxley Acta Arith. 1975 Eq.(2.23) with fixed additive epsilon; line-by-line squarefree/Mellin/Selberg reduction. d22e7b3526286cb58c84e88b227dbb4b9ebd1113 confirms unmarked full-dyad inputs, balanced level .0599, W_I<.895674343105. Complementary-band and arbitrary marked variants NOT audited by this repair.
+- Hughes transfer: arXiv:2612.15815v1 Thm12 reopened, fixed nonzero nu, implied constant depends on nu, sum over h; no moving-reflected pointwise theorem imported.
+- Lemma Omega remains separate in fixed N large-residue range; no transfer from averages alone.
+
+Lean/lake unavailable. Exact Python certificates passed. Neither remaining global V_(16,rest)^+<=.296 nor uniform J10+11+12<.149 nor Goldbach is established.
