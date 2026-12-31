@@ -123,3 +123,22 @@ The preceding constant-coefficient one-threshold exclusion is strengthened to ar
 ## Next action
 
 Seek a stronger global PSD dual for lower thresholds or arbitrary shape dependence, or an arithmetic constraint on conditional TV of residual shape; do not claim that partial information on the first moments implies such a TV upper bound. The other coordinated lane is investigating theta=.25 with a new minimax PSD witness. No paid model API calls, no reruns, no main or workflow changes.
+
+## Addendum — localize the necessary debit to the no-large-mark event
+
+The same certificate proves a stronger structural statement (new observation after source commit 9624e95bfa31e4470fc3210604d2c61e609fc1d8; no new numerical estimate). The condition T_w(Y) used above can be relaxed to **arbitrary dependence on the whole partition whenever Y>theta**, imposing only that the conditional density is constant on Y=0 for each w. Indeed, if U is any such density, its expectation on the absent fiber equals U(0)*(1-p)*q_abs. Normalization eliminates U(0) and gives
+
+    E_{U PD(w)}F = q_abs(w) + integral_{Y>theta} U(P)[F(P)-q_abs(w)] dPD(w).
+
+The pointwise coefficient here is nonpositive: for every partition with Y>theta, the remaining mass is <=b-theta, thus F(P)<=t²<q_abs(w) by the same deterministic bound and certificate. Therefore minimization still sets U(P)=alpha(w) on the **whole** Y>theta event. Normalization and the cap on the absent event are feasible as already checked. For w<=theta the absent fiber is the entire partition space and the restricted density must be 1. The minimizing law and the certified upper residual square (2) are unchanged.
+
+Now take an unrestricted measurable, normalized, cap-capped full density U_w(P) that admits a common C. Define the partial coarsening
+
+    M*_w(P) = U_w(P) when Y>theta,
+              E_PD(w)[U_w(P)|Y=0] when Y=0.
+
+The absent event has probability >=.7 by p<.3, so the conditional average is well-defined. The density M* preserves the entire law on Y>theta and respects cap and normalization. It is in the stronger excluded class, hence E_{S_M*-S_U}F>.0012. Since the signed density difference is supported only on Y=0 and F<3 on S, every common-law completion must satisfy the **localized** inequality
+
+    integral_a^b g dw integral_{Y=0} (M*_w(P)-U_w(P))_+ dPD(w) > 1/2500.
+
+In other words, the requisite nontrivial shape bias must already occur among rows with all low marks <=.29, even if one allows unrestricted residual-shape bias on the complement. This is stricter than (1). It is still a necessary condition at the fixed marginal, not an arithmetic bound on the actual shifted-prime density or closure of Wall II. The first missing estimate is an opposing uniform arithmetic control of this localized bias (or a stronger dual valid without such control). The existing exact verifier covers every numerical constant in this addendum unchanged.
