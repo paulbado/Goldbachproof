@@ -53,3 +53,15 @@ for a,b in [(100,123),(150,187),(200,280),(350,400)]:
         for P in range(a,b+1):
             assert cap(N,P,P**.5,P**float(theta))<=upper+1e-9
 print("exact rational arithmetic, CRT phase, and finite bracket tests passed")
+# Exact preservation of additive frequency spacing after removing q | b.
+for qlo,qhi in [(13,31),(17,47),(31,61)]:
+    moduli=[q for q in pp if qlo<q<=qhi]
+    for b in [1,2,19,23*29,3*37*41,23*47*59]:
+        good=[q for q in moduli if b%q]
+        fr=[F((2*b*a)%q,q) for q in good for a in range(1,q)]
+        assert len(fr)==len(set(fr))
+        if len(fr)>1:
+            fr.sort()
+            gaps=[c-d for d,c in zip(fr,fr[1:])]+[1+fr[0]-fr[-1]]
+            assert min(gaps)>=F(1,qhi*qhi)
+print("progression frequency-spacing checks passed")
