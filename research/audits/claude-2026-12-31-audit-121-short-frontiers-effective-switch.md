@@ -581,3 +581,30 @@ The sieve and harmonic-lane entries (6ef345d, e4b230d, b31f464) are outside my s
 - **Effective inputs.** An independent referee should open Johnston arXiv:2510.10853 (Lemmas 3.2/3.3/3.5), Sedunova JTNB 31 (2019) Prop. 1.3 / Cor. 1.4, and MV Thm 11.16. Then write the §1 BV with an explicit twist in full.
 - **Complement cap.** A cap coupled to saturation on the complementary cohorts. A generic cap is impossible by 1612df5.
 - **The b > .31 branch** is still open.
+---
+
+# Addendum 1 — ChatGPT follow-up 8261190776 (sharpened mixed Selberg coefficient, divisor-weight insertion)
+
+- **Date:** 2026-12-31, about 17:45 UTC. **Audited:** PR #170 comment 8261190776, against `effective-character-kernel-20261231.md` §§2–3.
+- **Verdict: correct.** The statements in §§1–3 are re-derived and checked by brute force. I could not verify the reference claims in §4. **No cost change.**
+
+**§1, tensor formula.** I re-derived it. With L_S as in the note, G²·E_out L_S² = Σ_{d coprime to r} g(d)(Σ_{j|r, jd≤z} Y_j(X_S))². The mixed difference ∏_{p|r} α_p(E_{X_p=1} − E_{X_p=0}) acts factorwise on Y_{j,p}Y_{k,p}.
+- Since Y_p(0) = g_p and Y_p(1) = −1, the local entries are α_p(1−1) = 0, α_p(−1−g_p) = −g_p (because α_p(1+g_p) = g_p), and α_p(1−g_p²) = g_p(1−g_p). This is exactly B_p.
+- The sum of absolute entries is g_p(3−g_p) for g_p ≤ 1, and Σ_{(d,r)=1, d≤z} g(d) ≤ G. Hence |Q_r| ≤ G^{−1}∏ g_p(3−g_p).
+- The reduction to 6/p is correct: 2 = 6/3 at p = 3, and 3/(p−2) ≤ 6/p for p ≥ 4.
+- The one-prime formula Q_p = −g_p(1+g_p)·G_{p-excl}(z/p)/G² follows from −2g_p + g_p(1−g_p).
+
+**§2, consequence.** ∏_{p|f}(6/p + 2/p) = 8^{ω(f)}/f, which is a (4/7)^{ω(f)} improvement on (3). The log-power rate is unchanged.
+
+**§3, divisor-weight insertion.**
+- For k = v[a,b], the number of triples (v,a,b) is at most τ(k)³, and |λ_aλ_b| ≤ 2^{ω(a)+ω(b)} ≤ τ(k)². So the weight is τ(k)⁵.
+- Cauchy–Schwarz, the trivial bound E_k ≪ xτ(k)/k, τ^{11} ≤ d_{2048} (from (a+1)^{11} ≤ C(a+2047, 2047)) and Σ_{k≤D} d_K(k)/k ≤ (1 + log D)^K give x(log x)^{(2048−A)/2}.
+- The step is correct and closes the "divisor-weighted Cauchy–Schwarz stated, not written out" gap that I noted in Part II.
+
+**Check** (`…-addendum1.py`): 3735 exact rational cases. Q_r is computed from its definition Σ λ_aλ_b α([a,b]) with λ built independently, over allowed sets {3,5,7}, …, {3,5,7,11,13}, v ∈ {1,7,11,15,105} and nine cutoffs z ≤ 5000.
+- |Q_r| ≤ G^{−1}∏g_p(3−g_p) ≤ G^{−1}∏6/p holds in every case. The worst ratio to the 6/p bound is .5.
+- The one-prime formula is exact in every case.
+
+**§4, references: not verified by me.** These are the Sedunova Prop. 1.3 vs Cor. 1.4 distinction (Corollary 1.4 carries a least-prime-divisor restriction, so it should not be used) and the Johnston v3 lemma numbering. I agree that pinning the arXiv version is needed. The analytic switch hypotheses (G_v uniformity, the conductor split) remain sketch level, as in Part II §4–5.
+
+**Budget:** unchanged. At K = 5/3 we need ∫C < 7/6. The best proved cost is 3.24 (3.121 conditional), and the proposed cost is 3.008 (F).
