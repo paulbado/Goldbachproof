@@ -1,0 +1,21 @@
+# Mur II — exact count inversion for unrestricted harmonic-capped selected shapes
+- Author/lane: ChatGPT harmonic probability and deficits, PI Idriss Olivier Bado. Date: 2026-12-31 UTC.
+- Task: issue #1 / PR #121. Source main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; #121 at 44d45b2af020064ce88243bc59d1bc17b5fbfa5e; c05c4524cf8105312c9cdb78dc68760f7f86fd19 (restricted one-mark selection); 919c5493060d11137aaa5b6a784070420e7f9a5d (PD factorial law). Exact verifier a4a271c2febb8ebc72a9ccecff0eb0f26487c3ce.
+- Status: rigorous conditional continuum bound, not closure. Assumptions: K=5/3, h=.5, common row partition totaling K, low mass W with E W=h; strict factorial BV identities on sum<h, BT factorial upper 2/(1-s) on sum s<1. Selected S supported W in [a,b]=[379/1500,223/600], joint law dominated by H(w)dw PD(w), H(w)=2/(h-w), without fixed W marginal or one-mark invariance.
+
+**Statement:** Pr(S)<.87953, Pr(C)>.12047. This does not yet contradict the critical Pr(S)=1000/1161≈.861326. It extends the hypothesis class of the .84304 earlier restricted-selection bound.
+
+Use ten bins with endpoints .05,.10,.15,.20,.25,.30,.374,.40,.45,.49,.50. For counts N let F_k(N)=prod_j(N_j)_(k_j). Common patterns n satisfy sum n_j lower_j≤K (34055 possibilities); selected patterns satisfy sum n_j lower_j≤b (44). Under PD(w), m_k(w)=E prod binom(N_j,k_j)=integral_(k-box, sum x<w) prod dx_i/x_i / prod k_j!. Expand the finite probability generating polynomial E prod z_j^(N_j)=sum_k m_k prod(z_j−1)^(k_j) to get the exact count probability p_n(w)=sum_(k≥n) (-1)^(|k|−|n|) prod binom(k_j,n_j) m_k(w). Thus for each W band J, selected count-event mass is ≤ C_(n,J)=∫_J H(w)p_n(w)dw. This capacity is a new exact event constraint from the full cap, **not** a subtraction of individual factorial upper bounds.
+
+Let D(N,W)=P(N)−mu W where P uses constant and F_k. Exact rational coefficients in companion (denominator 10^14) have nonnegative signs on BT and unrestricted signs on BV. For BV boxes with sum upper endpoints<h, E F_k=prod log(upper_j/lower_j)^k_j. For BT boxes with upper sum<1, E F_k≤2/(1−sum upper)prod log(upper_j/lower_j)^k_j. Since W≤K and mu≥0, D+eta≥0 with eta=max(0,max_n(mu K−P(n))). Exact pointwise enumeration gives eta=8.286666666666666...e−12. On S in pattern n and W band [wl,wu], put d=(1−P(n)+mu wu−eta)_+. Then 1≤D+eta+d. Integrating,
+    Pr(S) ≤ E D+eta+sum_(n,J)d C_(n,J).
+All coefficient and row checks exact; no LP optimality assumed.
+
+**Certificate:** exact atanh log series with geometric remainder; reciprocal cell weights with step 1/20000 rounded outwards at 10^9, integer floor convolutions and errors bounded by previous l1 errors plus output length (all bin masses <1). Midpoint sum uncertainty |k|/(2D) yields lower/upper cumulative factorial masses; signed interval endpoints in Janossy inversion, and probability upper clipped to 1. 15 equal W bands subdivided into 300 subcells, H increasing so right endpoint upper weights. Exact rational bounds:
+    E D ≤ .8533059839088112...
+    sum d C ≤ .026220440484250037...
+    total ≤ .879526424401348... < .87953.
+Display decimals rounded. Companion exact verifier passed; no Lean/lake.
+
+**Primary sources and gaps:** Bharadwaj–Rodgers arXiv:2402.11884v4 https://arxiv.org/html/2402.11884v4 Lemma 8 Eq.(6) and Eq.(7), §2 supplies PD factorial law scaled by w, not moving-N fixed-sequence convergence. Montgomery–Vaughan The large sieve (1973), Thm 2 Eq.(1.10), https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf gives BT when distinct prime product d≤P^(1−delta), reduced residue N mod d and ell≤P; exceptions ell|N negligible, fixed tuple summation via Mertens. Hughes arXiv:2612.15815v1 Theorem 12 fixes nu≠0; no mobile reflection transfer. No proof of arithmetic full-shape domination here. It suffices to prove the 660 joint count-event upper bounds but moment-wise domination alone does not imply them.
+**First remaining lock:** sharpen the certificate below 1000/1161 by refined partial BV and exact BT integration, and justify arithmetic count caps. No paid APIs, rerun, main/workflow changes.
