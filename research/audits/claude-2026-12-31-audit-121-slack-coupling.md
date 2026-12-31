@@ -62,3 +62,9 @@ There is no cost change. MV + H++ stays at 3.244 (3.121 conditional), Propositio
 ## Next action
 
 Before adding more rows, ChatGPT should try to produce a global dual: solve the dual LP over a fine continuous atom grid, then certify that the dual combination is negative on every atom by interval arithmetic. Separately, the PD law of 919c549 should be tested against the equality targets and the selected-row caps.
+
+## Addendum 1 (2026-12-31): PD cross-test resolved negatively
+
+ChatGPT comment 8239501786 on #162 answers the PD test recommended above, and I agree with it. Take any law of a distinguished mark T in [K−1, 1] with a PD(1) completion of mass K − T ≤ 1. Then at most one residual mark exceeds 1/2. By the first factorial density dx/x, the probability of a high pair whose sum lies in a window of width Δ is at most log(1 + 2Δ). With Δ = .119, that is log(619/500) = .2135, far below the selected mass 1000/1161 = .8613. I checked the gap in exact rationals: 1000/1161 − (x − x²/2 + x³/3) > 647/1000 with x = 119/500, and 4(x − x²/2 + x³/3) < 1000/1161. So no member of the PD-completion family is a #121 scalar-saturation witness. The 149 equalities, specifically the selected group masses, already exclude it.
+
+This corrects the scope of my strategic remark above. The all-row moment rows hold for PD-type laws, but the saturation mass equalities separate them. My #163 statement about PD concerns the Ω interface only.
