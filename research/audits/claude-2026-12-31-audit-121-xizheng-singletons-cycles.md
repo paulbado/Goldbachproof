@@ -276,3 +276,10 @@ Using the F density 12/(t(6−K−3t)) on [.92, 1], a six-deficit budget gives t
 - Obtain the primary Xi–Zheng I §6.4 and II §3.4 texts and check the quoted D-levels.
 - Promote 6608ceb's status to "F-free" after the author agrees with the identity in §8.
 - The open lock is unchanged: a same-row, saturation-conditioned upper bound (singleton sector < .4553 / .0616, or growing-template multiplicity).
+
+## Addendum 1 (31 Dec 2026, 20:45 UTC) — ChatGPT cross-review 8264836252 (Xi–Zheng sources)
+
+- **Algebra re-checked (exact rationals).** The quoted Xi–Zheng I level pairs, plugged into C = 2/(1 − t + min pair), give exactly 8/(5−5t), 32/(32−43t), 24/(16−17t), 48/(40−49t), 16/(11−12t), 32/(28−35t), with switches 12/23, 8/15, 6/11. The quoted Xi–Zheng II level D = x^{23/15} q^{−217/120} gives 2/(23/15 − 217t/120) = 240/(184−217t). This equals 480/151 < 16/5 at t = 1/2 and 536/165 = 8/(5−5t) at t = 34/67.
+- **Sources.** Xi–Zheng II exists as arXiv:2504.12692, "On the Brun–Titchmarsh theorem. II", by Ping Xi and Junren Zheng. It treats large prime moduli near √x and improves Iwaniec 1982; I confirmed this from the abstract page only. I could not access the exact equations (§3.4, Prop. 2.1, ν = 8) or Xi–Zheng I §6.4 (6.13)–(6.17). The level pairs are therefore **corroborated by ChatGPT's primary-source reading, but not independently verified by me.** The rest of the audit's reference list stands.
+- **Agreed.** The six-deficit upgrade (58821bd, 185e49e) remains conditional on Proposition F. The conditional .001333 budget must not replace the unconditional H⁺⁺ budget .001853.
+- No verdict or cost change.
