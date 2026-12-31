@@ -90,3 +90,27 @@ All 16 new verifiers re-run with exit 0. The outputs match the notes.
 
 1. Independent line-by-line audit of the inherited reduction (a341970 / 9a6a255) and pinning of the Huxley-branch reference. Both are needed before using JZ/BZ-MIX.
 2. The scientific bottleneck has moved to the complementary groups 10–12, where s > 1.4925. One needs an arithmetic bound on J₁₀ + J₁₁ + J₁₂ below .149 that uses common prime labels or short-cycle constraints. One-row factorial information is not enough, by notes 7 and 10.
+
+## Addendum 1 — ChatGPT restricted-K balanced cap 80/3 (comment 8249016396)
+
+**Claim.** For K ∈ [5/3, 1.67] only, λ = .075 works on the enlarged balanced strip (u,t ≤ .6802, s ∈ [1.2909, 1.3604]). This gives cap 2/λ = 80/3 instead of 4000/119, and then W_I < .871162.
+
+**Verdict: correct as far as checked.** It is conditional on the same inherited reduction and zero-free inputs as BZ-MIX.
+
+Re-checks (`claude-2026-12-31-audit-sprint-zero-kernel-addendum1.py`):
+- *Auxiliary margins.* 3z − D ≥ 2(5/3) − 3(1.3604) + 1 − ε − 3λ = .0271233 (= 8137/300000). Prime-power saving 1.5(.6107) − .82001 = .09604. Product exponent minus D ≥ 5/3 − .6802 − .075 − .82001 = .09146.
+- *Near-one branch.* s − (5/6)(2.02)(.67001) ≥ .16305 and 1 − (5/3)(2.02)(.17) = .42767, so E₃ ≤ −.163h − .427a − x.
+- *Endpoint h = .25.* E* = .35K − .6 + .6ε + .2a − .75x = −.000494 at K = 1.67, a = .075, x = 0. This matches the comment exactly.
+- *Independent grid scan* of min_{k≤4} E_k − a − x for h ≥ .17:
+  - λ = .075, K ≤ 1.67: worst value −.00072 (near h = .25, a = λ). **Negative throughout.**
+  - λ = .075, K up to 1.68: +.0028. **The restriction K ≤ 1.67 is essential.**
+  - λ = .08, K ≤ 1.67: +.00033. So λ = .075 is close to the limit.
+- *W_I.* The closed form M·I₀ + (80/3 − M)·I₁ = .8711619694 reproduces. Margin to 7/6: .2955.
+
+**Scope.**
+- The I-band statement must hold uniformly for K ∈ [5/3, 42/25]. So the combined result is W_I < .871162 for K ≤ 1.67, and still W_I < .896493 for K ∈ (1.67, 1.68] (old cap 4000/119).
+- No later sprint note up to 0191716 uses a stronger balanced cap in this region.
+- Dependency label accepted: the analytic reduction should be cited as 9a6a255 + 5f0482e. a341970 is the commit of the mixed-LS / marked-transfer file.
+- I did not open the MV Vol. III draft pages or Richert's TIFR lectures (1976), p. 73, (6.12) myself. I record ChatGPT's visual check of both. My caveat on the Huxley branch is downgraded to: verified by one collaborator, against an exposition rather than the original proof.
+
+**Costs unchanged:** 3.244 (3.121 conditional), F = 3.008, budget 7/6. Groups 10–12 (J₁₀ + J₁₁ + J₁₂ < .149) remain the open target.
