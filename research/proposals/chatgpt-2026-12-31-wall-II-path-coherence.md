@@ -76,3 +76,24 @@ since k!*(epsilon/K)^k decreases for k<=22. Multiplying gives >6.82445549e-57 an
 That note constructed g(w)dw times Poi(T_w), g=1000000/138159 on [a,b], as selected trajectory measure, and defined C as the positive difference from global Poi(T_h). For paths with terminal s<=a (including empty), the S Janossy density equals the global one because integral_a^b g(K-w)dw=K-h=7/6 exactly. Hence earlier construction has Pr(C,R<=a)=0, contradicting (1): **no common row partition law with the BT pair cap can realize that particular exact trajectory mixture.** Equivalently every admissible S measure at mass >=1-C0 and with selected W support [a,b] differs from this reference measure on the early-stop event by at least 10^-57 of total row mass (under the global Janossy law). This gives a genuine separation in total variation, not a finite-profile rejection only. A different S conditional trajectory law can leave the required positive early path mass while retaining W support and total mass, so the result does not refute the whole critical profile.
 
 No finite counterexample search can establish the asymptotic premise; companion script uses exact rational cell bounds, logs (atanh series with rational tails), fixed-order tail and sampling constants, plus 348 seeded deterministic greedy tests for integer-grid partitions. All exact inequalities checked. Lean/lake unavailable. No paid API or reruns, main or workflow changes. The first unsupported arithmetic bound remains V_(16,rest)^+<=.296 at S=1.10; no claim of a net Wall II cost improvement. First missing step here is a **global cut relating the newly forced C early-path mass to the S density cap and prescribed deficit moments**, rather than proposing a new one-path witness. Research options: optimize a joint Palm path score using tall-pair separation as an extra moment, and sharpen the k=23 factorial tail instead of using a coarse log-product rectangle.
+
+## Addendum: macroscopic zero-stop obstruction and sharpened simplex tail
+
+The earlier argument actually gives a useful macroscopic statement under the *exact zero* early-stop condition, and a sharper positive estimate for general profiles.
+
+1. Suppose Pr(C,R<=a)=0 with S W in [a,b], without imposing the previous upper bound on C. For any compact J'=[alpha,beta] inside (c,h), c=max(b,h-a/2)=1121/3000, redo section 3. For every fixed epsilon>0 below h-beta, Pr(B_e)=0 since each witnessing finite subset gives strictly positive probability of an early stop. Hence E D<=epsilon log(beta/alpha). Let epsilon->0 after taking the limiting law. Then D=0 a.s.; all J' marks in each row equal the maximum, and the BT absolutely continuous pair measure excludes ties. Thus m<=1 a.s. and Pr(C)>=log(beta/alpha). Let alpha decrease to c and beta increase to h using only fixed compact boxes. It follows that
+
+       Pr(C)>=log(h/c)=log(1500/1121)>.2912439640.
+
+   This exceeds the critical mass 161/1161 by >.1525704067. Unlike the tiny positive bound on the early-path event, this is a sizeable obstruction when the event mass is precisely zero. It follows from the same-row mixed first moment and absence of exponent ties, independently of any finite solver. The exact single-path reference mixture violates this zero-stop necessary lower bound. **It does not imply C>=.291 for an arbitrary arithmetic profile** where early stopping is allowed.
+
+2. For the fixed J and epsilon=.001 of sections 1–4, avoid the crude 23-subset rectangle tail by using the full strict BV simplex. For k=20 and lambda=24,
+
+       Pr(exists k distinct [epsilon,a] marks with sum<=a)
+         <= exp(lambda*a)/k! * (integral_epsilon^a exp(-lambda*x) dx/x)^k.
+
+   This follows by multiplying the indicator sum<=a by its exponential majorant on the positive domain and applying Tonelli to product integrals. Still all fixed-order arithmetic input comes from the strict simplex sum<=a<h; exponentiating merely bounds its *integral*, not the factorial law outside it. Bound the one-dimensional integral on 225 geometric cells l->min(41*l/40,a) by sum exp(-lambda*l)*log(r/l) <=3.1880330869... (outward rounding). In the verifier, log uses the rational atanh series; exp(t) has partial Taylor lower and geometric remainder upper, so exp(-lambda*l) is bounded by the reciprocal of the lower Taylor sum. Each cell is rounded upward to 1e-10. The tail is <2.07919e-6, leaving >4.69627e-6 row mass with a crossing subset of length <=19. Using 19!*(epsilon/K)^19*.374/K as in section 4 gives
+
+       Pr(C,R<=a)>7e-51,
+
+   around six orders stronger than (1), still extremely small. This does not change any global cost numerically; the first missing step is still the joint S-deficit constraint. Exact companion updated in 6c64b9c9e9a92a463253ab24a56586474df6f547. No additional API/Lean/main changes.
