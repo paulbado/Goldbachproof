@@ -28,3 +28,6 @@ The uniform limit comparison follows from the finite-grid Mertens approximation 
 
 ## Remaining lock
 The residual **actual arithmetic** strip cannot be bounded by its harmonic mass alone; neither the unsigned row-scale mean (without this restriction), nor any fixed-height bound, is proved here. The argument is not a rerun of Guth–Maynard or a moving-shift prime AP claim. The source exceptional set is thickened at each deterministic denominator qv, as in eff99497. No Lean executable. Goldbach, Omega and Wall II remain open. No paid calls, reruns, or main modifications.
+
+## Sharpened cutoff (same proof)
+The argument actually holds at row scale for any fixed tau> (K_max-1)/(13/15)=51/65. In particular take tau=.785=157/200, epsilon=1/10000 and D=24000. The strict exponent margin becomes 157483/720000000>.00021 (verified exactly), sufficient to absorb L^C. The remaining low-t harmonic mass is now bounded by 961/355448=.00270363034818... < .00271. No improvement claimed for actual low-t pair counts. This refines the foregoing .79/.00345 constants without changing the quantifiers or dependencies.
