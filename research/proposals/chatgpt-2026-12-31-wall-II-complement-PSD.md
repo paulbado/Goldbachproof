@@ -84,3 +84,20 @@ Bharadwaj and Rodgers, *Large prime factors of well-distributed sequences*, arXi
 The previous restricted selected-plus-one-path countermodel remains correct as scoped, but impossible as a common S+C row law: this closes one expressly missing compatibility. A global upper F27 or exclusion of all selected shapes has not been derived. Seek a uniform signed moment bound under all conditional shape caps or combine the new cut with the positive weighted deficits and complementary bands in a global dual. No actual V_(16,rest)^+ improvement; Goldbach, Omega and Mur II remain open.
 
 Python companion ran for all 3 delta values with exact arithmetic. Exploratory eigenvalue calculations merely chose the test; no quadrature or eigenvalues in proof. Lean/lake unavailable. No paid API calls, reruns, workflow or main changes.
+
+## Addendum — integer support beyond real PSD
+
+The same two-bin moment data imply a stronger universal cut since L=3N_I-5N_J is integer. In contrast to general real squares, the polynomial (L-2)(L-3) is nonnegative on every integer L. Its unnormalized complementary expectation is
+
+    -6 R_I +50 R_J +9 T_II -30 T_IJ +25 T_JJ +6c >=0.            (5)
+
+Thus the upper bounds from the same rational integration method are:
+
+| delta | exact upper bound for (5) |
+|---|---|
+|0|-109464062141927/387000000000000|
+|.10|-46577487215891/387000000000000|
+|.13|-13855757379373/193500000000000|
+|.17|-2556884796149/387000000000000|
+
+The last value is < -.0066 and the .1 value < -.120. Affinity of the exact integral proves that no delta in [0,.17] at fixed theta=.264 gives a common S+C law, even ignoring the selected-side caps for the additional tilt strengths. The square certificate (1) was demonstrated only through .13. This strictly stronger integer-support cut can be incorporated in any joint optimization alongside PSD, not as a claim about global feasibility. The companion verifier includes the four runs, checking (5) at the extended endpoint .17.
