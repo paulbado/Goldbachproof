@@ -88,3 +88,26 @@ assert U==F(865510792933,2500000000000)
 assert LW==F(1318914027859213,5000000000000000)
 assert UW==F(2382868319110853,5000000000000000)
 print("Dlo, s-weight:",L,LW,"Dhi, s-weight:",U,UW)
+# Actual upper-region C4 (q and r in distinct prime axes; r dyads differ).
+# Found by a small random search of q*a≈q'*a' and r*b≈r'*b'.
+from math import isqrt
+P,N=1000003,10232359924
+qs,aa=(3011,2657),(15,17)
+rs,bb=(45307,75511),(5,3)
+ell=[]; values=[]
+assert N**3>=P**5 and N**25<=P**42
+for q,a in zip(qs,aa):
+    for r,b in zip(rs,bb):
+        x=N-q*r*a*b
+        assert 3<=x<=P and q<r<P and q*q>P
+        assert P**673<=(q*r)**500<=P**707
+        assert P**199>=(q*q*r)**100
+        ell.append(x); values.append(a*b)
+assert ell==[906649,996979,509,90847]
+assert len(set(ell))==4
+def prime(x):
+    return x>=2 and all(x%d for d in range(2,isqrt(x)+1))
+assert all(prime(x) for x in [P,*qs,*rs,*ell])
+assert values==[75,45,85,51]
+assert values[0]*values[3]==values[1]*values[2]==3825
+print("actual upper-region C4 verified:",ell,values)
