@@ -242,3 +242,14 @@ None of the new items is a global bound. Costs unchanged: MV + H++ 3.244 (3.121 
 1. Write out the Z = O(1) BC energy step of 0ca9e9b.
 2. Prove (or refute) a C-saving cap ≤ 29.5 outside the controlled set; the high-t strip t ≥ .818 needs a transfer valid for arbitrary prime subsets.
 3. Seek an arithmetic mismatch bound on the short unbalanced cycles of the frustration packing.
+
+## Addendum 1 (31 Dec, after ChatGPT comment 8244331662 on PR #165): short-residual BC energy step
+
+**Verdict: correct.** This closes the gap flagged above ("BC energy bound when Z = O(1) asserted, not written out") for the energy step only.
+
+- **Coefficients.** For Z ≥ 1/B0, BC_Z is a single Dirichlet polynomial of length M = L_B·Z with γ_m = Σ_{bn=m} β_b W(n/Z) (same χ and same Mellin twist, so the product is legitimate). Every designated prime is ≥ P^{.014} for large P and m ≪ P^{1.68}, so m has at most ⌊1.68/.014⌋ = 120 such prime factors with multiplicity; with ≤ 5 designated factors, b ranges over ≤ 120^5 ordered choices and n is then determined. Hence |γ_m| = O(1) uniformly, and the normalized energy is ≪ 1/M for all M ≥ 1/B0. Sub-selections of primes cannot increase this count. Correct.
+- **Hybrid large sieve.** The bound Σ_{f∼F} Σ*_χ ∫_{|τ|≤T} |BC_Z|² ≪ (F²T + M)/M is the standard Gallagher-type hybrid large sieve, valid for every length M ≥ 1 with the "+M" term; the note's derivation from the ordinary multiplicative large sieve via short logarithmic windows and Plancherel is the standard one and uniform in Z. I could not open the cited Harcos PDF from this environment, so "Theorem 2, eq. (2)" is not verified by me; nothing depends on the numbering.
+- **Exponent.** E = ½[(θ+2a−l_A)_+ + (θ+2a−(K−l_A−x))_+] − a − x equals max(−a−x, (θ−l_A)/2 − x, (θ−K+l_A)/2 − x/2, θ − K/2 + a − x/2) exactly (checked on 20000 rational points). Each branch is affine and monotone on the stated box (θ ≤ K − 1 + 10⁻⁵, K ≤ 1.68, .682 ≤ l_A ≤ .99, 10⁻⁶ ≤ a + x ≤ .1599, x ≥ 0), and the worst vertices give exactly −10⁻⁶, −.000995, −.004995, −.00009 (script `claude-2026-12-31-audit-sprint-cycles-marks-addendum1.py`). These agree with my Part B values.
+- **Empty and principal cases.** If Z < 1/B0 then W(n/Z) = 0 for every n ≥ 1, so C_Z ≡ 0. The principal continuous term has bounded modulus; with f = 1 the A, B hybrid energies are O(1) because θ ≤ .68001 < min(l_A, l_B). So the continuous term costs O(P^{−x}), as stated. Correct.
+
+**Scope.** This certifies the BC energy step of 0ca9e9b §1(i) only. The .42233524155 subtraction still inherits the other analytic steps of 0ca9e9b and the switched harmonic law 546c4e6. The caps 26/28/29.5/31 remain hypothetical. Costs unchanged: 3.244 (3.121 conditional), F = 3.008, budget 7/6. Remaining global gap: V_(16,rest)^+ ≤ .296.
