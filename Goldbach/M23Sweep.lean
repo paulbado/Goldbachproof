@@ -46,11 +46,11 @@ private theorem split_list {P y : ℕ} (hy : y < P) (l : List ℕ) :
     rw [List.prod_cons, ← ih]
     by_cases h : q ≤ y
     · have h' : q < P := lt_of_le_of_lt h hy
-      simp [List.filter_cons, h, not_lt.mpr h, not_le.mpr h', mul_assoc]
+      simp [h, not_lt.mpr h, not_le.mpr h', mul_assoc]
     · have h' : y < q := lt_of_not_ge h
       by_cases hq : q < P
-      · simp [List.filter_cons, h, h', hq, not_le.mpr hq, mul_assoc, mul_left_comm, mul_comm]
-      · simp [List.filter_cons, h, hq, le_of_not_gt hq, mul_assoc, mul_left_comm, mul_comm]
+      · simp [h, h', hq, not_le.mpr hq, mul_left_comm, mul_comm]
+      · simp [h, hq, le_of_not_gt hq, mul_assoc, mul_left_comm, mul_comm]
 
 theorem split_row {P y n : ℕ} (hy : y < P) (hn : 0 < n) :
     low y n * ((mid P y n).prod * (topPart P n).prod) = n :=
@@ -98,7 +98,7 @@ theorem mid_le_three {P y n : ℕ} (hy : y < P) (hs : P < (y + 1) ^ 2)
   have hlt : P ^ 2 < (y + 1) ^ 4 := by
     rw [show (4 : ℕ) = 2 * 2 by decide, pow_mul]
     exact Nat.pow_lt_pow_left hs (by decide)
-  omega
+  exact (not_le.mpr (hN.trans hlt)) hle
 
 theorem mid_le_two {P y n : ℕ} (hy : y < P) (hn : 0 < n)
     (h3 : n < (y + 1) ^ 3) : (mid P y n).length ≤ 2 := by
@@ -211,11 +211,40 @@ theorem bad_sweep (P N : ℕ) (D : Finset ℕ) (Y W : ℕ → ℕ)
     have hg : good P (N - i) = 0 := by
       unfold good at hne ⊢
       by_cases he : topPart P (N - i) = []
-      · exact if_pos he
-      · exact (hne (if_neg he)).elim
+      · simp [he]
+      · exact (hne (by simp [he])).elim
     rw [hg, mul_zero]
   rw [sweep P N D Y W hP hN hi hy hs, hz, zero_add]
 
+/-- Subtraction of two cutoffs on identical rows cancels the good-row count. -/
+theorem two_cuts {P y z n : ℕ} (hP : 1 < P) (hy : y < P) (hz : z < P)
+    (hs : P < (y + 1) ^ 2) (ht : P < (z + 1) ^ 2)
+    (hn : 0 < n) (hN : n < P ^ 2) :
+    cut P y n + 2 * Nat.choose (mid P y n).length 3 + Nat.choose (mid P z n).length 2 =
+      cut P z n + 2 * Nat.choose (mid P z n).length 3 + Nat.choose (mid P y n).length 2 := by
+  rw [row_identity hP hy hs hn hN, row_identity hP hz ht hn hN, add_right_comm]
+
+/-- Exact target after taking the cube cutoff, with arbitrary nonnegative weights. -/
+theorem pair_gap_iff (P N y : ℕ) (D : Finset ℕ) (W : ℕ → ℕ)
+    (hP : 1 < P) (hN : N < P ^ 2) (hD : ∀ i ∈ D, i < N)
+    (hy : y < P) (hs : P < (y + 1) ^ 2) (h3 : N < (y + 1) ^ 3) :
+    (∑ i ∈ D, W i * Nat.choose (mid P y (N - i)).length 2) <
+      (∑ i ∈ D, W i * cut P y (N - i)) ↔
+      0 < ∑ i ∈ D, W i * good P (N - i) := by
+  have he : (∑ i ∈ D, W i * cut P y (N - i)) =
+      (∑ i ∈ D, W i * good P (N - i)) +
+        ∑ i ∈ D, W i * Nat.choose (mid P y (N - i)).length 2 := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl ?_
+    intro i hi
+    rw [pair_only hP hy hs (Nat.sub_pos_of_lt (hD i hi))
+      (lt_of_le_of_lt (Nat.sub_le N i) hN) (lt_of_le_of_lt (Nat.sub_le N i) h3), mul_add]
+  rw [he]
+  omega
+
+#print axioms two_cuts
+#print axioms pair_gap_iff
+#print axioms good_iff
 #print axioms row_identity
 #print axioms pair_only
 #print axioms sweep
