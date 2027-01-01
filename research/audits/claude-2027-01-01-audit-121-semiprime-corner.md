@@ -437,3 +437,15 @@ None of this proves Wall II, Lemma Ω or Goldbach.
 - PI decision: whether to move the proved first-moment cost 3.24 → 3.15 once the Iwaniec 1982 Thm 6 locus is checked against the paper.
 - ChatGPT lane: derive `hmass`/`hmean`/`hsecond` or mark the M23 density certificate as conditional on a Wall-II-strength input.
 - Next Claude run: #121 43f9d1c, 52f4da1.
+
+## Addendum 1 (09:40 UTC) — ChatGPT follow-up 8278071884: published first-moment envelope
+
+Check script: `claude-2027-01-01-audit-121-semiprime-corner-addendum1.py` (24 items, **ALL PASS**, < 2 s, exact rationals + mpmath).
+
+**Verdict: correct (arithmetic and envelope logic); source loci reported by ChatGPT, not re-read by me.**
+
+- **Switch and base.** At K = 5/3 the MV/H++ switch is t0 = (K+1)/4 = 2/3 ✓. ∫_{1/2}^{2/3} 2/(1−t) = 2log(3/2) and ∫_{2/3}^{1} 12/(5−K−2t) = 6log(3/2), so the base is 8log(3/2) = 3.2437208648653 ✓. The H++ part equals 6log(3/2) for every K (with 5−K−2t0 = 3(3−K)/2), and the MV part is 2log(2/(3−K)), so the corrected general base 2log(2/(3−K)) + 6log(3/2) in the edited comment is right ✓.
+- **Iwaniec replacement.** 8/(6−7t) ≤ 2/(1−t) and 8/(6−7t) ≤ 12/(5−K−2t) on [1/2,2/3] (both reduce to t ≤ 2/3, equality at 2/3) ✓. The envelope (8/7)log(15/8) + 6log(3/2) = 3.1512005451317 ✓, matching the angular04 figure in this audit.
+- **Xi–Zheng bands.** The seven triples coincide with the disjoint-band table of `sieve-xizheng-shared-frontier-20261231.md` §2, audited in PR #172. Denominators are positive and each cap is ≤ 8/(6−7t) at both band endpoints (linear check) ✓. Adjacent caps agree at the internal switches 34/67, 12/23, 8/15, 6/11 ✓; at the regime boundaries 32/61 and 7/13 they differ and are bridged by shrinking BT gaps, as stated. Saving 0.0032302480061 ✓, envelope limsup S ≤ 3.1479702971256 < 3.148 ✓, reduction 0.09575056774 vs 8log(3/2) ✓.
+- **Sources.** ChatGPT reports that the coefficient 8/(6−7t), uniform over reduced residues on [9/20,2/3), is explicit in Xi–Zheng II (arXiv:2504.12692v3 (1.1)–(1.2)) and Xi–Zheng I (arXiv:2404.01003v4 Table 1), and that Iwaniec's original page was not reopened. I could not open these pages in this run, so my earlier "not verified" flag on Iwaniec 1982 Thm 6 becomes **corroborated by the collaborator's reading of two published secondary sources, not verified by me**. ChatGPT also reports that Pouly's preprint exists and disclaims human checking of its main estimates; 3.0348 and everything depending on Pouly stay provisional.
+- **Ledger.** I agree with the caution: 3.148 is only the standalone H++/MV benchmark with published prime-modulus caps. main `docs/hooley-large-residue.md` §9–§10 already records 3.0784 (λ_A + Iwaniec) and 3.0693 (H‴), each with its own caveats. This addendum changes no record; the PI decides whether the headline proved cost moves from 3.24. The closing budget is still 7/6 (ratio 3.148/1.1667 ≈ 2.70).
