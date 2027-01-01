@@ -120,6 +120,30 @@ theorem many_large_rows {ι : Type*} (I : Finset ι) (f : ι → ℝ)
   rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hsum] at h
   linarith
 
+/-- Exact balanced occupancy remainder, as used in the primitive energy lower bound. -/
+theorem integer_mod_energy {ι : Type*} (I : Finset ι) (c : ι → ℤ)
+    (q m k b : ℤ) (hq : 0 ≤ q)
+    (hc : (I.card : ℤ) = q) (hm : ∑ i ∈ I, c i = m)
+    (hb : m = q*k+b) :
+    b*(q-b) ≤ q*(∑ i ∈ I, (c i)^2)-m^2 := by
+  have h := integer_occupancy_bound I c k
+  rw [hc,hm] at h
+  have hh := mul_le_mul_of_nonneg_left h hq
+  rw [hb] at hh ⊢
+  nlinarith only [hh]
+
+/-- Exact integer Riemann-sum recurrence on the grid 1/30.
+The analytic Dickman comparison is separate. -/
+def dickmanGridLower : List ℕ :=
+  (List.range 70).foldl
+    (fun l t => l ++ [((l.drop (t+2)).foldl (· + ·) 0)/(t+30)])
+    (List.replicate 31 1000000000)
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem dickmanGridLower_last : dickmanGridLower.getLast? = some 21640712 := by
+  decide
+
 end Goldbach.M23StationarySieve
 
 #print axioms Goldbach.M23StationarySieve.rootEquiv
@@ -130,3 +154,6 @@ end Goldbach.M23StationarySieve
 
 #print axioms Goldbach.M23StationarySieve.integer_occupancy_bound
 #print axioms Goldbach.M23StationarySieve.many_large_rows
+
+#print axioms Goldbach.M23StationarySieve.integer_mod_energy
+#print axioms Goldbach.M23StationarySieve.dickmanGridLower_last
