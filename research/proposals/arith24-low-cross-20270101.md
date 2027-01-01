@@ -109,7 +109,7 @@ Indeed use denominator D² and log weights / (log P)^4; for each p, sum log² r 
 
     Σ_{even N∈I}|Z_P(N)|² ≪ H/sqrt(P)+P.
 
-This holds for any height start and H≥1. Since |C_P−1/16|+|E_P|=o(1) uniformly, for any fixed δ>0 the number of even heights with |X−1/16|>δ is O_δ(H/sqrt(P)+P). In particular δ=.013 separates the narrow saturation cap .04911 from .0625 by a fixed margin .00039. Along all narrowly saturating sequences, eventual exceptions occur in this deterministic exceptional set. On a dyadic block H≈P^(5/3) there are O(P) exceptions; on every window H≫P they have vanishing density. Neither this statement nor §4 shows the exceptional set is empty.
+This holds for any height start and H≥1. Since |C_P−1/16|+|E_P|=o(1) uniformly, for any fixed δ>0 the number of even heights with |X−1/16|>δ is O_δ(H/sqrt(P)+P). In particular δ=.013 separates the narrow saturation cap .04911 from .0625 by a fixed margin .00039. Along all narrowly saturating sequences, eventual exceptions occur in this deterministic exceptional set. On a dyadic block H≈P^(5/3) this displayed estimate gives O(P^(7/6)) exceptions (corrected 1 Jan 01 UTC; the stronger later truncated primal+dual estimate is separate); on every window H≫P they have vanishing density. Neither this statement nor §4 shows the exceptional set is empty.
 
 ## 6. Verification / first unsupported estimate
 
