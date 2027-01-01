@@ -15,11 +15,13 @@ theorem sparse_collision_absorb {e δ A D C : ℝ}
     positivity
   have hp : 0 < e := lt_of_le_of_ne he (Ne.symm hz)
   have hc : δ^2 * e ≤ A * (D + C * e) := by
-    apply (mul_le_mul_right₀ hp).mp
-    calc
-      δ^2 * e * e = δ^2 * e^2 := by ring
-      _ ≤ A * (e * D + C * e^2) := hineq
-      _ = A * (D + C * e) * e := by ring
+    by_contra hn
+    have hlt : A * (D + C * e) < δ^2 * e := lt_of_not_ge hn
+    have ht := mul_lt_mul_of_pos_right hlt hp
+    have hleft : A * (D + C * e) * e = A * (e * D + C * e^2) := by ring
+    have hright : δ^2 * e * e = δ^2 * e^2 := by ring
+    rw [hleft, hright] at ht
+    exact (not_lt_of_ge hineq) ht
   have hm := mul_le_mul_of_nonneg_right habs he
   nlinarith only [hc, hm]
 

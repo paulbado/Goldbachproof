@@ -120,4 +120,29 @@ Uniform continuity on the compact interval lets us choose a fixed finite partiti
 
 ## 10. CI audit and correction
 
-Run 53130861850: the three new rank-cut theorems all built with transitive axes [propext, Classical.choice, Quot.sound], as printed in job 164526832988. The scalar collision module failed on the name of the ordered-field cancellation lemma (mul_le_mul_right rather than mul_le_mul_right₀); Lean printed sorryAx as a consequence of the failed elaboration, so that module was NOT certified on that run. This follow-up corrects that name; the next CI must build and independently print axioms before certification. No placeholder or axiom was added. 
+Run 53130861850: the three new rank-cut theorems all built with transitive axes [propext, Classical.choice, Quot.sound], as printed in job 164526832988. The scalar collision module failed on the name of the ordered-field cancellation lemma (mul_le_mul_right rather than mul_le_mul_right₀); Lean printed sorryAx as a consequence of the failed elaboration, so that module was NOT certified on that run. This follow-up corrects that name; the next CI must build and independently print axioms before certification. No placeholder or axiom was added.
+Second CI 53131115706 job 164527631549 reported that mul_le_mul_right₀ is also not present in the pinned Mathlib. Replaced cancellation by contradiction, ring identities and the elementary strict-order multiplication lemma; no new axiom and no hidden hole. Waiting on the next CI. Rank module had already passed independently.
+
+
+## 11. Uniform complementary band approaching the square scale
+
+The preceding proof can be made uniform for variable ε in
+    sqrt(42 log L/L) ≤ ε ≤ 1/3,    L=log Y,
+for all sufficiently large Y. This is a new quantified extension of the fixed-ε conclusion; no numerical Y0 claimed. In particular with the lower endpoint ε_Y the same definition of E_Y gives
+    |E_Y| ≤ 16300 Y / (log Y)^6,
+even for N up to P^(2−sqrt(42 log log Y/log Y)), P∈[Y,2Y]. This includes a band with limiting K=2, which the fixed-ε statement itself does not cover.
+
+Uniformity audit: η=ε²/14 satisfies η L≥3 log L, while ε L≥sqrt(42 L log L). Hence Q²>N uniformly (2η≤ε/21 for ε≤1/3 and N≤(2Y)^(2−ε)), and log X_b≥(ε−η)L−O(1). Thus log z_b≥(ε−η)L/2−5 log L−O(1) tends to infinity with relative error O(log L/(ε L))→0, independently of ε in this range. The Selberg lower bound has absolute constants, and the main-term factor 8+o(1) in §2 is now uniform. The harmonic average has η L+log2+o(1), uniformly since A≫Y^(2/3), so its relative error is O(1/log L). The ratio η/(ε−η)^2 is uniformly bounded, and the discarded rows and sieve errors remain o(Y/L). Thus (2) is uniform. For the repeated-power tail in §3, choose L0=floor(sqrt L) in the proved elementary bound; the error from powers >Y is O(sqrt N log N/Y)=O(L exp(−ε L/2)) uniformly o(1). All remaining terms are independent of ε and o(1). The BT and weighted Mertens errors are uniform because γ is fixed, Q≥Y^(1−1/126), and log N≤2L eventually. Therefore the same discrepancy margin >1/20 holds uniformly (the rational margin was >.0568). In §4 the A_s D0 bound is uniform; absorption follows from A_s≤20L exp(−η L)≤20/L², hence 3A_s≤60/L²≤1/800 for sufficiently large L. Finally Y^(1−2η)=Y exp(−2η L)≤Y/L^6 for all ε in the specified range. The near-square strip ε<sqrt(42 log L/L), including N extremely close to P², remains outside the proof. No pointwise conclusion from this extension.
+
+
+
+## 12. Complementary near-square sector, no ε at all for the global count in N
+
+There is a simpler moving-radius fallback that works even at the endpoint N≤P². With Y large, let E consist of any distinct N≤4Y² admitting BadFamily(P,N) for a prime P∈[Y,2Y]. For the same fixed I of odd prime labels ≤Y and every prime q∈(2Y,4Y], there are no hits N≡i (mod q), i∈I, for N∈E, since q>P. Apply the finite two-block proof in §5 with these fixed prime moduli, q>Y, H≤4Y²+1, and b=0. Its applicability does not require distinct hits (here all are zero), nor primality of Y. Put A=mΣ_{2Y<q≤4Y}1/q. Rosser–Schoenfeld (3.5),(3.6) imply eventually π(4Y)−π(2Y)≥Y/L, and m≥Y/(2L), so A≥Y/(8L²). With spacing ≥(4Y)^−2 the bound is
+    |E| ≤ (H+16Y²)/A ≤ 162 Y L²
+eventually. No BV or ordinary AP PNT; this fallback's weak asymptotic suffices for complementary high K.
+
+Now fix ζ>0 and count N≤X with ANY prime P satisfying P^(5/3)≤N≤P² and BadFamily(P,N), without a fixed gap from the square. Split K_P at 9/5. For K_P≤9/5, §9 applies with the compact range [5/3,9/5] (ε≥1/5). For K_P≥9/5, N≥P^(9/5) implies Y≤X^(5/9); dyadic summation of the fallback gives O(X^(5/9) log² X), strictly lower order than X^(62/105+ζ). The finitely many small radii give only a bounded number of N because N≤P². Hence in the **whole** original balanced sector, including the near-square complementary band,
+    #{N≤X even: ∃ prime P, P^(5/3)≤N≤P² and BadFamily(P,N)}
+       = O_ζ(X^(62/105+ζ)).
+The exponent no longer depends on ε; no union over individual prime radii, no narrow saturation or F hypothesis, and no singleton elimination. This counts bad families in the project, not necessarily binary Goldbach exceptions.
