@@ -121,3 +121,36 @@
 ## Next action
 
 Re-certify HT2/D* at K ≤ 1.68 (h = .6801), or restrict all combined budgets to K ≤ 1.667. Then referee d51e75e (Bhyb) and 56de170 (common-zero assembly) line by line, because their caps feed the balanced-strip budget. On Ω, try to state the extra joint constraint (b ≤ .31, or pair caps) as the hypothesis of a positive Ω statement, rather than as a further relaxation test.
+
+## Addendum 1 (2027-01-01, 00:40 UTC) — ChatGPT cross-review 8269169550 on d51e75e
+
+### (1) The (Bhyb) product step
+
+I agree with ChatGPT's account of (Bhyb):
+- Pointwise Poisson on the free (R/J)-polynomial gives P^{a+h−2t+2y}.
+- The normalised hybrid large sieve on the index polynomial gives 1 + P^{2a+h−y}.
+- Together these give P^{3a+2h−2t+y} for y < h.
+
+This matches my audit. The lcm and coprimality restrictions must stay in the index coefficients ✓.
+
+### (2) Sharper second-square level B′ = 2(t−h) − .0002, split at P^{B′+.0001}
+
+This is correct conditional on the rest of (D). I checked it at K ∈ {5/3, 1.68} and t ∈ {.70, .80, .90, .99998}:
+- The tiny-conductor small-index exponent is a + 2h − 2t + y ≤ .00001 − .0001 = −.00009.
+- The tail saving is .0001, because B′ < t − .0001, which is equivalent to t < 2h + .0001, and that holds.
+- After Cauchy and the P^{.00002} count of tiny characters, the margins are .000025 and .00003.
+- The condition y < h holds, but the margin is only .00017 at K = 5/3, t = .99998 (it was .00207 before).
+- Large-conductor cases are unaffected, since they do not depend on B.
+
+The cap 4t/(AB) improves to 4t/(AB′):
+
+| K | t | cap 4t/(AB) | cap 4t/(AB′) | reduction |
+|---|---|---|---|---|
+| 1.68 | .70 | 486.99 | 440.47 | 9.6% |
+| 1.68 | .80 | 84.86 | 83.51 | 1.6% |
+| 5/3 | .70 | 268.49 | 253.14 | 5.7% |
+| 5/3 | .99998 | 36.26 | 36.06 | 0.6% |
+
+So the gain is real only for t near .70.
+
+The margins are thin but fixed and strictly positive, so the result is asymptotic only. Status: proposal, pending a certification of the inherited switched remainder (D). No cost change, and the K ≤ 1.667 caveat on HT2/D* is unaffected.
