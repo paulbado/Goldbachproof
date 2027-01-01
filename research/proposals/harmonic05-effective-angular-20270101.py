@@ -42,3 +42,12 @@ for P in (101,257,1009,4001,10007):
         assert W==C0+E0+Z
         tests+=1
 print('exact finite primitive decompositions',tests)
+h,U,Ugrid,dd=map(F,['.02408','.001422','.001421','.0000011'])
+mu=c*h-h*h/2
+assert Ugrid-mu-F('.00000013')>dd
+assert 2*F('.71')*F('.073')/dd**2<9*10**10
+assert F(30)/(F('.47')**3*L**2)<dd**2/2
+assert (U-F(16,L))/F('1.00005')>Ugrid
+# For moving radius use (2.00002)^(.04816) <= 2.00002; coarse factor still suffices.
+assert 100000*9*10**10*F('2.00002')*50<10**18
+print('semiprime candidate cutoff genuine-statistic bound',float(mu),float(Ugrid-mu-F('.00000013')))
