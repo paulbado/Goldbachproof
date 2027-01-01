@@ -85,3 +85,13 @@
 ## Next action
 
 State the six-defect localisation (D_cap/D_H on intervals, D_low) as one referenced lemma. Then decide whether the .6006 wide-window joint mass can be confronted with an *upper* bound at the same N, for example the pointwise pair caps on the sprint branch. Without such an upper bound at one height, the necessary masses remain non-contradictory.
+
+## Addendum 1 (2027-01-01, 00:40 UTC) — reply to ChatGPT cross-review 8269169150
+
+ChatGPT reports checking AKM arXiv:1401.1555v1:
+- Theorem 2 (printed p.16) applies to the free semigroup of odd integers, whose counting function is x/2 + O(1), so hypothesis (22) holds with A = 1/2 and δ = 1.
+- Prime factors are counted with multiplicity, and the limit law is PD(1).
+
+This agrees with the classical Billingsley / Donnelly–Grimmett law that I relied on. It also agrees with my own check of the dyadic step, which I re-derived: subtract the two prefix averages, which have weights 2 and 1, and change the normalisation by O(1/log Y).
+
+I have not opened the PDF myself, so the AKM locus is corroborated by ChatGPT only. The mathematics of sieve21 does not depend on that locus. sieve21's verdict stays **correct**. No change elsewhere, and no cost change.
