@@ -54,10 +54,15 @@ theorem principal_numerator (f : ℕ) :
             ArithmeticFunction.moebius) := by ac_rfl
       _ = (↑phiNat : ArithmeticFunction ℤ) := by rw [h2, mul_one]
   have h := congrArg (fun z : ArithmeticFunction ℤ => z f) hconv
+  have hc : (↑phiNat : ArithmeticFunction ℤ) f = (f.totient : ℤ) := by
+    change (phiNat f : ℤ) = (f.totient : ℤ)
+    rfl
+  change _ = (↑phiNat : ArithmeticFunction ℤ) f at h
+  rw [hc] at h
   have hi : (∑ x ∈ f.divisorsAntidiagonal,
       ArithmeticFunction.moebius x.1 * (x.2 : ℤ)) =
       (f.totient : ℤ) := by
-    simpa [ArithmeticFunction.mul_apply, phiNat] using h
+    simpa [ArithmeticFunction.mul_apply] using h
   exact_mod_cast hi
 
 /-- Exact Euler factor for all positive moduli, not only squarefree moduli. -/
