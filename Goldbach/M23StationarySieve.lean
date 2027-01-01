@@ -50,7 +50,7 @@ theorem active_square_terms {s d J T : ℝ}
     s*(T/d) ≤ T ∧ s*(J^2*d/T) ≤ J*d := by
   constructor
   · rw [← mul_div_assoc, div_le_iff₀ hd]
-    exact mul_le_mul_of_nonneg_right hcard hT.le
+    simpa [mul_comm] using mul_le_mul_of_nonneg_right hcard hT.le
   · rw [← mul_div_assoc, div_le_iff₀ hT]
     have h := mul_le_mul_of_nonneg_right hwidth (show 0 ≤ J*d by positivity)
     nlinarith only [h]
@@ -78,6 +78,48 @@ theorem weil_bands :
     WeilBand (8374/5000) (7/4) (703/50000) (40847/100000) (5803/10000) := by
   norm_num [WeilBand]
 
+/-- Integer occupancy is not continuously relaxable. Even balanced residues
+retain a quadratic energy unless the number of labels is a multiple of the modulus. -/
+theorem integer_occupancy_bound {ι : Type*} (I : Finset ι)
+    (c : ι → ℤ) (k : ℤ) :
+    (2*k+1)*(∑ i ∈ I, c i) - (I.card : ℤ)*k*(k+1) ≤
+      ∑ i ∈ I, (c i)^2 := by
+  calc
+    _ = ∑ i ∈ I, ((2*k+1)*c i-k*(k+1)) := by
+      rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+      ring
+    _ ≤ _ := by
+      apply Finset.sum_le_sum
+      intro i hi
+      by_cases h : c i ≤ k
+      · have h' : 0 ≤ k+1-c i := by omega
+        have h'' : 0 ≤ k-c i := by omega
+        nlinarith [mul_nonneg h' h'']
+      · have h' : 0 ≤ c i-k-1 := by omega
+        have h'' : 0 ≤ c i-k := by omega
+        nlinarith [mul_nonneg h' h'']
+
+/-- A sufficient finite averaging transfer for the arithmetic lane. No independence. -/
+theorem many_large_rows {ι : Type*} (I : Finset ι) (f : ι → ℝ)
+    (hf : ∀ i ∈ I, f i ≤ 1)
+    (hmean : (21/1000 : ℝ)*I.card ≤ ∑ i ∈ I, f i) :
+    (11/1000 : ℝ)*I.card ≤
+      ((I.filter fun i => 1/100 ≤ f i).card : ℝ) := by
+  classical
+  have h : (∑ i ∈ I, f i) ≤
+      ∑ i ∈ I, ((1/100 : ℝ) + if 1/100 ≤ f i then 1 else 0) := by
+    apply Finset.sum_le_sum
+    intro i hi
+    split_ifs with hh
+    · linarith [hf i hi]
+    · linarith
+  have hsum : (∑ i ∈ I, if 1/100 ≤ f i then (1 : ℝ) else 0) =
+      ((I.filter fun i => 1/100 ≤ f i).card : ℝ) := by
+    rw [← Finset.sum_filter]
+    simp
+  rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hsum] at h
+  linarith
+
 end Goldbach.M23StationarySieve
 
 #print axioms Goldbach.M23StationarySieve.rootEquiv
@@ -85,3 +127,6 @@ end Goldbach.M23StationarySieve
 #print axioms Goldbach.M23StationarySieve.active_square_terms
 #print axioms Goldbach.M23StationarySieve.rms_bands
 #print axioms Goldbach.M23StationarySieve.weil_bands
+
+#print axioms Goldbach.M23StationarySieve.integer_occupancy_bound
+#print axioms Goldbach.M23StationarySieve.many_large_rows
