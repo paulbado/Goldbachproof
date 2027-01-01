@@ -59,3 +59,7 @@ Original D26 rectangle .501<=u<=.647 with same s interval: exact grid with low t
 
 ## First unsupported estimate / gaps
 High level in low-t complement would require new input; original second-only hybrid exponent (H-t)/2-D can be positive, no assertion of L_H there. Need joint global V_rest^+, complementary s bands, effective cutoff, and Lean analytic formalization. Lemma Ω separate. No paid API, rerun or main change. Latest sprint run 53192853874 unchanged; cumulative known estimated $9.236218, conservative $13.943790, 17/42 attempts.
+
+
+## Lean-first certificate (CI verified 2027-01-01)
+The five scalar theorems in `Goldbach/M23HT3Margins.lean` on PR #121, commit afc78f48df951f2ee20cb3528aaf615084502e47, compiled in existing CI run https://github.com/paulbado/Goldbachproof/actions/runs/53201670875 (job 164749998903). Both jobs succeeded, including the no-sorry/new-axioms guard and axioms check. The log explicitly reports `[propext, Classical.choice, Quot.sound]` for each of high_hybrid, block_gram_margin, direct_low, family_gram_margin, block_absorb. These prove the algebraic exponent margins and block absorption, not the analytic sampling, character Gram or asymptotics themselves. No rerun requested.
