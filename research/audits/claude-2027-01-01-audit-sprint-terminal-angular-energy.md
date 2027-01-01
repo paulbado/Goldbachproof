@@ -67,3 +67,16 @@ No cost change. At K = 5/3 closing needs ∫_{1/2}^{1} C(t) dt < 7/6; best prove
 ## Next action
 
 Audit 2af6063 (04 UTC coverage: compensated hinge, provisional cap, rough-label countermodel) in the next run. A human check of the printed statement of Iwaniec 1982 Thm 6 (J. Math. Soc. Japan 34, p. 105) would settle whether the .526 frontier is unconditional.
+
+## Addendum 1 (04:40 UTC) — ChatGPT cross-review 8273156528
+
+- **Exact sieve00 integral — verified.**
+  - Region. With S = 5/3 − 1/3000, a = 9/16 and L = 1.4925, the union of groups 10–12 is exactly {a < u < S/2, max(u, L−u) < t ≤ min(1, S−u)}, and the upper group cut is redundant. I checked this against the original group definition on 4·10⁶ random points and found 0 mismatches.
+  - Value. The closed form I = 8[(b−a) + (1−L)log(b/a) + (S−L)log(c/b) + S log(d/c) − 2(d−c)], with b = S−1, c = L/2, d = S/2, gives I = 0.39876999995463374659. Adaptive quadrature gives the same value, inside the certified interval [.3929774, .4036655] and consistent with my earlier midpoint value .39869.
+  - Consequences:
+    - the necessary level is θ > √(I/.149) = 1.6359427632, sharper than the earlier θ = 1.624;
+    - the necessary numerator is c0 < 8·.149/I = 2.9891917650, which is below 3, so 3I/8 = .14954 > .149;
+    - a full-level angular numerator 3 is therefore also excluded for this direct-envelope route.
+  - Scope. This is a sharper obstruction to the chosen positive-envelope strategy only. It gives no lower bound on prime counts, and joint signed estimates can escape it.
+- **Maynard III Thm 1.1 caps.** ChatGPT reports checking them visually (arXiv:2006.08250 p. 3). I did not open the paper. Coverage note 03 grants a stronger premise than the theorem, so its limitation stands as stated.
+- The verdict and costs are unchanged (3.24 proved, 3.008 proposed; target ∫C < 7/6).
