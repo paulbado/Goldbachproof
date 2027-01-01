@@ -3,40 +3,61 @@ open scoped BigOperators
 
 namespace Goldbach.M23MarkedEuler
 
+/-- Local arithmetic function because the pinned mathlib has Nat.totient
+but not the newer ArithmeticFunction.totient. -/
+private def phiNat : ArithmeticFunction ℕ :=
+  ⟨Nat.totient, Nat.totient_zero⟩
+
+private theorem phiNat_mul_zeta :
+    phiNat * ArithmeticFunction.zeta = ArithmeticFunction.id := by
+  ext n
+  rw [ArithmeticFunction.mul_apply]
+  calc
+    (∑ x ∈ n.divisorsAntidiagonal,
+      phiNat x.1 * ArithmeticFunction.zeta x.2) =
+        ∑ x ∈ n.divisorsAntidiagonal, x.1.totient := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      have hx2 : x.2 ≠ 0 := by
+        intro hz
+        have h := Nat.mem_divisorsAntidiagonal.mp hx
+        apply h.2
+        simpa [hz] using h.1.symm
+      simp [phiNat, ArithmeticFunction.zeta_apply, hx2]
+    _ = ∑ d ∈ n.divisors, d.totient := by
+      simpa using (Nat.sum_divisorsAntidiagonal
+        (fun a _ => a.totient) (n := n))
+    _ = n := Nat.sum_totient n
+    _ = ArithmeticFunction.id n := by simp
+
 /-- Dirichlet convolution in precisely the divisor-pair index set used by
 the low-Mellin principal term. -/
 theorem principal_numerator (f : ℕ) :
     (∑ x ∈ f.divisorsAntidiagonal,
         (ArithmeticFunction.moebius x.1 : ℚ) * (x.2 : ℚ)) =
       (f.totient : ℚ) := by
-  -- Work over integers first; the pinned mathlib need not have the newer
-  -- coefficient-polymorphic convenience lemma.
+  have h1 := congrArg (fun z : ArithmeticFunction ℕ =>
+    (z : ArithmeticFunction ℤ)) phiNat_mul_zeta
+  simp only [ArithmeticFunction.natCoe_mul] at h1
+  have h2 : (↑ArithmeticFunction.zeta : ArithmeticFunction ℤ) *
+      ArithmeticFunction.moebius = 1 := ArithmeticFunction.coe_zeta_mul_moebius
   have hconv : ArithmeticFunction.moebius *
       (↑ArithmeticFunction.id : ArithmeticFunction ℤ) =
-      (↑ArithmeticFunction.totient : ArithmeticFunction ℤ) := by
-    first
-    | exact?
-    | have hnat : ArithmeticFunction.totient * ArithmeticFunction.zeta =
-          ArithmeticFunction.id := by exact?
-      have h1 := congrArg (fun z : ArithmeticFunction ℕ =>
-        (z : ArithmeticFunction ℤ)) hnat
-      simp only [ArithmeticFunction.natCoe_mul] at h1
-      have h2 : (↑ArithmeticFunction.zeta : ArithmeticFunction ℤ) *
-          ArithmeticFunction.moebius = 1 := by exact?
-      calc
-        ArithmeticFunction.moebius * (↑ArithmeticFunction.id : ArithmeticFunction ℤ)
-            = ArithmeticFunction.moebius *
-                ((↑ArithmeticFunction.totient : ArithmeticFunction ℤ) *
-                 (↑ArithmeticFunction.zeta : ArithmeticFunction ℤ)) := by rw [h1]
-        _ = (↑ArithmeticFunction.totient : ArithmeticFunction ℤ) *
-            ((↑ArithmeticFunction.zeta : ArithmeticFunction ℤ) *
-              ArithmeticFunction.moebius) := by ac_rfl
-        _ = (↑ArithmeticFunction.totient : ArithmeticFunction ℤ) := by rw [h2, mul_one]
+      (↑phiNat : ArithmeticFunction ℤ) := by
+    calc
+      ArithmeticFunction.moebius * (↑ArithmeticFunction.id : ArithmeticFunction ℤ)
+          = ArithmeticFunction.moebius *
+              ((↑phiNat : ArithmeticFunction ℤ) *
+               (↑ArithmeticFunction.zeta : ArithmeticFunction ℤ)) := by rw [h1]
+      _ = (↑phiNat : ArithmeticFunction ℤ) *
+          ((↑ArithmeticFunction.zeta : ArithmeticFunction ℤ) *
+            ArithmeticFunction.moebius) := by ac_rfl
+      _ = (↑phiNat : ArithmeticFunction ℤ) := by rw [h2, mul_one]
   have h := congrArg (fun z : ArithmeticFunction ℤ => z f) hconv
   have hi : (∑ x ∈ f.divisorsAntidiagonal,
       ArithmeticFunction.moebius x.1 * (x.2 : ℤ)) =
       (f.totient : ℤ) := by
-    simpa [ArithmeticFunction.mul_apply] using h
+    simpa [ArithmeticFunction.mul_apply, phiNat] using h
   exact_mod_cast hi
 
 /-- Exact Euler factor for all positive moduli, not only squarefree moduli. -/
