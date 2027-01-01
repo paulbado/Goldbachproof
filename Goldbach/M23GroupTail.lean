@@ -24,7 +24,7 @@ theorem positivePart_grid (n : ℕ) (d η : ℝ)
       have h := positivePart_step d ((n : ℝ)*η) η hη
       have h' : ((n : ℝ)+1)*η = (n : ℝ)*η+η := by ring
       rw [h']
-      exact le_trans h (add_le_add_right ih _)
+      exact le_trans h (by linarith only [ih])
 
 /-- Exact finite weighted grid transfer; labels may be arbitrary. -/
 theorem weighted_grid {ι : Type*} (E : Finset ι) (m d : ι → ℝ)
@@ -65,19 +65,19 @@ theorem weighted_grid {ι : Type*} (E : Finset ι) (m d : ι → ℝ)
           _ = _ := by simp only [Finset.mul_sum]
 
 /-- Direct weighted Young inequality, avoiding any appeal to Cauchy existence. -/
-theorem oneSided_young (w J H λ : ℝ) (hw : 0 ≤ w)
-    (hH : 0 < H) (hλ : 0 < λ) :
-    w*J ≤ w*H + λ*(max 0 (J-H))^2/(2*H) + w^2*H/(2*λ) := by
+theorem oneSided_young (w J H lam : ℝ) (hw : 0 ≤ w)
+    (hH : 0 < H) (hlam : 0 < lam) :
+    w*J ≤ w*H + lam*(max 0 (J-H))^2/(2*H) + w^2*H/(2*lam) := by
   have h := mul_le_mul_of_nonneg_left (le_max_right 0 (J-H)) hw
-  have hq := sq_nonneg (λ * max 0 (J-H) - w*H)
-  have hp : 0 < 2*H*λ := by positivity
+  have hq := sq_nonneg (lam * max 0 (J-H) - w*H)
+  have hp : 0 < 2*H*lam := by positivity
   have hq' : w * max 0 (J-H) ≤
-      λ*(max 0 (J-H))^2/(2*H) + w^2*H/(2*λ) := by
-    have hq'' : 0 ≤ (λ * max 0 (J-H) - w*H)^2/(2*H*λ) :=
+      lam*(max 0 (J-H))^2/(2*H) + w^2*H/(2*lam) := by
+    have hq'' : 0 ≤ (lam * max 0 (J-H) - w*H)^2/(2*H*lam) :=
       div_nonneg hq (le_of_lt hp)
-    have heq : (λ * max 0 (J-H) - w*H)^2/(2*H*λ) =
-        λ*(max 0 (J-H))^2/(2*H) + w^2*H/(2*λ) - w * max 0 (J-H) := by
-      field_simp [ne_of_gt hH, ne_of_gt hλ] <;> ring
+    have heq : (lam * max 0 (J-H) - w*H)^2/(2*H*lam) =
+        lam*(max 0 (J-H))^2/(2*H) + w^2*H/(2*lam) - w * max 0 (J-H) := by
+      field_simp [ne_of_gt hH, ne_of_gt hlam] <;> ring
     rw [heq] at hq''
     linarith
   linarith only [h,hq']
