@@ -37,3 +37,5 @@ import Goldbach.M23TraceCompression
 import Goldbach.M23MajorArcGram
 
 import Goldbach.M23LocalizedLevel
+
+import Goldbach.M23ExceptionalGram
