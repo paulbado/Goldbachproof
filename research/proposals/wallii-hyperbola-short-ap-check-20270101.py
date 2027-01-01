@@ -61,3 +61,5 @@ for N in [10000,30000,50000]:
     starts.append(aa)
   for aa,bb in zip(starts,starts[1:]):assert aa-bb>=x*x/(8*N)
 print('adaptive log rational cap and derivative, endpoint enclosures passed')
+for r, lim in [(F(73625,569991),F(663876,10**6)),(F(8750,65217),F(691509,10**6))]:
+ assert F(2500005,2500000)*F(24,5)*(sum(r**j/j for j in range(1,8))+r**8/(1-r))<lim
