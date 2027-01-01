@@ -108,3 +108,16 @@ Scope is essential: this new filter belongs to the minimal-rank bridge, not all 
 ## 8. First unsupported estimate
 
 Equation (3) turns actual bad-family smoothness into a power-saving exceptional set even if the radius moves. It does not exclude a single height. A deterministic pointwise bound on the primitive middle-band discrepancy Z below 1/20, or a significantly better diagonal control (or a way to force many exceptional heights from a single minimal failure), remains missing. The rank-cut filter is genuine but no theorem yet shows it removes the residual exceptional set. A computable threshold for (1) should be extractable from the explicit sieve, elementary product bounds, BT, and explicit Chebyshev/prime counting inequalities; no actual threshold is certified. Lean-first next target: formalize finite Fourier collision inequality, actual log factorization and terminal sieve, replacing their analytic assumptions by proofs. No Goldbach or M2/M3 closure claimed.
+
+## 9. Height exponent refined by stratifying K
+
+For any fixed ε>0 in the sector and any ζ>0, the power of X in §1 can be improved to **62/105+ζ ≈ .59047619+ζ**, independently of ε in the exponent (the implied constant depends on ε,ζ). In fact write K_P=log_P N∈[5/3,2−ε]. Partition that compact interval into finitely many bands [a,b] with sufficiently small mesh. On a given band use (1) with ε_b=2−b (positive, at most 1/3) and sum dyadic Y≤X^(1/a) since N≥P^a. The exponent for that band is
+    (1−(2−b)^2/7)/a.
+At b=a=k, this is ≤62/105 because
+    105 k [62/105−(1−(2−k)^2/7)/k]
+      = (3k−5)(5k+9) ≥0.
+Uniform continuity on the compact interval lets us choose a fixed finite partition so every band exponent ≤62/105+ζ. The union has only a finite multiplicative cost. No claim at ζ=0 from this transfer and no uniformity as ε→0. This quantifier refinement does not reduce the number of possible failures to zero.
+
+## 10. CI audit and correction
+
+Run 53130861850: the three new rank-cut theorems all built with transitive axes [propext, Classical.choice, Quot.sound], as printed in job 164526832988. The scalar collision module failed on the name of the ordered-field cancellation lemma (mul_le_mul_right rather than mul_le_mul_right₀); Lean printed sorryAx as a consequence of the failed elaboration, so that module was NOT certified on that run. This follow-up corrects that name; the next CI must build and independently print axioms before certification. No placeholder or axiom was added. 
