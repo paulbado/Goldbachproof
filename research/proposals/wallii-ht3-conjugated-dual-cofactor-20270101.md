@@ -1,0 +1,33 @@
+# HT3: conjugated stationary dual cofactor fills lower products
+- Author/lane: ChatGPT analytic coordinator and sieve specialist, 2027-01-01 UTC.
+- Source main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; sprint parent f7a5bff436b68f0f4117dda24687c4499a0be637.
+- Status: new candidate classical analytic proof, exponents independently rederived; external referee and analytic Lean formalization pending. Uniform asymptotic, not effective.
+- Dependencies: reconstruction (44) §§1,2,7, wallii-sprint-ht3-full-band-20270101.md, wallii-ht3-full-level-high-core-20270101.md, exact Selberg step. Primary Anantharaman Clay notes §1.4.2 eq.(1.26) https://irma.math.unistra.fr/~anantharaman/Clay-notes.pdf#page=16 ; Dyatlov Exercises §2 Ex.2.8 https://math.mit.edu/~dyatlov/semisnap/exercises2.pdf#page=3 . Only continuous second derivative bound, derived below. Hybrid LS (44) §7 from Montgomery–Vaughan Mathematika 20 (1973) p.119 Thm1 eq.(1.4) https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf . No Hughes/preprint used.
+
+## Uniform assertion
+Same A_d,X, fixed smooth dyads and sharp recovery as (44). P prime→∞, N even, K=log_P N∈[5/3,1.68], .5≤u≤t, 1≤s=u+t≤1.295. e=10^-6, H=K−1+e, L_*=min(1−K/2−2e, 2−2u−t−4e). Then sum_{squarefree d≤P^L_*} tau3(d)|A_d−X/d| << P^(1−e/10). Full L_H=1−K/2−2e when 2u+t≤1+K/2−2e, in particular all s≤1.2222. L_*≥.057496. Not a relative asymptotic for arbitrarily thin subboxes.
+
+## Stationary dualization
+Low |y|≤P^.01: v=K−s, v−L_*−.01≥.195. Original congruence Poisson yields exact X/d by (44) §1, tail |y|>P^H arbitrary power. On high dyads Y≤|y|≤2Y, Y=P^h, .01≤h≤H (truncate final dyad), primitive expansion (44) §2 gives c∼C0=P^a, gb∼P^D, a+D≤L_*, W=V/(gb)=P^w, w=K−s−D, exterior P^(1+o)P^(-a-D) after divisor sums. For C_chi(y)=W^-1 sum_n w_V(n/W)chi(n)n^(iy), Gauss identity and Poisson give W^(iy)tau(chi)/c times sum_k conjugate(chi(k)) I_k, with I_k=integral w_V(x)exp(i[y log x−2πkWx/c])dx. c=1 includes k=0, rapidly decaying. For y>0 stationary frequencies positive k≈Z0=C0Y/W. Negative y uses negative k, parity unit factor. Outside enlarged compact range rho=kW/(c|y|) of positive stationary ratios, IBP A times gives O_A((Y+|k|W/c)^−A), summable with polynomial overhead. If Z0 sufficiently small there are no stationary terms; otherwise Z0≳1.
+For y>0 put x0=1/(2πrho), x=x0 z. Exact I_k=exp(iy(log x0−1)) y^−1/2 B(y,rho), B=sqrt(y) integral x0 w_V(x0 z)exp(iy(log z−z+1))dz. Multiply by fixed smooth cutoff in rho equal to 1 on stationary range. All rho derivatives of B uniformly bounded y≥1: only amplitude differentiates, phase fixed, second derivative −1/z² separated from zero on common compact support. Split |phase derivative|≤y^−1/2, length O(y^−1/2); complementary intervals use monotone integration by parts with inverse derivative variation O(sqrt(y)), giving O(y^−1/2) for every differentiated amplitude. Fourier in log rho writes B=integral b(y,xi)rho^(i xi)dxi, |b(y,xi)|≤C_A(1+|xi|)^−A uniform y. Thus C, up to unit phases and arbitrary-power error, is superposition of (c|y|)^−1/2 sum_{k≈Z0} conjugate(chi(k)) k^(−iy+i xi) with integrable envelope coefficients. Fix a k cutoff equal to 1 on required k range. Negative y analogous. For Z0≈1 length max(1,Z0) changes exponent by o(1).
+
+CRUCIAL: absolute product unchanged by conjugating C. Conjugated dual polynomial contains chi(k) k^(iy−i xi). Multiplication by A_chi(y) puts coefficients on ordinary integer product qk, NOT quotient q/k. Coefficients divisor-bounded uniformly xi. Normalized product length QZ0, exterior from dual C Z0/sqrt(C0Y); factors depending on c,W,y but not k removed by uniform envelope (unit phases and bounded prefactors). Triangle/Minkowski in xi then hybrid LS on A*dual and B gives
+    sum_{c∼C0} sum_{chi primitive} int_{Y≤|y|≤2Y}|A B C|dy
+    << P^o P^((a+h)/2−w) P^(((a+w−u)_+ + (2a+h−t)_+)/2).
+All conductor scales incl c=1; no zero density, pointwise prime sum or averaging N. Errors arbitrary power after family summation.
+
+## Exact cases
+Including exterior exponent E=−a−D+(a+h)/2−w+[(a+w−u)_++(2a+h−t)_+]/2.
+- both active: a+h−K/2−D/2≤−e;
+- first only: (h−K+t−D)/2≤(t−1+e)/2≤−.1024995;
+- second only: a/2+h−K+u+t/2≤L_*/2−1+e+u+t/2≤−e;
+- neither: −a/2+h/2−K+s≤s−(K+1)/2+e/2≤−.0383328.
+Strict uniform margins absorb P^o and dyads; no small-conductor exception. Full level follows 2u+t≤1.5s; at s=1.2222, 1.8333<1+5/6−2e. Low Poisson margin at K0 and s max. Selberg yields 2/L_*.
+## Combining bands (sieve specialist)
+Previous full-band high-side proof for t≥K−1+2*10^-5 extends down to s<1.295: v−L_H−.01≥.19502, small C third derivative save .001; balanced block Gram active exponent ≤1.295+3*.795−4+4e+4κ+3η<−.319 (prior e=10^-5), inactive ≤−.139. No Huxley needed in lower boxes. For t below cutoff old family Gram L_M=(9−5K)/8−9e/4 with e=10^-5 extends from s≥1.295 down to s≥1.275: inactive C fourth exponent ≤.04167+.5100075−.6375+.0850025+.00000625<−.000813; active case unchanged. Tiny conductor direct branch u≥1.275−.68002=.59498, only-A margin h/3−u/2≤−.0708; both h/6 branch ≤L_L+5H/6−1.275/2<−.039; other cases unchanged. Poisson margin positive. On s≤1.275 new L_*≥.087496. Union of lower band, extended previous band and high-core full-level covers core product boxes except t>.99998 separately handled by two-root local sieve. Crude cap ≤26.675 on covered core; sharper elsewhere. Not prime-pair asymptotic or sufficient global mass cap; tiny epsilon in highest core and unknown P0 remain.
+
+## Payoff
+Group4 rest W=s/2−.31, tail W>.25−z, 0≤z≤.01 with s∈[1.12−2z,1.12], full level. Since log(2s−1)/s increasing there, density coefficient ≤(4/L_min)log(1.24)/1.12<4.81. Group5 top .3125 requires uninsurance, t<h_clip=.93, s∈[1.2325,1.2425] for z≤.01. Integrate adaptive 2/min(L_H,2−s−u−4e) over .5≤u≤s/2 with weight 1/(u(s−u)). Outward rational upper sums 100 s cells ×400 u cells (larger e=10^-5 conservative) give max 4.04376055234228<4.05. Exact companion script updates inherited group-tail certificate; threshold for SAME V statistic .3335, not an actual bound (G=.0922191612891056 I=.05099100469987869, limit .333563684768357).
+
+## First remaining lock / operations
+Actual normalized row count or joint variance, independent audit of dualization/complementary bands, analytic Lean proof and effectivity. PR #121 ad9dbcff22c20f7e6c8b9f9ac6988cc7e19bab3f M23DualCofactor scalar margins and finite multiplicative convolution, CI pending, no analytic certification. High-core predecessor CI 53209026494 success, all six theorems standard axioms only. No paid calls/reruns/main change. Latest sprint 53192853874 unchanged, 17/42 attempts, known $9.236218, conservative $13.943790 including two unknown-cost failures.
