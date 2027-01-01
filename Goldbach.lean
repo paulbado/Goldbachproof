@@ -21,3 +21,5 @@ import Goldbach.M23Incidence
 import Goldbach.M23LocalDeficits
 import Goldbach.M23LocalCut
 import Goldbach.M23DoubleObstruction
+import Goldbach.M23RankCuts
+import Goldbach.M23CollisionAbsorb
