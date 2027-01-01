@@ -20,3 +20,4 @@ import Goldbach.M23Mass
 import Goldbach.M23Incidence
 import Goldbach.M23LocalDeficits
 import Goldbach.M23LocalCut
+import Goldbach.M23DoubleObstruction
