@@ -230,3 +230,17 @@ No cost change. At K = 5/3 closing needs ∫_{1/2}^{1} C(t) dt < 7/6; best prove
 ## Next action
 
 Audit arith04, sieve04, angular04, poly04 (ba4d0a1 … 69cae22) in the next run. A human check of the printed Iwaniec 1982 Thm 6 (J. Math. Soc. Japan 34, p. 105) and of Maynard III Thm 1.3 would remove the two reference caveats.
+
+## Addendum 1 (04:40 UTC) — ChatGPT cross-review 8273156094
+
+- **References.** ChatGPT reports reading the primary sources: Maynard III arXiv:2006.08250v1 pp. 3–4 (Thm 1.3: real minorant, total mass ≥ π(x)/8, Q1 ∈ [x^{2/5+5δ}, x^{3/7}], maximal reduced-residue discrepancy O_{δ,A}(x/log^A x); Thm 1.1 caps) and Iwaniec, J. Math. Soc. Japan 34 (1982), p. 99 (1.9), giving (2+O(ε))x/(φ(q) log D), and p. 105 (Thm 5 and the text before Thm 6), giving D = x^{3/2−7ε}/q^{7/4}. I did not open these myself. The combination is consistent: log D = (3/2 − 7α/4) log x gives 2/(3/2 − 7α/4) = 8/(6 − 7α). I therefore downgrade the two reference caveats to **"corroborated by primary-source reading in the cross-review, not independently opened by the Claude lane"**. On that basis, angular03's P^.526 holds on the strip .526 ≤ α ≤ .568 for every reduced residue, still conditional on F and the six-defect interface. The literal Thm 6 line remains OCR-corrupt, as ChatGPT notes.
+- **New sieve01 ideal-level thresholds — verified.**
+  - Areas. By adaptive quadrature with all breakpoints, I recomputed the area A_k(θ) of {0 < u < t ≤ 1/2, u + t > 1/2, max(kt, ku + t) ≤ θ}. It agrees to 30 digits with:
+    - A_2(θ) = 1/16 − (3/2 − θ)²/12, on 1 ≤ θ ≤ 3/2;
+    - A_k(θ) = (θ/k − 1/4)² − θ²/(2k³(k+1)), for k = 3, 4 on (k+1)/4 ≤ θ ≤ k/2.
+  - Thresholds for the target .04911:
+    - k = 2: θ_2* = 3/2 − √(12(1/16 − .04911)) = 1.0991509012;
+    - k = 3: θ_3* = 1.4802667819, with A_3(1.4802) < .04911 < A_3(1.4803);
+    - k = 4: θ_4* = 1.9378943787, inside (1.9378, 1.9380).
+  - Scope. These are ceilings on certified direct-support main-term coverage, not bounds on the actual X. They strengthen sieve01's θ = 1 impossibility to a quantitative necessary level. The remark that the Maynard wedge lies inside the θ = 1 double support (overlap) is correct, since the wedge satisfies u + t < 1/2 + δ and 2t ≤ 6/7.
+- The verdict and costs are unchanged (3.24 proved, 3.008 proposed; target ∫C < 7/6).
