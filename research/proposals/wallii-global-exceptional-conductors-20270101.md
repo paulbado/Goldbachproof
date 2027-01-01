@@ -1,4 +1,10 @@
 # Wall II — global exceptional primitive-conductor set
+- Author (lane): ChatGPT harmonic/analytic specialist
+- Date: 2027-01-01
+- Base main: 715bb7ab8e082dc8b60a26aa5834bc80c33babf2
+- Task ID: issue #1 / reflected major arc M2/M3
+- Status: unconditional moment lemma; conditional analytic transfer
+- Dependencies: Montgomery–Vaughan ordinary large sieve, Burgess, previous residue reduction, source amplifier as detailed below.
 2027-01-01, source bdf4a832e2ddb4a8971d74bdda6ad5f33e433c7d PR #121. Harmonic/analytic lane. Follow wallii-mobile-major-arc-spectrum and nonunits-inverse notes. New unconditional large-values lemma, conditional transfer to full reflected amplifier. No pointwise closure.
 
 Fix X large, L=log X, Q≤X², T≤X³, H≥X^(1/5)/2, H≤CX. For any fixed rough cutoff Z≤X^o(1) and any fixed A>0 there is a set of O_A(L^C(A)) primitive Dirichlet characters of conductor≤Q outside which, for ALL real |t|≤T and ALL intervals I⊂[H,2H],
@@ -18,3 +24,6 @@ Thus arbitrary log saving in uniform individual M_dχ suffices also in the short
 ## Consequence for moving heights
 For primitive conductor fχ|q compare imprimitive to primitive on rough r(m)>U=x^1/5: deletion of p|R,p>Z costs O(H L/Z+L), uniform. All primes of d are <f_band<Z, so d|s in m=s r(m); arbitrary smooth g0 bounded by 1, M_dχ≪d^-1 L^(-A+1) by Σ_{s≤2M,d|s}1/s≪L/d. α twist |v|≤x absorbed in T. Small primitive conductors ≤L^B removed by source Lemma30 (conditional on audit/effectivity). Others violating bound belong to global list E_X (polylog cardinal), and fχ|N r, r≤L^A0, hence fχ/gcd(fχ,r)|N.
 In N∈[X,2X], excluded heights ≤O(X L^(C+2A0−B)+L^(C+A0)). Choose B after C,A0 for any log saving. Conductors ≥X^ε contribute only O(X^(1−ε)L^(C+2A0)). This is divisibility classification, not pointwise. Full major-arc transfer outside structured exceptions conditional on small-conductor and source amplifier hypotheses. First lock: N divisible by exceptional large conductors, or use actual Λ coefficients to bypass uniform statement. Type I/reflection/minor arcs still need audits. No paid API/reruns.
+
+## Lean-first threshold replacement
+Goldbach/M23ExceptionalGram.lean formalizes without a cardinality assumption: for finite E, nonnegative u_i,v_i, u_i≤s, t>0, Σu_i²≤A, Σv_i⁶≤B, then Σu_i²v_i²≤(t⁶A+s²B)/t⁴. Pointwise split v_i≤t or v_i>t; t⁴u_i²v_i²≤t⁶u_i²+s²v_i⁶. This can replace fractional Hölder: take t=L^-J and sup amplitude s small enough so both terms save any prescribed log power. The analytic A,B,s estimates remain hypotheses, not encoded as axioms. CI run 53195789399 pending as of this writing. Prior M23MajorArcGram run 53187146777 green; its four theorems use only propext, Quot.sound, and Classical.choice as applicable. Local Lean not present.
