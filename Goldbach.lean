@@ -35,3 +35,5 @@ import Goldbach.M23FastShift
 
 import Goldbach.M23TraceCompression
 import Goldbach.M23MajorArcGram
+
+import Goldbach.M23LocalizedLevel
