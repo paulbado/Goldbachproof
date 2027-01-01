@@ -47,3 +47,5 @@ import Goldbach.M23HT3Margins
 import Goldbach.M23GroupTail
 
 import Goldbach.M23HighCore
+
+import Goldbach.M23DualCofactor
