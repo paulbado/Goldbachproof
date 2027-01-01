@@ -32,3 +32,5 @@ import Goldbach.M23AdaptiveTerminal
 import Goldbach.M23StationarySieve
 
 import Goldbach.M23FastShift
+
+import Goldbach.M23TraceCompression
