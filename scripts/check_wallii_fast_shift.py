@@ -34,3 +34,15 @@ print(tests,'exact CRT counts')
 for x in (F(1,4),F(9,31)):
     cap=2*(x+x**3/(3*(1-x*x)))
     print('log cap',cap,'tail density',1-cap,'height fraction',(1-cap-F(1,3))/F(2,3))
+# Sieve candidate: exact rational sufficient log majorant and derivative bound.
+c=F(807243,5000000); kap=delta=F(1,10**10); lo=F(19,300); hi=F(1,6)
+def ratio(w): return 5*c*w/(6*(w-kap))
+def cap(w):
+    r=ratio(w)
+    return (1+2*delta)*F(24,5)*(sum(r**j/j for j in range(1,12))+r**12/(1-r))
+assert cap(hi)<F(693574557030,10**12)
+assert F(2,3)+c/6-cap(hi)>F(20963,10**11)
+deriv=(1+2*delta)*F(24,5)*5*c*kap/(6*(lo-kap)**2*(1-ratio(lo)))
+assert deriv<F(186030,10**13)
+assert F(2,3)+c/6-cap(hi)-F(1,10**7)>F(10963,10**11)
+print('exact short-AP log/derivative candidate certificate passed')
