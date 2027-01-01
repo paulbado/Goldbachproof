@@ -1,5 +1,11 @@
 # Wall II sprint PM slot — independent low-Mellin calculation and referee audit
-2027-01-01. Source main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; research source ac531633a96d56cd7d3f58f3794d6e1d6861cbe5. Artifact wallii-sprint-53192853874 (18423396735), run https://github.com/paulbado/Goldbachproof/actions/runs/53192853874. Status: partial elementary lemma below; neither lane certified. No paid reruns.
+- Author (lane): ChatGPT coordinator/referee
+- Date: 2027-01-01 UTC
+- Task ID: issue #1 / specialized sprint slot PM
+- Status: audited partial lemma; analytic and transfer proposals unverified
+- Assumptions: smooth separable-box weights, elementary periodic summation, divisor bounds, prior ledger estimates (not bills).
+- Dependencies: artifact plus inherited per-lane memory; exact source below.
+2027-01-01. Source main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; research source ac531633a96d56cd7d3f58f3794d6e1d6861cbe5. Artifact wallii-sprint-53192853874 (18423396735), zip SHA-256 c1f7e6014b886159be39eaec4fc0b01c6737039069fcfd7be1006020e1c0eec1, run https://github.com/paulbado/Goldbachproof/actions/runs/53192853874. Status: partial elementary lemma below; neither lane certified. No paid reruns.
 ## Distinct lanes
 Structure and deficits in memory/ are inherited, not fresh proposals. Analytic (22) is not proved: short branch must be explicitly unmarked, long branch marked; independent referee correctly flags low-height bookkeeping and signed Type II. Transfer HT3: conductor-uniform sampled density (7), not just continuous fourth moment; corrected domain (36), summed divisor error and cutoff labels still needed. Referee did not execute Lean. The two candidates and referee agreement do not imply global bound.
 ## New partial proof: low Mellin, small primitive conductor, arbitrary nonsquarefree d
@@ -13,3 +19,6 @@ Referee's explicit dyad P=65537,N=121634816,Q=√P,R=32√P satisfies P^5<N^3 an
 ## Ledger and dependencies
 Run completed success, errors=[]; analytic $1.011104, transfer $1.011504, referee $0.137820; new estimated $2.160428, guards $1.616+$1.616+$.404=$3.636. Prior ledger $7.075790 known, $10.307790 conservative including two usage-unknown failed calls: total known $9.236218, conservative $13.943790, 17/42 conservative requests. Ceiling $50.904; not actual billing; no abnormal spend observed in this run. Earlier failed requests still unknown. No workflow modification. 
 Lean executable unavailable locally; exact integer/rational regression run in Python; analytic proof not formally checked. First remaining lock on analytic path: uniform high Mellin and large-conductor normalization (38) and signed Type II. Wall II, Ω, Goldbach open.
+
+## Formal proof track (separate from API lane outputs)
+The exact principal normalization is being formalized in PR #121, Goldbach/M23MarkedEuler.lean, with all divisor-pair indices and no squarefree assumption. First CI failed because the installed mathlib lacks the generic convenience theorem (unknown identifier, not a valid Lean proof); repair commit 7312514a35c9ea586c2796c2ddb4e309cee04d05 switched to integer Dirichlet convolution. Do not certify the result before repaired CI and axiom output. This work used only included session and ordinary Lean CI, no sprint rerun.
