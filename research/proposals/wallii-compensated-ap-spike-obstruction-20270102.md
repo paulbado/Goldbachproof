@@ -23,3 +23,12 @@ for every fixed M. If gcd(a,d)>1, all x in this progression have a prime factor�
 
 ## Limitations and consequence
 Unlike previous uncompensated synthetic alteration, **all ordinary AP discrepancies are arbitrarily log-small even for d growing as any fixed power of log P**. No appeal to a random model. This is an explicitly constructed bounded real function not the prime-factor count or actual multiplicative row field. Cannot be used as evidence against truth of Goldbach; it pinpoints why an improved small-AP / generic local L² transfer, without a new deterministic correlation conditioned on the actual factorization, cannot be a uniform Wall II closure. No paid calls, reruns or main edits.
+
+## Finite diagnostics
+Computed true Λ and rough model and maximum AP correction over full interval [1,P], d≤floor(log² P). Floating log weights, not an asymptotic proof. Output:
+```
+P=10007 z=20 Gmin=-0.134796040 Gmax=0.865203960 spike=0.841360884 APmax=0.004816477 uncompensated=0.108734700
+P=100003 z=29 Gmin=-0.049922109 Gmax=0.950077891 spike=0.942373512 APmax=0.002740580 uncompensated=0.086910851
+P=1000003 z=41 Gmin=0.001133318 Gmax=1.001133318 spike=0.999806075 APmax=0.001673874 uncompensated=0.072353258
+```
+The model is negative at first two small P, and target spike still below 7/6 even at P=1000003. This is consistent with the asymptotic-only claim; no finite-effective threshold. Compensated AP deviations much smaller than uncompensated spike in these test sizes.
