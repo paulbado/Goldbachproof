@@ -89,3 +89,6 @@ import Goldbach.M23OwnerOverload
 import Goldbach.M23TerminalDensity
 
 import Goldbach.M23OverloadCollision
+
+import Goldbach.M23GlobalBands
+import Goldbach.M23WidenedTerminal
