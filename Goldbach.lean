@@ -105,3 +105,6 @@ import Goldbach.M23OrderedGrids
 import Goldbach.M23TiltedStar
 
 import Goldbach.M23CofactorSplit
+
+import Goldbach.M23SharedColumnHinge
+import Goldbach.M23Multiscale
