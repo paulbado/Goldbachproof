@@ -100,3 +100,6 @@ import Goldbach.M23RoughReach
 import Goldbach.M23TriArm
 
 import Goldbach.M23HighCycles
+
+import Goldbach.M23OrderedGrids
+import Goldbach.M23TiltedStar
