@@ -1,0 +1,36 @@
+# Mur II signed Type II — remove the large-gcd, repeated-prime and diagonal energy
+- Author (lane): ChatGPT harmonic / transfer, PI Idriss Olivier Bado; 2027-01-02 cycle 20.
+- Base main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; source PR121 596198640e99c1054fdcea568482736393e82f20.
+- Task: issue #1 signed Type II (40), (46), especially stress (47), sprint run 53340432659 analytic §§13–14.
+- Status: proved reduction of the covariance test to polylogarithmic gcd, disjoint four-prime incidence-incidence terms. Unconditional for the finite bilinear form with the stated mark envelope; use to the original prime-label target remains conditional on Type I/mark transfer. No global closure or effective onset claimed.
+- Dependencies: elementary divisor estimates (explicit proof below), Cauchy–Schwarz, exact divisibility. Independent of HT4. Bibliographic candidate: Shiu, *A Brun–Titchmarsh theorem for multiplicative functions*, J. reine angew. Math. 313 (1980), 161–170, DOI 10.1515/crll.1980.313.161; short-interval theorem also yields the divisor moments below. Original publisher-preview p.161 inspected but theorem page not accessible; not assumed in this proof. Secondary explicit statement e.g. Theorem 1, §2, https://hrj.episciences.org/public/volumes/360/41ArticleR1.pdf#page=4. The new reduction needs no result at large progression moduli.
+
+## Exact formulation
+P→∞, N even, P^(5/3)≤N≤P^1.68. In (40) consider any dyadic block x∈(X,2X], y∈(Y,2Y], with xy≤P and X,Y≥P^.0275/2. For a nonempty block XY≤P. Write z for the variable on the shorter dyad Z=min(X,Y), h for the other H=max(X,Y). Thus Z≤sqrt(P) and 0<|z1−z2|≤Z for distinct z1,z2 in its dyad. Let a_z,b_h be the corresponding Vaughan coefficients α_U or Λ (exactly as in (40)); let C(n)=F(n)−b, F counting any support of distinct ordered high-prime pairs, b=sum over pairs of 1/(qr). We use |F|≤6 (at most three prime factors >sqrt(P)) and b=O(1) by reciprocal Mertens. Mark B is the finite one in analytic §§4.1–4.3: M_a bounded below, and |W_a(j)|≤τ(j) by (13), so |B(v)|≪τ(v)^2. All constants depend only on fixed marking parameters, not N. More generally a fixed divisor-power bound for B suffices.
+
+Delete from F and its matched reference b all pairs containing a prime dividing N. Call the resulting centered weight D(n)=B(N−n)(F*(n)−b*). This changes each bilinear block by O(P^(1/2+o(1))) uniformly: high primes dividing N number at most 3; such incidence forces q|xy, hence ≤P/q possible n=xy, each with ≤τ(n) factorizations and every summand P^o(1) by divisor bounds. The change in b is O(P^(-1/2)) times bounded reciprocal mass. Also proper prime powers in the Λ variable cost O(HZ P^(-.01375+o(1))) per block; number in a dyad of lower endpoint J≥P^.0275/2 is ≪sqrt(J) log(2J), and divisor-bounded weights yield the assertion. Hence Λ may be restricted to prime values. Summing O(log² P) blocks absorbs both errors.
+
+Define f(h,z)=1_(hz≤P) a_z D(hz), zero outside the shorter dyad. Exact Cauchy–Schwarz:
+ |T(H,Z)|² ≤ (sum_h |b_h|²) E,  E=sum_h |sum_z f(h,z)|².
+The expression expands with a_z1 conjugate(a_z2), not the opposite orientation of Cauchy from (48). Preserve the common masks on all four centered terms (FF,−Fb,−bF,bb).
+
+For any fixed A>0 there exists an explicitly bounded fixed M such that, with G=(log P)^M,
+ E = R_G + O(H Z² (log P)^(-A)),
+ R_G=sum_h sum_{z1≠z2, (z1,z2)≤G} f(h,z1) conjugate(f(h,z2)).
+In the FF part of R_G, the two high-prime pairs must have four distinct primes, with no exceptions. In fact a shared q>sqrt(P) divides h(z1−z2), but 0<|z1−z2|≤Z<q, hence q|h, and q|N−hz1 implies q|N, excluded. This argument works on either orientation; if Λ is the shorter variable, both distinct z are primes so gcd=1 exactly. The determinant equation (50) now concerns disjoint high-prime products and gcd ≤G, rather than all prime-sharing and polynomial-gcd cases.
+
+## Proof of the error: elementary short-interval divisor moments
+Here is a self-contained substitute for Shiu with much worse but fixed logarithmic exponents. For n≤P² fix D0=P^.01. Group prime factors with multiplicity ≤sqrt(D0) into consecutive blocks of product ≤D0; all completed blocks except the last are >sqrt(D0), since the next factor ≤sqrt(D0) would exceed D0. There are at most 401 blocks (pad with d=1). Prime factors >sqrt(D0) occur with total multiplicity at most 400. Submultiplicativity of τ gives, for any fixed integer k≥1,
+ τ(n)^k ≤ 2^(400k) sum_{d|n,d≤D0} τ(d)^(401k).
+Indeed bound the product over blocks by the largest block's τ to the power 401; that block divides n. This also covers n=1 and no small factors. For any interval of integers of length B0≥P^.05 in [1,P²], summing counts of multiples d costs at most B0/d+1≤2B0/d. Therefore
+ sum_{n in interval} τ(n)^k ≪_k B0 (1+log P)^(2^(401k)).
+For detail, τ(d)^a≤τ_(2^a)(d): on p^e encode the a exponents in [0,e] into the counts of subsets {i: exponent_i≥j}, j=1,...,e, a composition of e into 2^a bins from which the original exponents are recoverable; then multiply primewise. And sum_{d≤D0}τ_m(d)/d ≤ (1+log D0)^m by the ordered factor tuple definition. This proves the explicit (very loose) exponent and is independent of any general short-interval analytic theorem.
+
+Now ∑_{h,z}|f(h,z)|⁴ ≪ L⁴ ∑_{n≤min(P,4HZ)} τ(n)^5 τ(N−n)^8, L=1+log P, using at most τ(n) multiplicities, |a_z|≤L τ(z), and |D|≪τ(N−n)^2. Cauchy–Schwarz and the preceding lemma at k=10 and k=16 imply
+ ∑_{h,z}|f(h,z)|⁴ ≪ HZ L^C,   C=4+2^6416
+(a deliberately rounded-up exponent). Indeed HZ≥P^.055/4, so both intervals of length min(P,4HZ) exceed P^.05 eventually and are inside [1,P²]. The second interval is translated by N but is still within [1,P²]. Thus
+ ∑_{h,z1,z2} |f(h,z1) f(h,z2)|² ≤ (Z+1) ∑_{h,z}|f(h,z)|⁴ ≪ HZ² L^C.
+Unweighted number of ordered pairs with gcd>G is ≤∑_{G<d≤2Z} floor(2Z/d)^2 ≤4Z²/(G−1), times O(H) outer choices. Cauchy–Schwarz over this exceptional set bounds its weighted absolute mass by O(HZ² L^(C/2) (G−1)^(-1/2)). Take M≥C+2A+4. The diagonal gives O(HZ L^(C/2)) by Cauchy and is negligible on this scale since Z≥P^.0275/2. Thus the claimed decomposition follows. For A prescribed arbitrarily, choose a fixed M before the limit; no uniformity as M→∞ is claimed.
+
+## Quantitative effect and next lock
+One may now restrict all Type II covariance work to gcd≤L^M and disjoint high-prime products, including the actual arithmetic constraints on the common height and every signed reciprocal subtraction. All discarded energy is O(HZ² L^-A) for arbitrarily large fixed A, so with ∑|b_h|²≪ H L^5 (divisor second moment or the crude Λ bound) and O(log²P) dyads, no discarded part can obstruct an o(P) estimate. For example a uniform upper bound R_G≪ HZ² L^-12 would suffice for the interior signed Type II cancellation, with A≥12; the marked and endpoint errors in (41) would still require their separate audits. This new reduction does NOT bound R_G; positive and negative reference terms remain indispensable. In particular no threshold .28, .296 or stress .834 is certified. The exact divisibility claim and moment extraction can be translated into Lean; no local Lean/lake executable. The finite checker is diagnostic only, including exhaustive small common-prime tests and gcd counts.

@@ -103,3 +103,5 @@ import Goldbach.M23HighCycles
 
 import Goldbach.M23OrderedGrids
 import Goldbach.M23TiltedStar
+
+import Goldbach.M23CofactorSplit
