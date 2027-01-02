@@ -92,6 +92,7 @@ theorem weighted_pair_bound {P N q r i S : ℕ}
   have hiP := hi.2.2
   have hpos : 0 < N-i := by omega
   have hqr : q*r ≤ N := (Nat.le_of_dvd hpos hd).trans (Nat.sub_le N i)
+  change S*S ≤ N*((otherOwners P N q i) ×ˢ (otherOwners P N r i)).card
   rw [Finset.card_product]
   calc
     S*S ≤ (q*(otherOwners P N q i).card)*(r*(otherOwners P N r i).card) :=
