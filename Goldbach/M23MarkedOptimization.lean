@@ -1,4 +1,6 @@
 import Mathlib
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 10000
 open scoped BigOperators
 namespace Goldbach.M23MarkedOptimization
 
@@ -22,16 +24,16 @@ def ValidCover (f g : ℕ → ℚ) (B : ℕ) : Prop :=
 
 theorem cover2a : ValidCover low2 (high2 9) 9 := by
   intro n hn
-  interval_cases n <;> decide
+  interval_cases n <;> norm_num [low2, high2, chooseQ, Nat.choose]
 theorem cover2b : ValidCover low2 (high2 12) 12 := by
   intro n hn
-  interval_cases n <;> decide
+  interval_cases n <;> norm_num [low2, high2, chooseQ, Nat.choose]
 theorem cover5a : ValidCover low5a high5a 45 := by
   intro n hn
-  interval_cases n <;> decide
+  interval_cases n <;> norm_num [low5a, high5a, chooseQ, Nat.choose]
 theorem cover5b : ValidCover low5b high5b 42 := by
   intro n hn
-  interval_cases n <;> decide
+  interval_cases n <;> norm_num [low5b, high5b, chooseQ, Nat.choose]
 
 theorem cover_expectation {ι : Type*} (S : Finset ι) (w : ι → ℚ)
     (n : ι → ℕ) (f g : ℕ → ℚ) (B : ℕ)
