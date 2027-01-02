@@ -38,7 +38,7 @@ for P in (7, 11, 13, 17, 19, 23, 31, 41, 101, 503, 1009, 5003):
                     covered+=1
         nr+=len(records); nh+=1
 print('heights',nh,'actual high records',nr,'conditional rank-gap checks',nc,'covered ranks',covered)
-checks=0
+checks=0; pairs=0; example=None
 for P in (7,11,13,17,19,23,29,31):
     I=list(sp.primerange(3,P+1))
     for N in range(P+1+(P+1)%2,4*P*P,2):
@@ -50,8 +50,14 @@ for P in (7,11,13,17,19,23,29,31):
             if r>mx:
                 mx=r
                 if i<=r<P and P-3<2*r: records.append((i,r,(N-i)//r))
+        for k,(i,r,b) in enumerate(records):
+            for j,t,c in records[k+1:]:
+                assert i<j and r<t and c+2<=b
+                assert 2*r<=c*(t-r)+(j-i)
+                pairs+=1
+                if example is None: example=(P,N,(i,r,b),(j,t,c))
         for q in I:
             if P-3<2*q and q<P and q<=max(f[i] for i in I if i<=q)<P:
                 assert any(i<=q<=r for i,r,b in records)
                 checks+=1
-print('targeted exact prefix-cover antecedents',checks)
+print('targeted exact prefix-cover antecedents',checks,'record pairs',pairs,'example',example)

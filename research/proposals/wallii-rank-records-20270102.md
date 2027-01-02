@@ -5,7 +5,7 @@
 - **Base main:** 715bb7ab8e082dc8b60a26aa5834bc80c33babf2
 - **Source research:** ef1efa5beda8281d19b568fa9dd79fc4650d6299, PR #121
 - **Task:** issue #1; extend the late-terminal result to the whole high rank system
-- **Status:** proved elementary implications under actual FirstFailure and BadFamily, eight Lean statements submitted to existing CI, pending at initial commit. No closure.
+- **Status:** proved elementary implications under actual FirstFailure and BadFamily, nine Lean statements submitted to existing CI, pending at initial commit. No closure.
 - **Assumptions/dependencies:** exact definitions in WilliamsonMurII.lean, firstFailure_rank_cut and shared_odd_bound, M23RankTerminal.lean. No analytic input for the formal statements.
 
 ## Statement and proof
@@ -29,8 +29,10 @@ Finally for an arbitrary record (i,r,b) and prime q<i, use the rank witness j<=q
 
 ## Numerical checks
 
-Companion script factors actual N-i on balanced small examples (including large factors, never truncates them in the record definition); verifies record order/uniqueness/interval coverage whenever its antecedent holds. Such sparse diagnostics are not a search establishing BadFamily. See output from script, not a closure claim.
+Companion script factors actual N-i at balanced scale and targeted small examples (including large factors, never truncates them in the record definition); verifies record order/uniqueness/interval coverage whenever its antecedent holds. Such sparse diagnostics are not a search establishing BadFamily. See output from script, not a closure claim.
 
 ## First remaining lock
 
 Compression does NOT show that every high witness is a record, nor that the low owner of each record must be near its divisor. A far-early owner may cover a long rank interval, so a record-count cap alone cannot exclude FirstFailure. Need a positive mass debit on compatible actual high records or a bound coupling them with simultaneous deficient lines. The sieve and arithmetic lanes will test this precise limitation; no moving-target Hughes estimate assumed.
+
+Referee update: the additional theorem highRecord_jump proves 2r <= c(s-r)+(j-i) for i<j, by subtracting the common-height identities and using b>=c+2. This is the exact algebraic core of the prime-gap transfer of the arithmetic lane. Initial run 53271087464 compiled seven of the eight original theorems and failed on Lean's tokenization of j<i in terminal_record_dominates; fixed by whitespace and generic multiplication lemma, with the jump theorem added in the next commit. No new axiom or placeholder source. Numerical result: 432 heights, 83 actual high records, 14 conditional gap checks, 36 covered ranks, plus 12 targeted prefix-cover antecedents and 25 record pairs satisfying the jump inequality; example P=7,N=30,(i,r,b)=(3,3,9),(5,5,5). These are not first failures.

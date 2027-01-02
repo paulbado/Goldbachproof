@@ -95,6 +95,22 @@ theorem highRecord_order {P N i j r s b c : ℕ}
     omega
   exact ⟨hrlt,by omega⟩
 
+/-- Exact separation of successive high records: the cofactor's odd drop
+forces a substantial divisor jump, except for the owner displacement. -/
+theorem highRecord_jump {P N i j r s b c : ℕ}
+    (hPN : P < N) (hi : HighRankRecord P N i r b)
+    (hj : HighRankRecord P N j s c) (hij : i < j) :
+    2*r ≤ c*(s-r)+(j-i) := by
+  have ho := highRecord_order hPN hi hj hij
+  rcases hi with ⟨hiI,hr,h_ir,hrP,hlarge,hob,he,hmax⟩
+  rcases hj with ⟨hjI,hs,h_js,hsP,hlarge',hoc,he',hmax'⟩
+  have hmul := Nat.mul_le_mul_left r ho.2
+  have hsplit : r*c+(s-r)*c=s*c := by
+    rw [← Nat.add_mul, Nat.add_comm r (s-r), Nat.sub_add_cancel (show r ≤ s by omega)]
+  have he2 : r*(c+2)=r*c+2*r := by ring
+  have hcomm : c*(s-r)=(s-r)*c := Nat.mul_comm _ _
+  omega
+
 /-- The same cofactor can occur in at most one genuine high rank record. -/
 theorem highRecord_cofactor_unique {P N i j r s b : ℕ}
     (hPN : P < N) (hi : HighRankRecord P N i r b)
@@ -207,12 +223,12 @@ theorem terminal_record_dominates {P p N j h i r b : ℕ}
   have hrp : r ≤ p := hp.2.2 r hrec.2.1 hrec.2.2.2.1
   have hij : i ≤ j := by
     by_contra hn
-    have ho := (highRecord_order hPN ht hrec (show j<i by omega)).1
+    have ho := (highRecord_order hPN ht hrec (show j < i by omega)).1
     omega
   have hhb : h ≤ b := by
     by_contra hn
     have hmul := Nat.mul_le_mul_right b hrp
-    have hstrict := Nat.mul_lt_mul_of_pos_left (show b<h by omega) hp.1.1.pos
+    have hstrict := mul_lt_mul_of_pos_left (show b < h by omega) hp.1.1.pos
     rcases hrec with ⟨hi,hr,hir,hrP,hlarge,hob,he',hmax⟩
     omega
   exact ⟨hij,hrp,hhb⟩
@@ -230,6 +246,7 @@ theorem highRecord_cofactor_bounds {P N i r b R : ℕ}
 
 #print axioms firstFailure_high_record_covers
 #print axioms highRecord_order
+#print axioms highRecord_jump
 #print axioms highRecord_cofactor_unique
 #print axioms highRecord_card
 #print axioms highRecord_rank_gap
