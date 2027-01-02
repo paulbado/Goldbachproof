@@ -2,7 +2,7 @@
 
 - PI Idriss Olivier Bado; ChatGPT harmonic/polytransfer lane, 2027-01-02 09 cycle.
 - Source: PR #121 head `3d68b4a0425594a2633ecbb308a031240159d845`; earlier genuine-large-rectangles, shifted-prime-energy-effective, smooth-rank-counterfeit and global-moving-badfamily-exception notes. This concerns simultaneous all-row smoothness on a **set of different heights**, not marks at one height; no claim about the independent Lemma Ω.
-- Status: elementary unconditional finite support/energy inequality and conditional exclusion for Fourier-uniform clusters; explicit major-arc inverse corollary via Helfgott's stated theorem (primary-source transfer checked, full proof not re-derived). No Goldbach closure, no exclusion of singleton BadFamily, no Lean certification.
+- Status: elementary unconditional finite support/energy inequality; the particular absolute Fourier-uniformity hypothesis in §3 is vacuous (see referee addendum); explicit major-arc inverse corollary via Helfgott's stated theorem (primary-source transfer checked, full proof not re-derived). No Goldbach closure, no exclusion of singleton BadFamily, no Lean certification.
 - First remaining lock: deduce a contradictory bound on the actual spectrum of hypothetical bad heights, including a singleton possibility, or use the positive nonsmooth-pair count to reach every height rather than only some. Neither the global exceptional-set bound nor a local rank/rectangle countermodel does this.
 
 ## 1. Definitions and the new finite theorem
@@ -52,6 +52,8 @@ The maps t,u are injective modulo M individually: spans H/2 and (P−3)/2 are st
 Finite Fourier orthogonality on Z/MZ gives rhat=Ehat*conj(Ihat), so
     M sum r² = sum_a |Ehat(a)|² |Ihat(a)|².
 The zero frequency equals h²W² exactly. Subtract it, obtaining (1). Similarly sum_a |Ihat(a)|² = M W2, using no aliasing, hence the nonzero sum is M W2−W². Maximizing |Ehat|² on this sum proves (2) for mu=1 and (3) for arbitrary mu. This also proves unweighted additive-energy excess for actual prime-position difference collisions; no independence assumption.
+
+**Referee correction:** The following absolute-uniformity implication is algebraically valid, but its stated sufficient hypothesis is impossible for EVERY cluster in this geometry, since one of frequencies 1 or 2 has normalized amplitude at least 1/3. See `wallii-cluster-relative-energy-20270102.md` for the proof and a nonvacuous relative criterion using the actual interval baseline. Do not count the .175 figure as an achieved exclusion.
 
 For L>=100, w_i=1 and m=pi(P)−1>=P/(2L) (Rosser–Schoenfeld (3.5)). Thus for a height set E with normalized nonzero Fourier maximum <=1/(10 sqrt L), inequality (3) gives
     mu <= sqrt(1.02/1.5) = sqrt(.68) < .825.
