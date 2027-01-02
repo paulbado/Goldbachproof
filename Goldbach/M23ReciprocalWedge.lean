@@ -37,14 +37,15 @@ theorem inverse_square_bound {ι : Type*} (C : Finset ι) (a : ι → ℝ)
     h3.trans (mul_le_mul_of_nonneg_left h2 (sq_nonneg A))
   change n^3 ≤ A^2*D
   by_cases hz : n=0
-  · rw [hz]
-    positivity
+  · have hD : 0 ≤ D := Finset.sum_nonneg (fun i _ => sq_nonneg _)
+    have hAD : 0 ≤ A^2*D := mul_nonneg (sq_nonneg A) hD
+    simpa [hz] using hAD
   · have hp : 0 < n := lt_of_le_of_ne hn (Ne.symm hz)
     apply (mul_le_mul_iff_right₀ hp).1
     calc
-      n^3*n = n^4 := by ring
+      n*n^3 = n^4 := by ring
       _ ≤ A^2*(n*D) := h4
-      _ = (A^2*D)*n := by ring
+      _ = n*(A^2*D) := by ring
 
 /-- Exact reciprocal-budget inequality. Inputs need no independence. -/
 theorem reciprocal_wedge_lower {ι : Type*} (C : Finset ι) (x y : ι → ℝ)
