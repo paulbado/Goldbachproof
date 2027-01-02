@@ -46,7 +46,7 @@ theorem row_budget (xs : List ℝ) (K h s0 : ℝ)
     have hbc : b+c ≤ s0 := by linarith
     simp [deficit,pairCharge,highTail,g,hab,hac,hbc] <;>
       linarith [min_le_left a h,min_le_left b h,min_le_left c h]
-  · simp at hlen
+  · simp at hlen <;> omega
 
 theorem high_prod_dvd (P n : ℕ) (hn : n ≠ 0) :
     (∏ q ∈ highFactors P n, q) ∣ n := by
@@ -55,7 +55,7 @@ theorem high_prod_dvd (P n : ℕ) (hn : n ≠ 0) :
     have hq' := (Finset.mem_filter.mp hq).2
     exact Nat.mem_primeFactors.mpr ⟨hq'.1,hq'.2.2,hn⟩
   have hd : (∏ q ∈ highFactors P n, q) ∣ ∏ q ∈ n.primeFactors, q := by
-    first | exact Finset.prod_dvd_prod_of_subset _ _ _ hsub | exact prod_dvd_prod_of_subset _ _ _ hsub | exact?
+    exact Finset.prod_dvd_prod_of_subset _ _ _ hsub
   exact hd.trans (Nat.prod_primeFactors_dvd n)
 
 noncomputable def rowWeights (P n : ℕ) : List ℝ :=
