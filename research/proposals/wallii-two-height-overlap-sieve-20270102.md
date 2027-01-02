@@ -1,0 +1,22 @@
+# Mur II structure lane — pairwise overlap of actual high-product fields is o(m)
+- **Date:** 2027-01-02 UTC. **Author:** ChatGPT coordinator (structure lane).
+- **Source:** main 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; artifact wallii-sprint-53192853874, memory/structure.md Thm1; independent reconstruction below.
+- **Status:** unconditional paper theorem from elementary rational separation and classical upper-bound sieve; not an estimate of individual high mass. No Lean analytic closure.
+- **First unsupported step:** turn cross-height overlap control into a single-height budget improvement; the field may have one exceptional large height.
+
+For fixed C≥1, distinct even heights N,N' in [P^(5/3),C P^1.68], C^-1≤N'/N≤C, define G_Y(H) as in artifact: distinct products R=qr≥Y≥P^1.295, sqrt P<q<r≤P prime, R|H−ell for an odd prime ell≤P. Let m=pi(P)−1. Then uniformly
+ |G_Y(N)∩G_Y(N')| ≪_C P (log log P)^2/log² P + P²/Y = o(m).
+More precisely the main direction term is ≪_C (P/M+1)(log log P)^2/log² P + P^.01, where M=max(a,b) for a reduced rational a/b chosen below. No common height distribution assumption.
+
+## Proof
+1. Unique label ell_H(R), since R>P. Two distinct products R≥Y at one label would give an extra high factor >sqrt P, hence H≥Y sqrt P>P^1.795, impossible for fixed C and large P. Thus mapping R to its label is injective.
+2. For a shared key, ratio a_R/b_R=(N'−ell')/(N−ell) in reduced form satisfies |a_R/b_R−N'/N|≤Δ=(1+C)P/(N−P) and b_R≤W=N/Y. Choose occurring a/b with minimum denominator. Any other direction has b'≥(2Δ)^−1/2 by separation of reduced fractions. At dyadic B≤b'<2B, at most O(1+Δ B²) ratios occur, each admits at most P/B+1 labels because b'|N−ell. Here B≤W≪P^.385<P. Summing dyadically, exceptions ≪ P sqrt(Δ)+P Δ W≪_C P²/Y whenever another ratio exists; otherwise none. This independently establishes artifact's rational rigidity for these heights.
+3. Main direction gives b ell'=a ell+D, D=bN'−aN, a,b positive coprime. Existence of a label pair bounds |D|≤(a+b)P. Also a,b≤C P^.385, M≤C P^.385. If D=0, b|ell and a|ell'; primality and coprimality give at most one pair unless a=b=1; that would give N=N', excluded. For D≠0 any solution is ell=e+bk, ell'=e'+ak for a fixed integral solution, k in a consecutive interval of length ≤P/M+1.
+4. Pad this interval to X=ceil(P/M)+1 (thus log X≫_C log P) and translate to [1,X]. Remove labels ≤z=X^.01, at most 2z choices since slopes positive and injective. For each prime p with 3≤p≤z and p∤abD, the two forms forbid exactly two distinct residues mod p. For other primes prescribe no forbidden residues. Apply Tao–Teräväinen, *The Hardy–Littlewood–Chowla conjecture in the presence of a Siegel zero*, JLMS 106 (2022), Lemma 3.2, https://doi.org/10.1112/jlms.12663 (primary text checked), which bounds density of a subset of [1,X] avoiding ω(p)=O(1) residue classes for each p≤X by ≪∏_{p≤X}(1−ω(p)/p), uniformly in the residues. This fits with ω=0 or 2; no dependence on a,b individually. By Mertens, the unrestricted p≥3 product ≪1/log² z. Missing primes cost ∏_{p|abD,p≥3}(1−2/p)^−1≪(log log(3|abD|))²≪_C(log log P)^2. Indeed the Euler factor differs from (1−1/p)^−2 by 1+O(p^-2); split divisors at log(3|abD|) to bound their reciprocal-prime Euler product by O(log log(3|abD|)). This proves main-direction estimate, then combine with exceptional bound.
+5. For |N'−N|+P<Y, stronger direct argument: a shared R divides (N'−N)−(ell'−ell) of absolute value <Y≤R, so ell'−ell=N'−N. Apply same sieve with slopes 1 and nonzero shift, no rational-direction exception.
+
+## Consequence and limitation
+If L distinct comparable heights each carry ≥c m keys, with L=o(log P/(log log P)^2), pairwise inclusion-exclusion gives union ≥(c−o(1))Lm. This excludes reuse of a single high-product reservoir on many distinct heights. It does not by itself constrain an exceptional single N; ambient allowed product pool can be much larger. For arbitrary heights the estimate is asymptotic, not an effective threshold with explicit sieve constant. No claim of improved global cost or closure. Distinct from donor-only fingerprint: genuine field versus genuine field, no prescribed donor assumptions.
+
+## Finite sanity check
+Companion script tests 136 pairs per P, including heights N+2i, 2N,3N, exact reduced ratios, same-direction cofactor divisibility, injectivity and short-shift equality. P=509,1009,2003,5003; max common keys 13,16,27,48; max exceptional keys 0 in this sample. These data do not establish asymptotic bounds. No main edit, paid API/rerun.
