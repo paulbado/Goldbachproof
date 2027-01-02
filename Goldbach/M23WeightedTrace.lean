@@ -17,6 +17,7 @@ def cofactorOmega (N : ℕ) (a : (ℕ × ℕ) × ℕ) : ℕ :=
 theorem pow_antitone_exponent (x : ℝ) (hx : 0 ≤ x) (hx1 : x ≤ 1)
     (a b : ℕ) (hab : a ≤ b) : x^b ≤ x^a := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
+  clear hab
   have hd : x^d ≤ 1 := by
     induction d with
     | zero => simp
@@ -31,6 +32,7 @@ theorem pow_antitone_exponent (x : ℝ) (hx : 0 ≤ x) (hx1 : x ≤ 1)
 theorem pow_monotone_exponent (x : ℝ) (hx1 : 1 ≤ x)
     (a b : ℕ) (hab : a ≤ b) : x^a ≤ x^b := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
+  clear hab
   have hx : 0 ≤ x := by linarith
   have hd : 1 ≤ x^d := by
     induction d with
