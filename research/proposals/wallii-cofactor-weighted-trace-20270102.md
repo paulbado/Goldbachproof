@@ -1,0 +1,19 @@
+# Mur II arithmetic lane: weighted trace and cofactor-tail bounds
+- **Author (lane):** ChatGPT arithmetic specialist + coordinator referee.
+- **Date:** 2027-01-02 UTC.
+- **Base commit:** 715bb7ab8e082dc8b60a26aa5834bc80c33babf2; prior e128598631328df8ce4ee9fb960b61d24a97165a.
+- **Task ID:** issue #1, actual pair count.
+- **Status:** unconditional restricted dyad bound, no pointwise global R closure.
+- **Assumptions:** earlier cycle-trace two-root sieve proof; Shiu JRAM 313 (1980) pp161–170 (original theorem confirmed through Nair–Tenenbaum Acta Math 180 (1998) p119, exact hypotheses and bounds, https://tenenb.perso.math.cnrs.fr/PPP/ShortSums.pdf); Nair–Tenenbaum Thm3 (22), proof section 9, for stronger aggregate tail.
+## Statement and proof
+Same compact high dyads as rough cofactor note: Q=P^u,R=P^t,V=P^w=N/(QR), u,t>=K-1+gamma,w>=gamma, kw>=K-1+gamma. Edge exists N-ell=qrv; qr>P gives uniqueness. Put f_x(v)=x^omega(v) (omega distinct), fixed x>0, and weighted matrix M_{qr}=f_x(v) on edges, zero otherwise. E_x=sum entries.
+Trace((MM^T)^k): odd cofactor products A and even B satisfy |A-B|<=C_k V^k P/N, both comparable V^k. Odd vector weighted count <<V^k L^{k(x-1)} by Shiu. Ordered even tuples with fixed product B have total weight <=F_x(B):=(f_x)^{*k}(B) (Dirichlet convolution), not x^omega(B) times an arbitrary divisor bound. Multiplicative, F_x(p)=kx, F_x(p^a)=sum_{j=1}^{min(a,k)} binom(k,j)binom(a-1,j-1)x^j. Polynomial local growth and <=(k max(1,x))^a; F_x(n)<<n^eta for each eta>0 by divisor bounds. Shiu admissible, uniform short intervals H~V^k P/N>=P^gamma gives even tuple sum <<H L^{kx-1}. Prime vertex choices unchanged: (QR)^k(P/N)^{2k-1} L^{-(4k-1)} (loglog P)^{4k-2}. Hence trace <=(QR)^k V^{2k}(P/N)^{2k} L^{2kx-5k}(loglog P)^{4k-2}.
+Lower trace >=(E_x²/(nq nr))^k with nq nr<<QR/L². Thus E_x << P L^{x-7/2}(loglog P)^{2-1/k}. Markov with x=c yields tails omega(v)<=c loglog P (c<1), or >=(c loglog P) (c>1), dyad bound P L^{c(1-log c)-7/2} times loglog. c=.18 or 2.2 gives exponent<-3; all O(L²) compact dyads o(m). At c=1 optimum x=1, exponent -2.5 insufficient: no typical-cofactor gain.
+
+## Stronger global transfer and limitation
+NT Thm3: use Q(X)=X-N, degree 1 irreducible, Q(0) nonzero, no fixed prime divisor; F(n)=x^omega(n) admissible in their class with arbitrary small growth exponent. On prime-label blocks (T,2T], sqrt(P)<=T<=P, T>=c0||Q||^.1, y=T (satisfies range with small epsilon). In their formula rho(p)=1 and harmonic sum <=Euler product <<(log T)^x, hence sum F(N-ell) << (N/phi(N))*T*(log T)^(x-2). Sum dyads; ell<=sqrt(P) negligible by sub-polynomial growth. N/phi(N)<<loglog P. Removing q,r changes omega by at most two, and there are at most three unordered pairs on any row. Thus for any fixed c!=1 all-sector corresponding tail incidences <<P L^(-1-I(c)) loglogP, I(c)=1-c+c log c>0. This dominates compact-aggregate extreme tail result, but not per-dyad trace. Do not count it twice; neither controls typical cofactors.
+## Numerical and Lean
+Exact genuine 4-cycle P=5003,N=1466360, q=(1193,397), r=(409,1229), v=[[3,1],[9,3]], ell=[[2549,163],[5003,2621]], all q,r,ell prime, qrv+ell=N. M=[[x,1],[x,x]]. x=9/50 E=77/50, trace k=2=7251727/6250000>=E^4/16=35153041/100000000; x=11/5 E=38/5,T=141832/625>=130321/625. Exact near-equality and convolution tuple inequality passed for all 16 oriented walks. This finite witness checks algebra only, outside fixed w margin.
+Lean M23WeightedTrace.lean proves actual pairRows tail counts and strict entropy gaps <=99/200,22/45; CI success in d47808979f3e5dffc39b2e7f114ed7f03dcc6ff3, run 53222423557; all eight theorems standard axioms only. No analytic trace/Shiu formalization.
+## First unsupported estimate / next action
+Typical omega~loglog P pair mass. Need extra arithmetic gain in weighted trace or direct uniform pointwise correlation; R not established. No new paid calls or main edits.
