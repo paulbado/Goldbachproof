@@ -59,3 +59,5 @@ import Goldbach.M23RowDensity
 import Goldbach.M23MarkedOptimization
 
 import Goldbach.M23OwnerMoments
+
+import Goldbach.M23DoubleCharge
