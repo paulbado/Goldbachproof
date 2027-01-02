@@ -61,3 +61,5 @@ import Goldbach.M23MarkedOptimization
 import Goldbach.M23OwnerMoments
 
 import Goldbach.M23DoubleCharge
+
+import Goldbach.M23PolygonCharge
