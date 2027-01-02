@@ -4,7 +4,7 @@
 - **Status:** audited partial and model obstructions; no Wall II closure.
 - **Source read:** issue #1 and scientific PR updates checked at cycle start; no change compared to prior cycle found. Prior notes wallii-coverage-20270102-00h.md and wallii-marked-full-level-20270102.md read first; this cycle extends rather than repeats.
 - **Campaign:** scheduled list rechecked 01:40 UTC; latest available Wall II run 53192853874 (Jan 1 20:09Z success), regular 53191485656 (Jan 1 19:58Z). Jan 2 00:27 scheduled run not visible, no manual rerun. Previous artifacts and audit already logged in 00h coverage; 17/42 known attempts, known cost USD 9.236218, conservative 13.943790 from prior ledger. No new charged call, no changes to workflow or limits.
-- **Lean-first:** new file Goldbach/M23MarkedOptimization.lean on research/chatgpt-prime-denominator-moment-20261226; commit 18a67bcc0a2ce85c634a4010cd16a23408bfec35 CI 53228381093 failed on reduction of finite rational propositions by decide; correction 1220d0f821b6fed6bfb43af8df1f78854dc8dc66 replaces decide with explicit norm_num; exact CI status checked separately. No sorry/admit or novel axiom used; #print axioms requested. No local lean/lake. Finite polynomial certificate also independently checked in exact Python Fraction arithmetic. Analytic uniform sums are not thereby formalized.
+- **Lean-first:** new file Goldbach/M23MarkedOptimization.lean on research/chatgpt-prime-denominator-moment-20261226; commit 18a67bcc0a2ce85c634a4010cd16a23408bfec35 CI 53228381093 failed on reduction of finite rational propositions by decide; correction 1220d0f821b6fed6bfb43af8df1f78854dc8dc66 replaces decide with explicit norm_num; CI 53230773056 completed SUCCESS (Lean build and finite Python check). Log job 164843092582 confirms all ten new theorems depend only on propext, Classical.choice, Quot.sound; CI's no-sorryAx audit passed. No analytic closure follows. No sorry/admit or novel axiom used; #print axioms requested. No local lean/lake. Finite polynomial certificate also independently checked in exact Python Fraction arithmetic. Analytic uniform sums are not thereby formalized.
 
 ## Coverage and lanes (proof-oriented)
 | Lane | Source / proof location | Transfer or precise obstruction | Open |
@@ -17,3 +17,5 @@
 
 ## First unsupported estimate / next
 Uniform pointwise high-product/remaining-band R(P,N) below row threshold. Reintegrate the best permissible caps (not double count), then target large-residue genuine prime correlations. Continue Lean-first on exact finite reductions and transfer inequalities, not on axioms hiding M2/M3. Do not confuse Lemma Omega with deficit threshold. No main merge, no paid rerun.
+
+Final observation 01:49 UTC: scheduled run list still showed the same latest Jan 1 runs; no new artifact or paid call. No budget anomaly established.
