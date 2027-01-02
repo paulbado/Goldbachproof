@@ -29,3 +29,21 @@ For fixed tolerance η/4 Chebyshev and C>A gives exceptions O(B/log^A P). Prime 
 
 ## Scope
 For η=.01, high mass ≤.51P at locally typical endpoints, far below K−.5≥7/6, but a bad family may lie in the exceptional subset even when latter has small log density in every B≥P block. This result alone does not prove uniform Omega or close Mur II. Independent of stronger full local joint pair law (studies exact multiple-factor rows rather than first moment). No external paid API, reruns or main edits.
+
+## Finite diagnostics (not proof)
+FFT convolution of actual q-log-weight divisibility and odd prime labels over blocks length P. Four random heights per block direct integer divisibility cross-check, errors <1e-11. 12 blocks, K=5/3,1.8,1.9, P=1009,5003,10007,50021. Output:
+```
+P=1009 K=5/3 block=101506 even=505 mean=0.5378456 std=0.0379222 min=0.4210078 max=0.6452100
+P=1009 K=9/5 block=255274 even=505 mean=0.5302286 std=0.0392191 min=0.4242393 max=0.6362013
+P=1009 K=19/10 block=509794 even=505 mean=0.5379469 std=0.0395423 min=0.4315084 max=0.6621720
+P=5003 K=5/3 block=1463472 even=2502 mean=0.5560485 std=0.0189949 min=0.4826776 max=0.6165597
+P=5003 K=9/5 block=4556328 even=2502 mean=0.5557233 std=0.0203188 min=0.4860347 max=0.6234940
+P=5003 K=19/10 block=10679182 even=2502 mean=0.5546976 std=0.0212237 min=0.4841958 max=0.6263536
+P=10007 K=5/3 block=4647006 even=5004 mean=0.5542296 std=0.0147860 min=0.4988049 max=0.6103207
+P=10007 K=9/5 block=15868908 even=5004 mean=0.5556765 std=0.0148894 min=0.5061030 max=0.6254227
+P=10007 K=19/10 block=39863682 even=5004 mean=0.5551215 std=0.0151884 min=0.4998982 max=0.6177400
+P=50021 K=5/3 block=67907950 even=25011 mean=0.5492414 std=0.0072133 min=0.5203723 max=0.5752910
+P=50021 K=9/5 block=287391730 even=25011 mean=0.5492058 std=0.0073614 min=0.5184659 max=0.5813605
+P=50021 K=19/10 block=847987602 even=25011 mean=0.5489826 std=0.0075070 min=0.5192814 max=0.5784146
+```
+In particular means near .55 even at P=50021: the eta=.01 asymptotic cutoff need not hold at these small P. No explicit P0 and no inference from finite verification.
