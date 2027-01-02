@@ -6,11 +6,11 @@ namespace Goldbach.M23TerminalDensity
 
 noncomputable def lowCount (n : ℕ) (d x : ℝ) : ℕ := by
   classical
-  exact ((Finset.range n).filter fun j => ((j : ℝ)+1)*d ≤ x).card
+  exact ((Finset.range n).filter fun (j : ℕ) => ((j : ℝ)+1)*d ≤ x).card
 
 noncomputable def terminalCount (n : ℕ) (d x : ℝ) : ℕ := by
   classical
-  exact ((Finset.range n).filter fun j => x < ((j : ℝ)+1)*d).card
+  exact ((Finset.range n).filter fun (j : ℕ) => x < ((j : ℝ)+1)*d).card
 
 /-- Number of grid points not exceeding a nonnegative deficit, multiplied by step. -/
 theorem lowCount_bound (n : ℕ) (d x : ℝ) (hd : 0 ≤ d) (hx : 0 ≤ x) :
@@ -19,7 +19,7 @@ theorem lowCount_bound (n : ℕ) (d x : ℝ) (hd : 0 ≤ d) (hx : 0 ≤ x) :
   have hwid (k : ℕ) : d*(lowCount k d x : ℝ) ≤ (k : ℝ)*d := by
     have hcard : lowCount k d x ≤ k := by
       unfold lowCount
-      simpa using Finset.card_filter_le (Finset.range k)
+      simpa only [Finset.card_range] using Finset.card_filter_le (Finset.range k)
         (fun j : ℕ => ((j : ℝ)+1)*d ≤ x)
     have hreal : (lowCount k d x : ℝ) ≤ (k : ℝ) := by
       exact_mod_cast hcard
@@ -36,7 +36,19 @@ theorem lowCount_bound (n : ℕ) (d x : ℝ) (hd : 0 ≤ d) (hx : 0 ≤ x) :
         d*(lowCount (n+1) d x : ℝ) ≤ ((n+1 : ℕ) : ℝ)*d := hwid (n+1)
         _ ≤ x := by simpa [Nat.cast_add] using hh
     · have heq : lowCount (n+1) d x = lowCount n d x := by
-        simp [lowCount, Finset.range_succ, hh]
+        unfold lowCount
+        apply congrArg Finset.card
+        ext j
+        simp only [Finset.mem_filter, Finset.mem_range]
+        constructor
+        · intro ⟨hj, hjp⟩
+          have hne : j ≠ n := by
+            intro he
+            subst j
+            exact hh hjp
+          exact ⟨by omega, hjp⟩
+        · intro ⟨hj, hjp⟩
+          exact ⟨by omega, hjp⟩
       simpa [heq] using ih
 
 /-- Exact grid layer-cake lower bound; endpoint ties belong to lowCount. -/
@@ -45,7 +57,7 @@ theorem layercake_lower (n : ℕ) (d x : ℝ) (hd : 0 ≤ d) (hx : 0 ≤ x) :
   classical
   have hsum : lowCount n d x + terminalCount n d x = n := by
     unfold lowCount terminalCount
-    simpa [not_le] using
+    simpa only [not_le, Finset.card_range] using
       (Finset.card_filter_add_card_filter_not (s:=Finset.range n)
         (fun j : ℕ => ((j : ℝ)+1)*d ≤ x))
   have heq : (lowCount n d x : ℝ) + (terminalCount n d x : ℝ) = (n : ℝ) := by
