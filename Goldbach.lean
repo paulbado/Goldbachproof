@@ -55,3 +55,5 @@ import Goldbach.M23RowCount
 import Goldbach.M23WeightedTrace
 
 import Goldbach.M23RowDensity
+
+import Goldbach.M23MarkedOptimization
