@@ -124,6 +124,7 @@ theorem terminal_tail_card {P p : ℕ} (hf : FirstFailure P) (hp : PreviousPrime
     obtain ⟨hi,hbi,hci,_⟩ := hF _ hx
     obtain ⟨hj,hbj,hcj,_⟩ := hF _ hy
     have hh := terminal_tail_unique hf hp hi hj hbi hbj hci hcj
+    change i = j at hh
     subst j
     rfl
 
