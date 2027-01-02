@@ -214,6 +214,49 @@ theorem fullRecord_deficit_private_third {P N i r b q : ℕ}
   exact ⟨j,k,s,c,hj,hjfar,hdj,hk,hik,hkj,hqs,hcb,
     large_prime_private hb hk.1 hk.2.1 hs3 (by omega) hds⟩
 
+/-- In the middle band the companion has exact gap 2r, not just at least 2r. -/
+theorem fullRecord_companion_exact {P N i r b j : ℕ}
+    (hPN : P < N) (hr : FullRankRecord P N i r b)
+    (hj : Index P j) (hne : i ≠ j) (hdj : r ∣ N-j)
+    (hcap : P < i+4*r) : j=i+2*r ∧ N-j=r*(b-2) := by
+  have hg := fullRecord_shared_right hPN hr hj hne hdj
+  obtain ⟨hi,hrp,hir,hrP,hob,he,hmax⟩ := hr
+  have hdi : r ∣ N-i := ⟨b,by omega⟩
+  have hdiv := dvd_difference N i j r (le_trans hi.2.2 (le_of_lt hPN))
+    (le_trans hj.2.2 (le_of_lt hPN)) hdi hdj
+  have hij : i ≤ j := by omega
+  rw [max_eq_right hij,min_eq_left hij] at hdiv
+  obtain ⟨d,hd⟩ := hdiv
+  have hoi := fullrec_odd_index hi
+  have hoj := fullrec_odd_index hj
+  have hro : r%2=1 := hrp.eq_two_or_odd.resolve_left (by have := hi.2.1; omega)
+  have hdo : d%2=0 := by
+    have hm : (r*d)%2=0 := by omega
+    rw [Nat.mul_mod,hro,one_mul,Nat.mod_mod] at hm
+    exact hm
+  have hd4 : d < 4 := by
+    by_contra hn
+    have hm := Nat.mul_le_mul_left r (show 4 ≤ d by omega)
+    have hjP := hj.2.2
+    omega
+  have hd0 : d ≠ 0 := by
+    intro hz
+    rw [hz,mul_zero] at hd
+    omega
+  have hd2 : d=2 := by omega
+  rw [hd2] at hd
+  have hjexact : j=i+2*r := by omega
+  have hb2 : 2 ≤ b := by
+    by_contra hn
+    have hb1 := Nat.mul_le_mul_left r (show b ≤ 1 by omega)
+    have hrpos := hrp.pos
+    have hjP := hj.2.2
+    omega
+  have hexp : r*(b-2)+r*2=r*b := by
+    rw [← Nat.mul_add,Nat.sub_add_cancel hb2]
+  exact ⟨hjexact,by omega⟩
+
+#print axioms fullRecord_companion_exact
 #print axioms allRank_record_covers
 #print axioms fullRecord_shared_right
 #print axioms fullRecord_private_right
